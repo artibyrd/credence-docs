@@ -2,11 +2,28 @@
 title: Release Changelog
 description: Version history, release notes, and milestone accomplishments across the Credence network.
 since_version: v1.0.0
-verified_version: v2.25.0
+verified_version: v2.25.1
 last_verified: 2026-11-28
 ---
 
 # Release Changelog
+
+## [2.25.1] - 2026-11-28
+
+### Added
+- **Action-Owned Mechanical Mk1 Eyeball PR Checkbox Gate (`credence`, `credence-docs`, `credence-agent`)**:
+  - Added `.github/workflows/mk1-eyeball-gate.yml` across all three repos to automatically post a dedicated sticky review comment (`<!-- mk1-eyeball-gate -->`) outside the PR description, listen to `issue_comment: edited`, and publish the `Mk1 Eyeball Gate` commit status (`pending` → `success`) on the PR head SHA.
+  - Added `validate_mk1_eyeball_comments` and all-or-nothing triad preflight blocking in `credence-agent/scripts/manage_pr.py`, removed duplicated checkbox boilerplate from PR bodies, registered `"Mk1 Eyeball Gate"` in `credence-agent/scripts/configure_branch_protection.py`, and added unit tests in `credence/tests/governance/test_validate_pr.py`.
+- **Mechanical Alphabetical Ordering Gate (`credence`)**:
+  - Enabled Ruff `RUF022` (`unsorted-dunder-all`) in `credence/pyproject.toml` and added `test_constant_string_sets_alphabetically_sorted` in `credence/tests/governance/test_architecture_governance.py` enforcing alphabetical sorting on module-level constant string sets/frozensets and opt-in `# sort: alpha` lists/tuples, remediating all 9 unsorted `__all__` lists and 10 unsorted constant string sets across `credence/`.
+
+### Changed
+- **Mandatory `walkthrough.md` Human Review Surface Before Mk1 Eyeball Sign-Off (`credence`, `credence-docs`, `credence-agent`)**:
+  - Updated `inv-mk1-eyeball` in all ecosystem `AGENTS.md` files and Credence's `pr-brief.md` / `release-lifecycle.md` overlays (synced to `credence/.agents/overrides/`) to require updating `walkthrough.md` prior to requesting Mk1 Eyeball review and to prohibit agents from self-checking Mk1 Eyeball PR boxes.
+
+### Fixed
+- **Untracked-File Detection in `just commit` (`credence`)**:
+  - Updated `credence/just/vcs.just` to check `git status --porcelain` instead of `git diff --quiet && git diff --staged --quiet` so newly created untracked files are never silently skipped, backed by `test_just_commit_detects_untracked_files`.
 
 ## [2.25.0] - 2026-11-28
 
