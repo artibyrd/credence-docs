@@ -3,8 +3,8 @@ title: 'Continuous Learning with /learn: Codifying Edge Cases into Machine Invar
 description: How post-mortems and edge-case discoveries during Credence development
   are codified via /learn into permanent, machine-verifiable rules in AGENTS.md.
 since_version: v1.0.0
-verified_version: v2.24.1
-last_verified: 2026-11-26
+verified_version: v2.25.0
+last_verified: 2026-11-28
 tags:
 - antigravity
 - learn

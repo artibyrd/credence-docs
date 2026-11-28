@@ -4,8 +4,8 @@ description: How Credence P2P mesh clusters use Highest Random Weight (HRW) Rend
   Hashing to partition syndicated feeds without central coordinators, saving 92.3%
   compute.
 since_version: v1.14.1
-verified_version: v2.24.1
-last_verified: 2026-11-26
+verified_version: v2.25.0
+last_verified: 2026-11-28
 ---
 
 # Zero-Coordination Swarm Partitioning with Rendezvous Hashing

@@ -2,8 +2,8 @@
 title: Medical & Health Claim Auditing Blueprint
 description: Threat model, PubMed grounding verification, clinical trial taxonomy, and specialist evaluation rubrics for biomedical prose.
 since_version: v1.10.0
-verified_version: v2.24.1
-last_verified: 2026-11-26
+verified_version: v2.25.0
+last_verified: 2026-11-28
 sidebar:
   order: 2
 ---

@@ -5,8 +5,8 @@ description: 'An in-depth post-mortem and architectural essay on building Creden
   with Google Antigravity: Planning mode, zero-npm longevity, multi-model Pareto optimization,
   and continuous /learn invariant synthesis.'
 since_version: v1.0.0
-verified_version: v2.24.1
-last_verified: 2026-11-26
+verified_version: v2.25.0
+last_verified: 2026-11-28
 tags:
 - antigravity
 - agentic-workflow

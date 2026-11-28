@@ -3,8 +3,8 @@ title: 'Feature Walkthrough: P2P Mesh Gossip & Bayesian Consensus'
 description: End-to-end multi-interface walkthrough for node identity generation,
   Watts-Strogatz peering, and Bayesian consensus aggregation.
 since_version: v1.0.0
-verified_version: v2.24.1
-last_verified: 2026-11-26
+verified_version: v2.25.0
+last_verified: 2026-11-28
 sidebar:
   order: 3
 ---

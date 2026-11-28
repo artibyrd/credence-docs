@@ -2,11 +2,25 @@
 title: Release Changelog
 description: Version history, release notes, and milestone accomplishments across the Credence network.
 since_version: v1.0.0
-verified_version: v2.24.1
-last_verified: 2026-11-26
+verified_version: v2.25.0
+last_verified: 2026-11-28
 ---
 
 # Release Changelog
+
+## [2.25.0] - 2026-11-28
+
+### Added
+- **Canonical Length-Invariant Topic Entropy Engine (`credence`)**:
+  - Added `credence/pipeline/entropy.py` as the single source of truth for `inv-topic-entropy-defense`, exporting `ASTROTURF_ENTROPY_THRESHOLD = 0.30`, `TopicEntropyResult`, `compute_penalized_topic_entropy`, `compute_topic_entropy`, and `is_astroturf_flagged` with zero third-party NLP dependencies.
+  - Replaced global Type-Token Ratio with length-invariant Moving-Average Type-Token Ratio ($\text{MATTR}_{W}$, $W = 50$ content tokens, calibrated scale $1.1\times$) to eliminate Heaps' Law false positives on longform investigative journalism and 50+ article feeds while collapsing repetitive commercial spam below `0.30`.
+  - Added hermetic corpus-scale unit suite `tests/unit/pipeline/test_entropy.py` calibrating across single longform articles, 5-title publisher streams, civic-vs-spam and Pizza Hut fixtures, and 50-article slices of `calibration_corpus_v1.json`.
+
+### Changed
+- **Consolidated 4 Fragmented Entropy Callers & Aligned Thresholds (`credence`, `credence-docs`, `credence-agent`)**:
+  - Migrated `credence/feeds/health.py` (aligning preflight quarantine threshold from `< 0.25` to `< 0.30`), `credence/subjects/weather.py` (eliminating duplicate title tokenization), `credence/subjects/analytics.py`, and `credence/pipeline/heuristics/benchmark.py` onto `credence.pipeline.entropy` while preserving backward-compatible `compute_topic_entropy` re-exports.
+  - Updated `tests/integration/test_case_study_astroturfing_entropy.py` to test canonical `compute_penalized_topic_entropy` directly rather than an inline reimplementation.
+  - Aligned `inv-topic-entropy-defense` in `credence-docs/docs/invariants.md` (adding $\text{MATTR}_{W}$ to the variable anatomy table and replacing stale `sifter.py`/`test_sifter.py` references) and `credence-agent/skills/forensic-audit/SKILL.md` (updating the formula and removing the misplaced satire neutralization sentence).
 
 ## [2.24.1] - 2026-11-26
 
