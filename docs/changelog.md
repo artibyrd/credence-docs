@@ -11,9 +11,9 @@ last_verified: 2026-11-28
 ## [2.25.1] - 2026-11-28
 
 ### Added
-- **Mechanical Mk1 Eyeball PR Checkbox Gate (`credence`, `credence-docs`, `credence-agent`)**:
-  - Added deterministic `validate_mk1_eyeball_checklist` and `preserve_checked_mk1_boxes` helpers plus all-or-nothing triad preflight gating in `credence-agent/scripts/manage_pr.py`, blocking `just pr-merge` before merging any repo until every Mk1 Eyeball checkbox is checked by the human reviewer (bypassable only via `--force`).
-  - Added lightweight `.github/workflows/mk1-eyeball-gate.yml` across all three repos triggered on `pull_request: [opened, reopened, edited, synchronize]`, registered `"Mk1 Eyeball Gate"` in `credence-agent/scripts/configure_branch_protection.py`, and added regression tests in `credence/tests/governance/test_validate_pr.py`.
+- **Action-Owned Mechanical Mk1 Eyeball PR Checkbox Gate (`credence`, `credence-docs`, `credence-agent`)**:
+  - Added `.github/workflows/mk1-eyeball-gate.yml` across all three repos to automatically post a dedicated sticky review comment (`<!-- mk1-eyeball-gate -->`) outside the PR description, listen to `issue_comment: edited`, and publish the `Mk1 Eyeball Gate` commit status (`pending` → `success`) on the PR head SHA.
+  - Added `validate_mk1_eyeball_comments` and all-or-nothing triad preflight blocking in `credence-agent/scripts/manage_pr.py`, removed duplicated checkbox boilerplate from PR bodies, registered `"Mk1 Eyeball Gate"` in `credence-agent/scripts/configure_branch_protection.py`, and added unit tests in `credence/tests/governance/test_validate_pr.py`.
 - **Mechanical Alphabetical Ordering Gate (`credence`)**:
   - Enabled Ruff `RUF022` (`unsorted-dunder-all`) in `credence/pyproject.toml` and added `test_constant_string_sets_alphabetically_sorted` in `credence/tests/governance/test_architecture_governance.py` enforcing alphabetical sorting on module-level constant string sets/frozensets and opt-in `# sort: alpha` lists/tuples, remediating all 9 unsorted `__all__` lists and 10 unsorted constant string sets across `credence/`.
 
