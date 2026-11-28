@@ -3,8 +3,8 @@ title: CLI Automation & Shell Scripting Guide
 description: Advanced shell automation using JSON output, jq filtering, parallel batch
   processing with xargs, and CI/CD PR review gates.
 since_version: v1.0.0
-verified_version: v2.24.1
-last_verified: 2026-11-26
+verified_version: v2.25.0
+last_verified: 2026-11-28
 ---
 
 # CLI Automation & Shell Scripting Guide

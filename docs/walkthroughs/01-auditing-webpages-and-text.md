@@ -3,8 +3,8 @@ title: 'Feature Walkthrough: Webpage & Prose Epistemic Auditing'
 description: Comprehensive multi-interface walkthrough for auditing live URLs and
   raw prose text across CLI, FastMCP 2.0, Python SDK, and Zero-Build Web UI.
 since_version: v1.0.0
-verified_version: v2.24.1
-last_verified: 2026-11-26
+verified_version: v2.25.0
+last_verified: 2026-11-28
 sidebar:
   order: 1
 ---

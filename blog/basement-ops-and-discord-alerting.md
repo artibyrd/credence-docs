@@ -4,8 +4,8 @@ title: 'Basement Ops: Zero-Bloat Cloud Monitoring, Discord Webhooks & TUI Teleme
 description: 'Running sovereign truth nodes on a shoestring: Discord alert webhooks,
   3 essential failure guardrails, and zero-bloat Cloud Run monitoring.'
 since_version: v1.10.0
-verified_version: v2.24.1
-last_verified: 2026-11-26
+verified_version: v2.25.0
+last_verified: 2026-11-28
 ---
 
 # Basement Ops: Zero-Bloat Cloud Monitoring, Discord Webhooks & TUI Telemetry for Sovereign Nodes
