@@ -2,7 +2,7 @@
 title: 'Operational Guide: Cloudflare R2 Content-Addressable Storage'
 description: Zero-egress S3-compatible blob storage configuration, CAS object lifecycle, and multi-region replication.
 since_version: v1.14.0
-verified_version: v2.25.1
+verified_version: v2.26.0
 last_verified: 2026-11-28
 sidebar:
   order: 18

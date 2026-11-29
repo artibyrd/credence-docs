@@ -2,11 +2,28 @@
 title: Release Changelog
 description: Version history, release notes, and milestone accomplishments across the Credence network.
 since_version: v1.0.0
-verified_version: v2.25.1
+verified_version: v2.26.0
 last_verified: 2026-11-28
 ---
 
 # Release Changelog
+
+## [2.26.0] - 2026-11-28
+
+### Added
+- **Local Antigravity CLI Provider & Multi-Provider Tournament Harness (`credence`)**:
+  - Added `credence/pipeline/adapters_antigravity.py` (`AntigravityCLIProvider`, `resolve_antigravity_cli_model`) exported from `credence/pipeline/adapters.py`, making the local Antigravity CLI (`agy --print --output-format json`) the default `$0.00` execution venue (`--venue auto`) for all `"antigravity-harness"` models while retaining direct commercial API routing (`--venue api`).
+  - Refactored `credence/pipeline/cross_model_benchmark.py` onto multi-provider adapters with strict `thinkingLevel`-only enforcement via `compute_thinking_config`, dropped the unused `client` parameter, added pre-dispatch hard spend-cap enforcement (`SpendCapExceededError`, `--max-spend-usd 6.00`), fast-fail billing/auth guards, and CLI flags (`--models`, `--output`, `--dry-run`, `--venue`, `--batch-size`).
+  - Added hermetic unit test suite `tests/unit/pipeline/test_cross_model_benchmark_unit.py` covering multi-provider routing, `thinkingLevel` hygiene, spend-cap enforcement, `--dry-run`, batch parsing, and zero-completion billing guards.
+- **Live `v2.26.0` Empirical 9-Model Benchmark Artifact (`credence`)**:
+  - Executed a live local Antigravity sweep over the `N=104` Golden Calibration Corpus (`$0.00` spend) across Gemini 3.8 Flash, Gemini 4 (`hydrogen`, `argon`, `neon`, `carbon`), Claude 5.5 (`sonnet`, `opus`), GPT-OSS 120B, and local `offline-heuristic`, persisting authentic zero-extrapolation results in `data/benchmarks/tournament_v2_26_results.json` (`run_mode: "live_empirical"`).
+
+### Changed
+- **Hermetic Integration Test Isolation & Provenance Separation (`credence`)**:
+  - Isolated `tests/integration/test_cross_model_benchmark.py` to `tmp_path` so pytest never mutates tracked `data/benchmarks/model_garden_tournament_results.json`, tagged the `v2.19.0` baseline with `"run_mode": "historical_snapshot"`, and added a read-only schema, spend-cap, and active-registry provenance check across committed tournament artifacts.
+- **Triad Benchmark Docs, Invariant Calibration & Skill Sync (`credence-docs`, `credence-agent`)**:
+  - Updated `credence-docs/blog/the-pareto-frontier-of-truth.md` with the new `v2.26.0` measured Gemini 4 / Claude 5.5 matrix cleanly separated from the archived `v2.19.0` historical snapshot.
+  - Modernized `inv-4k-thinking-budget` in `credence-docs/docs/invariants.md` (preserving slug stability) to codify discrete `thinkingLevel` calibration and mutual exclusion with legacy `thinkingBudget = 4096`, updated `credence-docs/docs/roadmap.md` from deprecated `Gemini 3.7 Flash 4k thinking` to active `COST_PROFILES` (`gemini-3.8-flash` / `gemini-4-neon` with `thinkingLevel`), and aligned `credence-agent/skills/epistemic-benchmark/SKILL.md`.
 
 ## [2.25.1] - 2026-11-28
 

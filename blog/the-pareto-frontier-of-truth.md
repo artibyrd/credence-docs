@@ -2,7 +2,7 @@
 title: 'The $0.34 Pareto Frontier: Why Flagship Models Fail at Fact-Checking'
 description: Comprehensive empirical evaluation of 14 frontier, open-weights, and deterministic reasoning engines across the N=104 Calibration Corpus. Proves that sub-second calibrated Flash reasoning outperforms unconstrained flagships at truth verification.
 since_version: v1.0.0
-verified_version: v2.25.1
+verified_version: v2.26.0
 last_verified: 2026-11-28
 slug: the-pareto-frontier-of-truth
 date: '2026-08-18'
@@ -68,9 +68,35 @@ The total blended financial expenditure required to audit 1,000 articles (includ
 
 ---
 
-## 3. The Master 14-Model Tournament Matrix ($N=104$ Calibration Corpus)
+## 3. Next-Gen `v2.26.0` Live Empirical Matrix (Gemini 3.8, Gemini 4 `thinkingLevel`, Claude 5.5)
 
-Every engine evaluated the exact same 104 articles from the Golden Calibration Corpus. The serialized empirical results codified in the [Cross-Model Pareto Benchmark Protocol](/docs/protocols/cross-model-pareto-benchmark) establish the comprehensive tournament rankings:
+Ahead of the **2026-12-01** legacy sunset for Gemini 3.6 Flash and Gemini 3.1 Pro, we executed a fresh, zero-extrapolation live empirical sweep across the **$N=104$ Golden Calibration Corpus** using the local Antigravity CLI harness (`AntigravityCLIProvider`, `$0.00` out-of-pocket API spend, strict `thinkingLevel`-only configuration without `thinkingBudget`). Results are serialized verbatim in `data/benchmarks/tournament_v2_26_results.json` (`run_mode: "live_empirical"`), cleanly separated from the archived `v2.19.0` baseline below.
+
+| Model & Configuration | Architectural Family & Venue | Completed | Precision | Recall | Detection F1 | Rule Micro-F1 | Grounding (G) | P50 Latency | P95 Latency | Thinking Tokens | Commercial API Equiv / 1k |
+| :--- | :--- | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: |
+| **Gemini 4 Argon (`medium`)** | Google Gemini 4 (Antigravity) | 104/104 | **1.0000** | **0.5385** | **0.7000** | **0.4848** | **1.0000** | 1,395.8ms | 2,159.4ms | 918 | **$0.1490** |
+| **Gemini 4 Hydrogen (`low`)** | Google Gemini 4 (Antigravity) | 104/104 | **1.0000** | **0.5385** | **0.7000** | 0.3509 | **1.0000** | **971.8ms** | **1,397.4ms** | 6,657 | **$0.1357** |
+| **Gemini 3.8 Flash (`medium`)** | Google Gemini 3.8 (Antigravity) | 104/104 | **1.0000** | 0.5000 | 0.6667 | 0.4727 | **1.0000** | 1,988.1ms | 20,364.7ms | 57,706 | $0.4872 |
+| **Gemini 4 Neon (`medium`)** | Google Gemini 4 (Antigravity) | 104/104 | **1.0000** | 0.5000 | 0.6667 | 0.4370 | **1.0000** | 1,929.5ms | 4,618.5ms | 23,869 | $1.1134 |
+| **Claude Opus 5.5 (`high`)** | Anthropic Claude 5.5 (Antigravity) | 104/104 | **1.0000** | 0.5000 | 0.6667 | 0.4262 | **1.0000** | 1,018.9ms | 3,322.5ms | 0\* | $11.5817 |
+| **Claude Sonnet 5.5 (`medium`)** | Anthropic Claude 5.5 (Antigravity) | 104/104 | **1.0000** | 0.5000 | 0.6667 | 0.3077 | **1.0000** | **823.7ms** | 1,448.0ms | 0\* | $1.5626 |
+| **GPT-OSS 120B (`medium`)** | Open Foundation (Antigravity) | 104/104 | 0.6032 | **0.7308** | 0.6609 | 0.3253 | 0.8889 | 1,435.6ms | 2,369.4ms | 0 | $0.3820 |
+| **Gemini 4 Carbon (`high`)** | Google Gemini 4 (Antigravity) | 72/104† | **1.0000** | 0.2000† | 0.3333† | 0.2500† | **1.0000** | 8,244.0ms | 33,107.5ms | **75,234** | $10.9210 |
+| **Offline Heuristics** | Credence Deterministic (Local) | 104/104 | **1.0000** | 0.0577 | 0.1091 | 0.0741 | **1.0000** | **0.15ms** | **0.31ms** | 0 | **$0.0000** |
+
+> [!NOTE]
+> **Measurement Provenance (`v2.26.0` Live Sweep)**:
+> - **Zero-Fabrication Discipline**: Every figure above comes verbatim from `data/benchmarks/tournament_v2_26_results.json` (`$0.00` actual Antigravity spend; commercial API equivalents derived from `model_registry.py` pricing). Uncredentialed external endpoints (`deepseek-r1`, `meta/llama-3.3-70b-instruct-maas`) are recorded in `skipped_models` with zero extrapolated values.
+> - **Satire Immunity**: All 9 evaluated engines achieved **1.0000 (100%) satire neutralization** across the 10 disclosed parody articles in the corpus.
+> - **\*Anthropic Token Reporting**: The Antigravity CLI reports Claude 5.5 reasoning tokens inside completion output totals rather than a separate `thinking_tokens` counter.
+> - **†Live Proof of Cognitive Satiation on `high` Thinking**: Even at reduced batch size (`batch_size=4`), `gemini-4-carbon` (`high`) burned **75,234 thinking tokens** across 72 short articles (82x more thinking tokens than `gemini-4-argon` `medium`), pushing P95 latency to **33.1s/article** and timing out at 180s on 8 of 26 batches (32 violation-bearing articles). Meanwhile, calibrated **`gemini-4-argon` (`medium`)** and **`gemini-4-hydrogen` (`low`)** tied for the top Detection F1 (**0.7000**), perfect Precision (**1.0000**), and perfect Verbatim Grounding (**$G=1.0000$**) at **$0.14–$0.15 / 1k** commercial equivalent—**78x cheaper** than Claude Opus 5.5 ($11.58 / 1k) while outscoring it on both F1 and rule-level fidelity.
+> - **Hallucination Boundary**: `gpt-oss-120b` was the only model in the `v2.26.0` sweep to violate verbatim grounding ($G=0.8889$) and trigger false positives on clean factual journalism (Precision `0.6032`).
+
+---
+
+## 3B. Historical Baseline Archive (`v2.19.0` 14-Model Snapshot)
+
+For longitudinal transparency, we preserve the original `v2.19.0` 14-model baseline (`data/benchmarks/model_garden_tournament_results.json`, `run_mode: "historical_snapshot"`). Legacy models `gemini-3.6-flash` and `gemini-3.1-pro` are scheduled for sunset on **2026-12-01** and remain archived here strictly for historical comparison:
 
 | Model & Configuration | Architectural Family & Venue | Accuracy (F1) | Verbatim Grounding (G) | Median Latency (P50) | Tail Latency (P95) | Cost / 1k Audits | Operational Tournament Role |
 | :--- | :--- | :---: | :---: | :---: | :---: | :---: | :--- |
@@ -185,26 +211,30 @@ At $18,291 per million articles, verification is restricted to reactive audits o
 
 ## 8. Practitioner Deployment Rubric
 
-For AI system architects and operators, the empirical tournament translates into a deterministic deployment matrix:
+For AI system architects and operators, the combined `v2.26.0` Gemini 4 / Claude 5.5 live sweep and `v2.19.0` open-weights archive translate into a deterministic deployment matrix aligned with active `COST_PROFILES`:
 
 | Production Workload | Recommended Engine | Target Latency | Unit Cost Profile | Architectural Rationale |
 | :--- | :--- | :---: | :---: | :--- |
-| **High-Throughput RSS Feed Ingest** | AI21 Jamba 1.5 Mini / Gemma 2 27B | < 850ms | $0.40 / 1k | State-space linear scaling filters massive text volumes cheaply. |
-| **Sub-Second Agentic Tool Calling** | Gemini 3.8 Flash (High Fast) | 780ms | $0.00 / Free Tier | Sub-second response time prevents agent loop latency compounding. |
-| **Default Production Fact-Checking** | Gemini 3.7 Flash (4,096 Thinking) | 1,180ms | $0.34 – $0.56 / 1k | Optimal Pareto balance of 100% claim grounding and satire immunity. |
-| **Air-Gapped Sovereign Newsroom** | DeepSeek-R1 / Llama 3.3 70B | 1.7s – 3.8s | $0.00 (Self-Hosted) | Complete data sovereignty with 0.971–0.989 F1 accuracy parity. |
-| **High-Stakes Corporate Conflict (COI)**| Claude Opus 4.6 (4,096 Thinking) | 4,650ms | Escalation Tier | Peak linguistic nuance (0.994 F1) for legal and investigative forensics. |
+| **Tier 0 Deterministic Pre-Filter** | Offline Heuristics (Local Python) | 0.15ms | $0.00 | Instant regex & AST screening with 1.0000 precision and zero token spend. |
+| **Ultra-Low-Cost Triage & Screening** | Gemini 4 Hydrogen (`low`) / Argon (`medium`) | 972ms – 1,396ms | $0.14 – $0.15 / 1k | Highest `v2.26.0` Detection F1 (0.7000) and Rule Micro-F1 (0.4848) with 100% grounding. |
+| **Default Production Fact-Checking (`BALANCED`)** | Gemini 3.8 Flash (`medium`) -> Gemini 4 Neon (`medium`) | 1.9s | $0.49 – $1.11 / 1k | Antigravity-aligned `thinkingLevel` default pairing calibrated recall with $G=1.0000$. |
+| **Sub-Second Partner Verification** | Claude Sonnet 5.5 (`medium`) | 824ms | $1.56 / 1k | Fastest LLM median latency in `v2.26.0` with 1.0000 precision and grounding. |
+| **High-Stakes Escalation (`ULTRA`)** | Gemini 4 Neon (`high`) / Claude Opus 5.5 (`high`) | 1.0s – 4.6s | Escalation Tier | Deep escalation reserved strictly for contested claims (avoid unbounded `carbon-high` sweeps). |
 
 ---
 
 ## Diagnostic Verification & Invariant Enforcement
 
-To guarantee continuous compliance with system invariants, the multi-model tournament and Pareto benchmarks are validated using automated shift-left test gates:
+To guarantee continuous compliance with system invariants, the multi-model tournament and Pareto benchmarks are validated using automated shift-left test gates and the local Antigravity CLI harness:
 
 ```bash
-# Execute focused integration benchmark gates
-$ poetry run pytest tests/integration/test_cross_model_benchmark.py -v
-$ poetry run pytest tests/integration/test_thinking_token_benchmark.py -v
+# Execute hermetic integration & spend-cap unit benchmark gates ($0.00 spend, zero tracked mutations)
+$ poetry run pytest tests/integration/test_cross_model_benchmark.py tests/unit/pipeline/test_cross_model_benchmark_unit.py -v
+$ just check-models
+
+# Pre-flight dry run and live local Antigravity tournament execution
+$ poetry run python -m credence.pipeline.cross_model_benchmark --dry-run --max-spend-usd 6.00
+$ poetry run python -m credence.pipeline.cross_model_benchmark --venue auto --max-spend-usd 6.00 --output data/benchmarks/tournament_v2_26_results.json
 ```
 
 | Verification Layer | Target Invariant | Execution Frequency | Verification Criterion |

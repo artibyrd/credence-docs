@@ -2,7 +2,7 @@
 title: "The Credence Graduation Path & Quickstart Directory"
 description: "Explore the 3 ways to use Credence and follow the progressive graduation path from FastMCP assistant to volunteer worker to sovereign coordinator node."
 since_version: v1.0.0
-verified_version: v2.25.1
+verified_version: v2.26.0
 last_verified: 2026-11-28
 ---
 

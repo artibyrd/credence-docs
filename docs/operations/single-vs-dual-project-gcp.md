@@ -2,7 +2,7 @@
 title: 'Operational Guide: Single-Project vs Dual-Project GCP Topologies'
 description: Architectural comparison, blast radius analysis, billing segregation, and provisioning runbooks for GCP deployments.
 since_version: v1.12.0
-verified_version: v2.25.1
+verified_version: v2.26.0
 last_verified: 2026-11-28
 sidebar:
   order: 5
