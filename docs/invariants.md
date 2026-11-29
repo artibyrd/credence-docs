@@ -1147,20 +1147,21 @@ Mandatory invariants, mathematical formulas, runtime guardrails, and agentic eng
     <span class="invariant-badge badge-class-gamma">Class γ</span>
     <span class="invariant-badge badge-scope-domain">🔬 Credence Domain</span>
   </div>
-  <h3><a href="#docs/invariants#inv-4k-thinking-budget">The Invariant Bible: Empirical Thinking Budget Sweet Spot (4k Invariant)</a></h3>
+  <h3><a href="#docs/invariants#inv-4k-thinking-budget">The Invariant Bible: Calibrated Thinking Level &amp; 4k Equivalence Sweet Spot</a></h3>
 </div>
 <div class="invariant-human-pane">
-  <p class="invariant-headline">Gemini 3.7 Flash with a 4,096 thinking token budget represents the optimal cost/speed Pareto frontier for epistemic auditing.</p>
-  <div class="invariant-rationale"><strong>Why It Matters:</strong> Achieves 100% verbatim grounding precision without paying 30x cost overheads or suffering over-analysis latency penalties.</div>
+  <p class="invariant-headline">Active Gemini 3.8 and Gemini 4 profiles calibrate reasoning via discrete <code>thinkingLevel</code> (<code>low</code>/<code>medium</code> default; <code>high</code> reserved for escalation), enforcing mutual exclusion with legacy <code>thinkingBudget = 4096</code> through <code>compute_thinking_config</code>.</p>
+  <div class="invariant-rationale"><strong>Why It Matters:</strong> Calibrated <code>low</code>/<code>medium</code> deliberation delivers 100% verbatim grounding precision ($G=1.00$) while preventing both Gemini 4 <code>400 Bad Request</code> schema rejections (caused by combining <code>thinkingLevel</code> and <code>thinkingBudget</code>) and the cognitive-satiation latency wall observed on unbounded <code>high</code> thinking sweeps.</div>
   <div class="variable-anatomy-container">
     <table class="variable-anatomy-table">
       <thead><tr><th>Symbol</th><th>Component Factor</th><th>Weight</th><th>Epistemic Role</th></tr></thead>
       <tbody>
-        <tr><td><code>Tokens</code></td><td><strong>Thinking Budget</strong></td><td><code>1.0</code></td><td>Optimal Pareto reasoning budget in tokens.</td></tr>
+        <tr><td><code>thinkingLevel</code></td><td><strong>Active Reasoning Tier (Gemini 3.8 / 4)</strong></td><td><code>1.0</code></td><td>Discrete deliberation level (<code>minimal</code>, <code>low</code>, <code>medium</code>, <code>high</code>) mapped by <code>COST_PROFILES</code>.</td></tr>
+        <tr><td><code>thinkingBudget</code></td><td><strong>Legacy Replay Equivalence</strong></td><td><code>Legacy</code></td><td>Deterministic fallback mapping (<code>0 -&gt; minimal</code>, <code>&lt;=1024 -&gt; low</code>, <code>&lt;=4096 -&gt; medium</code>, <code>&gt;4096 -&gt; high</code>) for budget-mode models only.</td></tr>
       </tbody>
     </table>
   </div>
-  <div class="invariant-formula-display">$$\text{Thinking Tokens} = 4096$$</div>
+  <div class="invariant-formula-display">$$\text{thinkingLevel} \in \{\text{minimal}, \text{low}, \text{medium}, \text{high}\} \;\land\; \neg(\text{thinkingLevel} \land \text{thinkingBudget})$$</div>
 </div>
 <details class="agent-translation">
   <summary class="agent-summary"><span class="agent-icon">🤖</span> <strong>Agent Deontic Specification</strong> <span class="agent-slug-pill"><code>inv-4k-thinking-budget</code></span></summary>
@@ -1168,12 +1169,14 @@ Mandatory invariants, mathematical formulas, runtime guardrails, and agentic eng
     <div class="agent-spec-section">
       <span class="agent-spec-label">Deontic Execution Rules:</span>
       <ul class="agent-rules-list">
-        <li><span class='deontic-must'>MUST</span> use 4,096 thinking tokens as default reasoning budget for Gemini 3.7 Flash audit profile.</li>
+        <li><span class='deontic-must'>MUST</span> emit ONLY <code>thinkingConfig.thinkingLevel</code> (never <code>thinkingBudget</code>) for all <code>thinking_mode == "level"</code> models (Gemini 3.8 &amp; Gemini 4) via <code>compute_thinking_config</code> in <code>adapters.py</code>.</li>
+        <li><span class='deontic-must'>MUST</span> default production auditing to calibrated <code>low</code> or <code>medium</code> deliberation (<code>medium</code> maps deterministically to the historical 4,096-token Pareto sweet spot), reserving <code>high</code> strictly for escalated <code>ULTRA</code> audits.</li>
+        <li><span class='deontic-when'>WHEN</span> replaying legacy <code>thinking_mode == "budget"</code> models, <span class='deontic-must'>MUST</span> emit ONLY <code>thinkingBudget</code> (mapping <code>medium</code> to 4,096 tokens) and never mix both keys.</li>
       </ul>
     </div>
     <div class="agent-spec-meta">
-      <div class="agent-meta-item"><strong>Trigger Scopes:</strong> <code>credence/config.py</code></div>
-      <div class="agent-meta-item"><strong>Verification Gate:</strong> <code>tests/unit/test_config.py</code></div>
+      <div class="agent-meta-item"><strong>Trigger Scopes:</strong> <code>credence/config.py</code>, <code>credence/pipeline/adapters.py</code>, <code>credence/pipeline/model_registry.py</code></div>
+      <div class="agent-meta-item"><strong>Verification Gate:</strong> <code>tests/unit/pipeline/test_adapters.py</code>, <code>tests/unit/pipeline/test_model_registry.py</code></div>
     </div>
   </div>
 </details>
@@ -2137,7 +2140,7 @@ Mandatory invariants, mathematical formulas, runtime guardrails, and agentic eng
 | **[`inv-fixed-taxonomies`](#inv-fixed-taxonomies)** | Inv 21 | 🔬 Domain | Class β | Namespaced Fixed Taxonomies | $\text{URI} = \text{domain}:\text{cluster}/\text{rule\_id}@\text{version}$ |
 | **[`inv-verbatim-grounding`](#inv-verbatim-grounding)** | Inv 22 | 🔬 Domain | Class α | Whitespace-Insensitive Grounding ($G=1.00$) | $G = \frac{\lvert\text{Grounded Citations}\rvert}{\lvert\text{Total Citations}\rvert} = 1.00$ |
 | **[`inv-heuristic-disclosure`](#inv-heuristic-disclosure)** | Inv 23 | 🔬 Domain | Class β | Transparent Heuristic Disclosure | $\text{Confidence} \le 0.50$ |
-| **[`inv-4k-thinking-budget`](#inv-4k-thinking-budget)** | Inv 15 | 🔬 Domain | Class γ | Empirical Thinking Budget Sweet Spot (4k Invariant) | $\text{Thinking Tokens} = 4096$ |
+| **[`inv-4k-thinking-budget`](#inv-4k-thinking-budget)** | Inv 15 | 🔬 Domain | Class γ | Calibrated Thinking Level & 4k Equivalence Sweet Spot | $\text{thinkingLevel} \in \{\text{minimal}, \text{low}, \text{medium}, \text{high}\} \;\land\; \neg(\text{thinkingLevel} \land \text{thinkingBudget})$ |
 | **[`inv-audit-entity-persistence`](#inv-audit-entity-persistence)** | Inv 58 | 🔬 Domain | Class γ | Audit Entity & Violation Persistence | All standalone text and URL audits persist Sn... |
 | **[`inv-canonical-json-ed25519`](#inv-canonical-json-ed25519)** | Inv 24 | 🔬 Domain | Class α | RFC 8785 Canonical JSON & Ed25519 Custody | $\text{Sig} = \text{Ed25519}_{\text{priv}}(\text{RFC8785}(\text{Payload}))$ |
 | **[`inv-5factor-node-quality`](#inv-5factor-node-quality)** | Inv 25 | 🔬 Domain | Class β | 5-Factor Node Quality ($Q_i$) | $Q_i = 0.25 U_i + 0.30 C_i + 0.25 G_i + 0.10 T_i + 0.10 K_i$ |
