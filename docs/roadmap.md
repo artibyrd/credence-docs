@@ -2,7 +2,7 @@
 title: Ecosystem Roadmap & Architecture Horizons
 description: Sovereign in-tree decision matrix, operational edge cases, and future architecture horizons across the Credence ecosystem.
 since_version: v1.0.0
-verified_version: v2.25.1
+verified_version: v2.26.0
 last_verified: 2026-11-28
 tags:
   - roadmap
@@ -38,8 +38,8 @@ For the authoritative historical ledger of all shipped capabilities and version 
 Our live multi-plane deployments, Golden 12 cross-profile benchmarks, and bicameral experiments revealed four key discoveries that motivate our upcoming horizons:
 
 1. **The 83.3% FinOps Cascading Law**:
-   - *Discovery*: Approximately 70% of ingress news articles are structurally benign ($S < 25.0$). Routing 100% of feeds to deep 4k thinking is economically inefficient ($135.00/100\text{k}$).
-   - *Target Resolution*: Build an automated, low-latency edge gateway that dynamically routes benign content to fast local heuristics ($0.00) and escalates only ambiguous or deceptive claims to Gemini 3.7 Flash 4k thinking ($22.50/100\text{k}$).
+   - *Discovery*: Approximately 70% of ingress news articles are structurally benign ($S < 25.0$). Routing 100% of feeds directly to deep reasoning escalation is economically inefficient.
+   - *Target Resolution*: Build an automated, low-latency edge gateway that dynamically routes benign content to fast local heuristics ($0.00) and escalates ambiguous or deceptive claims through the calibrated `COST_PROFILES` tier (`gemini-3.8-flash` / `gemini-4-neon` with `thinkingLevel`).
 
 2. **Lexical Entropy Collapse in Coordinated Astroturfing**:
    - *Discovery*: Programmatic syndication networks and PR slop farms exhibit extreme topical collapse ($H < 0.30$ and $C_{\text{top3}} > 0.45$).
