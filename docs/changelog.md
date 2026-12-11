@@ -8,6 +8,21 @@ last_verified: 2026-11-28
 
 # Release Changelog
 
+## [2.26.1] - 2026-12-11
+
+### Added
+- **Local-First Antigravity Benchmark Entrypoint & Policy (`credence`, `credence-agent`)**:
+  - Added `just benchmark-tournament` in `credence/just/engine.just` defaulting to `--venue auto --max-spend-usd 6.00` (local Antigravity CLI at `$0.00` external API billing).
+  - Documented the **Local-First Antigravity Execution Policy** (`agy` before paid external APIs, `--print="<prompt>"` flag order, and `--batch-size 4` tuning for `high`-thinking models) in `credence-agent/skills/epistemic-benchmark/SKILL.md`.
+- **Protected-`main` Release Tag Regression Gate (`credence`)**:
+  - Added `test_just_release_respects_protected_main_and_topological_tag_order` in `credence/tests/governance/test_architecture_governance.py` enforcing that `just release` never commits directly to branch-protected `main` and pushes release tags in topological order (`credence-docs` -> `credence-agent` -> `credence`).
+
+### Changed
+- **Modularized Cross-Model Benchmark Scoring Helpers (`credence`)**:
+  - Extracted pure prompt builders, batch JSON parsing, spend-cap governance, latency percentiles, and safe F1 scoring into `credence/pipeline/cross_model_scoring.py` (with full backward-compatible re-exports in `credence/pipeline/cross_model_benchmark.py`), restoring generous headroom below the 1,000-LOC anti-god-file rail.
+- **Branch-Protected `main` Tag-Only Release Flow (`credence`, `credence-agent`)**:
+  - Updated `just release` in `credence/just/release.just`, `just pr-merge` guidance in `credence/just/vcs.just`, and `credence-agent/overrides/release-lifecycle.md` (synced to `credence/.agents/overrides/`) to verify clean, pre-synced `main` manifests and push `vX.Y.Z` tags in topological order (`credence-docs` -> `credence-agent` -> `credence`), plus `curl -sSL` redirect guidance for production docs probes.
+
 ## [2.26.0] - 2026-11-28
 
 ### Added
