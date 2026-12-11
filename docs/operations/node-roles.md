@@ -2,8 +2,8 @@
 title: 'Operator Guide: Node Operational Roles & Exhaustion Policies'
 description: Comprehensive operations runbook for configuring Evaluator, Serving, and Hybrid Credence nodes.
 since_version: v2.18.0
-verified_version: v2.26.0
-last_verified: 2026-11-28
+verified_version: v2.26.1
+last_verified: 2026-12-11
 sidebar:
   order: 10
 ---

@@ -2,8 +2,8 @@
 title: 'Tutorial 07: Air-Gapped Sneakernets & Offline Ad-Hoc Verification'
 description: Export and verify Ed25519 audit bundles across offline environments, disaster zones, and air-gapped networks.
 since_version: v1.0.0
-verified_version: v2.26.0
-last_verified: 2026-11-28
+verified_version: v2.26.1
+last_verified: 2026-12-11
 sidebar:
   order: 7
 ---
