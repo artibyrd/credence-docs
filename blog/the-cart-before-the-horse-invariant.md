@@ -2,8 +2,8 @@
 title: 'The Cart-Before-the-Horse Invariant: Prerequisite Order of Operations'
 description: Why data models and cryptographic primitives must always precede APIs, UIs, and marketing documentation.
 since_version: v1.13.0
-verified_version: v2.26.1
-last_verified: 2026-12-11
+verified_version: v2.26.2
+last_verified: 2026-12-12
 sidebar:
   order: 25
 ---

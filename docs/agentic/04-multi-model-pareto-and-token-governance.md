@@ -3,8 +3,8 @@ title: 'Multi-Model Pareto Optimization: Token Safety Governors & Prompt Isolati
 description: Cross-model benchmarking, Pareto-optimal 4k thinking budgets, 30% offline
   circuit breakers, and defensive prompt injection isolation.
 since_version: v1.0.0
-verified_version: v2.26.1
-last_verified: 2026-12-11
+verified_version: v2.26.2
+last_verified: 2026-12-12
 tags:
 - multi-model
 - gemini

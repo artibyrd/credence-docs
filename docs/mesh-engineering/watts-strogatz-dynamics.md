@@ -3,8 +3,8 @@ title: Watts-Strogatz Small-World Dynamics
 description: Mathematical formulation of small-world network topology (N=13, k=4,
   p=0.20), clustering coefficients, and epidemic gossip diffusion.
 since_version: v1.0.0
-verified_version: v2.26.1
-last_verified: 2026-12-11
+verified_version: v2.26.2
+last_verified: 2026-12-12
 ---
 
 # Watts-Strogatz Small-World Dynamics

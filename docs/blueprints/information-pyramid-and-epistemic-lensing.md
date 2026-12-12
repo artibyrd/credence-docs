@@ -2,8 +2,8 @@
 title: 'Architectural Blueprint: The Information Pyramid & Epistemic Lensing'
 description: The 3-Tier Cognitive Hierarchy, Surface/Focus/Deep Spectrum Lenses, and progressive disclosure UI architecture.
 since_version: v1.12.0
-verified_version: v2.26.1
-last_verified: 2026-12-11
+verified_version: v2.26.2
+last_verified: 2026-12-12
 sidebar:
   order: 10
 ---

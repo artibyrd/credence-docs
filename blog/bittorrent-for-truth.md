@@ -4,8 +4,8 @@ description: When 1,000 autonomous AI agents browse the web, they waste 99.9% of
   compute re-auditing identical news. We model how Credence achieves up to
   92.3% theoretical compute savings (13-node ceiling) at $0.00 peer token cost.
 since_version: v1.0.0
-verified_version: v2.26.1
-last_verified: 2026-12-11
+verified_version: v2.26.2
+last_verified: 2026-12-12
 slug: bittorrent-for-truth
 date: '2026-08-18'
 author: Credence Research & Architecture Team
