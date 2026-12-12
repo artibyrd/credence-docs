@@ -3,7 +3,7 @@ title: 'Feature Walkthrough: Daily Morning Epistemic Briefings'
 description: Multi-interface walkthrough for compiling executive intelligence briefings,
   newsletter exports, and FastMCP morning digest streams.
 since_version: v1.0.0
-verified_version: v2.26.2
+verified_version: v2.26.3
 last_verified: 2026-12-12
 sidebar:
   order: 4

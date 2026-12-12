@@ -2,7 +2,7 @@
 title: 'BitTorrent for Truth: The 92.3% Work-Sharing Economics of Decentralized Epistemics'
 description: How P2P gossip distribution allows peer nodes to share Ed25519 audit receipts, cutting aggregate network inference costs by up to 92.3% in a 13-node cooperative mesh.
 since_version: v1.0.0
-verified_version: v2.26.2
+verified_version: v2.26.3
 last_verified: 2026-12-12
 sidebar:
   order: 1

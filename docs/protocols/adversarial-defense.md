@@ -2,7 +2,7 @@
 title: Adversarial Defense & Threat Matrix
 description: Protocol mitigations for Sybil cartels, prompt injection, parser cloaking, and satire laundering.
 since_version: v1.0.0
-verified_version: v2.26.2
+verified_version: v2.26.3
 last_verified: 2026-12-12
 sidebar:
   order: 5
