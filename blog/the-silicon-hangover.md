@@ -2,8 +2,8 @@
 title: 'The Silicon Hangover: Navigating the Aftermath of Over-Hyped AI Promises'
 description: Moving beyond marketing hyperbole to build deterministic, reliable, and cost-effective epistemic software.
 since_version: v1.13.0
-verified_version: v2.26.0
-last_verified: 2026-11-28
+verified_version: v2.26.1
+last_verified: 2026-12-11
 sidebar:
   order: 30
 ---

@@ -2,8 +2,8 @@
 title: Cross-Model Epistemic & Economic Pareto Benchmark
 description: Empirical cost, latency, thinking token depth, and accuracy comparisons across Gemini 3.7, Claude 3.7, GPT-4o, and DeepSeek-R1.
 since_version: v1.12.0
-verified_version: v2.26.0
-last_verified: 2026-11-28
+verified_version: v2.26.1
+last_verified: 2026-12-11
 sidebar:
   order: 15
 ---

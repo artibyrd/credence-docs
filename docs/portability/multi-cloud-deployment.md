@@ -3,8 +3,8 @@ title: 'Multi-Cloud Deployment: AWS, Azure, Hetzner & K8s'
 description: Deploying the Credence FastMCP server and mesh relays to AWS ECS Fargate,
   Azure Container Apps, Hetzner, and Kubernetes.
 since_version: v1.0.0
-verified_version: v2.26.0
-last_verified: 2026-11-28
+verified_version: v2.26.1
+last_verified: 2026-12-11
 ---
 
 # Multi-Cloud Deployment: AWS, Azure, Hetzner & K8s

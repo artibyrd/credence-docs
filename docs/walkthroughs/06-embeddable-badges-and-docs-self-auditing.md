@@ -2,8 +2,8 @@
 title: 'Walkthrough 06: Embeddable Badges & Documentation Self-Auditing'
 description: Embed live trust badges, verify WebCrypto client hashing, and run the self-auditing docs integrity engine.
 since_version: v1.11.0
-verified_version: v2.26.0
-last_verified: 2026-11-28
+verified_version: v2.26.1
+last_verified: 2026-12-11
 sidebar:
   order: 6
 ---

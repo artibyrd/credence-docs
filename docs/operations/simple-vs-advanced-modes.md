@@ -2,8 +2,8 @@
 title: 'Operational Guide: Simple vs Advanced Operating Modes'
 description: Comprehensive operational guide comparing Simple Sovereign Mode (SQLite/Local) and Advanced Planetary Cloud Mode (PostgreSQL/Cloud Run/R2).
 since_version: v1.17.0
-verified_version: v2.26.0
-last_verified: 2026-11-28
+verified_version: v2.26.1
+last_verified: 2026-12-11
 ---
 
 # Operational Guide: Simple vs Advanced Operating Modes

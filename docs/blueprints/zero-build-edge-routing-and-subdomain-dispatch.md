@@ -2,8 +2,8 @@
 title: 'Technical Blueprint: Zero-Build Edge Routing and Subdomain Dispatch'
 description: Technical architecture of Cloudflare Anycast edge routing, multi-domain dispatching, and cache tiering across production and dev subdomains.
 since_version: v1.18.0
-verified_version: v2.26.0
-last_verified: 2026-11-28
+verified_version: v2.26.1
+last_verified: 2026-12-11
 sidebar:
   order: 1
 ---

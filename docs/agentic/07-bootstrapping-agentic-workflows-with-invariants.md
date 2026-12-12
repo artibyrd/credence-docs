@@ -2,8 +2,8 @@
 title: '07. Bootstrapping Agentic Workflows with Universal Invariants'
 description: How to extract and bootstrap Universal Agentic Invariants to supercharge AI pair programming in any new project without domain bloat.
 since_version: v2.16.8
-verified_version: v2.26.0
-last_verified: 2026-11-28
+verified_version: v2.26.1
+last_verified: 2026-12-11
 tags:
 - agentic
 - invariants

@@ -2,8 +2,8 @@
 title: 'Technical Blueprint: Decentralized Local Evaluator & Egalitarian Mesh Ingestion'
 description: Zero-privilege public mesh submission, RFC 8785 Ed25519 attestation proofs, and 5-factor adversarial defense gate.
 since_version: v2.18.0
-verified_version: v2.26.0
-last_verified: 2026-11-28
+verified_version: v2.26.1
+last_verified: 2026-12-11
 sidebar:
   order: 22
 ---

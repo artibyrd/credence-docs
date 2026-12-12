@@ -2,8 +2,8 @@
 title: 'Operational Guide: Cost Governance & Real-Time Token Dashboard'
 description: Managing spending limits, inspecting token burn rates, tripping circuit breakers, and configuring live cost dashboards.
 since_version: v1.12.0
-verified_version: v2.26.0
-last_verified: 2026-11-28
+verified_version: v2.26.1
+last_verified: 2026-12-11
 sidebar:
   order: 19
 ---
