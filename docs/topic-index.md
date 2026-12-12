@@ -95,7 +95,7 @@ last_verified: 2026-12-11
 * **`BALANCED` Profile (Default)**: Gemini 3.7 Flash with 1,024–4,096 thinking tokens for daily news → [ADR: Why Gemini 3.7 Flash](portability/gemini-economic-rationale.md)
 * **`ULTRA` Profile (Investigative)**: Deep reasoning with up to 16,384 thinking tokens for legal/financial filings → [Financial 10-K Cookbook](cookbooks/financial-disclosures.md)
 * **30% Headroom Circuit Breaker**: Automatic offline fallback to prevent unexpected cloud API bills → [Token Safety Governor](protocols/token-governor.md)
-* **BitTorrent Work-Sharing Economics**: How peer nodes share 92.3% of compute work at $0.00 token cost → [Economics of Truth](mathematics/economics-of-truth.md)
+* **BitTorrent Work-Sharing Economics**: How peer nodes share up to 92.3% theoretical (N=13) compute work at $0.00 peer token cost → [Economics of Truth](mathematics/economics-of-truth.md)
 
 ---
 

@@ -1,8 +1,8 @@
 ---
-title: 'BitTorrent for Truth: Proving 92.3% Compute Savings in Decentralized AI Swarms'
+title: 'BitTorrent for Truth: Theoretical 92.3% Compute Savings (N=13) in Decentralized AI Swarms'
 description: When 1,000 autonomous AI agents browse the web, they waste 99.9% of their
-  compute re-auditing identical news. We empirically proved how Credence achieves
-  92.3% compute savings at $0.00 token cost.
+  compute re-auditing identical news. We model how Credence achieves up to
+  92.3% theoretical compute savings (13-node ceiling) at $0.00 peer token cost.
 since_version: v1.0.0
 verified_version: v2.26.1
 last_verified: 2026-12-11
@@ -12,12 +12,12 @@ author: Credence Research & Architecture Team
 category: P2P Mesh & Graph Theory
 read_time: 8 min read
 summary: When 1,000 autonomous AI agents browse the web, they waste 99.9% of their
-  compute re-auditing identical news articles. We empirically proved how Credence
-  turns a 13-node Watts-Strogatz mesh into a BitTorrent work-sharing swarm, achieving
-  92.3% compute savings at $0.00 token cost.
+  compute re-auditing identical news articles. We model how Credence turns a
+  13-node Watts-Strogatz mesh into a BitTorrent work-sharing swarm, achieving up to
+  92.3% theoretical compute savings (13-node ceiling) at $0.00 peer token cost.
 ---
 
-# BitTorrent for Truth: Proving 92.3% Compute Savings in Decentralized AI Swarms
+# BitTorrent for Truth: Theoretical 92.3% Compute Savings (N=13) in Decentralized AI Swarms
 
 *How cryptographic attestation gossiping and Bayesian consensus eliminate the AI agent duplication trap.*
 
@@ -120,7 +120,7 @@ $$\text{Compute Savings} = \frac{N - 1}{N} = \frac{13 - 1}{13} = 92.3\%$$
       <circle cx="200" cy="115" r="18" fill="#0f172a" stroke="#10b981" stroke-width="2" />
       <text x="200" y="119" fill="#6ee7b7" font-size="9" text-anchor="middle">$0.00</text>
 
-      <text x="120" y="170" fill="#10b981" font-size="12" font-weight="bold" text-anchor="middle">92.3% Compute Savings Proven Live</text>
+      <text x="120" y="170" fill="#10b981" font-size="12" font-weight="bold" text-anchor="middle">Up to 92.3% Theoretical Savings (N=13)</text>
     </g>
   </svg>
   <div style="font-size: 0.8rem; color: #94a3b8; margin-top: 0.5rem;">Figure 2: Empirical Work-Sharing Diffusion across 13-Node Watts-Strogatz Cluster.</div>

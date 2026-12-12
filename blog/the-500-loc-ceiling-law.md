@@ -86,8 +86,8 @@ When refactoring a complex subsystem that approaches 500 lines of code, the arch
 | `dispatch.py` | Protocol routing & CLI handler binding | 200 lines |
 
 ```bash
-# Verify 500 LOC compliance across entire codebase
-$ poetry run pytest tests/governance/test_architecture_governance.py -k "test_500_loc" -v
+# Verify LOC safety rail compliance across entire codebase (soft ~500 LOC trigger, hard 1,000-LOC rail)
+$ poetry run pytest tests/governance/test_architecture_governance.py -k "test_1000_loc_anti_god_file_safety_rail" -v
 ```
 
 ---

@@ -86,7 +86,7 @@ Forensic investigations, economic proofs, and real-world case studies published 
 * 🍕 **[The Pizza Hut Problem](/blog/the-pizza-hut-problem)** (Topic entropy collapse, promotional pivots, and astroturfing defense)
 * 🔭 **[The Galileo Rule](/blog/the-galileo-rule)** (Why asymmetric grounded evidence neutralizes massive ungrounded Sybil cartels)
 * 🎓 **[The Anti-Diploma Invariant](/blog/the-anti-diploma-invariant)** (Why credentialism fails in decentralized evaluation and performance is earned)
-* ⚡ **[BitTorrent for Truth](/blog/bittorrent-for-truth)** (How P2P work-sharing delivers 92.3% compute savings at $0.00 token cost)
+* ⚡ **[BitTorrent for Truth](/blog/bittorrent-for-truth)** (How P2P work-sharing models up to 92.3% theoretical (N=13) compute savings at $0.00 peer token cost)
 * 🌐 **[The Domain Credence Index (DCI)](/blog/the-domain-epistemic-index)** (Measuring long-term journalistic integrity across global web domains)
 * 🪙 **[Gamifying Truth Without the Casino](/blog/gamifying-truth-without-the-casino)** (Merit badges, philanthropy odometers, and non-financialized reputation)
 * 🛑 **[Giving Claude and Cursor an Epistemic Brake](/blog/giving-claude-and-cursor-an-epistemic-brake)** (FastMCP 2.0 integration and autonomous agent halting)
@@ -201,7 +201,7 @@ Forensic investigations, economic proofs, and real-world case studies published 
 * **[Scoring & Saturation Math Specification](/docs/protocols/scoring)**: Exponential saturation curve and density index formulas.
 * **[Mathematics of Robust Consensus](/docs/mathematics/robust-consensus-proofs)**: Formal proofs for Domain Authority Weighted Medians and Galileo Rule.
 * **[SimHash-64 & Mirror Detection Math](/docs/mathematics/simhash-mirror-detection)**: 64-bit Hamming distance and deduplication math.
-* **[Economics of Decentralized Truth](/docs/mathematics/economics-of-truth)**: Mathematical proof of 92.3% compute savings via BitTorrent work-sharing.
+* **[Economics of Decentralized Truth](/docs/mathematics/economics-of-truth)**: Mathematical proof of theoretical 92.3% (N=13) compute savings via BitTorrent work-sharing.
 
 ### Operations, Self-Hosting & Deployment
 * **[Master Deployment Prerequisites & Setup Guide](/docs/operations/deployment-prerequisites)**: Complete prerequisite checklists, credential matrices, CLI commands, and decision trees across all topologies.
