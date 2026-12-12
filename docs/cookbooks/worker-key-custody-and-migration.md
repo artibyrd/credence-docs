@@ -2,7 +2,7 @@
 title: "Cookbook: Worker Key Custody & Machine Migration"
 description: "How to backup, export, import, and manage your Ed25519 worker identity key to preserve your leaderboard rank, badges, and reputation across machines."
 since_version: "v2.22.0"
-verified_version: v2.26.2
+verified_version: v2.26.3
 last_verified: 2026-12-12
 ---
 

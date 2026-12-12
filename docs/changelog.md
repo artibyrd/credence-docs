@@ -2,11 +2,23 @@
 title: Release Changelog
 description: Version history, release notes, and milestone accomplishments across the Credence network.
 since_version: v1.0.0
-verified_version: v2.26.2
+verified_version: v2.26.3
 last_verified: 2026-12-12
 ---
 
 # Release Changelog
+
+## [2.26.3] - 2026-12-12
+
+### Fixed
+- **Hermetic Unit Test API-Key Isolation (`credence`)**:
+  - Added `auto_hermetic_unit_env` (`autouse=True`) in `tests/conftest.py` to scrub ambient commercial LLM API keys (`ANTHROPIC_API_KEY`, `GEMINI_API_KEY`, `GOOGLE_API_KEY`, `OPENAI_API_KEY`, `OPENROUTER_API_KEY`) for `@pytest.mark.unit` tests, preventing unsandboxed `just release` or developer shells from leaking into live API calls.
+  - Added regression gate `test_hermetic_unit_env_scrubs_ambient_llm_keys` in `tests/governance/test_architecture_governance.py`.
+
+### Changed
+- **Overlay Sequencing & Demotion List Parity (`credence-agent`, `credence`)**:
+  - Updated `credence-agent/overrides/release-lifecycle.md` to document adding `## [X.Y.Z]` to `credence-docs/docs/changelog.md` prior to running `just sync-version <X.Y.Z>`.
+  - Added `inv-dual-env-least-privilege-cicd` to the demotion guard list in `credence-agent/overrides/knowledge-governance.md` and synchronized `credence/.agents/overrides/`.
 
 ## [2.26.2] - 2026-12-12
 

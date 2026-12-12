@@ -2,7 +2,7 @@
 title: "Protocol: The Open Epistemic Mempool Queue & Multi-Model Consensus"
 description: "Architectural specification of the decentralized audit job queue, atomic lease state machine, multi-model Bayesian consensus quorum, and the Galileo Rule."
 since_version: "v2.22.0"
-verified_version: v2.26.2
+verified_version: v2.26.3
 last_verified: 2026-12-12
 ---
 

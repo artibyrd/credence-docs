@@ -2,7 +2,7 @@
 title: 'Scar Tissue as Architecture: Why Every Tier-0 Invariant Started as an Embarrassing Disaster'
 description: How production failures, hallucinated citations, dirty deployments, and bloated CI pipelines transformed into permanent, non-negotiable architectural invariants.
 since_version: v1.0.0
-verified_version: v2.26.2
+verified_version: v2.26.3
 last_verified: 2026-12-12
 date: '2026-08-19'
 series: 'The Wetware Chronicles'

@@ -2,7 +2,7 @@
 title: 'Technical Blueprint: Cloud Run Scale-to-Zero & Cold Start Optimization'
 description: Sub-150ms container cold starts, lean OCI image layers, pre-warmed SQLite connections, and scale-to-zero economics.
 since_version: v1.14.0
-verified_version: v2.26.2
+verified_version: v2.26.3
 last_verified: 2026-12-12
 sidebar:
   order: 14
