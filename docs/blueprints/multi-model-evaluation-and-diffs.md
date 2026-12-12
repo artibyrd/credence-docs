@@ -2,8 +2,8 @@
 title: 'Technical Blueprint: Multi-Model Evaluation Comparison Matrix'
 description: Longitudinal model provenance tracking, pairwise score deltas, taxonomy violation diffs, and multi-model sovereignty.
 since_version: v2.18.0
-verified_version: v2.26.1
-last_verified: 2026-12-11
+verified_version: v2.26.2
+last_verified: 2026-12-12
 sidebar:
   order: 23
 ---

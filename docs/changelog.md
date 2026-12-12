@@ -2,11 +2,27 @@
 title: Release Changelog
 description: Version history, release notes, and milestone accomplishments across the Credence network.
 since_version: v1.0.0
-verified_version: v2.26.1
-last_verified: 2026-12-11
+verified_version: v2.26.2
+last_verified: 2026-12-12
 ---
 
 # Release Changelog
+
+## [2.26.2] - 2026-12-12
+
+### Changed
+- **Synthetic Fixture Benchmark Nomenclature (`credence`, `credence-agent`)**:
+  - Replaced rigid `"Golden 12"` naming with extensible `SYNTHETIC_FIXTURES_METADATA` and `"synthetic fixture benchmark suite"` across `credence/pipeline/benchmark.py`, `tests/integration/test_benchmark.py` (`>= 12`), `just/engine.just`, `credence-agent/skills/epistemic-benchmark/SKILL.md`, `credence-agent/README.md`, `credence-agent/plugin.json`, and all three `AGENTS.md` mirrors.
+- **1,000-LOC Anti-God-File Rail Naming Parity (`credence`, `credence-agent`, `credence-docs`)**:
+  - Renamed `test_500_loc_ceiling_invariant` to `test_1000_loc_anti_god_file_safety_rail` in `tests/governance/test_architecture_governance.py`, updated `credence-agent/overrides/architecture-review.md` (synced to `credence/.agents/overrides/`), refreshed active Python module docstrings, and updated the `-k` filter in `blog/the-500-loc-ceiling-law.md`.
+- **Proactive Tier 0 Invariant Demotion (`credence`, `credence-docs`, `credence-agent`)**:
+  - Demoted `inv-dual-env-least-privilege-cicd` from Tier 0 in all three byte-identical `AGENTS.md` mirrors (565 words, well under the 800-token ceiling), confirmed explicit coverage in `credence-agent/skills/cloudrun-ops/SKILL.md`, and added it to `demoted_to_test_gates` in `test_architecture_governance.py`.
+
+### Fixed
+- **Dynamic Benchmark User-Agent (`credence`)**:
+  - Replaced hardcoded `CredenceBenchmark/2.18.0` in `credence/pipeline/heuristics/benchmark.py` with dynamic `f"CredenceBenchmark/{__version__}"`.
+- **Qualified `92.3%` Cooperative Mesh Ceiling References (`credence-docs`)**:
+  - Qualified remaining `92.3%` references as the theoretical 13-node cooperative ceiling ($1 - 1/13$) across `blog/bittorrent-for-truth.md` (including inline SVG text), `blog/bittorrent-economics-of-fact-checking.md`, `docs/blueprints/high-efficiency-scaling-and-resiliency.md`, `docs/sitemap.md`, and `docs/topic-index.md`.
 
 ## [2.26.1] - 2026-12-11
 

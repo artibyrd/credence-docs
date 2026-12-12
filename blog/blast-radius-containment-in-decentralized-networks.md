@@ -2,8 +2,8 @@
 title: 'Blast Radius Containment in Decentralized Networks'
 description: An architectural essay on preventing cross-environment state bleed, key compromise containment, and epistemic security.
 since_version: v1.18.0
-verified_version: v2.26.1
-last_verified: 2026-12-11
+verified_version: v2.26.2
+last_verified: 2026-12-12
 sidebar:
   order: 14
 ---

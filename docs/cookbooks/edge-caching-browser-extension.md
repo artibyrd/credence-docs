@@ -2,8 +2,8 @@
 title: 'Cookbook: Browser Extension MV3 Zero-Hop Edge Verification'
 description: Building a Manifest V3 browser extension with IndexedDB local caching, sub-10ms edge verification, and WebCrypto.
 since_version: v1.11.0
-verified_version: v2.26.1
-last_verified: 2026-12-11
+verified_version: v2.26.2
+last_verified: 2026-12-12
 sidebar:
   order: 5
 ---

@@ -2,8 +2,8 @@
 title: 'The 500 LOC Ceiling Law: Why Modularity is the Ultimate Antidote to Complexity'
 description: How enforcing a strict 500 LOC ceiling across Python files, Justfiles, and components prevents technical debt.
 since_version: v1.13.0
-verified_version: v2.26.1
-last_verified: 2026-12-11
+verified_version: v2.26.2
+last_verified: 2026-12-12
 sidebar:
   order: 24
 ---
@@ -86,8 +86,8 @@ When refactoring a complex subsystem that approaches 500 lines of code, the arch
 | `dispatch.py` | Protocol routing & CLI handler binding | 200 lines |
 
 ```bash
-# Verify 500 LOC compliance across entire codebase
-$ poetry run pytest tests/governance/test_architecture_governance.py -k "test_500_loc" -v
+# Verify LOC safety rail compliance across entire codebase (soft ~500 LOC trigger, hard 1,000-LOC rail)
+$ poetry run pytest tests/governance/test_architecture_governance.py -k "test_1000_loc_anti_god_file_safety_rail" -v
 ```
 
 ---

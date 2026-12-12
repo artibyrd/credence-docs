@@ -2,8 +2,8 @@
 title: 'When the Human Types /grill-me: The Power of Socratic Agent Alignment'
 description: How interactive Socratic interviews surface edge cases, refine architectures, and prevent costly design mistakes.
 since_version: v1.13.0
-verified_version: v2.26.1
-last_verified: 2026-12-11
+verified_version: v2.26.2
+last_verified: 2026-12-12
 sidebar:
   order: 33
 ---
