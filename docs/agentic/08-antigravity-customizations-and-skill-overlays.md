@@ -2,8 +2,8 @@
 title: '08. Antigravity Customizations & Repo-Specific Skill Overlays'
 description: Adopt the standalone artibyrd/antigravity-customizations plugin suite à la carte and tailor generalized agent workflows to any repository using self-contained .agents/overrides/ skill overlays with zero vendor lock-in.
 since_version: v2.23.0
-verified_version: v2.27.1
-last_verified: 2026-12-12
+verified_version: v2.27.2
+last_verified: 2026-12-13
 tags:
 - agentic
 - antigravity
@@ -174,6 +174,14 @@ Any repository customizing a generalized skill adds a plain Markdown file at `.a
 
 1. **Upstream Preflight Check:** Nine core skills in `antigravity-customizations`—covering architecture, TDD, code review, PR briefs, releases, domain modeling, artifacts, knowledge governance, and command approvals—open with a 1-line preflight checking for `.agents/overrides/<skill-name>.md` and proceeding normally when none exists.
 2. **Repository `AGENTS.md` Pointer (~15 tokens):** A single pointer line tells *any* agent harness to consult `.agents/overrides/` for project-specific overrides and subsystem rulebooks—guaranteeing discovery even when `antigravity-customizations` is not installed.
+
+### Overlay Promotion During `/learn`
+
+Overlays are a **two-way bridge**, not a one-way dumping ground. During every `/learn` retrospective, Credence runs **Gate 0 (Upstream Portability)** across both the Credence PR triad and `artibyrd/antigravity-customizations`:
+
+* **Promote universal patterns upstream:** Whenever a workflow lesson or existing `.agents/overrides/<skill>.md` rule proves valuable across *any* codebase (with zero Credence-specific domains or triad coupling), graduate it into `antigravity-customizations` in a standalone upstream PR first.
+* **Prune local deltas:** Remove the graduated lines from `credence-agent/overrides/<skill>.md`, run `just sync-overlays` to keep standalone `credence/.agents/overrides/` in SHA-256 parity, and ship the Credence lean patch second (or skip a no-op Credence patch release when all learnings were upstream-only).
+* **Graceful degradation:** Contributors without a local `antigravity-customizations` checkout record portable improvements under an `Upstream Candidates` section in the `/learn` proposal with zero tooling friction.
 
 ---
 

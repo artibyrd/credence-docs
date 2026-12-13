@@ -2,8 +2,8 @@
 title: 'Operational Guide: PostgreSQL Cloud Scaling & Connection Pooling'
 description: SQLAlchemy 2.0 asyncpg connection pooling, PgBouncer setup, read replica routing, and planetary scaling.
 since_version: v1.14.0
-verified_version: v2.27.1
-last_verified: 2026-12-12
+verified_version: v2.27.2
+last_verified: 2026-12-13
 sidebar:
   order: 17
 ---

@@ -2,8 +2,8 @@
 title: "Tutorial 15: Volunteer Compute & Worker Fleet Guide"
 description: "How to contribute spare compute to the open epistemic mempool, climb the volunteer leaderboard, and earn cryptographic achievement badges."
 since_version: "v2.22.0"
-verified_version: v2.27.1
-last_verified: 2026-12-12
+verified_version: v2.27.2
+last_verified: 2026-12-13
 ---
 
 # Tutorial 15: Volunteer Compute & Worker Fleet Guide

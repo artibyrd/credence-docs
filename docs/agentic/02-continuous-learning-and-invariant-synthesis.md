@@ -3,8 +3,8 @@ title: 'Continuous Learning with /learn: Codifying Edge Cases into Machine Invar
 description: How post-mortems and edge-case discoveries during Credence development
   are codified via /learn into permanent, machine-verifiable rules in AGENTS.md.
 since_version: v1.0.0
-verified_version: v2.27.1
-last_verified: 2026-12-12
+verified_version: v2.27.2
+last_verified: 2026-12-13
 tags:
 - antigravity
 - learn
@@ -19,7 +19,8 @@ invariants:
 - inv-progressive-disclosure
 - inv-mermaid-syntax-safety
 - inv-visual-density
-- inv-playwright-rendering-testsdifficulty: Intermediate
+- inv-playwright-rendering-tests
+difficulty: Intermediate
 read_time: 6 min
 ---
 
@@ -38,12 +39,26 @@ When delivering features and capturing edge cases during pair-programming, Crede
 
 1. **Phase 1: Code, Local QA & Mk1 Eyeball Review**: Implement capabilities, verify via `just check` (<0.3s integrity tests and in-memory unit tests), and present the working-tree diff and explicit target version for human inspection ("Mk1 Eyeball").
 2. **Phase 2: Feature Version Release**: Commit with a clean working tree (`git diff --quiet`), synchronize manifests, tag, push to origin, and verify live cloud deployments (e.g. `v2.3.0`).
-3. **Phase 3: `/learn` Retrospective**: Analyze session discoveries, user feedback, and security constraints to draft `learning_proposal.md`.
-4. **Phase 4: Apply Lessons as Patch Release**: Apply the codified rules to `AGENTS.md` and `.agents/skills/`, add shift-left contract tests in `tests/`, bump to the next patch version (e.g. `v2.3.1`), and execute the learning patch release.
+3. **Phase 3: `/learn` Retrospective & Upstream Portability Triage**: Analyze session discoveries, user feedback, and workflow friction across all four candidate targets—the Credence PR triad (`credence`, `credence-docs`, `credence-agent`) plus the optional upstream companion suite (`artibyrd/antigravity-customizations`)—to draft `learning_proposal.md`.
+4. **Phase 4: Split Upstream PR & Lean Patch Release**: Ship any 100% repo-agnostic workflow or skill improvements upstream to `antigravity-customizations` first (under its own `just check` and conventional PR flow), then apply Credence-specific rules, pruned overlays (`just sync-overlays`), and shift-left tests as a focused triad patch release (e.g. `v2.27.2`), skipping a no-op triad release when all learnings ship upstream.
 
 ---
 
-## 2. Real-World Case Studies from Credence Development
+## 2. Routing Learnings: Credence Triad vs. `antigravity-customizations`
+
+Every `/learn` candidate passes **Gate 0 (Upstream Portability)** before choosing a knowledge tier so general engineering workflows never get trapped inside Credence-only files and Credence invariants never leak into public MIT plugins:
+
+| Discovery Type | Destination | Governance Rule |
+| :--- | :--- | :--- |
+| **Repo-Agnostic Workflow / Skill / Hook** | `artibyrd/antigravity-customizations` | Zero Credence domains, schemas, or triad tooling; ships first via standalone PR with `just check`. |
+| **Credence Domain Invariant / Test / Doc** | Credence PR Triad (`credence`, `credence-docs`, `credence-agent`) | Enforced via Tier 2 governance tests, domain skills, or `.agents/overrides/` deltas (`vX.Y.Z+1`). |
+| **Overlay Promotion (Split & Prune)** | Upstream Base + Trimmed Overlay | Graduate universal rules from `credence-agent/overrides/` upstream, prune duplicated lines locally, and run `just sync-overlays`. |
+
+*(Zero-lock-in guarantee: when `antigravity-customizations` is not checked out locally, generalized findings are listed under `## Upstream Candidates` without blocking local retrospectives.)*
+
+---
+
+## 3. Real-World Case Studies from Credence Development
 
 | Incident / Edge Case | Immediate Fix | Codified Invariant Added via `/learn` | Automated Guardrail |
 | :--- | :--- | :--- | :--- |
@@ -54,7 +69,7 @@ When delivering features and capturing edge cases during pair-programming, Crede
 
 ---
 
-## 3. The Structure of a High-Signal Agent Rule
+## 4. The Structure of a High-Signal Agent Rule
 
 Effective rules in `AGENTS.md` must be **actionable, unambiguous, and mathematically testable**:
 
@@ -72,7 +87,7 @@ Make sure diagrams look nice and documentation is easy to read.
 
 ---
 
-## 4. Invariant Mutability & The Demotion Highway
+## 5. Invariant Mutability & The Demotion Highway
 
 Newly synthesized invariants enter the **Invariant Lifecycle** and are categorized into the **Class α / β / γ Cognitive Taxonomy**. Once deterministic test tooling is authored to enforce a rule automatically, the rule is graduated via the [Demotion Highway](06-the-demotion-highway-and-invariant-lifecycle.md) out of prompt context into automated unit test gates.
 

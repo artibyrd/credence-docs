@@ -3,8 +3,8 @@ title: 'The Domain Credence Index (DCI): The Web''s Honor Roll & Wall of Shame'
 description: How decentralized peer observation audits create transparent, unforgeable
   accountability for digital publishers and newsrooms.
 since_version: v1.0.0
-verified_version: v2.27.1
-last_verified: 2026-12-12
+verified_version: v2.27.2
+last_verified: 2026-12-13
 ---
 
 # The Domain Credence Index (DCI): The Web's Honor Roll & Wall of Shame
