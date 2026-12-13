@@ -2,11 +2,19 @@
 title: Release Changelog
 description: Version history, release notes, and milestone accomplishments across the Credence network.
 since_version: v1.0.0
-verified_version: v2.27.0
+verified_version: v2.27.1
 last_verified: 2026-12-12
 ---
 
 # Release Changelog
+
+## [2.27.1] - 2026-12-12
+
+### Changed
+- **Plan 8 `/learn` Retrospective Skill & Overlay Updates (`credence-agent`, `credence`)**:
+  - Updated `credence-agent/skills/forensic-audit/SKILL.md` to document strict emitted $G = 1.00$ report-boundary filtering (`evaluate_snapshot`) and Body-vs-DOM calibration boundaries (`SPJ-4.2` full-DOM accountability links, fallback byline recovery, Use-Mention Distinction, and single-source police blotter vs. multi-topic digest calibration).
+  - Updated `credence-agent/skills/epistemic-benchmark/SKILL.md` to codify the two-stage `credence replay` regression gate, `agy models` catalog rotation (`--model <slug>`), stop-on-regression rule before catalog resealing, and the `v2.27.0` empirical replay baseline.
+  - Updated `credence-agent/overrides/release-lifecycle.md` (synced to `credence/.agents/overrides/release-lifecycle.md`) with canonical production blog (`blog.credence.run/<slug>`), API health, and static catalog (`reports.json`, `genesis_attestations.json`) post-release probe paths.
 
 ## [2.27.0] - 2026-12-12
 
