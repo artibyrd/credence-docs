@@ -3,8 +3,8 @@ title: Decentralized Architecture
 description: Multi-tier architecture specification spanning ingestion, multi-agent
   evaluation, token governance, and P2P mesh.
 since_version: v1.0.0
-verified_version: v2.27.1
-last_verified: 2026-12-12
+verified_version: v2.27.2
+last_verified: 2026-12-13
 ---
 
 # Decentralized Architecture

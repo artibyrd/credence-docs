@@ -2,11 +2,20 @@
 title: Release Changelog
 description: Version history, release notes, and milestone accomplishments across the Credence network.
 since_version: v1.0.0
-verified_version: v2.27.1
-last_verified: 2026-12-12
+verified_version: v2.27.2
+last_verified: 2026-12-13
 ---
 
 # Release Changelog
+
+## [2.27.2] - 2026-12-13
+
+### Changed
+- **Upstream-Aware `/learn` Routing & Split Patch Delivery (`credence-agent`, `credence`, `credence-docs`)**:
+  - Extended `credence-agent/overrides/knowledge-governance.md` (synced to `credence/.agents/overrides/knowledge-governance.md`) with **Gate 0 (Credence-vs-Upstream Portability)** across all 4 candidate repositories (Credence PR triad plus optional `artibyrd/antigravity-customizations`), **Overlay Promotion & Pruning**, and zero-lock-in `## Upstream Candidates` fallback.
+  - Extended `credence-agent/overrides/release-lifecycle.md` and `pr-brief.md` with the **Split `/learn` Delivery** protocol (merging standalone upstream `antigravity-customizations` PRs first under their own QA/versioning, cross-linking upstream companion PRs in Triad PR briefs, and skipping no-op Credence patch releases on upstream-only `/learn` passes).
+  - Hardened `tests/governance/test_docs_integrity.py::test_learning_lifecycle_and_invariant_governance_contracts` to assert upstream-aware `/learn` routing, Overlay Promotion, graceful fallback, and split delivery contracts.
+  - Updated `docs/agentic/02-continuous-learning-and-invariant-synthesis.md` and `docs/agentic/08-antigravity-customizations-and-skill-overlays.md` to document Gate 0 portability routing and Overlay Promotion.
 
 ## [2.27.1] - 2026-12-12
 

@@ -3,8 +3,8 @@ title: 'Operational Guide: Multi-Environment Boundaries and Deployments'
 description: Comprehensive operational runbook detailing project, account, domain,
   CI/CD secrets, and data boundary isolation between Basic Dev and Advanced Prod deployments.
 since_version: v1.18.0
-verified_version: v2.27.1
-last_verified: 2026-12-12
+verified_version: v2.27.2
+last_verified: 2026-12-13
 ---
 
 # Operational Guide: Multi-Environment Boundaries and Deployments

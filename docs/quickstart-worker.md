@@ -2,8 +2,8 @@
 title: "Quickstart: Volunteer Worker Daemon (Open Mempool Compute)"
 description: "Donate spare compute, claim mempool audit bounties, earn cryptographic merit badges, and climb the leaderboard with uvx in under 2 minutes."
 since_version: v2.22.0
-verified_version: v2.27.1
-last_verified: 2026-12-12
+verified_version: v2.27.2
+last_verified: 2026-12-13
 ---
 
 # Quickstart: Volunteer Worker Daemon (Open Mempool Compute) 🐝
