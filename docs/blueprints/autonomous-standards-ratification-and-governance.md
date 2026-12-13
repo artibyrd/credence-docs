@@ -2,7 +2,7 @@
 title: 'Technical Blueprint: Autonomous Standards Ratification & Evolution Protocol'
 description: Decentralized, empirical, and machine-driven governance architecture for adopting, calibrating, and evolving epistemic standard catalogs without human committee bottlenecks.
 since_version: v2.16.0
-verified_version: v2.26.3
+verified_version: v2.27.0
 last_verified: 2026-12-12
 ---
 
