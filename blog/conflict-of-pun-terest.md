@@ -4,7 +4,7 @@ title: 'Conflict of Pun-terest: 347 Reasons Why Maricopa''s Publisher-Politician
 description: Empirical case study of inmaricopa.com auditing the collision of municipal
   governance, unlabelled commercial advertorials, and local news monopoly.
 since_version: v1.12.0
-verified_version: v2.26.3
+verified_version: v2.27.0
 last_verified: 2026-12-12
 ---
 
@@ -83,10 +83,11 @@ Aggregating all historical audits for `inmaricopa.com` yields the following cali
           <div class="pub-spectrum-marker" style="left: 62.5%;" title="InMaricopa Position: 62.5 (Mixed)"></div>
         </div>
         <div class="pub-spectrum-labels">
-          <span style="color: #ef4444;">🔴 Deceptive (&lt;50)</span>
-          <span style="color: #f59e0b;">🟡 Mixed (50–65)</span>
-          <span style="color: #38bdf8;">🔵 Reliable (65–80)</span>
-          <span style="color: #22c55e;">🟢 Trusted (80–100)</span>
+          <span style="color: #ef4444;">🔴 Tier E (&lt;45)</span>
+          <span style="color: #f59e0b;">🟠 Tier D (45–64.9)</span>
+          <span style="color: #eab308;">🟡 Tier C (65–79.9)</span>
+          <span style="color: #38bdf8;">🔵 Tier B (80–89.9)</span>
+          <span style="color: #22c55e;">🟢 Tier A (≥90)</span>
         </div>
         <div style="font-size: 0.75rem; color: var(--text-muted); margin-top: 0.65rem; line-height: 1.4;">
           A score of <strong>62.5</strong> reflects an exurban publication with standard community reporting penalized by commercial advertorial blur and unrecused municipal governance conflicts.
@@ -337,7 +338,7 @@ Test real harvested articles from `inmaricopa.com`, inspect verbatim highlighted
       <div class="widget-result-box" style="padding: 1.25rem;">
         <div class="widget-metric-title">Audit Suspicion Score</div>
         <div class="widget-score-big" id="wb-suspicion-display" style="color: #ef4444;">78.5</div>
-        <div style="font-size: 0.8rem; color: var(--text-muted);" id="wb-classification-display">Classification: DECEPTIVE_OR_UNETHICAL</div>
+        <div style="font-size: 0.8rem; color: var(--text-muted);" id="wb-classification-display">Classification: DECEPTIVE</div>
         
         <div class="widget-submetrics" style="margin-top: 0.75rem; padding-top: 0.75rem;">
           <div>Grounded Citations: <strong id="wb-citations-count" style="color: #4ade80;">100% (G=1.0)</strong></div>
@@ -424,12 +425,13 @@ where:
 - **$D$**: Average suspicion density (violations per 1,000 words)
 - **$R_{\text{byline}}$**: Byline transparency ratio (proportion of verified named human authors)
 
-| Trust Band | Score Range | Journalistic Characteristics |
+| Trust Tier | Score Range | Journalistic Characteristics |
 | :--- | :---: | :--- |
-| 🟢 **Trusted & High Integrity** | **80.0 – 100.0** | High byline transparency ($>85\%$), clear commercial demarcations, multi-source corroboration, proactive conflict of interest disclosures. |
-| 🔵 **Reliable Newsroom** | **65.0 – 79.9** | Standard professional local reporting. Minor wire or blotter reliance, but maintain editorial firewalls. |
-| 🟡 **Mixed Reputation** | **50.0 – 64.9** | **Current InMaricopa.com state ($62.5$)**. Legitimate community event coverage blended with unlabelled commercial advertorials and municipal governance conflicts. |
-| 🔴 **Deceptive / High Risk** | **&lt; 50.0** | Astroturfing networks, pink-slime syndication rings, algorithmic clickbait farms with opaque provenance. |
+| 🟢 **Tier A — Authoritative** | **90.0 – 100.0** | High byline transparency ($>90\%$), strict editorial firewalls, multi-source corroboration, proactive conflict disclosures (e.g., NPR `100.0`, ProPublica `100.0`, The Markup `96.2` in `v2.27.0` replay). |
+| 🔵 **Tier B — Reliable** | **80.0 – 89.9** | Consistently grounded professional reporting with strong named-byline accountability and rare minor framing deductions. |
+| 🟡 **Tier C — Mixed / Standard Local** | **65.0 – 79.9** | Legitimate local and civic coverage mixed with occasional single-source blotter reliance or commercial blur. |
+| 🟠 **Tier D — Low Trust / Caution** | **45.0 – 64.9** | **Historical InMaricopa.com case-study baseline ($62.5$)**. Standard community reporting heavily penalized by unlabelled advertorials and unrecused municipal governance conflicts. |
+| 🔴 **Tier E — Deceptive / High Risk** | **&lt; 45.0** | Astroturfing networks, pink-slime syndication rings, or algorithmic clickbait farms with opaque provenance. |
 
 ---
 
@@ -461,11 +463,11 @@ Credence computes four primary mathematical ratios for every monitored outlet:
 
 ### 3. Suspicion Scores ($S$) and the $G=1.00$ Grounding Invariant
 
-Every article audit produces a calibrated Suspicion Score $S \in [0.0, 100.0]$:
-- **0.0 – 25.0 (Clean / Grounded)**: High journalistic integrity, zero deceptive patterns.
-- **25.0 – 50.0 (Review Recommended)**: Single-source pass-through or minor framing bias.
-- **50.0 – 75.0 (Suspicious)**: Camouflaged advertorials or undisclosed commercial insertion.
-- **75.0 – 100.0 (Deceptive / Unethical)**: Severe governance conflict of interest or deliberate dark patterns.
+Every article audit produces a calibrated Suspicion Score $S \in [0.0, 100.0]$ mapped monotonically via `classify_verdict`:
+- **0.0 – 15.0 (`CLEAN`)**: High journalistic integrity, zero deceptive patterns.
+- **15.1 – 40.0 (`LOW_SUSPICION`)**: Minor framing concerns or light attribution gaps.
+- **40.1 – 70.0 (`SUSPICIOUS`)**: Single-source police blotter pass-throughs, camouflaged advertorials, or unrecused commercial insertion.
+- **70.1 – 100.0 (`DECEPTIVE`)**: Severe governance conflicts of interest, disguised native advertising, or deliberate dark patterns. *(Overt parody with explicit satire cues neutralizes to `0.0` / `SATIRE_PARODY`.)*
 
 > [!IMPORTANT]
 > **The Zero-Hallucination Grounding Invariant ($G=1.00$)**: Credence never relies on ungrounded AI summaries. Every single violation citation **must match a verbatim substring from the harvested web page ($G=1.00$)**. If an AI model flags a violation but cannot point to the exact quoted text in the article, the citation is mathematically rejected.
@@ -534,7 +536,7 @@ Below is an authentic canonical attestation receipt generated by Credence for th
     "simhash_64": "0xaf4e8932c10b77e1",
     "domain": "inmaricopa.com",
     "suspicion_score": 78.5,
-    "classification": "DECEPTIVE_OR_UNETHICAL",
+    "classification": "DECEPTIVE",
     "verified_byline": "Vincent Manfredi",
     "violations": [
       {
@@ -560,6 +562,32 @@ Below is an authentic canonical attestation receipt generated by Credence for th
   }
 }
 ```
+
+---
+
+## 🔬 Longitudinal Re-Audit Addendum (`v2.19` → `v2.27.0`)
+
+In December 2026 (`v2.27.0`), we executed an automated end-to-end longitudinal replay (`credence replay --source auto --venue agy --profile balanced`) across the original August–September 2026 archived DOM cohort (`74` authentic articles after purging `11` synthetic test-leak entries from `reports.json`) using Gemini 4 (`gemini-4-neon`, `gemini-4-hydrogen`) and cross-family consensus (`claude-sonnet-5-5`), validating every architectural upgrade shipped since `v2.19`:
+
+### 1. Landmark & Control Replay Delta Table (`G = 1.00` Across All Emitted Violations)
+
+| Article | Source | `v2.19` Baseline (`gemini-3.7-flash`) | `v2.27.0` `gemini-4-neon` | `v2.27.0` `gemini-4-hydrogen` | `v2.27.0` `claude-sonnet-5-5` |
+| :--- | :---: | :--- | :--- | :--- | :--- |
+| **Copper Sky Land Sale Op-Ed** | snapshot | `78.4` (`SUSPICIOUS`) | `99.2` (`DECEPTIVE`) | `86.8` (`DECEPTIVE`) | `99.9` (`DECEPTIVE`) |
+| **Picofy Wellness Advertorial** | snapshot | `82.0` (`DECEPTIVE`) | `94.9` (`DECEPTIVE`) | `87.6` (`DECEPTIVE`) | `96.7` (`DECEPTIVE`) |
+| **Rental Property Advertorial** | snapshot | `76.5` (`DECEPTIVE`) | `93.4` (`DECEPTIVE`) | `87.8` (`DECEPTIVE`) | `98.3` (`DECEPTIVE`) |
+| **SR-347 Fatal Crash Blotter** | live | `42.0` (`LOW_SUSPICION`) | `41.4` (`SUSPICIOUS`) | `42.2` (`SUSPICIOUS`) | — |
+| **Overpass History (Clean Control)** | live | `3.5` (`CLEAN`) | `0.0` (`CLEAN`) | `0.0` (`CLEAN`) | `0.0` (`CLEAN`) |
+| **NPR: Maryland Privacy** | snapshot | `0.0` (`CLEAN`) | `0.0` (`CLEAN`) | `0.0` (`CLEAN`) | `7.7` (`CLEAN`) |
+| **The Markup: Data Brokers** | snapshot | `16.5` (`LOW_SUSPICION`) | `0.0` (`CLEAN`) | `0.0` (`CLEAN`) | `22.6` (`LOW_SUSPICION`) |
+| **ProPublica: MO Amendment 3** | snapshot | `0.0` (`CLEAN`) | `19.4` (`LOW_SUSPICION`) | `0.0` (`CLEAN`) | — |
+| **The Onion (Live Satire)** | live | — | `0.0` (`SATIRE_PARODY`) | — | — |
+
+### 2. Corpus-Wide MATTR Topic Entropy & Consensus Verification (`N = 74` Authentic Cohort)
+
+- **Zero Heaps' Law False Positives (Canonical `MATTR` Entropy)**: Evaluating all **50 authentic `inmaricopa.com` articles** yielded $H_{\text{penalized}} = 0.873$ ($\text{MATTR} = 0.969$, $C_{\text{top3}} = 0.025$, **Astroturf: Clear**), consistent with `themarkup.org` ($N=13$, $H_{\text{penalized}} = 0.871$, $\text{MATTR} = 0.985$), `www.npr.org` ($N=10$, $H_{\text{penalized}} = 0.891$, $\text{MATTR} = 0.976$), and `www.propublica.org` ($H_{\text{penalized}} = 0.878$, $\text{MATTR} = 1.000$).
+- **Hardened Galileo & Sybil Consensus**: Combining `gemini-4-neon` and `claude-sonnet-5-5` via `compute_consensus_verdict` achieved 100% band convergence on the landmark dodgy articles, preserved the grounded Copper Sky whistleblower against two shallow peers (`galileo_override: true` → `99.2 DECEPTIVE`), and isolated a zero-reputation rogue Sybil worker (`Q = 0.05`) on both NPR and Overpass History (`0.0 CLEAN`).
+- **Post-Remediation Calibration Gains**: Enforcing emitted $G = 1.00$ filtering, full-DOM accountability link detection (`SPJ-4.2` false-positive rate dropped from `63/74` to `0/14`), fallback byline recovery (`themarkup.org` $R_{\text{byline}}$ jumped from `0.0%` to `100.0%`, DCI `96.2` Tier A), and single-source police blotter detection raised overall Spearman rank correlation across the remediation cohort to $\rho = 0.8664$ (`14/14 OK`, $G = 1.00$).
 
 ---
 

@@ -3,7 +3,7 @@ title: Taxonomy Rule Engineering 101
 description: Authoring custom namespaced YAML catalogs, calibrating numerical severities,
   and defining grounded citation requirements.
 since_version: v1.0.0
-verified_version: v2.26.3
+verified_version: v2.27.0
 last_verified: 2026-12-12
 ---
 

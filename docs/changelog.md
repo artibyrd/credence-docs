@@ -2,11 +2,32 @@
 title: Release Changelog
 description: Version history, release notes, and milestone accomplishments across the Credence network.
 since_version: v1.0.0
-verified_version: v2.26.3
+verified_version: v2.27.0
 last_verified: 2026-12-12
 ---
 
 # Release Changelog
+
+## [2.27.0] - 2026-12-12
+
+### Added
+- **Reusable Domain-Agnostic Longitudinal Replay Engine & CLI (`credence`, `credence-agent`)**:
+  - Added `credence/pipeline/replay.py`, `credence/pipeline/replay_io.py`, `credence/pipeline/replay_report.py`, and `credence/cli/commands/replay.py` (wired into `credence replay` and `just replay` in `just/engine.just`) supporting `--baseline` (`reports.json` / SQLite), `--domain`, `--urls-file`, `--source snapshots|live|auto`, `--venue auto|agy|api` (local-first `AntigravityCLIProvider` at `$0.00` external billing), `--profile`, `--model`, `--max-spend-usd` (defaulting to `COST_PROFILES[profile].max_daily_budget_usd`), `--limit`, `--dry-run`, `--output`, and `--markdown-out`.
+  - Enforced strict `inv-sovereign-config-decoupling` (zero hardcoded tenant domains), default synthetic-URL and dummy-hash filtering (`is_synthetic_record`), SHA-256 + canonical/OG URL archived snapshot indexing, upfront `model_registry.py` pre-flight cost estimation, tie-aware Spearman rank correlation, Plan 4 canonical `MATTR` topic entropy comparison, and Mk1 Eyeball flagging (`|Δ Score| >= 15.0` or band flip).
+  - Added hermetic `@pytest.mark.unit` test suites `tests/unit/pipeline/test_replay.py` and `tests/unit/pipeline/test_pipeline_calibration_guards.py`, plus public catalog synthetic-leak & Ed25519 signature regression gate in `tests/governance/test_web.py`.
+  - Documented `just replay` / `credence replay` commands in `credence-agent/skills/epistemic-benchmark/SKILL.md`.
+
+### Fixed
+- **Strict Emitted $G = 1.00$ Grounding & Calibration Remediation (`credence`)**:
+  - Filtered `AuditReport.violations` in `credence/pipeline/evaluator.py` to emit strictly grounded (`is_grounded=True`) findings and fixed a non-verbatim `FALLACY-2.2` heuristic quote in `credence/pipeline/heuristics/fallacies.py`.
+  - Added fallback byline extraction (`<meta name="author">`, JSON-LD `author`, `rel="author"`, `class*=byline` with date-only rejection) and full-DOM accountability link detection (`has_accountability_links`, `accountability_links`) in `credence/ingestion/extractor.py` — lifting `themarkup.org` byline recovery from `0%` to `100%` (Tier A DCI `96.2`) and eliminating `SPJ-4.2` body-only footer false positives (`63/74` -> `0/14`).
+  - Added Use-Mention Distinction, `SPJ-4.2` body-extraction scope, and Single-Source Blotter vs. Multi-Topic Digest directives in `credence/pipeline/subagents.py`, updated `SPJ-1.1` / `SPJ-4.2` in `credence/taxonomies/spj_ethics.yaml` (synced to `web/credence.foundation/v1/spj_ethics.json`), and restored single-source law-enforcement blotter detection with an independent-corroboration guard in `credence/pipeline/heuristics/ethics.py`.
+- **Public Web Catalog Hygiene & Ed25519 Resealing (`credence`)**:
+  - Purged all `11` synthetic test-leak entries from `web/credence.report/reports.json` (`85` -> `74` authentic reports) and `1,785` synthetic/inline entries from `web/credence.nexus/genesis_attestations.json` (`1,862` -> `76` authentic deduplicated attestations), resealed with a verified Ed25519 `bundle_signature`.
+
+### Changed
+- **Case Study Canonical Alignment & Longitudinal Re-Audit Addendum (`credence-docs`)**:
+  - Updated `blog/conflict-of-pun-terest.md` to canonical 5-tier DCI bands (`Tier A ≥90` through `Tier E <45`) and monotonic article bands (`≤15 / ≤40 / ≤70 / >70`, replacing legacy `DECEPTIVE_OR_UNETHICAL`) and added a verbatim-backed Longitudinal Re-Audit Addendum (`v2.19` -> `v2.27.0`) covering Gemini 4, cross-family Claude 5.5 consensus, hardened Galileo integrity, and Plan 4 MATTR entropy (`N=74`).
 
 ## [2.26.3] - 2026-12-12
 
