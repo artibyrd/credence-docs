@@ -2,7 +2,7 @@
 title: 'Tutorial 03: Pairing with Claude Desktop & Cursor via FastMCP 2.0'
 description: Connect your favorite AI coding assistants directly to your local Credence node using the Model Context Protocol.
 since_version: v1.0.0
-verified_version: v2.27.2
+verified_version: v2.27.3
 last_verified: 2026-12-13
 sidebar:
   order: 3
