@@ -14,7 +14,7 @@ Host your own sovereign Credence coordinator node, run local **mempools** (share
 
 ## 🎯 What a Sovereign Node Does
 
-A **Sovereign Node** is a self-hosted, independent coordinator where you own your own keys, database, and rules. While FastMCP clients submit queries and volunteer workers process unpaid volunteer audit tasks (**bounties**), the coordinator node manages state, enforces security boundaries, and routes consensus across the network.
+A **Sovereign Node** is a self-hosted, independent coordinator where you own your own keys, database, and rules. While MCP clients submit queries and volunteer workers process unpaid volunteer audit tasks (**bounties**), the coordinator node manages state, enforces security boundaries, and routes consensus across the network.
 
 When you host a node:
 
