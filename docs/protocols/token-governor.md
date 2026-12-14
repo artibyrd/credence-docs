@@ -2,7 +2,7 @@
 title: Token Safety Governor
 description: In-database token buckets, spending ceilings, thinking token accounting, and automated circuit breakers.
 since_version: v1.0.0
-verified_version: v2.27.2
+verified_version: v2.27.3
 last_verified: 2026-12-13
 sidebar:
   order: 1

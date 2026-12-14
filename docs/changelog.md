@@ -2,11 +2,23 @@
 title: Release Changelog
 description: Version history, release notes, and milestone accomplishments across the Credence network.
 since_version: v1.0.0
-verified_version: v2.27.2
+verified_version: v2.27.3
 last_verified: 2026-12-13
 ---
 
 # Release Changelog
+
+## [2.27.3] - 2026-12-13
+
+### Changed
+- **External Onboarding Documentation `fresh-reader` Audit (`credence`, `credence-docs`)**:
+  - Completed Pass 2 of the `v2.27` Graduation Audit across all 6 external onboarding documents (`credence/README.md`, `docs/intro.md`, `docs/quickstart.md`, `docs/quickstart-mcp.md`, `docs/quickstart-worker.md`, `docs/quickstart-node.md`) via 44 cold-start subagent passes (`senior-engineer` → `junior-engineer` → `vibe-coder` → final `senior-engineer` accuracy sanity check: PASS Clean).
+  - Grounded CLI flags, environment variables, security/privacy caveats (`just dev` LAN binding, 4-flag air-gapped boot, Cloud Run secret names, worker budget behavior), cost profiles, and score thresholds against the codebase with zero cross-document contradictions.
+  - Restructured `docs/intro.md`, `docs/quickstart.md`, and `docs/quickstart-mcp.md` for zero-terminal beginners (concrete opening example, separated free cloud vs. optional local stdio paths, Antigravity chat-prompt setup, clarified free Claude Desktop Node.js helper caveat, split clickbait/live-URL verification prompts, and inline plain-English glosses).
+- **Domain Modeling Lexicon Modernization, Overlay Hardening & ADR-0001 (`credence-docs`, `credence-agent`, `credence`)**:
+  - Updated `docs/blueprints/terminology-and-ontology-lexicon.md` to fix 5 stale/corrupted entries (canonical 4-band + satire article bands & 5-tier DCI, `1,000-LOC` hard rail, MATTR topic entropy + KaTeX tab-escape fixes, Gemini 3.8 / 4 `thinkingLevel` calibration, and separating Anthropic's MCP standard from the internal FastMCP 2.0 library), add Section 8 (`v2.22–v2.27` domain concepts), and add Section 9 (canonical `_Avoid_` & false-friend disambiguation table).
+  - Expanded `credence-agent/overrides/domain-modeling.md` (synced to `credence/.agents/overrides/domain-modeling.md`) with `v2.22–v2.27` domain primitives, external `_Avoid_` guardrails, and lexicon currency rules (companion upstream PR: `artibyrd/antigravity-customizations#7`).
+  - Added lazy Historical ADR `credence/docs/adr/0001-remote-mcp-verify-and-anchor-signature-boundary.md` documenting the `credence_verify_and_anchor` remote Ed25519 signature trust boundary.
 
 ## [2.27.2] - 2026-12-13
 
