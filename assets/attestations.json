@@ -3,2310 +3,2310 @@
     "origin_url": "https://docs.credence.run#01-antigravity-pair-programming-paradigm",
     "content_sha256": "sha256:67d7e6cdb7b6355c84270331e0ce7532e11aa3ad5e8a417d7a1aa9350ed6b5b5",
     "simhash_64": "0x398d05da416376d9",
-    "audited_at": "2026-12-14T00:30:17.531461+00:00",
+    "audited_at": "2026-12-15T23:02:38.346301+00:00",
     "suspicion_score": 0.0,
     "classification": "PRISTINE",
     "node_pubkey": "9580dc91601992b33e3fd76718fcf94a69c76bf233b634221a9ae2ee59974cd0",
-    "node_signature": "947f1c963c1c2cca0935191598e8ec7d1967c82f9a64c0191db1b4570cf5a126b903568e78c9019c56309b5616642e0f01396a707433022a7c90cb9d39069108",
-    "verified_version": "v2.27.3"
+    "node_signature": "ebafecb9df6505c777a2d0dd82fe12c8b991875488c2a6058283237a11375b9487e9bbba01e1b3201de8e577e60243ff911d66775e7b1609ef24a04908c0e800",
+    "verified_version": "v2.28.0"
   },
   "docs/agentic/02-continuous-learning-and-invariant-synthesis.md": {
     "origin_url": "https://docs.credence.run#02-continuous-learning-and-invariant-synthesis",
     "content_sha256": "sha256:be732fd97903808d407e0fb7d4c21d791e9a42031057683d058e127d3efa8f24",
     "simhash_64": "0x1dcd8ff0636366d1",
-    "audited_at": "2026-12-14T00:30:17.540323+00:00",
+    "audited_at": "2026-12-15T23:02:38.354128+00:00",
     "suspicion_score": 0.0,
     "classification": "PRISTINE",
     "node_pubkey": "9580dc91601992b33e3fd76718fcf94a69c76bf233b634221a9ae2ee59974cd0",
-    "node_signature": "7e920aa4a47a5fd392c218519c1de533c8407447e1fd6583451a221f51646a276051a61480829408a35b5256cf7a2c438dcc77b98578b2cb57917adb54be7504",
-    "verified_version": "v2.27.3"
+    "node_signature": "a0b7932a5256ff1e8fe07cfa2e4f24d7ac54706ad2c1cbc086a7d59cbd2719b6e63d852aa971f1310ee27224f6bccf1de24fb139ec6a0e54d29185c87926740d",
+    "verified_version": "v2.28.0"
   },
   "docs/agentic/03-hermetic-testing-and-zero-npm-guardrails.md": {
     "origin_url": "https://docs.credence.run#03-hermetic-testing-and-zero-npm-guardrails",
     "content_sha256": "sha256:64cd43fd874cb7f938420015421483cf9601e3aeddc80ef508883329f3e9bcdd",
     "simhash_64": "0x134d1fd94e6566d3",
-    "audited_at": "2026-12-14T00:30:17.549948+00:00",
+    "audited_at": "2026-12-15T23:02:38.359305+00:00",
     "suspicion_score": 0.0,
     "classification": "PRISTINE",
     "node_pubkey": "9580dc91601992b33e3fd76718fcf94a69c76bf233b634221a9ae2ee59974cd0",
-    "node_signature": "cb7e8a2efb2334d49579c02abf6afaf8f9ac3e1f676fbd5497c811fdfff88d329cdcea31b315162a80bf296bd23ab2327e4dff07319df6a6577340afdd4f3b00",
-    "verified_version": "v2.27.3"
+    "node_signature": "c30916522f8f6e6165abfbcc6ada73b662ecd95634420983ff9ec5ab1b9cd2f11d07f63fd6041b058c5ed8e33acd116a8dc9811d40873b441dd0f03f33c3000e",
+    "verified_version": "v2.28.0"
   },
   "docs/agentic/04-multi-model-pareto-and-token-governance.md": {
     "origin_url": "https://docs.credence.run#04-multi-model-pareto-and-token-governance",
     "content_sha256": "sha256:1c3f38d4ee9cdc518b4b95815f4946a795622cf7cd38ca052f34378eab6918e8",
     "simhash_64": "0xb90d4d51cf0164fb",
-    "audited_at": "2026-12-14T00:30:17.556705+00:00",
+    "audited_at": "2026-12-15T23:02:38.365566+00:00",
     "suspicion_score": 0.0,
     "classification": "PRISTINE",
     "node_pubkey": "9580dc91601992b33e3fd76718fcf94a69c76bf233b634221a9ae2ee59974cd0",
-    "node_signature": "b164545f1cfe5a1fca2e9d5ea907d254095bc380022859b1bcfcca5210b4064be52db86c38d5c84fa60e06ffd1db4bc3fe5d9772928e9fad8365b7ae0885180e",
-    "verified_version": "v2.27.3"
+    "node_signature": "761a0021c6091f9e1f058eb372ddf97411abf6cd218b039864245aa4da47c817a5962b134874e467f70c9c965ed523d77d40878fe2c7747a132e66a4722e7202",
+    "verified_version": "v2.28.0"
   },
   "docs/agentic/05-fastmcp-dual-transport-and-four-way-parity.md": {
     "origin_url": "https://docs.credence.run#05-fastmcp-dual-transport-and-four-way-parity",
     "content_sha256": "sha256:78f19ecaab10f565384a0afb543de5858bdafde307616aea9cdf9f8785dddbd2",
     "simhash_64": "0x6cc5cdc9e946f6fb",
-    "audited_at": "2026-12-14T00:30:17.565230+00:00",
+    "audited_at": "2026-12-15T23:02:38.371871+00:00",
     "suspicion_score": 0.0,
     "classification": "PRISTINE",
     "node_pubkey": "9580dc91601992b33e3fd76718fcf94a69c76bf233b634221a9ae2ee59974cd0",
-    "node_signature": "aa6acf65da3f1c458851a3c7d3cb841b7ecbf4054e5c07e536be7a94dfd70ee28f41505ad366d8a3473ce3d6b329c58b130eda0051c23a3f3d8d20260f7f7e0b",
-    "verified_version": "v2.27.3"
+    "node_signature": "191305c6fef9578d76bb85c685eab8388df3b5491236765fdd4edce9c12dfc25e75fd62f569b50a67ceaa18fce806d5c43db997a211b7879e6dcf0173bbe3602",
+    "verified_version": "v2.28.0"
   },
   "docs/agentic/06-the-demotion-highway-and-invariant-lifecycle.md": {
     "origin_url": "https://docs.credence.run#06-the-demotion-highway-and-invariant-lifecycle",
     "content_sha256": "sha256:17ab0ae59ff83ce480f98bdbb516441f8e7aa11178442db7010ff704ee2ecc98",
     "simhash_64": "0x90cd4f8941636471",
-    "audited_at": "2026-12-14T00:30:17.578951+00:00",
+    "audited_at": "2026-12-15T23:02:38.385116+00:00",
     "suspicion_score": 0.0,
     "classification": "PRISTINE",
     "node_pubkey": "9580dc91601992b33e3fd76718fcf94a69c76bf233b634221a9ae2ee59974cd0",
-    "node_signature": "34334039f3cbae23e3ce7e38634a4d9adefc1eda3f226e317cac5bac13ce53870acfcef917ed7e38f265e3a724148de06e8e0b71b0ee9399f2fc79aa92a6ab05",
-    "verified_version": "v2.27.3"
+    "node_signature": "2d10b199574c7f28ee4079e72fc26031b47ad8e100ed6fa641a090a4796f594077e3fe4e95262f18ab4ef0fabe405ea2d457ba5acf2180d8aa0e415257cbf50f",
+    "verified_version": "v2.28.0"
   },
   "docs/agentic/07-bootstrapping-agentic-workflows-with-invariants.md": {
     "origin_url": "https://docs.credence.run#07-bootstrapping-agentic-workflows-with-invariants",
     "content_sha256": "sha256:9fab7e33e2232da06db9710544367abea002536f4d68f45face8feb3759a676a",
     "simhash_64": "0x10050cdbc943f6f1",
-    "audited_at": "2026-12-14T00:30:17.593499+00:00",
+    "audited_at": "2026-12-15T23:02:38.396337+00:00",
     "suspicion_score": 0.0,
     "classification": "PRISTINE",
     "node_pubkey": "9580dc91601992b33e3fd76718fcf94a69c76bf233b634221a9ae2ee59974cd0",
-    "node_signature": "92cd275790dc52d617bb981f869c457ea0161f1b5ba18f4a24cd9477ee5bc32bf7b3a08ae7c96ebc5b64e0a1618af3fd4408e251de8a63a75dea4bf1861afb0d",
-    "verified_version": "v2.27.3"
+    "node_signature": "63d956b481886c4d5e4255ac8454d4f3254cdd69886d9d47c22b0a53b2fb047f7f4ec8bdb6f259e9cfca5e5806a251be31ff367536691799e34f9b784d155c0d",
+    "verified_version": "v2.28.0"
   },
   "docs/agentic/08-antigravity-customizations-and-skill-overlays.md": {
     "origin_url": "https://docs.credence.run#08-antigravity-customizations-and-skill-overlays",
     "content_sha256": "sha256:19f5aafdee9c256e9dc057630a3d1cd59eefdb15996a93a2c0ae722d8598661d",
     "simhash_64": "0x12c70ddbc9637671",
-    "audited_at": "2026-12-14T00:30:17.626016+00:00",
+    "audited_at": "2026-12-15T23:02:38.426151+00:00",
     "suspicion_score": 0.0,
     "classification": "PRISTINE",
     "node_pubkey": "9580dc91601992b33e3fd76718fcf94a69c76bf233b634221a9ae2ee59974cd0",
-    "node_signature": "ad83f55fc489487a05962f08a10817082d7f4e72b559e30dfa4c87dbb43143269f01c30d83fab138eb830375c0ee2dae9d959556e870641a38cd5086221bea0c",
-    "verified_version": "v2.27.3"
+    "node_signature": "aecc9d57d5b69026a60ce2c3c8f6f5a37c30358739638d8d2287252b63c20e2c26d67b37ac45b2aef0eed21c554b79786eb18bb530ad3aa6c4ccc2f0999c900d",
+    "verified_version": "v2.28.0"
   },
   "docs/architecture.md": {
     "origin_url": "https://docs.credence.run#architecture",
     "content_sha256": "sha256:98b5cf29c16e12c1950684191d061a55082db780b0cd5845d1e8f71b124a79d1",
     "simhash_64": "0x2a40cb616e65663a",
-    "audited_at": "2026-12-14T00:30:17.633958+00:00",
+    "audited_at": "2026-12-15T23:02:38.432908+00:00",
     "suspicion_score": 0.0,
     "classification": "PRISTINE",
     "node_pubkey": "9580dc91601992b33e3fd76718fcf94a69c76bf233b634221a9ae2ee59974cd0",
-    "node_signature": "735dddb4313986026d77028a2c61f0241fd73dc1ad3e56baa29d7c3576483cdfbb5a69641824658d83cfba854250ae4c65527ba993a2ad35776e599c39730903",
-    "verified_version": "v2.27.3"
+    "node_signature": "62919c57d55bedbd0f8507c2cb95dbb8244e54d1a15a705e6a2b269d8863eb1550147f926be4a3bdd8836bd6bde4c27168c985131ab4b956242b94a51394e50e",
+    "verified_version": "v2.28.0"
   },
   "docs/blueprints/autonomous-standards-ratification-and-governance.md": {
     "origin_url": "https://docs.credence.run#autonomous-standards-ratification-and-governance",
     "content_sha256": "sha256:3cb76a3246f8d0e9671fcd1f87c4977aa5bf1fbc739ba1670807796d56b815fe",
     "simhash_64": "0x8d46cda1e427045b",
-    "audited_at": "2026-12-14T00:30:17.648280+00:00",
+    "audited_at": "2026-12-15T23:02:38.442561+00:00",
     "suspicion_score": 0.0,
     "classification": "PRISTINE",
     "node_pubkey": "9580dc91601992b33e3fd76718fcf94a69c76bf233b634221a9ae2ee59974cd0",
-    "node_signature": "1f742baed6d351d3b0dc3c0dc002bf1af5f64a7a2834d557b7e185247b2799840e118b3d472162566a97ba5588f670726fc650204d9190b4e27872f83a17b50f",
-    "verified_version": "v2.27.3"
+    "node_signature": "c99e5f0d3c52ef8768c976e3d62e2f6a5627970e810a726c34c75c5e347cf9d2dff199a0a2e6eafeb4022f815231985c060ebfc8243ec8844f65fdd65469660f",
+    "verified_version": "v2.28.0"
   },
   "docs/blueprints/cloudrun-scale-to-zero-cold-start-optimization.md": {
     "origin_url": "https://docs.credence.run#cloudrun-scale-to-zero-cold-start-optimization",
     "content_sha256": "sha256:8f77b8a5c5594cbee33a6dbc00056e3a68887ed3858391c0281bbe6aee68b763",
     "simhash_64": "0xbba31dd069345c11",
-    "audited_at": "2026-12-14T00:30:17.657114+00:00",
+    "audited_at": "2026-12-15T23:02:38.448660+00:00",
     "suspicion_score": 0.0,
     "classification": "PRISTINE",
     "node_pubkey": "9580dc91601992b33e3fd76718fcf94a69c76bf233b634221a9ae2ee59974cd0",
-    "node_signature": "d70c05dfa06cae949ac5007fce9b73d276eeff11546b282767b97d089a5538ab318a7c926ae4ea18ca609334c76da3d5b0ec0c8f71e1ec6f283cf753c7b80e08",
-    "verified_version": "v2.27.3"
+    "node_signature": "2bb96f1cef9ad88a0b13975d0d95ebbe016647e8e6d4151e6695f2882cf981090fed96cc6d07b11e56f8437fbbd87a08ae878ee74156579edab7d625396d9806",
+    "verified_version": "v2.28.0"
   },
   "docs/blueprints/domain-epistemic-index-and-sourcing-forensics.md": {
     "origin_url": "https://docs.credence.run#domain-epistemic-index-and-sourcing-forensics",
     "content_sha256": "sha256:845f67b3b1c170a1f8cc9daabae0f47683adf490eda05114c8c3b59e30a2c3bc",
     "simhash_64": "0x35a358cd6d256453",
-    "audited_at": "2026-12-14T00:30:17.665043+00:00",
+    "audited_at": "2026-12-15T23:02:38.456141+00:00",
     "suspicion_score": 0.0,
     "classification": "PRISTINE",
     "node_pubkey": "9580dc91601992b33e3fd76718fcf94a69c76bf233b634221a9ae2ee59974cd0",
-    "node_signature": "54b6fa622c48022a5a58530cf00ea55d42f2e76621c697b13d2fe9e1417b2b01c9c2874a8535ad086daefa746dd56aa3ece30725c6fd02296b6a953aa3a6480d",
-    "verified_version": "v2.27.3"
+    "node_signature": "4c289a0439a5665846d1d5e184225852e043f9fdc71e7356e13fb25f6697645dbeb74323214c900cd67afbe879dcd5df81c74fc5b4a81ed17b7d33e750202304",
+    "verified_version": "v2.28.0"
   },
   "docs/blueprints/dual-environment-project-and-domain-isolation.md": {
     "origin_url": "https://docs.credence.run#dual-environment-project-and-domain-isolation",
     "content_sha256": "sha256:6b77eee9004a3188feca10537ff539fc321acde1a7f24b285c57d5f7644b5f02",
     "simhash_64": "0x538251cd793266f2",
-    "audited_at": "2026-12-14T00:30:17.673897+00:00",
+    "audited_at": "2026-12-15T23:02:38.466152+00:00",
     "suspicion_score": 0.0,
     "classification": "PRISTINE",
     "node_pubkey": "9580dc91601992b33e3fd76718fcf94a69c76bf233b634221a9ae2ee59974cd0",
-    "node_signature": "bb1a0d1e8e75877efc576c91bb2fb3142b0916410a1b4a735019bb1a24297522813868c97ee99077d4fa38e15a17934863fba97bf9dea5022498aef0005c0003",
-    "verified_version": "v2.27.3"
+    "node_signature": "880923d4fac6b747662b68e610ed306eb30af916acc285f53eef216bee7f6794743c46e98e74c65f1970dfdb108dbcde5c7916d46223affebcbb1a1d3163bc0b",
+    "verified_version": "v2.28.0"
   },
   "docs/blueprints/election-civic-integrity.md": {
     "origin_url": "https://docs.credence.run#election-civic-integrity",
     "content_sha256": "sha256:250850354472ba50b876ade8ce24d401a0d54022628c9cafd8969d3cd526e774",
     "simhash_64": "0x03460cc96b2276d1",
-    "audited_at": "2026-12-14T00:30:17.688436+00:00",
+    "audited_at": "2026-12-15T23:02:38.479989+00:00",
     "suspicion_score": 0.0,
     "classification": "PRISTINE",
     "node_pubkey": "9580dc91601992b33e3fd76718fcf94a69c76bf233b634221a9ae2ee59974cd0",
-    "node_signature": "81d03e9e66dfcdec4b802a747965c445addf2dc123c6e02a5ceb32bfa2c02a851e362c41c28e60f491afde44cb8ed93b1f16e26c8c5d718c266c0f1651990d0b",
-    "verified_version": "v2.27.3"
+    "node_signature": "347e96c141c6624040e2dc68c4e856ef74c8cee391ab2b4bfff6b944fcd354f7471598c3f98faf2a2504390d761b4b53451029145de727a4ebbd913e8a831503",
+    "verified_version": "v2.28.0"
   },
   "docs/blueprints/embeddable-attestation-badges-and-anti-tamper.md": {
     "origin_url": "https://docs.credence.run#embeddable-attestation-badges-and-anti-tamper",
     "content_sha256": "sha256:45c0becc4fd595c915442dd7fa22e3df41de66e0ed2cee651fed660e2b3b087b",
     "simhash_64": "0x11a80969e863c6b1",
-    "audited_at": "2026-12-14T00:30:17.699650+00:00",
+    "audited_at": "2026-12-15T23:02:38.487379+00:00",
     "suspicion_score": 0.0,
     "classification": "PRISTINE",
     "node_pubkey": "9580dc91601992b33e3fd76718fcf94a69c76bf233b634221a9ae2ee59974cd0",
-    "node_signature": "8188c311306d0d94b7d16264adceea84cb3ae7eb096fce66c8bf153abad038b3c320b1c2918189a436deec293741b540d64f188aba0b6f78f1d82d1665999208",
-    "verified_version": "v2.27.3"
+    "node_signature": "31f88734b43f737dfffd8c846d95052b966dddf57b9691a0d287b7acb4090dd12bd2605fcc9b1c8dc3f3ea6fd76c83f2aec949dc617bf42aa41bba887a041801",
+    "verified_version": "v2.28.0"
   },
   "docs/blueprints/health-medical-claims.md": {
     "origin_url": "https://docs.credence.run#health-medical-claims",
     "content_sha256": "sha256:0a0ece90972a5b2d77fd5a29a8afc25eb959895b30916939c5810b9c4fc48840",
     "simhash_64": "0x1100f4fd7337f4f9",
-    "audited_at": "2026-12-14T00:30:17.709065+00:00",
+    "audited_at": "2026-12-15T23:02:38.494434+00:00",
     "suspicion_score": 0.0,
     "classification": "PRISTINE",
     "node_pubkey": "9580dc91601992b33e3fd76718fcf94a69c76bf233b634221a9ae2ee59974cd0",
-    "node_signature": "023ca2e418d0153f786a1d535900e653c1a84d9bd9b24633501c6586c223049ec303796fc5e518a95f75e8559eea6939fb8acd57dbf73e9a0bc4827dc9992509",
-    "verified_version": "v2.27.3"
+    "node_signature": "23013f15e5ebf5d00f5659bf21853d81ad223823ea4ebea5d2cf5c261f63b56afb6884cc8a9082000cf3bc498d6e4daba4b252641d6d7fc7acbbbf23cc68eb01",
+    "verified_version": "v2.28.0"
   },
   "docs/blueprints/heuristic-grounding-and-benchmarking.md": {
     "origin_url": "https://docs.credence.run#heuristic-grounding-and-benchmarking",
     "content_sha256": "sha256:10c37fd5a142ba8d134df71598b670363748a846f2b736fab3437898f44d1956",
     "simhash_64": "0x23e7c9ddcd23445a",
-    "audited_at": "2026-12-14T00:30:17.716812+00:00",
+    "audited_at": "2026-12-15T23:02:38.501127+00:00",
     "suspicion_score": 0.0,
     "classification": "PRISTINE",
     "node_pubkey": "9580dc91601992b33e3fd76718fcf94a69c76bf233b634221a9ae2ee59974cd0",
-    "node_signature": "bccf203e15261a11b95c66d5de53de4180ab28f153f0d802ea6b1246869cb6b67d09ba2cce2f14793a98440ffd97600a60ff002ec96fe46961af407a7e857b00",
-    "verified_version": "v2.27.3"
+    "node_signature": "52cc28719595f8961cf47eb0482ba7cd78000200e22d6d3edddda15f46657c14e84305376f579fe47ee7430bac3688f54380c19774a4d5c1e27c58de5dc16a07",
+    "verified_version": "v2.28.0"
   },
   "docs/blueprints/high-efficiency-scaling-and-resiliency.md": {
     "origin_url": "https://docs.credence.run#high-efficiency-scaling-and-resiliency",
     "content_sha256": "sha256:df0ad55f08fd4a2846b8bd71c29e24cbe4e0820d0954a129790804f6697caccb",
     "simhash_64": "0x98af8d01466662f3",
-    "audited_at": "2026-12-14T00:30:17.726790+00:00",
+    "audited_at": "2026-12-15T23:02:38.508149+00:00",
     "suspicion_score": 0.0,
     "classification": "PRISTINE",
     "node_pubkey": "9580dc91601992b33e3fd76718fcf94a69c76bf233b634221a9ae2ee59974cd0",
-    "node_signature": "88233c69d7cf729832a6b350c3429412c1c6d8f86a0e4cd066dc9c2f3ca4419913b4da0ee135e443daaadab2bfa53b98295ce1acc75629ed13ea7e1fdd8faa02",
-    "verified_version": "v2.27.3"
+    "node_signature": "82892d57ed12326efcee55959aa87c5da7da01d051320b1b6b5f5b48870b6e1eaba28290af0791421a112534a145339327f092f02174c38161cc7063c4cd2e08",
+    "verified_version": "v2.28.0"
   },
   "docs/blueprints/human-agent-safety-and-justfile-modularization.md": {
     "origin_url": "https://docs.credence.run#human-agent-safety-and-justfile-modularization",
     "content_sha256": "sha256:7db13ed1ebf461eda449f7c37a83185e24436c1d7abfe731e1f4654f200b6606",
     "simhash_64": "0x5b90a59b0b696251",
-    "audited_at": "2026-12-14T00:30:17.746816+00:00",
+    "audited_at": "2026-12-15T23:02:38.526543+00:00",
     "suspicion_score": 0.0,
     "classification": "PRISTINE",
     "node_pubkey": "9580dc91601992b33e3fd76718fcf94a69c76bf233b634221a9ae2ee59974cd0",
-    "node_signature": "ebd82d6df1373fd5f09275f47d9e82dbbb08ea4d92f22c53d40f2141613051c3100b7974135d613f3a89d5d6e53353895558d3547e9385f65763c3ece874db03",
-    "verified_version": "v2.27.3"
+    "node_signature": "ffa7b0bc58d6639096f1be10a4f6c8a74c3dee9d190ff775d2e1f7a40f784153445edc524e43bf42e4c9c92a198d3fbac545fd6b80936ba86e55817860c10a0f",
+    "verified_version": "v2.28.0"
   },
   "docs/blueprints/information-pyramid-and-epistemic-lensing.md": {
     "origin_url": "https://docs.credence.run#information-pyramid-and-epistemic-lensing",
     "content_sha256": "sha256:e6c80e29d9c95518118fbc7edbcff720de1f307b09b6f95f7623b1ec69dc9b67",
     "simhash_64": "0x0e2f498ec86a46d0",
-    "audited_at": "2026-12-14T00:30:17.755532+00:00",
+    "audited_at": "2026-12-15T23:02:38.534630+00:00",
     "suspicion_score": 0.0,
     "classification": "PRISTINE",
     "node_pubkey": "9580dc91601992b33e3fd76718fcf94a69c76bf233b634221a9ae2ee59974cd0",
-    "node_signature": "f8eb74613e37cb9b2b9dc28608b25e1a12846de9ddbd1bcacd8ba221be362cbd921bfa6a84f706b6e5b06b567dbf11f26fbb0aba1881460b7229837710083e06",
-    "verified_version": "v2.27.3"
+    "node_signature": "39aa39ead0d30652abd8fe204fae76cd9b51ad977d6517b6f7b1757319764a83ba5bc6153691621234a8b9c509740bf6f96ae9226888f1b979b8eabdb382360c",
+    "verified_version": "v2.28.0"
   },
   "docs/blueprints/invariant-scalability-and-knowledge-governance.md": {
     "origin_url": "https://docs.credence.run#invariant-scalability-and-knowledge-governance",
     "content_sha256": "sha256:10c63fcb04bb382a23cc1e8497ac7335da0c6419ad9a66e0e487961a39a177ff",
     "simhash_64": "0x00cd0dd9e14276d3",
-    "audited_at": "2026-12-14T00:30:17.771553+00:00",
+    "audited_at": "2026-12-15T23:02:38.548528+00:00",
     "suspicion_score": 0.0,
     "classification": "PRISTINE",
     "node_pubkey": "9580dc91601992b33e3fd76718fcf94a69c76bf233b634221a9ae2ee59974cd0",
-    "node_signature": "747f99c0d066f941592159ab12c74cba96770cfce866939a3f1d2e2d4c54842db9c865be61d8b449b70787dc72cd8be80ef9cd5822ac310d667f4432067cc508",
-    "verified_version": "v2.27.3"
+    "node_signature": "eb2ec2142e383afda6f68ad53532f69cbfc59031512b34e727cd53da473871786ec4d9544dbc294e04582f5703db640834f727e3d21e2b25b953633827924303",
+    "verified_version": "v2.28.0"
   },
   "docs/blueprints/local-mesh-evaluator.md": {
     "origin_url": "https://docs.credence.run#local-mesh-evaluator",
     "content_sha256": "sha256:db5bbc60a30e61580929b729c6f464a8987db0a2316081dcbea4f98d7b19fabb",
     "simhash_64": "0xbdcbd94bdd21c4f9",
-    "audited_at": "2026-12-14T00:30:17.779065+00:00",
+    "audited_at": "2026-12-15T23:02:38.558366+00:00",
     "suspicion_score": 0.0,
     "classification": "PRISTINE",
     "node_pubkey": "9580dc91601992b33e3fd76718fcf94a69c76bf233b634221a9ae2ee59974cd0",
-    "node_signature": "2d32797a4569bddc04d45730f2951171fca0073c29612ec020cc923136522c64f25ead0d2a581b056025dc97682169a48d088728064694ff26b1198d7ab96305",
-    "verified_version": "v2.27.3"
+    "node_signature": "1d88bc267e0053ef1c0a747e928f6cf213b7eafde34e85d98434480120d085627bac0e9a68aeae17dc15ef086308e4270ae9aa6845142f8f3078151173867c07",
+    "verified_version": "v2.28.0"
   },
   "docs/blueprints/multi-model-evaluation-and-diffs.md": {
     "origin_url": "https://docs.credence.run#multi-model-evaluation-and-diffs",
     "content_sha256": "sha256:58690850c3f31ce033dcf8d15e79759d14d1f5ff1260807308450fe8f6ac6aab",
     "simhash_64": "0x29c69fcafd216679",
-    "audited_at": "2026-12-14T00:30:17.797730+00:00",
+    "audited_at": "2026-12-15T23:02:38.576827+00:00",
     "suspicion_score": 0.0,
     "classification": "PRISTINE",
     "node_pubkey": "9580dc91601992b33e3fd76718fcf94a69c76bf233b634221a9ae2ee59974cd0",
-    "node_signature": "71eca33479015893a0b308918080d01859b8c748e889465e34fae10eee1b2e96d1d2e46c3cc2e5eb2b167448c0d92dd3ffc5648ea332c62dd3a18f6aedabe90a",
-    "verified_version": "v2.27.3"
+    "node_signature": "69debf5168bacc103858e416456c161b557363dbe9a046d16e59c26e24bb39471bb4d38350980248f67d9c57ec61784cecc1a230d3720ae9afab41a59631130d",
+    "verified_version": "v2.28.0"
   },
   "docs/blueprints/node-and-mesh-telemetry-dashboard.md": {
     "origin_url": "https://docs.credence.run#node-and-mesh-telemetry-dashboard",
     "content_sha256": "sha256:42a0b15e536f73fcc9e4b7934f2d66c0a424a96bec9e3d862188c997b3d00bb8",
     "simhash_64": "0x11e988dbe80266da",
-    "audited_at": "2026-12-14T00:30:17.811399+00:00",
+    "audited_at": "2026-12-15T23:02:38.588978+00:00",
     "suspicion_score": 0.0,
     "classification": "PRISTINE",
     "node_pubkey": "9580dc91601992b33e3fd76718fcf94a69c76bf233b634221a9ae2ee59974cd0",
-    "node_signature": "231cfc000f76bbb1346d5e7d18d4c1082d360fedeb7060b54bd88e1d60117b35757135b73df4b44989e6744ab94a7b6ef008ef4018f86afd515613c226925909",
-    "verified_version": "v2.27.3"
+    "node_signature": "0a9258db5f8cb19b9a1936eb83ebda7969382806598c05ac68852494e1dec200a51403b99db8c8a5bfa367bc45ca0eb56030ffd9a984c7cd6d872fac7884a40d",
+    "verified_version": "v2.28.0"
   },
   "docs/blueprints/security-architecture-and-threat-model.md": {
     "origin_url": "https://docs.credence.run#security-architecture-and-threat-model",
     "content_sha256": "sha256:4ef4d269b26b86ac5b7131b7c6f29cb2277db6638ce98c9832f2bcfb9384c9e2",
     "simhash_64": "0x00cd8c497b2366f1",
-    "audited_at": "2026-12-14T00:30:17.823777+00:00",
+    "audited_at": "2026-12-15T23:02:38.600884+00:00",
     "suspicion_score": 0.0,
     "classification": "PRISTINE",
     "node_pubkey": "9580dc91601992b33e3fd76718fcf94a69c76bf233b634221a9ae2ee59974cd0",
-    "node_signature": "4545f8ff10010e909ff4124ccd46342b4445eaf6ff1075a86cd191b36a4b40f0a7afdcb7dfed9d79035134f1bd19e59ad52dd80076e36bb715543aed4443ca01",
-    "verified_version": "v2.27.3"
+    "node_signature": "39c6edc2362142eb6e8aef3395daba712c7d36f2b944b5008da57430ff56920dd86381e49a791a74c4314c693406944402538115b7c2e8837f07b4d5aee1540e",
+    "verified_version": "v2.28.0"
   },
   "docs/blueprints/sentinel-mode-and-feed-automation.md": {
     "origin_url": "https://docs.credence.run#sentinel-mode-and-feed-automation",
     "content_sha256": "sha256:c7938335e9e9096d45e95c22e5b8c479e7c66d9cc1e6a19d07b61301e7bc4273",
     "simhash_64": "0xba6189636c77437b",
-    "audited_at": "2026-12-14T00:30:17.834783+00:00",
+    "audited_at": "2026-12-15T23:02:38.609647+00:00",
     "suspicion_score": 0.0,
     "classification": "PRISTINE",
     "node_pubkey": "9580dc91601992b33e3fd76718fcf94a69c76bf233b634221a9ae2ee59974cd0",
-    "node_signature": "f04d42390f2cd8adac42be45ee82ef000957255028d2c9308d0102e96590bffe601a3e516d37a10cb9dc897ea36189cd01884c3e5dd49c60e5f250f1bacd190d",
-    "verified_version": "v2.27.3"
+    "node_signature": "53c403b883a39aee006f31f40a56fa4548d728b37f6dc94bb76394149bfa466e4c61ec10ee39c380a9cbc6d0110f39bd1d7a7bbb5f8ccb7466d805b1391c1f0e",
+    "verified_version": "v2.28.0"
   },
   "docs/blueprints/sovereign-data-gravity-and-cas-portability.md": {
     "origin_url": "https://docs.credence.run#sovereign-data-gravity-and-cas-portability",
     "content_sha256": "sha256:81370719d363d6c141f20241309871dbe9fa2d144c6834e7ae646c265ce6951c",
     "simhash_64": "0x900798c1c10a6678",
-    "audited_at": "2026-12-14T00:30:17.843217+00:00",
+    "audited_at": "2026-12-15T23:02:38.616098+00:00",
     "suspicion_score": 0.0,
     "classification": "PRISTINE",
     "node_pubkey": "9580dc91601992b33e3fd76718fcf94a69c76bf233b634221a9ae2ee59974cd0",
-    "node_signature": "1e4664ab505e04b7404169c7cc1adfd6d186254a28da7c3622722210f6b4ce979b311ee9da48e173da95ebab8ed529c43e212d07f645bd26fce7074f530ce604",
-    "verified_version": "v2.27.3"
+    "node_signature": "e7c201a599f49aaaccd9617e674770def07b9fb4600c464f6a7adf4578feeac61cce97c450cb18e2e591671190ca117b8f60a999e9357a0035e458e06f37d109",
+    "verified_version": "v2.28.0"
   },
   "docs/blueprints/synthetic-media-provenance.md": {
     "origin_url": "https://docs.credence.run#synthetic-media-provenance",
     "content_sha256": "sha256:f479a17fea8b0ebfe6384c402f065f80aeeeb071fe0cc0ef4b1217d0d8762752",
     "simhash_64": "0x280999e14b2e54e1",
-    "audited_at": "2026-12-14T00:30:17.853430+00:00",
+    "audited_at": "2026-12-15T23:02:38.622686+00:00",
     "suspicion_score": 0.0,
     "classification": "PRISTINE",
     "node_pubkey": "9580dc91601992b33e3fd76718fcf94a69c76bf233b634221a9ae2ee59974cd0",
-    "node_signature": "5375d934371456742eb41a213da963d4d5344137cde57d079e8d81d58e94a99b61ba907123bd6eabcf013b8fc321468104bb4ff5d67859377afbb6983aa85f04",
-    "verified_version": "v2.27.3"
+    "node_signature": "dc6704a8114db8e1876689a7a8da380847ae14dc654146d5d022aaa277a88594d57ab05acc1c234e31c4b9bfb08c662f2953bcf27396a945e862ef18a5d43a0e",
+    "verified_version": "v2.28.0"
   },
   "docs/blueprints/terminology-and-ontology-lexicon.md": {
     "origin_url": "https://docs.credence.run#terminology-and-ontology-lexicon",
     "content_sha256": "sha256:bec910fdc00820ea2ad1b50c5d10208106b06acab1a0a67134c79fc3bb643cd7",
     "simhash_64": "0x0dc935c96c2d6cd9",
-    "audited_at": "2026-12-14T00:30:17.887026+00:00",
+    "audited_at": "2026-12-15T23:02:38.650768+00:00",
     "suspicion_score": 0.0,
     "classification": "PRISTINE",
     "node_pubkey": "9580dc91601992b33e3fd76718fcf94a69c76bf233b634221a9ae2ee59974cd0",
-    "node_signature": "1f9948978adc4849727558cf241feba5465761a440d7a0d3625718e4cd9bfa4876e5fe1e135cbeb312059a6c79215625278395f1b496e580b48a327fa3f91507",
-    "verified_version": "v2.27.3"
+    "node_signature": "f30ce6ca9ccb99eecb8568ef3305124e1b7365c370e639e8269ebd70af4c2f939284b36630f2e133535865dbe576dc7d1765a69d893a34e1716b9cd369ff670f",
+    "verified_version": "v2.28.0"
   },
   "docs/blueprints/unified-merit-and-attestation-badge-system.md": {
     "origin_url": "https://docs.credence.run#unified-merit-and-attestation-badge-system",
     "content_sha256": "sha256:ecf0050aad980934105e127d319f814130d4ee245032666bb6c6ca30268ab0dd",
     "simhash_64": "0x15c01dbd582af4f8",
-    "audited_at": "2026-12-14T00:30:17.901473+00:00",
+    "audited_at": "2026-12-15T23:02:38.657281+00:00",
     "suspicion_score": 0.0,
     "classification": "PRISTINE",
     "node_pubkey": "9580dc91601992b33e3fd76718fcf94a69c76bf233b634221a9ae2ee59974cd0",
-    "node_signature": "50247be02527848d4dc9632d366173ddd6643f746a001925f713c866f6d8603ebc7489930a390fdd64574b5f9c573bdfb3a3c27139b10f4e5d58de7490192401",
-    "verified_version": "v2.27.3"
+    "node_signature": "e326927e91e3508a162e1d0dd092ed45a11661d77c29daa57c0d6e0f6b1f2361cbedca3c3ecffdb7ca96bad3a02330a1ecd4fbf12ff47d642edd95a53360cd02",
+    "verified_version": "v2.28.0"
   },
   "docs/blueprints/universal-4-way-parity-and-environment-governance.md": {
     "origin_url": "https://docs.credence.run#universal-4-way-parity-and-environment-governance",
     "content_sha256": "sha256:c1f91e35e97558f89bea2de20add1761d37c9525a36c7cf86fb5dbccd632338e",
     "simhash_64": "0x12c160ba651366d2",
-    "audited_at": "2026-12-14T00:30:17.910897+00:00",
+    "audited_at": "2026-12-15T23:02:38.663279+00:00",
     "suspicion_score": 0.0,
     "classification": "PRISTINE",
     "node_pubkey": "9580dc91601992b33e3fd76718fcf94a69c76bf233b634221a9ae2ee59974cd0",
-    "node_signature": "e734e37019178bac410cb424353e0e8d2d7a442d1970f9c1637f4aaef2f1ae25c3e85e4fde4f180e10dbcb4900a894df4f32769149d1d88dac9352fc518d2b04",
-    "verified_version": "v2.27.3"
+    "node_signature": "e47f8b8d906c0dbf0f581938582917fc627e0adecfbef31d86b4b75b5b16856b83fd4a6bb68ce214574d87f34730eabf95d1b163a0cb0a382450243c6ac9ab02",
+    "verified_version": "v2.28.0"
   },
   "docs/blueprints/v2-architecture-and-500-loc-modularity.md": {
     "origin_url": "https://docs.credence.run#v2-architecture-and-500-loc-modularity",
     "content_sha256": "sha256:239f6a2ecd9eef8ba84393d10a75ce6325602b57a2ed2c252371bc957647b7d7",
     "simhash_64": "0x0b8ec549d90366f1",
-    "audited_at": "2026-12-14T00:30:17.918917+00:00",
+    "audited_at": "2026-12-15T23:02:38.669656+00:00",
     "suspicion_score": 0.0,
     "classification": "PRISTINE",
     "node_pubkey": "9580dc91601992b33e3fd76718fcf94a69c76bf233b634221a9ae2ee59974cd0",
-    "node_signature": "a9246419ee7b23756d106cf370167a6f9c9a4527c4b830860030184c39ae94b253a0b67e2bc390781c855e1c16cf857ed0814cedc110c1c30373bb5949e2ba0d",
-    "verified_version": "v2.27.3"
+    "node_signature": "592bfc12372ba4d9f6bead58ec3ba5b49811e512767f3f347ee3e46b1a7a04bdc649370fffe628ac535b6a4bab78a7b0549d9e825a5a20d5f7c885dd89418e05",
+    "verified_version": "v2.28.0"
   },
   "docs/blueprints/zero-build-edge-routing-and-subdomain-dispatch.md": {
     "origin_url": "https://docs.credence.run#zero-build-edge-routing-and-subdomain-dispatch",
     "content_sha256": "sha256:f4f987cae490548e09561762641f0b94cb7c155b6ecd5d4b8f41e3daf737071e",
     "simhash_64": "0x01f50781786764d0",
-    "audited_at": "2026-12-14T00:30:17.928347+00:00",
+    "audited_at": "2026-12-15T23:02:38.677214+00:00",
     "suspicion_score": 0.0,
     "classification": "PRISTINE",
     "node_pubkey": "9580dc91601992b33e3fd76718fcf94a69c76bf233b634221a9ae2ee59974cd0",
-    "node_signature": "fdd6d521195c99fdb93748f2abd2b83f23ecaca4c0601c593810bbe85e497d76bc4a00ed950f75be36f9a395a66446cbab99e58ea71ff8c3ffacc16717e98a06",
-    "verified_version": "v2.27.3"
+    "node_signature": "fba122fa15113c03ab766dadd40380d656d2ae44a00edc9e5842ae68e6ee0d1405d6b625ab54ad9391d38df72a1ba16ef3437a0a7d46ff80be76930c53367607",
+    "verified_version": "v2.28.0"
   },
   "docs/bootstrap-seeds.md": {
     "origin_url": "https://docs.credence.run#bootstrap-seeds",
     "content_sha256": "sha256:5512d41a42dab79667616ce4670c4d882c132ae8995f15d834b2a549a852ece1",
     "simhash_64": "0x54c1cddbc80644d9",
-    "audited_at": "2026-12-14T00:30:17.934117+00:00",
+    "audited_at": "2026-12-15T23:02:38.681788+00:00",
     "suspicion_score": 0.0,
     "classification": "PRISTINE",
     "node_pubkey": "9580dc91601992b33e3fd76718fcf94a69c76bf233b634221a9ae2ee59974cd0",
-    "node_signature": "1978f8a2dc1709cd797913964c59ad5e07a9ddbf2618bde75aeb1ae1efbbafd809f5279964f5a0329efcea824e3d62bbee29319645221f96cba2d9e8fa9c940f",
-    "verified_version": "v2.27.3"
+    "node_signature": "0bdb23825b5e9d6cb5aa676db9c7a8341c4fbabaa50b59b10fffb3c265373c335f1fda27df2a6e9161e40184212c73398a5169eb9e0d050649ed8aadc82a9600",
+    "verified_version": "v2.28.0"
   },
   "docs/changelog.md": {
     "origin_url": "https://docs.credence.run#changelog",
-    "content_sha256": "sha256:e0aae713c65060b5d40e15dab8001f60c921269f330f83bffcc0771eaaa4ff6f",
+    "content_sha256": "sha256:e536bafda70cd9cfed70464fd40c63d7f541c1c7715edefacdee722f07d962bd",
     "simhash_64": "0x1fc50dd8696766f8",
-    "audited_at": "2026-12-14T00:30:18.238891+00:00",
+    "audited_at": "2026-12-15T23:02:38.981670+00:00",
     "suspicion_score": 0.0,
     "classification": "PRISTINE",
     "node_pubkey": "9580dc91601992b33e3fd76718fcf94a69c76bf233b634221a9ae2ee59974cd0",
-    "node_signature": "94be622ba2e640cb2a239dda97ba9ab9993193b1f70d0ed76f6a87be15741d1899cf7d9535380333f4ffa19a6f679f98491a6bede14345058cc34952cf5a8700",
-    "verified_version": "v2.27.3"
+    "node_signature": "9e2d671a72ee24d19f7451e3543a88597244443fff1f8ef08237c03afb8c1b5c72b6b3f92b1c425360808ff005ff4ef5fb5cf456a53f0748f23c6fb049e6c70b",
+    "verified_version": "v2.28.0"
   },
   "docs/cookbooks/agentic-epistemic-brake.md": {
     "origin_url": "https://docs.credence.run#agentic-epistemic-brake",
     "content_sha256": "sha256:d01e5c3c311a154a57882d08b7c5115114037f7582373a8b1e7b5d191604f8ea",
     "simhash_64": "0x8949b9d96306367b",
-    "audited_at": "2026-12-14T00:30:18.249505+00:00",
+    "audited_at": "2026-12-15T23:02:38.993347+00:00",
     "suspicion_score": 0.0,
     "classification": "PRISTINE",
     "node_pubkey": "9580dc91601992b33e3fd76718fcf94a69c76bf233b634221a9ae2ee59974cd0",
-    "node_signature": "a6f391e5b7760e8b2b35c3b51124fa45705ee94f4e10b28c12b6ca83016345bb4e8663d2aebeabfea9dd2bf25754b1ab6169d7258aa80bab9c85ce15c7898b05",
-    "verified_version": "v2.27.3"
+    "node_signature": "7a415dc1cf0c3b588c352a2133325b61845adb03a70c2b8db8e720fcf00d2ea22b7d036290020aba8163c34d5e683bc2ebac045702c2bd89a50cce99e416fe05",
+    "verified_version": "v2.28.0"
   },
   "docs/cookbooks/aws-and-flyio-deployment.md": {
     "origin_url": "https://docs.credence.run#aws-and-flyio-deployment",
     "content_sha256": "sha256:a09ace97b294286df13b1fa622995c61c8ed9cea9eb1801aa03b5751daa8656e",
     "simhash_64": "0x490499d84a7674fa",
-    "audited_at": "2026-12-14T00:30:18.258050+00:00",
+    "audited_at": "2026-12-15T23:02:38.999041+00:00",
     "suspicion_score": 0.0,
     "classification": "PRISTINE",
     "node_pubkey": "9580dc91601992b33e3fd76718fcf94a69c76bf233b634221a9ae2ee59974cd0",
-    "node_signature": "1e04134169ca6fcf11865eca689a73bdf8a958d3a459711c4297492ce33703b2fb59b117fba1fb1b01108bac2bc0507cc05d9bf876906140653c1bcf2fc90e0b",
-    "verified_version": "v2.27.3"
+    "node_signature": "2b15fd1676dfe9f65ed5d1c43f3c302b871ccb7b1bfaf5f8c7abe116f5b80732364edf716f423eb5e848f95561eda72e5b8c648413849462843cafd9041c5a00",
+    "verified_version": "v2.28.0"
   },
   "docs/cookbooks/defining-and-adopting-custom-standards.md": {
     "origin_url": "https://docs.credence.run#defining-and-adopting-custom-standards",
     "content_sha256": "sha256:7a0c2c47934460f02553cc3ef0cc07e6ebc2537dbf0a8671840b64712750355e",
     "simhash_64": "0x37c78db1eca74459",
-    "audited_at": "2026-12-14T00:30:18.273667+00:00",
+    "audited_at": "2026-12-15T23:02:39.010026+00:00",
     "suspicion_score": 0.0,
     "classification": "PRISTINE",
     "node_pubkey": "9580dc91601992b33e3fd76718fcf94a69c76bf233b634221a9ae2ee59974cd0",
-    "node_signature": "f268fe75a21d0c02261150a789036de9a52cc8a5500639a8a8b57d254042dffb8b11fc2ddeaccb3dc6a35d47c46064ea5232eebfb730babf09ddceae07fffd0d",
-    "verified_version": "v2.27.3"
+    "node_signature": "3663af2b188adc673013dfc9dc8d2569a4876e8302ec475fb0e4780d550fb6bde5ebb53d37c3530f5cef0dcdc54c822d756ce12c0d6ac983d381baed68d3750f",
+    "verified_version": "v2.28.0"
   },
   "docs/cookbooks/edge-caching-browser-extension.md": {
     "origin_url": "https://docs.credence.run#edge-caching-browser-extension",
     "content_sha256": "sha256:0ddbdda5440855a7726d8a237d3d8d47abe07ab4d109c10380a767a77b9a042c",
     "simhash_64": "0x704ccd937a6f76f8",
-    "audited_at": "2026-12-14T00:30:18.281606+00:00",
+    "audited_at": "2026-12-15T23:02:39.018436+00:00",
     "suspicion_score": 0.0,
     "classification": "PRISTINE",
     "node_pubkey": "9580dc91601992b33e3fd76718fcf94a69c76bf233b634221a9ae2ee59974cd0",
-    "node_signature": "3f5fd81d21baebe90070ca89804b200ef824edc23771bb35bf621694f124b57990681979f9e1269e72786dae446388cd60c2ab39b2b355a913dfd16a35e5c702",
-    "verified_version": "v2.27.3"
+    "node_signature": "cea06bebc13e19752f0a26deba45ffaeb8b84d52a00f8e7785fb4f1fe902ef8cfe358cff517772c4dd9f31850b787ffc8d104a0b1c26b90bac4a4e1491ea2d02",
+    "verified_version": "v2.28.0"
   },
   "docs/cookbooks/financial-disclosures.md": {
     "origin_url": "https://docs.credence.run#financial-disclosures",
     "content_sha256": "sha256:a9cbfaa67c53757b08e1f3446e50c583e6f60c35eb301b218901f461e2ba3b79",
     "simhash_64": "0x3101989fec7ec4ee",
-    "audited_at": "2026-12-14T00:30:18.287731+00:00",
+    "audited_at": "2026-12-15T23:02:39.024615+00:00",
     "suspicion_score": 0.0,
     "classification": "PRISTINE",
     "node_pubkey": "9580dc91601992b33e3fd76718fcf94a69c76bf233b634221a9ae2ee59974cd0",
-    "node_signature": "e7e39f9bb944b18b9f7f85d7032cafd6a9bb67ff8ef23af754e807ba34d651f41a12be5f17318ce783aaabb9c914fd766cccfe475ddc4ff414f6e37f43d0d203",
-    "verified_version": "v2.27.3"
+    "node_signature": "f62fa2cad911603e6c04d2a95310be007f2ed7d84fdbad5cdb0d4846ffe92a2612d42cf6300429933d76718a3083eabc21d8fa469309e82e467d92e7d9d8de0e",
+    "verified_version": "v2.28.0"
   },
   "docs/cookbooks/hetzner-vps-and-systemd-setup.md": {
     "origin_url": "https://docs.credence.run#hetzner-vps-and-systemd-setup",
     "content_sha256": "sha256:158059d8109baa6fd13296f991d7a969ad1542957f97c84ba98bd4cae42b56e1",
     "simhash_64": "0x39ea8d826e1724e2",
-    "audited_at": "2026-12-14T00:30:18.294480+00:00",
+    "audited_at": "2026-12-15T23:02:39.029688+00:00",
     "suspicion_score": 0.0,
     "classification": "PRISTINE",
     "node_pubkey": "9580dc91601992b33e3fd76718fcf94a69c76bf233b634221a9ae2ee59974cd0",
-    "node_signature": "162e58715ef5ee7cfe2bc8d45afd4cbdb1fc4f90d318a882df5045bcdf2f4b3e759150b2e700bccaab91c86b9bd30a15090fe8b0f2c2d7c71f77cef600f8ac01",
-    "verified_version": "v2.27.3"
+    "node_signature": "afa70903fea66c8263e6a96d378c0ffb9f33852fa6122de293c96dff334c6bdb355037450096738c5c54742873b1dfcde019256c5b4d23898669f7421d724601",
+    "verified_version": "v2.28.0"
   },
   "docs/cookbooks/local-dev-to-cloud-run-workflow.md": {
     "origin_url": "https://docs.credence.run#local-dev-to-cloud-run-workflow",
     "content_sha256": "sha256:a45837d35ff408a841c15f356427ba4f8d4872eec6bd18a5a4e232eb646e9a12",
     "simhash_64": "0xf00fc5d95b5676f2",
-    "audited_at": "2026-12-14T00:30:18.301386+00:00",
+    "audited_at": "2026-12-15T23:02:39.037254+00:00",
     "suspicion_score": 0.0,
     "classification": "PRISTINE",
     "node_pubkey": "9580dc91601992b33e3fd76718fcf94a69c76bf233b634221a9ae2ee59974cd0",
-    "node_signature": "fb98c21c60547e2fed4a58dbf6490fc5948d869ce4382f538d9de3b8ea04bf9ebda49b4919dc2c36712bed769bec1e52f4ba3518136b27ba6fbbd39df8b63701",
-    "verified_version": "v2.27.3"
+    "node_signature": "fdcb70d34feb330d294f5692e772f8b86101179b0c5897fd5b4c2e3349bf546f6b793ded8544139d9e78ebc972505131e75acc1315ac97a31c9dc6e1b2bd5102",
+    "verified_version": "v2.28.0"
   },
   "docs/cookbooks/morning-feed-sifter.md": {
     "origin_url": "https://docs.credence.run#morning-feed-sifter",
     "content_sha256": "sha256:1890f4ec8fd1a7991868c8694602c268b534bdb7d8eb99d7cb9174d8db51dbfc",
     "simhash_64": "0xa2f39ddb693764d9",
-    "audited_at": "2026-12-14T00:30:18.314630+00:00",
+    "audited_at": "2026-12-15T23:02:39.049936+00:00",
     "suspicion_score": 0.0,
     "classification": "PRISTINE",
     "node_pubkey": "9580dc91601992b33e3fd76718fcf94a69c76bf233b634221a9ae2ee59974cd0",
-    "node_signature": "7461cb05d917eccb240fa626fef4e379016e620395f5184d6f7116dde2c26cb064bd5a601ac02d2db0328acb261885b7d60d8f135b9314b7e9f247d95b568b04",
-    "verified_version": "v2.27.3"
+    "node_signature": "d84d23949f8de4c9be3e7ef2d6bb724281493d2c022a75005359efa538483e0169871e7abb0c3c94619a97100711ae682e01b0f3715a5f3e9e1d220d62edfa03",
+    "verified_version": "v2.28.0"
   },
   "docs/cookbooks/multi-tenant-org-subdomain-federation.md": {
     "origin_url": "https://docs.credence.run#multi-tenant-org-subdomain-federation",
     "content_sha256": "sha256:56268046e61feee74c4605ef0e529601fe83949e18d48b8dd56f857e9e836d19",
     "simhash_64": "0x40c48dc94a0646b0",
-    "audited_at": "2026-12-14T00:30:18.322022+00:00",
+    "audited_at": "2026-12-15T23:02:39.055027+00:00",
     "suspicion_score": 0.0,
     "classification": "PRISTINE",
     "node_pubkey": "9580dc91601992b33e3fd76718fcf94a69c76bf233b634221a9ae2ee59974cd0",
-    "node_signature": "6f65250893f4c16401cf00fdb358cc5acbda7207e465b7333cb06acacec609b0d16b203edb3103dfbbc1f65e20116c9f07a62f8f57f64186086dd6203d36230e",
-    "verified_version": "v2.27.3"
+    "node_signature": "f6c762cc45cf1387600b83dee9b6d31e39d964dda5553c195405f5b1dda8523e11a2152768ae01c4b15eff83d45265f2b188b13ae962e49e22bf6197b16b7503",
+    "verified_version": "v2.28.0"
   },
   "docs/cookbooks/taxonomy-engineering.md": {
     "origin_url": "https://docs.credence.run#taxonomy-engineering",
     "content_sha256": "sha256:fee86a59a653ec02acd5e5429bdcc771f4549b9f4bfa1f281ea2cabedd5e46ac",
     "simhash_64": "0x31a18fd1e5a7c6c3",
-    "audited_at": "2026-12-14T00:30:18.330033+00:00",
+    "audited_at": "2026-12-15T23:02:39.061786+00:00",
     "suspicion_score": 0.0,
     "classification": "PRISTINE",
     "node_pubkey": "9580dc91601992b33e3fd76718fcf94a69c76bf233b634221a9ae2ee59974cd0",
-    "node_signature": "10a325678dd115260a2f3413dd437c90b8a12e41314e6d5beccf244d84d2894e3d3ffef3e2ef9b4fe5ae5bc854a43e7a9395e28adab39e2b5c774d2bd21c0700",
-    "verified_version": "v2.27.3"
+    "node_signature": "9aa1f4cca4bd00a127aa4b565ac63c6f7382258828371bcc9ad2f02b55ea8eceaa3c99a0b809e83b9d41ff7b47c297e8abe14b96e2e75b602b9f7f5c44d27e07",
+    "verified_version": "v2.28.0"
   },
   "docs/cookbooks/worker-key-custody-and-migration.md": {
     "origin_url": "https://docs.credence.run#worker-key-custody-and-migration",
     "content_sha256": "sha256:b496e3554c9a5138a3614b60e376db835bdc619f020a841e0f470be244466cf4",
     "simhash_64": "0x0128b99b3ca16e79",
-    "audited_at": "2026-12-14T00:30:18.339869+00:00",
+    "audited_at": "2026-12-15T23:02:39.068824+00:00",
     "suspicion_score": 0.0,
     "classification": "PRISTINE",
     "node_pubkey": "9580dc91601992b33e3fd76718fcf94a69c76bf233b634221a9ae2ee59974cd0",
-    "node_signature": "a5a38aed193530bdcbaaef850e77ec8102d2570cc79a0320fe1ef0821695d89f87785863876e7329fde57ae5f7646fbae4fa1b98d14a943e9f656b886c3ec70e",
-    "verified_version": "v2.27.3"
+    "node_signature": "5198326110f308505aff65c074d02ce5d9191b36528f5f03638b58004273ac1d700addc3666afbf8b0ac33ca0cf7d8436a0eee888957d9b41f428a49805d3907",
+    "verified_version": "v2.28.0"
   },
   "docs/deployment-cloudrun.md": {
     "origin_url": "https://docs.credence.run#deployment-cloudrun",
     "content_sha256": "sha256:8911a473571375a176e556ba59b7044dced51bf7311485ecd00810539a904e27",
     "simhash_64": "0x63e4bcc17b7066f0",
-    "audited_at": "2026-12-14T00:30:18.359930+00:00",
+    "audited_at": "2026-12-15T23:02:39.086909+00:00",
     "suspicion_score": 0.0,
     "classification": "PRISTINE",
     "node_pubkey": "9580dc91601992b33e3fd76718fcf94a69c76bf233b634221a9ae2ee59974cd0",
-    "node_signature": "44a149017404af5a005f1713a67c5a486f9b06e58c2d8b975733efbd2ceb7798069dfa870aa0e9430365789bf2dd15f1bf486bbcf24cb213cc2c313d29932808",
-    "verified_version": "v2.27.3"
+    "node_signature": "907cf379a40a2f83bae8b5773c818b938942182046216f76ceb2c9841ddd5d6a0b9a0c6f883978317ca1f50d3d617879133efc225cb28145d2f26b3b94971605",
+    "verified_version": "v2.28.0"
   },
   "docs/feature-parity.md": {
     "origin_url": "https://docs.credence.run#feature-parity",
     "content_sha256": "sha256:3eebc69ef1e5c9ad4777c6528e4c14ee70125ac43ca08c6e11699367108a9bec",
     "simhash_64": "0x15f609b0e43a4458",
-    "audited_at": "2026-12-14T00:30:18.375303+00:00",
+    "audited_at": "2026-12-15T23:02:39.098896+00:00",
     "suspicion_score": 0.0,
     "classification": "PRISTINE",
     "node_pubkey": "9580dc91601992b33e3fd76718fcf94a69c76bf233b634221a9ae2ee59974cd0",
-    "node_signature": "2c203b6ca6ffe2a6d2e9bc436a7d2594548adc62c76b55246ea2b39656ae15be46f4e0853b82354efaf4c65a6c81b0bd9f908c795e46fafcbbfb41df872f8b00",
-    "verified_version": "v2.27.3"
+    "node_signature": "14a32ed02790e33ec83f96d83285a3c546a72d645bfcff76fd9f6b1ec14324931ce473436c2f1cac7f22828edd8eab7d362eb872b1457415360760ec682dce03",
+    "verified_version": "v2.28.0"
   },
   "docs/frontend-architecture.md": {
     "origin_url": "https://docs.credence.run#frontend-architecture",
     "content_sha256": "sha256:5924221f9e46aa97fb08960aab2d95b7087ec13bc56fae0d2c0cf65155081198",
     "simhash_64": "0x11c81c0b667720d1",
-    "audited_at": "2026-12-14T00:30:18.384160+00:00",
+    "audited_at": "2026-12-15T23:02:39.108491+00:00",
     "suspicion_score": 0.0,
     "classification": "PRISTINE",
     "node_pubkey": "9580dc91601992b33e3fd76718fcf94a69c76bf233b634221a9ae2ee59974cd0",
-    "node_signature": "12b72bf4822a53eefdea74fd924f7dec1bf0dc36b6f21957db58b6a8166b37fc5bff143fec7d84fbf246b770805c139b4de6b53ef917d8f52cc66f6086f35e09",
-    "verified_version": "v2.27.3"
+    "node_signature": "a0fd13a2c0cecb69f7b9b37cb70fcfd64432731149d8c36a54c33c617e2fd062e99dc5083ecb419432d6d6f6b0a7dd59403b9d3e3ee3fba5ea446cc486b29808",
+    "verified_version": "v2.28.0"
   },
   "docs/integrations/browser-extension-mv3.md": {
     "origin_url": "https://docs.credence.run#browser-extension-mv3",
     "content_sha256": "sha256:8db89f70d6dced0732112bbb0223e243fd4b31d8a91adfd75dc108e169448a34",
     "simhash_64": "0x62c5ad195b366698",
-    "audited_at": "2026-12-14T00:30:18.389263+00:00",
+    "audited_at": "2026-12-15T23:02:39.119230+00:00",
     "suspicion_score": 0.0,
     "classification": "PRISTINE",
     "node_pubkey": "9580dc91601992b33e3fd76718fcf94a69c76bf233b634221a9ae2ee59974cd0",
-    "node_signature": "84aa784ee0cb6f41e6680042e329f3dad2dd2d2f336d4d06e47343188cd33c5dcf835ebc3db0d908fb41a4d2754868d577b0862e489eeac5ae56803526c94805",
-    "verified_version": "v2.27.3"
+    "node_signature": "34299b481703fe3c1e23136693148debbaf7b8b1a6d94deea9242f9c9f6b6efbef907cb19dda1aec8ae1d3daa480601c284f878e224846e03790e987e72f7506",
+    "verified_version": "v2.28.0"
   },
   "docs/integrations/cli-scripting-guide.md": {
     "origin_url": "https://docs.credence.run#cli-scripting-guide",
     "content_sha256": "sha256:55d7623e40f9bf36562f98b4b82381138d77bd3516d3ec0c81a69783d16ba360",
     "simhash_64": "0x172199fc083b4cf8",
-    "audited_at": "2026-12-14T00:30:18.397099+00:00",
+    "audited_at": "2026-12-15T23:02:39.126685+00:00",
     "suspicion_score": 0.0,
     "classification": "PRISTINE",
     "node_pubkey": "9580dc91601992b33e3fd76718fcf94a69c76bf233b634221a9ae2ee59974cd0",
-    "node_signature": "d65259582837f1fe52fec4bc910d90b6f0e976e7a523f0d7863109ebd9659df87f8682cd91df1319154ca6b16192cd0a6bb10adec25d7a43a5c2c1e80aecc205",
-    "verified_version": "v2.27.3"
+    "node_signature": "39edd7f3ae765f64f6fb44307f6da21e2bf265169b7ae4b07ebfd8a0b272427730562eaa8fca0fbb24d52f9e4c975baad67af563b8faab837c9cb4a4a473fa0e",
+    "verified_version": "v2.28.0"
   },
   "docs/integrations/tui-workstation.md": {
     "origin_url": "https://docs.credence.run#tui-workstation",
     "content_sha256": "sha256:1f8dc2b0747983254004fa48f6a8b41b32363d554fc3244cd51ac85ae74d03ac",
     "simhash_64": "0x8d4fd95f6c634439",
-    "audited_at": "2026-12-14T00:30:18.412801+00:00",
+    "audited_at": "2026-12-15T23:02:39.137373+00:00",
     "suspicion_score": 0.0,
     "classification": "PRISTINE",
     "node_pubkey": "9580dc91601992b33e3fd76718fcf94a69c76bf233b634221a9ae2ee59974cd0",
-    "node_signature": "056196c6feceb7a148a551aa0e441c60100767e652e6a37b77c8d094e72b29478e0a97f9d2a0a5bc104483f1cbb0c5ab41a32ed3376a9998d76c9b79fe011703",
-    "verified_version": "v2.27.3"
+    "node_signature": "90401cf9b3686160a1cfccc872ac7151d088531c3f748e8858980911734b6892dcda984f7f53ef1eb53bb9d05a2b7d29df5e0f75d3ab25639a10f229aa966102",
+    "verified_version": "v2.28.0"
   },
   "docs/intro.md": {
     "origin_url": "https://docs.credence.run#intro",
     "content_sha256": "sha256:7015421c4faa07982482d91f68feb8d62b3fbbd5c01e4d9d43d28c6e1ea099b0",
     "simhash_64": "0x3b0d9dcae32768d9",
-    "audited_at": "2026-12-14T00:30:18.430029+00:00",
+    "audited_at": "2026-12-15T23:02:39.158149+00:00",
     "suspicion_score": 0.0,
     "classification": "PRISTINE",
     "node_pubkey": "9580dc91601992b33e3fd76718fcf94a69c76bf233b634221a9ae2ee59974cd0",
-    "node_signature": "2e3ea2617caec958610eaf54b6c9dadef41942265856735f37b7498404e1befdb95c8b2007f56eb40fc08aa642fecf47f9d2ebf52968eb6397887e606f65300a",
-    "verified_version": "v2.27.3"
+    "node_signature": "09cd07dd87fc5f8be01658a6da217b7a28c0137c45fe32b3a335471858d81065f61193c4fe489e7656decfde544b0d70260823353088f862bd7b3fa080e0f00f",
+    "verified_version": "v2.28.0"
   },
   "docs/invariants.md": {
     "origin_url": "https://docs.credence.run#invariants",
     "content_sha256": "sha256:5d82b53444fcd1f83d7691b83e0aec2ae11c43487ff3aa8ff60cca33af167288",
     "simhash_64": "0x1c61a0d0c202b6b9",
-    "audited_at": "2026-12-14T00:30:18.608481+00:00",
+    "audited_at": "2026-12-15T23:02:39.348700+00:00",
     "suspicion_score": 0.0,
     "classification": "PRISTINE",
     "node_pubkey": "9580dc91601992b33e3fd76718fcf94a69c76bf233b634221a9ae2ee59974cd0",
-    "node_signature": "1308d7c6892993e4138c73354553d84646900a13fd0dceda6ea8df274f1213f03edd948cfc8121fd370248aee08ee093a630b9bdc479baef78f9365d02e95a0e",
-    "verified_version": "v2.27.3"
+    "node_signature": "ebf7122f4d477e329218413df19b13508777cf531567f2332ec499094fbd4283a9b749c4c9e0ad04179f40964968d494a97b1818b1b74cc56f4601ac5a186c0c",
+    "verified_version": "v2.28.0"
   },
   "docs/lab-badge-security.md": {
     "origin_url": "https://docs.credence.run#lab-badge-security",
     "content_sha256": "sha256:a0eb9859a06e4b78fd35fa3aa8a50324f7952a49ae15a52724e9dee355bad180",
     "simhash_64": "0x1108d8517c02c053",
-    "audited_at": "2026-12-14T00:30:18.617189+00:00",
+    "audited_at": "2026-12-15T23:02:39.357252+00:00",
     "suspicion_score": 0.0,
     "classification": "PRISTINE",
     "node_pubkey": "9580dc91601992b33e3fd76718fcf94a69c76bf233b634221a9ae2ee59974cd0",
-    "node_signature": "da0943b080bb8c9533ccb5f427337cebccf4e47ecce76bd83cd436127a5cf14a916b83119b047ff78bc83dcda4bf750431e9fe20ce28fb5ce51f508e04e7320b",
-    "verified_version": "v2.27.3"
+    "node_signature": "f6a1efba23205dd3a9ebf584ad283aaf5126a62335b06556b9e9f77e202ac67656c2921005b4067bc71320f39dd75168bcaebd718161e53ff99d43cbdad48e00",
+    "verified_version": "v2.28.0"
   },
   "docs/lab-content-evolution.md": {
     "origin_url": "https://docs.credence.run#lab-content-evolution",
     "content_sha256": "sha256:c1f6e3c145e2f68bf8c89ba87c40d8f3d47a7aa753e316e95a4959a7b2f6cb25",
     "simhash_64": "0x2349214b65175673",
-    "audited_at": "2026-12-14T00:30:18.625697+00:00",
+    "audited_at": "2026-12-15T23:02:39.364463+00:00",
     "suspicion_score": 0.0,
     "classification": "PRISTINE",
     "node_pubkey": "9580dc91601992b33e3fd76718fcf94a69c76bf233b634221a9ae2ee59974cd0",
-    "node_signature": "6e9a041d64cb38c33c5a9ffd5da9c573360c207f1f274f499902df3e82c3f585dbcca68da6db5be4f9018b6361f35fc494b1467a81ef0ec3f4773e803403a802",
-    "verified_version": "v2.27.3"
+    "node_signature": "5cfc83bdff4af7f78e6f8427934917549c4716b8122394e1eef413cc45975605aded43e759d6d502c2efb75aeba176ff22e037acad393b953b0886bd3a894f07",
+    "verified_version": "v2.28.0"
   },
   "docs/mathematics/economics-of-truth.md": {
     "origin_url": "https://docs.credence.run#economics-of-truth",
     "content_sha256": "sha256:f59d1dffd417a2c854653b2f55455fc1a178d9d0b3ae17f559a8519bd235eaff",
     "simhash_64": "0x3d2bbd41c427c4f3",
-    "audited_at": "2026-12-14T00:30:18.633569+00:00",
+    "audited_at": "2026-12-15T23:02:39.374339+00:00",
     "suspicion_score": 0.0,
     "classification": "PRISTINE",
     "node_pubkey": "9580dc91601992b33e3fd76718fcf94a69c76bf233b634221a9ae2ee59974cd0",
-    "node_signature": "5ddc8aceefd1253e1cb39b2f7967ea7eda67df8b98cb7cedd606fb824ef4c86f51739087f31ba6d1149e49bf55294d821970b55ef05d08be38e56d13e8d25309",
-    "verified_version": "v2.27.3"
+    "node_signature": "22519fd4fa9f80dd02a10a441fdcefcc4fc1407a3f14c28c4332a7bb4f4ebbe5cff710f2458e42e9bd00baf362b1eb92803dd72b7f47d2f2da1ff1783fdc8c04",
+    "verified_version": "v2.28.0"
   },
   "docs/mathematics/robust-consensus-proofs.md": {
     "origin_url": "https://docs.credence.run#robust-consensus-proofs",
     "content_sha256": "sha256:f3f2b0e246f979892b717e24e3646946623aa2970d2e93b927143575986b1c79",
     "simhash_64": "0x39485d6165274651",
-    "audited_at": "2026-12-14T00:30:18.643023+00:00",
+    "audited_at": "2026-12-15T23:02:39.382197+00:00",
     "suspicion_score": 0.0,
     "classification": "PRISTINE",
     "node_pubkey": "9580dc91601992b33e3fd76718fcf94a69c76bf233b634221a9ae2ee59974cd0",
-    "node_signature": "2c202dc8b432fcfe6e866fe2d2beb89b1ed49ebdcfa715579fe9a93a9ab8ffb4a46ef1b94bc3dc7d3659b29ccec40fd06e75ff01fec65ef9db71185446749608",
-    "verified_version": "v2.27.3"
+    "node_signature": "30067e3ff5f310b6e9d538b0e095e713990c3619f6011aaedce29f10d1622195b72beadfa3ff8350448563c86affedd7fcbd9fd7c1f2a9c1ea15db3d33b38b02",
+    "verified_version": "v2.28.0"
   },
   "docs/mathematics/simhash-mirror-detection.md": {
     "origin_url": "https://docs.credence.run#simhash-mirror-detection",
     "content_sha256": "sha256:d02436b72797d891fd4aca006ed54ea3172a8d3763f7e3260b1bb407bc7ea6dc",
     "simhash_64": "0x2d491e794d254cb1",
-    "audited_at": "2026-12-14T00:30:18.647509+00:00",
+    "audited_at": "2026-12-15T23:02:39.388847+00:00",
     "suspicion_score": 0.0,
     "classification": "PRISTINE",
     "node_pubkey": "9580dc91601992b33e3fd76718fcf94a69c76bf233b634221a9ae2ee59974cd0",
-    "node_signature": "78583ee5d369b83fb42e0eb1ec5cf4deb1e7dd42082584fc2319d325b11e8163eae14da68b38fd74ccbd98d25bc358406a30b44ec3d341401949270897e1bc07",
-    "verified_version": "v2.27.3"
+    "node_signature": "f347a09d633ba32fb769a48b1bedeb115fd32c67f632cd3b05d6f348dcaff28671dd0e3bd440d36a0cbe2d7a6e0c1a30606d881b811dec7c1e6ba81c0e522207",
+    "verified_version": "v2.28.0"
   },
   "docs/mesh-engineering/airgapped-sneakernets.md": {
     "origin_url": "https://docs.credence.run#airgapped-sneakernets",
     "content_sha256": "sha256:945465868e509e305f2f639c6efd640155756622d75ab14d2dfc3d090a5e8f99",
     "simhash_64": "0xea43c55b611e46fa",
-    "audited_at": "2026-12-14T00:30:18.652458+00:00",
+    "audited_at": "2026-12-15T23:02:39.394780+00:00",
     "suspicion_score": 0.0,
     "classification": "PRISTINE",
     "node_pubkey": "9580dc91601992b33e3fd76718fcf94a69c76bf233b634221a9ae2ee59974cd0",
-    "node_signature": "54ac6cac16a5b66a08d8e986d960b84e38d2f75463544b2eea6153711e5695e586380dfe52ebc3a4f0c7bfaae88a115a8b69c9d8275885280da4e55842909502",
-    "verified_version": "v2.27.3"
+    "node_signature": "146fda824b3bb0a2e02e23f90516bd2a6843c81c26c0f10db74f0125cb38986b217e9f28fea5b48c39847dfb5a50058273c623dac3b7554a6d0e6bb09d671607",
+    "verified_version": "v2.28.0"
   },
   "docs/mesh-engineering/dns-srv-discovery.md": {
     "origin_url": "https://docs.credence.run#dns-srv-discovery",
     "content_sha256": "sha256:b06a1d02adc8f5141bf6ec54b5aa863a29436805e2a4913394fb49c607c3dbb7",
     "simhash_64": "0x15e345b9a81e4693",
-    "audited_at": "2026-12-14T00:30:18.658916+00:00",
+    "audited_at": "2026-12-15T23:02:39.401943+00:00",
     "suspicion_score": 0.0,
     "classification": "PRISTINE",
     "node_pubkey": "9580dc91601992b33e3fd76718fcf94a69c76bf233b634221a9ae2ee59974cd0",
-    "node_signature": "8879d9c8d923524e023ff4298b0abd83f72aa2f97f5b25499821cdf06ccb7bb2611b5289081be54ebb3419954c4158b88dc1f1564d274073fe3165f30ae56202",
-    "verified_version": "v2.27.3"
+    "node_signature": "a7994e3341bbd62cb7c02344497cf7a728c62460f40136f0ae68bf6b793bbd954e6e82631692a672ebe8a74e47a123faac5d733b35a5a647b91d1fa0d2deb80e",
+    "verified_version": "v2.28.0"
   },
   "docs/mesh-engineering/featherweight-swarm-testing.md": {
     "origin_url": "https://docs.credence.run#featherweight-swarm-testing",
     "content_sha256": "sha256:1428d6abe0e1deebd7bd6de0304e7ee94d0c2cecc8c665b6c61662fa9bee7327",
     "simhash_64": "0x1d8dadc36f6752f1",
-    "audited_at": "2026-12-14T00:30:18.670767+00:00",
+    "audited_at": "2026-12-15T23:02:39.413054+00:00",
     "suspicion_score": 0.0,
     "classification": "PRISTINE",
     "node_pubkey": "9580dc91601992b33e3fd76718fcf94a69c76bf233b634221a9ae2ee59974cd0",
-    "node_signature": "14969220eaa18ec263057f3dffed42016a9a325abd0fface36e22b5deeb09660e010995fb27a5831a75a95cb6c5bbe1884c6b9c948898bba93e1b824f1234b0d",
-    "verified_version": "v2.27.3"
+    "node_signature": "6fab354fe59f4a18ac8ea6fd08ab972e40f1906d1cc62eb563e322f51bcf446006e79e491542b68e2911b6fa875e9f4b1a3902c2c56fa9435780c98cfe3d2701",
+    "verified_version": "v2.28.0"
   },
   "docs/mesh-engineering/rendezvous-hashing-feed-partitioning.md": {
     "origin_url": "https://docs.credence.run#rendezvous-hashing-feed-partitioning",
     "content_sha256": "sha256:846f95001005eec6c1d262bafa82bcd2966a888f82c6d6c5e48f91a5d22983d2",
     "simhash_64": "0xb4a989532a275c7b",
-    "audited_at": "2026-12-14T00:30:18.682346+00:00",
+    "audited_at": "2026-12-15T23:02:39.423331+00:00",
     "suspicion_score": 0.0,
     "classification": "PRISTINE",
     "node_pubkey": "9580dc91601992b33e3fd76718fcf94a69c76bf233b634221a9ae2ee59974cd0",
-    "node_signature": "373fe36c3f56d224984eb4e3dacb6a649ebb04ef29a7ebb18502f10895fb34b350e729561a89b202371b3ecce825eeee2e4be5c9b2232aa702bbb2d8542dde07",
-    "verified_version": "v2.27.3"
+    "node_signature": "e643a0b869c6dfc206fa81f40ec05f0965787989804927b29aa35421a19a784eedbfeb2d5c37afd20b258e750b97b77fb9b71edbf8480361dce1ad4d1b6bc30f",
+    "verified_version": "v2.28.0"
   },
   "docs/mesh-engineering/watts-strogatz-dynamics.md": {
     "origin_url": "https://docs.credence.run#watts-strogatz-dynamics",
     "content_sha256": "sha256:14bf5c658ad73a75f13b0b74460768e61b15a0b425cad56320364720324fe6a7",
     "simhash_64": "0x3845c54b4a0f26fa",
-    "audited_at": "2026-12-14T00:30:18.688825+00:00",
+    "audited_at": "2026-12-15T23:02:39.428075+00:00",
     "suspicion_score": 0.0,
     "classification": "PRISTINE",
     "node_pubkey": "9580dc91601992b33e3fd76718fcf94a69c76bf233b634221a9ae2ee59974cd0",
-    "node_signature": "a0bb55677e27585441ddf70cbc37cb42b62b9ae9b288e95329b1aea1ecf42e7d8cb133c1a3e3088589a9ae30e1eb2ca1bebdb93af25dec1094431fbf8fd5aa05",
-    "verified_version": "v2.27.3"
+    "node_signature": "47b480df94e8eb4a8efdf8b0699ea0703b0128fb36b486331f5937845a466509351a372410f804f65eba1decf2ceb068f05cfcf36c985577586dac79008aac06",
+    "verified_version": "v2.28.0"
   },
   "docs/operations/bicameral-testing-and-experiments.md": {
     "origin_url": "https://docs.credence.run#bicameral-testing-and-experiments",
     "content_sha256": "sha256:106d5d33f6cc097296477f0a363132296285b019500962763619e66c4a4243bb",
     "simhash_64": "0x1ac6a1bf49ee44ea",
-    "audited_at": "2026-12-14T00:30:18.697093+00:00",
+    "audited_at": "2026-12-15T23:02:39.432117+00:00",
     "suspicion_score": 0.0,
     "classification": "PRISTINE",
     "node_pubkey": "9580dc91601992b33e3fd76718fcf94a69c76bf233b634221a9ae2ee59974cd0",
-    "node_signature": "07c6624fbdddcbb7a0f9f7033a93d8c238e3a2f245aec2f4454caa66fa5f2eda592e7b92ecc1ef1f35063cf906d4d71519d0a618d31b58fa12bd779ce9313406",
-    "verified_version": "v2.27.3"
+    "node_signature": "15a1e31d972c28a7763a3e69bffacb7b32cb89af43f078cbc6397d4c30f6758e2ef9a6bde0d060257a61a843798ec6d1257fda06a925d5d4d166d9cad76b4908",
+    "verified_version": "v2.28.0"
   },
   "docs/operations/blob-storage-r2.md": {
     "origin_url": "https://docs.credence.run#blob-storage-r2",
     "content_sha256": "sha256:dbacd36f5d7e5016816635b82068ff48371f88cc2504bfbe508f22aed962bfa2",
     "simhash_64": "0x102f9dc541036470",
-    "audited_at": "2026-12-14T00:30:18.703923+00:00",
+    "audited_at": "2026-12-15T23:02:39.437442+00:00",
     "suspicion_score": 0.0,
     "classification": "PRISTINE",
     "node_pubkey": "9580dc91601992b33e3fd76718fcf94a69c76bf233b634221a9ae2ee59974cd0",
-    "node_signature": "b0f518ba27401af4365196efcd1682f1fee6f7342a814316585e01e50d33d2d33e39a4402cf91cbe7d08e9f17765963707a95017bbba123d13180c4379423507",
-    "verified_version": "v2.27.3"
+    "node_signature": "79a00f924b8e77e81451ef85fa7ae2e1bb9ae481d11a434ea548c5a3c8e6caeefa43b9e01752c5c7cea9734b68cb3d3982ef544c99906dc6962df00ededa9407",
+    "verified_version": "v2.28.0"
   },
   "docs/operations/cost-governance-and-dashboard.md": {
     "origin_url": "https://docs.credence.run#cost-governance-and-dashboard",
     "content_sha256": "sha256:09a42cce3bfd1a595a8e1a8cbe4193d986f6524dfea9cec3b877a72446a8fa86",
     "simhash_64": "0x93894dd98d6976fa",
-    "audited_at": "2026-12-14T00:30:18.715514+00:00",
+    "audited_at": "2026-12-15T23:02:39.443053+00:00",
     "suspicion_score": 0.0,
     "classification": "PRISTINE",
     "node_pubkey": "9580dc91601992b33e3fd76718fcf94a69c76bf233b634221a9ae2ee59974cd0",
-    "node_signature": "9a7223e4bd82694bf4b30e0356e30254a0338d3efccd74be4ee7d67d3f462cb40c21b3feb9d3bc1587cc252c04b787a7d69237718ba7e64a2474b40fe621780a",
-    "verified_version": "v2.27.3"
+    "node_signature": "492d97e93582aaa5457290b067a86969850fafde786ec4e66233842db54bfaa030dc0f68678e8d91e96724ffd20e9dd4d8d39c7f2d3e51a1550b87f0f3ff240e",
+    "verified_version": "v2.28.0"
   },
   "docs/operations/customizations-and-upstream-sovereignty.md": {
     "origin_url": "https://docs.credence.run#customizations-and-upstream-sovereignty",
     "content_sha256": "sha256:1be5e86b11d8dd29dd46ee91d00ea803051a6c38720fd12812096364b618aa09",
     "simhash_64": "0xb48179996ad76cf2",
-    "audited_at": "2026-12-14T00:30:18.725046+00:00",
+    "audited_at": "2026-12-15T23:02:39.449635+00:00",
     "suspicion_score": 0.0,
     "classification": "PRISTINE",
     "node_pubkey": "9580dc91601992b33e3fd76718fcf94a69c76bf233b634221a9ae2ee59974cd0",
-    "node_signature": "1f313714376ee4793221e4858644296e56eb12e38d0f05860e269327edad2fe2feefcda261da4eb5dff1c103bb963e3b6a96f80b4f7c778c65fdd49345cda209",
-    "verified_version": "v2.27.3"
+    "node_signature": "77ffec893bf71f687b0448546936977f2c1292aaaabc8bd2e486851f61aa447f08999e35094d019150afd5d7a26845670b03b1baf50420e14b5ebb185ee58503",
+    "verified_version": "v2.28.0"
   },
   "docs/operations/database-pruning-wal.md": {
     "origin_url": "https://docs.credence.run#database-pruning-wal",
     "content_sha256": "sha256:d54945175902f7fc12a7dcbcad78fede60dcb384354118ca5457e72db943a226",
     "simhash_64": "0x5acb12994b2366b9",
-    "audited_at": "2026-12-14T00:30:18.730846+00:00",
+    "audited_at": "2026-12-15T23:02:39.460603+00:00",
     "suspicion_score": 0.0,
     "classification": "PRISTINE",
     "node_pubkey": "9580dc91601992b33e3fd76718fcf94a69c76bf233b634221a9ae2ee59974cd0",
-    "node_signature": "b6029236335bada52482cc49a1bcce12f8c71b8921364ceef87d7991552d6a3503a1539eef1b9fc385505a7bfff7b83ba5d73a907eb03987c869060e8b6d1705",
-    "verified_version": "v2.27.3"
+    "node_signature": "2db8a144afbe43cef756a79625a4cb6e47e7260838111f7cc0759e0973c094cb5a7c741f395e0612477b830dc45a2025aa99b1c72532223bf8eb8ef29a5d4608",
+    "verified_version": "v2.28.0"
   },
   "docs/operations/deployment-prerequisites.md": {
     "origin_url": "https://docs.credence.run#deployment-prerequisites",
     "content_sha256": "sha256:072372e95fed6e627667e985a42938074eb496434c83862294284e4da2888a86",
     "simhash_64": "0x1b8e9dc9687564f0",
-    "audited_at": "2026-12-14T00:30:18.746153+00:00",
+    "audited_at": "2026-12-15T23:02:39.475463+00:00",
     "suspicion_score": 0.0,
     "classification": "PRISTINE",
     "node_pubkey": "9580dc91601992b33e3fd76718fcf94a69c76bf233b634221a9ae2ee59974cd0",
-    "node_signature": "774b887e9b56883df1c498f383b3431cc829c74b61a673a848708a8ef08bf2a03af72ba8dddd6fa722657019038d25c7bc6758323871321ae88ef78e9e508303",
-    "verified_version": "v2.27.3"
+    "node_signature": "7b20d7fbb4d1dd0829aac2ac2bcff7b7a99e242074c7cef425986b113ab344e08eeab2360749f50a5e9d9c2bc3834210a60feb8a6f76920d1a6ba7421319e101",
+    "verified_version": "v2.28.0"
   },
   "docs/operations/dev-environment-setup-and-homelab.md": {
     "origin_url": "https://docs.credence.run#dev-environment-setup-and-homelab",
     "content_sha256": "sha256:17cee42b85a0a13774d12529afce25d055801cb22713d86010146908fe2b561c",
     "simhash_64": "0x1e8f55c8436364f3",
-    "audited_at": "2026-12-14T00:30:18.755677+00:00",
+    "audited_at": "2026-12-15T23:02:39.481361+00:00",
     "suspicion_score": 0.0,
     "classification": "PRISTINE",
     "node_pubkey": "9580dc91601992b33e3fd76718fcf94a69c76bf233b634221a9ae2ee59974cd0",
-    "node_signature": "7392c3289361fd1f8c9918aa5ceb7992c18e4736e7e22bdc6c41b27f8046bbdcb6aa5fd9bccc8ff89896275b62df8630f60799ec8ef24a680fccf529e7869900",
-    "verified_version": "v2.27.3"
+    "node_signature": "630d489d03e862b927e4257404114f7710a5dd7f3858104d0a0046c4bbb0e40a034ef4d6fbf68d69a57e75b2c9004cc17b263b4199f131517d97ba9ccb1f7305",
+    "verified_version": "v2.28.0"
   },
   "docs/operations/disaster-recovery-and-cross-region-failover.md": {
     "origin_url": "https://docs.credence.run#disaster-recovery-and-cross-region-failover",
     "content_sha256": "sha256:68df1118c9bdf42b4bb1a2ec637ffb54792bd9c0a27c357f43805d119e772984",
     "simhash_64": "0x0aef57095a4676f1",
-    "audited_at": "2026-12-14T00:30:18.764919+00:00",
+    "audited_at": "2026-12-15T23:02:39.491213+00:00",
     "suspicion_score": 0.0,
     "classification": "PRISTINE",
     "node_pubkey": "9580dc91601992b33e3fd76718fcf94a69c76bf233b634221a9ae2ee59974cd0",
-    "node_signature": "9b13e805e840c8f180bfb35c0c3d462381d997bba354b1b3d377791ee8a355e3bc9ae78f5641f3b9d24c8a638bac1c538ddfcb86fa707cdce32e198798582402",
-    "verified_version": "v2.27.3"
+    "node_signature": "22d52e3ea922bcaadc7653727169b72672f985ddfeba098dd5e0fedf897123d3c57cd3b594907607c68bc9239ec31ed66a83a08c5a19c3d40f2cc3803a5a2300",
+    "verified_version": "v2.28.0"
   },
   "docs/operations/docker-compose-quickstart.md": {
     "origin_url": "https://docs.credence.run#docker-compose-quickstart",
     "content_sha256": "sha256:59ef4618cce32e58de5d24485e9ca5ea0a31fe837f4a68e43575b9b993df0144",
     "simhash_64": "0x1deaa1e1d86de6fd",
-    "audited_at": "2026-12-14T00:30:18.770155+00:00",
+    "audited_at": "2026-12-15T23:02:39.500873+00:00",
     "suspicion_score": 0.0,
     "classification": "PRISTINE",
     "node_pubkey": "9580dc91601992b33e3fd76718fcf94a69c76bf233b634221a9ae2ee59974cd0",
-    "node_signature": "3cd5350862c4fc971c791f8c91514c683565407fb321a7e242e20be2c03e115e2cbf03fb3e099bf356648420b2342ca65ef3cdd0591a152fc0b48762d8ec9302",
-    "verified_version": "v2.27.3"
+    "node_signature": "b1917244c4251f8ad799d363b21109c016054b4ad0761a2fcad6b3f9bcd014b719ad0b0a77b0a437c970543f2ef4062c5a34ec3a93adb45b711e722aa4dc0307",
+    "verified_version": "v2.28.0"
   },
   "docs/operations/kubernetes-and-helm-deployment.md": {
     "origin_url": "https://docs.credence.run#kubernetes-and-helm-deployment",
     "content_sha256": "sha256:1d1b032e8b7c122adecf8aa0f091d3ee03e6218b5419d3c6bd51acb7305f99e4",
     "simhash_64": "0x1dfb159d8a0f66fd",
-    "audited_at": "2026-12-14T00:30:18.775772+00:00",
+    "audited_at": "2026-12-15T23:02:39.507534+00:00",
     "suspicion_score": 0.0,
     "classification": "PRISTINE",
     "node_pubkey": "9580dc91601992b33e3fd76718fcf94a69c76bf233b634221a9ae2ee59974cd0",
-    "node_signature": "fe7f700ef344f90dacfba0a8dec5c406aada205b55a9bbbbb18fc2e93b5ac9f7d86f0a99af748deeb377aa235f537360e6b5e1c13e463f3a766a9efe54841b00",
-    "verified_version": "v2.27.3"
+    "node_signature": "4d5d6260fca7fd6f56c8cd3a7cbbbd969437c4ac3b5d0fd289026a21207c8ebb85c23ab4518b4695401d1a06229be7f1d32a43c00ed7ac1b6b3efbc0e3159203",
+    "verified_version": "v2.28.0"
   },
   "docs/operations/multi-environment-boundaries-and-deployments.md": {
     "origin_url": "https://docs.credence.run#multi-environment-boundaries-and-deployments",
     "content_sha256": "sha256:6cdb4991d7604a58b82a6ce6f9b41f2f85d5c6e455cb255d91961db3d0773e05",
     "simhash_64": "0x3787a5dd6b756c9a",
-    "audited_at": "2026-12-14T00:30:18.780119+00:00",
+    "audited_at": "2026-12-15T23:02:39.512528+00:00",
     "suspicion_score": 0.0,
     "classification": "PRISTINE",
     "node_pubkey": "9580dc91601992b33e3fd76718fcf94a69c76bf233b634221a9ae2ee59974cd0",
-    "node_signature": "de59182c254339834934ce6919b95b5749248774bcf61273f2bdef38ead32eed3a814f06d64eab4f299d55d9af400319ca8fc04b239367547b55f9156bae4d0f",
-    "verified_version": "v2.27.3"
+    "node_signature": "b40d006c86eddb8878866a5c72d5b0291bd7154acdb16276058fc2a0453bc444988ecfb4131fd5fccd65fedcc5482a147f2a9c9bde250fdbe69cd41ec08b6306",
+    "verified_version": "v2.28.0"
   },
   "docs/operations/node-roles.md": {
     "origin_url": "https://docs.credence.run#node-roles",
     "content_sha256": "sha256:de5074af92a4521779dbf0f2c3d28062222b54a8738a9cd86b5045c22683b153",
     "simhash_64": "0x3dcb398f752ae4e8",
-    "audited_at": "2026-12-14T00:30:18.785081+00:00",
+    "audited_at": "2026-12-15T23:02:39.516539+00:00",
     "suspicion_score": 0.0,
     "classification": "PRISTINE",
     "node_pubkey": "9580dc91601992b33e3fd76718fcf94a69c76bf233b634221a9ae2ee59974cd0",
-    "node_signature": "86a8d09b28e30684e3466e92aa9bfb6f07a34969fbdefe269ee16242011a0e7429903fb60a2b3c5b6275f886498de068272b1f71650cf7a744facbbfef05b906",
-    "verified_version": "v2.27.3"
+    "node_signature": "3ad88cd218fdc30ca78095a784fbe4b5408806a9ecd5a00e2ab64d23d6298c46b273b9a16fd85a46242de3114b31ca4e41cee5ae58dd3f017fa74719c0c6e303",
+    "verified_version": "v2.28.0"
   },
   "docs/operations/pipeline-and-build-optimization.md": {
     "origin_url": "https://docs.credence.run#pipeline-and-build-optimization",
     "content_sha256": "sha256:40f3f90b942d906a3ab4018540ebcd594ffe49ed5871c409e0d7072e2e98895d",
     "simhash_64": "0x73e5cc1540254ad3",
-    "audited_at": "2026-12-14T00:30:18.791297+00:00",
+    "audited_at": "2026-12-15T23:02:39.521494+00:00",
     "suspicion_score": 0.0,
     "classification": "PRISTINE",
     "node_pubkey": "9580dc91601992b33e3fd76718fcf94a69c76bf233b634221a9ae2ee59974cd0",
-    "node_signature": "3272a2cf4a223187b3a51aa8674409fabdac2278b0196ea7026a5924c4abd7b125ecdc610fc01b5a6197a61ecc02ed77581e6d6560db35d74769634f74a1000a",
-    "verified_version": "v2.27.3"
+    "node_signature": "0b493fcc0e18293aeda7de28bc7936c6f0794e3f719127b2990bdf55b4c0836e211a3c16e440d7b685872576cbdad34dd36d4ad2e49fe231487081430b60010a",
+    "verified_version": "v2.28.0"
   },
   "docs/operations/postgresql-cloud-scaling.md": {
     "origin_url": "https://docs.credence.run#postgresql-cloud-scaling",
     "content_sha256": "sha256:971628a7afa513834e029a04439c2b904edf81c1b5c39b9dbcb6d519cf90029d",
     "simhash_64": "0x52cf9d99cb0166b9",
-    "audited_at": "2026-12-14T00:30:18.800889+00:00",
+    "audited_at": "2026-12-15T23:02:39.526413+00:00",
     "suspicion_score": 0.0,
     "classification": "PRISTINE",
     "node_pubkey": "9580dc91601992b33e3fd76718fcf94a69c76bf233b634221a9ae2ee59974cd0",
-    "node_signature": "890e4f7286d1d45d08e864f30cac9510c418b7de3ae8c8f7d240bbeb4281a787bba63b131af2c112ad99a87ecaf2ebc69f4c71934bfa76dbc944ba94e0d6a60a",
-    "verified_version": "v2.27.3"
+    "node_signature": "d5acb744f4cbd9ad26a70c7f2d03acb2f92076c25077edd2def523f1da5ff2ec5e6e652b08739a978a8ec8d76ffd470ac34f0c8a1a6de073ee146c0392333f03",
+    "verified_version": "v2.28.0"
   },
   "docs/operations/raspberry-pi-homelab.md": {
     "origin_url": "https://docs.credence.run#raspberry-pi-homelab",
     "content_sha256": "sha256:6602402186608ca6be64ccf8c0cd0701026d0cbe286c120209b2a0c2e95ed76b",
     "simhash_64": "0x6ee9958a4a2f26f1",
-    "audited_at": "2026-12-14T00:30:18.808622+00:00",
+    "audited_at": "2026-12-15T23:02:39.535554+00:00",
     "suspicion_score": 0.0,
     "classification": "PRISTINE",
     "node_pubkey": "9580dc91601992b33e3fd76718fcf94a69c76bf233b634221a9ae2ee59974cd0",
-    "node_signature": "a584d8600460b8e55efd0d1093c16d087144b2e408a9e55dd488d8d7652a00907a4bc2739c1c6009db585ec524451e80353e6881d3d708cd420b5a855847d903",
-    "verified_version": "v2.27.3"
+    "node_signature": "eb4b28c55b0b30681162bad3d168f56ff7d2478f3a07e06ad1e98568fd53c34c3ef85c5ea6074d4d5e1fe6de2a7f5c01119b869783f567657cde3c467008eb06",
+    "verified_version": "v2.28.0"
   },
   "docs/operations/simple-vs-advanced-modes.md": {
     "origin_url": "https://docs.credence.run#simple-vs-advanced-modes",
     "content_sha256": "sha256:4f09e045542f08b791f241e4a89783ecd73756b523dc1d346f4e21beebc8e1f7",
     "simhash_64": "0x7cc915ca4b6e7679",
-    "audited_at": "2026-12-14T00:30:18.816387+00:00",
+    "audited_at": "2026-12-15T23:02:39.543821+00:00",
     "suspicion_score": 0.0,
     "classification": "PRISTINE",
     "node_pubkey": "9580dc91601992b33e3fd76718fcf94a69c76bf233b634221a9ae2ee59974cd0",
-    "node_signature": "7dfaf5b7bcea809e9786a217617fd6a48358912351973183da61ff99b9e90fd5d2541ba94c08f12d9ea8bb062ee0de2009e32dbb781daa58248b5603d9945f07",
-    "verified_version": "v2.27.3"
+    "node_signature": "077f250d05a27243f69be27048751d67f763e43018fb176dfab5846364f29cdc8cae4a5982d0b8dada3d237aef29dea82c152d1b8ca2ce0be68cd55f08a4cc00",
+    "verified_version": "v2.28.0"
   },
   "docs/operations/single-vs-dual-project-gcp.md": {
     "origin_url": "https://docs.credence.run#single-vs-dual-project-gcp",
     "content_sha256": "sha256:18841f5e7c849906b8ff79a7f77c2f45700b7f834bac5ac1a99253abbebed49a",
     "simhash_64": "0x0a9c348de93666db",
-    "audited_at": "2026-12-14T00:30:18.823161+00:00",
+    "audited_at": "2026-12-15T23:02:39.551193+00:00",
     "suspicion_score": 0.0,
     "classification": "PRISTINE",
     "node_pubkey": "9580dc91601992b33e3fd76718fcf94a69c76bf233b634221a9ae2ee59974cd0",
-    "node_signature": "9b7c19d35d6cd1e336cd9815ed379757d008507489e207af15b38924cee973d16a893eb5cff511b3db5bc9b6eac6d406dbb30e318c28fab47292e71c3c1bc30e",
-    "verified_version": "v2.27.3"
+    "node_signature": "426096f6433758c16778cb10bea4803b163a153e695c66b5bb23b73c13f276e13c13c82c73cd11021191ffce1e724dee53c9aebd0ae899f8f8b2e4f6d8a0ba02",
+    "verified_version": "v2.28.0"
   },
   "docs/operations/tailscale-wireguard-mesh.md": {
     "origin_url": "https://docs.credence.run#tailscale-wireguard-mesh",
     "content_sha256": "sha256:c39e0846812f0e4925c3a65b0c59457d45e5e79d823d0a816a5ea773cbca0d3f",
     "simhash_64": "0x184d948b92074431",
-    "audited_at": "2026-12-14T00:30:18.832186+00:00",
+    "audited_at": "2026-12-15T23:02:39.557408+00:00",
     "suspicion_score": 0.0,
     "classification": "PRISTINE",
     "node_pubkey": "9580dc91601992b33e3fd76718fcf94a69c76bf233b634221a9ae2ee59974cd0",
-    "node_signature": "b91b5b93a7f7640f2c9e56f1f339f858273db80392b652a76ff881ab65d64849b5a80bbc9c1aa41a71e1031cd42c0e72486cb510bc7d2ce7ad772f3c899ca90e",
-    "verified_version": "v2.27.3"
+    "node_signature": "2500afad939b435de511b51038f4d3a44054f95add64224e73e2d58ece94f74283b9eb1d9451fb1bc479346f1b67d9bf337c7e6d24ebea18454e1169a52c7306",
+    "verified_version": "v2.28.0"
   },
   "docs/operations/vendor-agnostic-self-hosting-and-docker.md": {
     "origin_url": "https://docs.credence.run#vendor-agnostic-self-hosting-and-docker",
     "content_sha256": "sha256:6639ce9b022d29934fda388399a38bb3c1f97b09d6b7e120ecbc16e66e2cf9c0",
     "simhash_64": "0x3dc045dc5abf4ef8",
-    "audited_at": "2026-12-14T00:30:18.840648+00:00",
+    "audited_at": "2026-12-15T23:02:39.562197+00:00",
     "suspicion_score": 0.0,
     "classification": "PRISTINE",
     "node_pubkey": "9580dc91601992b33e3fd76718fcf94a69c76bf233b634221a9ae2ee59974cd0",
-    "node_signature": "f9acd892923fed45e5c1815c73f389a9f0301ef09b37b03bf01991a243c1fc7296191bdb9b771494e206fc8b2868fbb71a024bf60ec4253e42e725c15dbff601",
-    "verified_version": "v2.27.3"
+    "node_signature": "ef91be2b72ce3493cc80ae5bcb7977d2e681cff409456027717649505395db80f57f2649e9605dee6366ab070bad42985e95f1f597f2a5dfe06cd6cfc0cd3501",
+    "verified_version": "v2.28.0"
   },
   "docs/operations/zero-downtime-canary-and-blue-green.md": {
     "origin_url": "https://docs.credence.run#zero-downtime-canary-and-blue-green",
     "content_sha256": "sha256:3f94e846d566beaf37553705db5fbd4bf09b9d61b8ea17238e4afa235602c6fd",
     "simhash_64": "0x1acf5dd96f0346f1",
-    "audited_at": "2026-12-14T00:30:18.850346+00:00",
+    "audited_at": "2026-12-15T23:02:39.567696+00:00",
     "suspicion_score": 0.0,
     "classification": "PRISTINE",
     "node_pubkey": "9580dc91601992b33e3fd76718fcf94a69c76bf233b634221a9ae2ee59974cd0",
-    "node_signature": "4e3985461a12871914a26c69fa48d3e3798b7c8eaaf6c12a852066ab62f16ca318af13a9bd05c1310f5e87e241649eb504a714dc1c79ebfa37bc9d83251d360e",
-    "verified_version": "v2.27.3"
+    "node_signature": "7488aaf06fb99ae60cfa7dec14062609dc14cd1074fc6b10df1cb7c7906de6dea9ab9ebf068d49311e516bc20f63f88a8194481e4819b16d4af531cd003b200c",
+    "verified_version": "v2.28.0"
   },
   "docs/operations/zero-downtime-database-migrations.md": {
     "origin_url": "https://docs.credence.run#zero-downtime-database-migrations",
     "content_sha256": "sha256:2c4cdfd1956daa6b9c7b1071075ac71891b0ff27c48d19ae260ded721d502069",
     "simhash_64": "0x1acdcdd9c36766fb",
-    "audited_at": "2026-12-14T00:30:18.858814+00:00",
+    "audited_at": "2026-12-15T23:02:39.574249+00:00",
     "suspicion_score": 0.0,
     "classification": "PRISTINE",
     "node_pubkey": "9580dc91601992b33e3fd76718fcf94a69c76bf233b634221a9ae2ee59974cd0",
-    "node_signature": "65b7d8facff5fc1e3c08a11a42c4977e8c2d9b92979f95c6e98327fc4d75262b996e5c01a6e219a660edf728552bfc34d535305d4b358f9a1437ca7a3674b50c",
-    "verified_version": "v2.27.3"
+    "node_signature": "c6218bcaa6137bdf1b0c5e03921dbb64b5f06c04162114b72b7493c7047e6508af50e334cb814353b6d292a42155477252e0b15d73440cc9fa828acfcd889403",
+    "verified_version": "v2.28.0"
   },
   "docs/operator-guide.md": {
     "origin_url": "https://docs.credence.run#operator-guide",
     "content_sha256": "sha256:a03594575210df1a837bb8233edce98d69a5379e0b38f036e7c8802ab280a3e3",
     "simhash_64": "0x58e48d99b475e4f0",
-    "audited_at": "2026-12-14T00:30:18.871049+00:00",
+    "audited_at": "2026-12-15T23:02:39.586915+00:00",
     "suspicion_score": 0.0,
     "classification": "PRISTINE",
     "node_pubkey": "9580dc91601992b33e3fd76718fcf94a69c76bf233b634221a9ae2ee59974cd0",
-    "node_signature": "dc54234e15ddfc6da6ed5673fd988833abdec00e105df2cfe9a82ae2d1ac3813cecf4db674ddd01cb871edc15e79eb57a0c5c0b8abae9533109cd1394a67d80a",
-    "verified_version": "v2.27.3"
+    "node_signature": "b806581ccff403906f756b45933337ef9384044d0809ad4ca0389fb47979ecff1b2c8437e6a85f27f7f0f7ca98a32f37f02f5886e59c3c32f60e2f380e5b0f05",
+    "verified_version": "v2.28.0"
   },
   "docs/playground.md": {
     "origin_url": "https://docs.credence.run#playground",
     "content_sha256": "sha256:fcd3273bbe79b6a42f64f82123405fb3efc4641ca20bc307f233b646807f2920",
     "simhash_64": "0x08c191c8749e1a1a",
-    "audited_at": "2026-12-14T00:30:18.913360+00:00",
+    "audited_at": "2026-12-15T23:02:39.624128+00:00",
     "suspicion_score": 0.0,
     "classification": "PRISTINE",
     "node_pubkey": "9580dc91601992b33e3fd76718fcf94a69c76bf233b634221a9ae2ee59974cd0",
-    "node_signature": "a0a04748b9b5c65f0f0e19dc7c51304a71d9976087b01792e65cade1bfb14da8b4be400e97cc682af333d3ca3d81f8241224c77f256ca51722fc372060d7110e",
-    "verified_version": "v2.27.3"
+    "node_signature": "d109e50f604f7d024f079efc155146f07773639df72dbe9767c4d134d284525aaad377b29e1c97eca3d9fb8b70bce3b277741a486d8de81888bc1ec745a01305",
+    "verified_version": "v2.28.0"
   },
   "docs/portability/gemini-economic-rationale.md": {
     "origin_url": "https://docs.credence.run#gemini-economic-rationale",
     "content_sha256": "sha256:73038feca807799b27b325f3f7b27d512b335e30984f5e8ce9d8d547989607aa",
     "simhash_64": "0x390d0d5acd2506f2",
-    "audited_at": "2026-12-14T00:30:18.923149+00:00",
+    "audited_at": "2026-12-15T23:02:39.633616+00:00",
     "suspicion_score": 0.0,
     "classification": "PRISTINE",
     "node_pubkey": "9580dc91601992b33e3fd76718fcf94a69c76bf233b634221a9ae2ee59974cd0",
-    "node_signature": "f2a34ff7435df48426458abf9b77a5b213054b8d4d56e3345008a4a5f0f64e7ae7ec39e3e053a6fcc7e2e98f682a4ecd78f2d41ce0792aac540fc14a011beb0c",
-    "verified_version": "v2.27.3"
+    "node_signature": "ae145d17b4f7562cec5eecf2d6fa4e932c523751222e06e8664273dc959fafe97ef2202cea2d5b36972612f89fd368114066ba4d6eb1aa5ced6e190fdea0e802",
+    "verified_version": "v2.28.0"
   },
   "docs/portability/local-llm-airgap.md": {
     "origin_url": "https://docs.credence.run#local-llm-airgap",
     "content_sha256": "sha256:ebc0ff7fdd5cd661531eae82a1e94db57cd57906e3b149181f943dc559d537aa",
     "simhash_64": "0x9001e95b523766f8",
-    "audited_at": "2026-12-14T00:30:18.931041+00:00",
+    "audited_at": "2026-12-15T23:02:39.639718+00:00",
     "suspicion_score": 0.0,
     "classification": "PRISTINE",
     "node_pubkey": "9580dc91601992b33e3fd76718fcf94a69c76bf233b634221a9ae2ee59974cd0",
-    "node_signature": "9047bb7def6e57c206f8141759c6b75fe5d7ff708de525a31eeddda6b872c3b7839811594ce65544676bb01c706c19af510562bd57795ceaf21d05cd175e6e08",
-    "verified_version": "v2.27.3"
+    "node_signature": "8ec334e216fd90bc4c56efd4d0230c4ddd1a863e8e003dac600803129f9ffe2db9ab57d456420a8a5e80cad32002523579bd44080df965b7a4f36e8a2f0ed405",
+    "verified_version": "v2.28.0"
   },
   "docs/portability/multi-cloud-deployment.md": {
     "origin_url": "https://docs.credence.run#multi-cloud-deployment",
     "content_sha256": "sha256:618c8bf0fad77f34dd92778cf50b29d5933acedb5cd699ac44f483ef50bd4b12",
     "simhash_64": "0x799685d8c86364f1",
-    "audited_at": "2026-12-14T00:30:18.943073+00:00",
+    "audited_at": "2026-12-15T23:02:39.647245+00:00",
     "suspicion_score": 0.0,
     "classification": "PRISTINE",
     "node_pubkey": "9580dc91601992b33e3fd76718fcf94a69c76bf233b634221a9ae2ee59974cd0",
-    "node_signature": "d726be9e48d9198f6dc58cff6e2f34c5a2305382c23f05cef963f35c19275fff7c475d230f8aad6347aaa8c8bf27b7dc6f9fc17a349795ca05a532d8df2d3801",
-    "verified_version": "v2.27.3"
+    "node_signature": "da6a717e114065e71f16c9631a7901caf3a5a58a6a1943977953bbc395ddec6b8ec3c164a029a1ebeab536a41d36a8ab02725ef278fe73864e41f6edb42b8b01",
+    "verified_version": "v2.28.0"
   },
   "docs/portability/multi-model-adapters.md": {
     "origin_url": "https://docs.credence.run#multi-model-adapters",
     "content_sha256": "sha256:b9507ab27781dcadf5846873dee153a296e31750a87a423c0a0f4121a47670aa",
     "simhash_64": "0x308c9dfd58367cf1",
-    "audited_at": "2026-12-14T00:30:18.954419+00:00",
+    "audited_at": "2026-12-15T23:02:39.657924+00:00",
     "suspicion_score": 0.0,
     "classification": "PRISTINE",
     "node_pubkey": "9580dc91601992b33e3fd76718fcf94a69c76bf233b634221a9ae2ee59974cd0",
-    "node_signature": "20755abf5c7f0aefbafdc5b8367994719a1db9110bf5984a75c62f590b6fd4bf86513fe71eba1056e4a947f2283290f71b3130fd66f55b54437cb7da036e910b",
-    "verified_version": "v2.27.3"
+    "node_signature": "ffd19ddfbe17180d2d2a340e01d601340768f27c521d9e25af71fcb85dd993be9ad0b7bb535f8b258fe8771d43c1f248922e347ffb1ea7325bc11f9633a3dc01",
+    "verified_version": "v2.28.0"
   },
   "docs/portability/universal-agent-interop.md": {
     "origin_url": "https://docs.credence.run#universal-agent-interop",
     "content_sha256": "sha256:c3bfe6640786ba018fd81806b393ba68e27a749e61604691cd75aaf28e0433d6",
     "simhash_64": "0x2143bcc8e7012cd9",
-    "audited_at": "2026-12-14T00:30:18.960356+00:00",
+    "audited_at": "2026-12-15T23:02:39.664764+00:00",
     "suspicion_score": 0.0,
     "classification": "PRISTINE",
     "node_pubkey": "9580dc91601992b33e3fd76718fcf94a69c76bf233b634221a9ae2ee59974cd0",
-    "node_signature": "21708a0498c214b9ed8a7a58ae9dfdab91cb32c471939f655c18ef0563e7fdb350a89d07e4d8735df7abd965a52e1bb56be5dc02e9064f0c90c32c6e69e4fb04",
-    "verified_version": "v2.27.3"
+    "node_signature": "ea85e501632f3a70753f562e1c775892709b703ed7829d7c52cc6dba22b25958eba266b437f90e851980645ffd1c736f418d2a2587686c09919ee99d7f35bd05",
+    "verified_version": "v2.28.0"
   },
   "docs/protocols/adversarial-defense.md": {
     "origin_url": "https://docs.credence.run#adversarial-defense",
     "content_sha256": "sha256:2fb2530ae2ba88a078fd26c1feb1dad9e89739c4b031e54ca9eb5f0bef178765",
     "simhash_64": "0x12edcc0b45276771",
-    "audited_at": "2026-12-14T00:30:18.974219+00:00",
+    "audited_at": "2026-12-15T23:02:39.675468+00:00",
     "suspicion_score": 0.0,
     "classification": "PRISTINE",
     "node_pubkey": "9580dc91601992b33e3fd76718fcf94a69c76bf233b634221a9ae2ee59974cd0",
-    "node_signature": "16863ab6214b5bde8cbd7fe786b15bac4fc904944b3b4a6b2a20cc6e5fd185621de0e374ed90b1c24e63f3bd3ade0f51732141f4b26e56d6144d72162eb3270e",
-    "verified_version": "v2.27.3"
+    "node_signature": "b1f65b7bf27059295c7f1503210b2066fb5e527a0f8c07e5850ad6f226eb3e8aa0db5949082d86d1e295c1a1c02dc4ebeebb7991a44a9dfaf0df85f17f1e8e07",
+    "verified_version": "v2.28.0"
   },
   "docs/protocols/benchmark-suite.md": {
     "origin_url": "https://docs.credence.run#benchmark-suite",
     "content_sha256": "sha256:75a0a6d4f6b122dda890939ffcb620f5910038ce73e8cae53e757a8b65f7c96a",
     "simhash_64": "0x62bb898bdb2f66d1",
-    "audited_at": "2026-12-14T00:30:18.982636+00:00",
+    "audited_at": "2026-12-15T23:02:39.686435+00:00",
     "suspicion_score": 0.0,
     "classification": "PRISTINE",
     "node_pubkey": "9580dc91601992b33e3fd76718fcf94a69c76bf233b634221a9ae2ee59974cd0",
-    "node_signature": "3ca9ba006936ee5a6263d8fcd7ccff07e83423ada4de98e3560f398e24811ef7d003a24c1cb28941a19ce8b675f341e3e9febde0a5159db6b8a36519da95990a",
-    "verified_version": "v2.27.3"
+    "node_signature": "7273e8f40763ed5dae6e21bff105723063d9eec69eb9023f716236205b54ce9dbe282ac24fc8851067a6a64cc68f097e95ee5a784d8162c348b6acf58e7b3301",
+    "verified_version": "v2.28.0"
   },
   "docs/protocols/boredom-and-root-expansion.md": {
     "origin_url": "https://docs.credence.run#boredom-and-root-expansion",
     "content_sha256": "sha256:64597ede48de7137307b8ab4353368ea9cb73ba8a0d0c80c3d70fdbe550ea123",
     "simhash_64": "0x12cb8dcd592362fb",
-    "audited_at": "2026-12-14T00:30:18.989910+00:00",
+    "audited_at": "2026-12-15T23:02:39.693692+00:00",
     "suspicion_score": 0.0,
     "classification": "PRISTINE",
     "node_pubkey": "9580dc91601992b33e3fd76718fcf94a69c76bf233b634221a9ae2ee59974cd0",
-    "node_signature": "720e9b44fb6f685f5549c16e100057692130699c3c1fba1a01c435457b045290b17e97925657fe1ca2314893e9c46188bc1b2f51fabdb011ae0b31b9aaacb404",
-    "verified_version": "v2.27.3"
+    "node_signature": "3db9a5fc4ea11b2d5f16cb496fb3a6a5a5ad944ef44567ec6b52038b36c341917fabc6762f143be1e6c6a40f29df071dd778b8cf5ca11825d1ad365eb808420f",
+    "verified_version": "v2.28.0"
   },
   "docs/protocols/closed-loop-traffic-shaping.md": {
     "origin_url": "https://docs.credence.run#closed-loop-traffic-shaping",
     "content_sha256": "sha256:c807181274189323dd4433e4526a06ac26174315995d48c5ce188e00011ecc10",
     "simhash_64": "0xa0cb0ce1cc13647b",
-    "audited_at": "2026-12-14T00:30:18.997076+00:00",
+    "audited_at": "2026-12-15T23:02:39.702347+00:00",
     "suspicion_score": 0.0,
     "classification": "PRISTINE",
     "node_pubkey": "9580dc91601992b33e3fd76718fcf94a69c76bf233b634221a9ae2ee59974cd0",
-    "node_signature": "383cac651a2d4f3aec2545eacf373389399e32018f7ca584a05f70c9c0bfdd62741dab3dd3100a75d63ee44e0932c07a5a4cfbba449c2779f96bf71021bb7f00",
-    "verified_version": "v2.27.3"
+    "node_signature": "639b17e0f363620ff8241a5af72e165e2069f51774d2e77187fdda02eb5e4ca21013cd7fd885f206692c2926daba82b435b435e6a0bfe1b852407e53aaf52700",
+    "verified_version": "v2.28.0"
   },
   "docs/protocols/cross-model-pareto-benchmark.md": {
     "origin_url": "https://docs.credence.run#cross-model-pareto-benchmark",
     "content_sha256": "sha256:5fd247b82bc8eac2d53ba3fa7e751e37195f55dc34ac1ed1840b6dda8898d526",
     "simhash_64": "0x204d4d5bff236458",
-    "audited_at": "2026-12-14T00:30:19.011732+00:00",
+    "audited_at": "2026-12-15T23:02:39.718850+00:00",
     "suspicion_score": 0.0,
     "classification": "PRISTINE",
     "node_pubkey": "9580dc91601992b33e3fd76718fcf94a69c76bf233b634221a9ae2ee59974cd0",
-    "node_signature": "2e37855297afd57c7f03e959d07d122a3f23e455984fb75d945393463e54cf27474833517d5b9f141a7358f2214405ca89f8ce7d498f42a8b86e7816137a1507",
-    "verified_version": "v2.27.3"
+    "node_signature": "9d72d508489d689115ab9206764c7da3317c54ecb1aba816a6bc828886984dae6830d469ca5e1e4830e1c8fd1318537b71ed0718c4d02d2f2df47ff541794f0d",
+    "verified_version": "v2.28.0"
   },
   "docs/protocols/epistemic-merit-and-leaderboards.md": {
     "origin_url": "https://docs.credence.run#epistemic-merit-and-leaderboards",
     "content_sha256": "sha256:9a476316ff999d5492eebfb34d7eafc11e52d3ed311d26b2cb52950d6b12d3e3",
     "simhash_64": "0x37e79dff5027c479",
-    "audited_at": "2026-12-14T00:30:19.032021+00:00",
+    "audited_at": "2026-12-15T23:02:39.740922+00:00",
     "suspicion_score": 0.0,
     "classification": "PRISTINE",
     "node_pubkey": "9580dc91601992b33e3fd76718fcf94a69c76bf233b634221a9ae2ee59974cd0",
-    "node_signature": "d7a6613146fbd9710f3d56fa7ac70f6ee3957be5aac28cb9b3430c3b9037d3a52e08d4c934ff8ea87cb2f6afed3497b6b61444a3804b4bf4ee8c0ca509b41106",
-    "verified_version": "v2.27.3"
+    "node_signature": "f19f0807bd5585ba48b472eb22f7470a64adfb26f7277ca3a85cf9e0b166b5bec51bcec19bf2e3174e003e6b380a28f77f561711bb2cc72a6f115fe9abb55b0c",
+    "verified_version": "v2.28.0"
   },
   "docs/protocols/fastmcp.md": {
     "origin_url": "https://docs.credence.run#fastmcp",
     "content_sha256": "sha256:cd054ee07a4e92a4752ce115cb73ab6050472de33997a535d841b5097a19ee1e",
     "simhash_64": "0x00e3898be20264f9",
-    "audited_at": "2026-12-14T00:30:19.039704+00:00",
+    "audited_at": "2026-12-15T23:02:39.754093+00:00",
     "suspicion_score": 0.0,
     "classification": "PRISTINE",
     "node_pubkey": "9580dc91601992b33e3fd76718fcf94a69c76bf233b634221a9ae2ee59974cd0",
-    "node_signature": "6db5030de2f6373194317863f0638afaeb1b9a367f14e05808a08e2c37154980ad4980be678cb8ee202c526b12ca63be719937fbdd3076465d64bd49b70c7501",
-    "verified_version": "v2.27.3"
+    "node_signature": "1bc745336833b940713c3d4fe929c1ff6da47e4ce2b1eec163462e3cfa26a4730d0597e5e77dcd787ace3f209e8d6b1330c9665efb1efe152bd2d50d04740c0f",
+    "verified_version": "v2.28.0"
   },
   "docs/protocols/mesh-protocol.md": {
     "origin_url": "https://docs.credence.run#mesh-protocol",
     "content_sha256": "sha256:9399846815bc608405e455012273e22d952cbe5657b7b1ca44a58c989fd675da",
     "simhash_64": "0x2fc1ddcb64470679",
-    "audited_at": "2026-12-14T00:30:19.054401+00:00",
+    "audited_at": "2026-12-15T23:02:39.769932+00:00",
     "suspicion_score": 0.0,
     "classification": "PRISTINE",
     "node_pubkey": "9580dc91601992b33e3fd76718fcf94a69c76bf233b634221a9ae2ee59974cd0",
-    "node_signature": "02234a1e1dc1b27e345f847d6684fad479a15db464e72fbdec93cd14a838b872d3998725c975ef665ae7f0e2f61721c22d3bba04055af59acee3838df442800c",
-    "verified_version": "v2.27.3"
+    "node_signature": "c63ef6e264c5b48e84f1da4fb79dfde6dc1d550744a70a700576c193bac14d5c307bd5ec434ad718d216bc735ed5c3d33a8c3bcc3417a36b41df72e9e0eef606",
+    "verified_version": "v2.28.0"
   },
   "docs/protocols/node-germination-lifecycle.md": {
     "origin_url": "https://docs.credence.run#node-germination-lifecycle",
     "content_sha256": "sha256:49a9d566c123ca12b58641582f37262d4017bb93841d90b37053a6722af14d48",
     "simhash_64": "0xd849d99b622776f9",
-    "audited_at": "2026-12-14T00:30:19.065840+00:00",
+    "audited_at": "2026-12-15T23:02:39.776728+00:00",
     "suspicion_score": 0.0,
     "classification": "PRISTINE",
     "node_pubkey": "9580dc91601992b33e3fd76718fcf94a69c76bf233b634221a9ae2ee59974cd0",
-    "node_signature": "42ac2ffb82aa5a66afa9f3d3c9932b4e28ed34b45415dcae540a4178ebe4890434b06f449428448ab69d6711c5e822071ea29449a1837ee87476d6ab2b291c06",
-    "verified_version": "v2.27.3"
+    "node_signature": "96b7a077d618576655559d68c9f4ed71329161efab117b40f4b051ca6803ac0e201439284beff0d651a3a4fa82020b5f15a52e8abfe950d4c89ac42d01436501",
+    "verified_version": "v2.28.0"
   },
   "docs/protocols/open-epistemic-mempool.md": {
     "origin_url": "https://docs.credence.run#open-epistemic-mempool",
     "content_sha256": "sha256:4331111ae124ef1bae94d583b95faf4b0082a58888e553c85f1636e21b2f00b8",
     "simhash_64": "0x39cfc86d7d234e79",
-    "audited_at": "2026-12-14T00:30:19.074875+00:00",
+    "audited_at": "2026-12-15T23:02:39.785491+00:00",
     "suspicion_score": 0.0,
     "classification": "PRISTINE",
     "node_pubkey": "9580dc91601992b33e3fd76718fcf94a69c76bf233b634221a9ae2ee59974cd0",
-    "node_signature": "1f343c91ad9a105cc3424ae4bb7df3e09cb3609c38ef049ca6ed07d51a98966d4051c534be96ebc3f66436f9d5b11a207b7f8cee7550d0ba5100a7f617836c07",
-    "verified_version": "v2.27.3"
+    "node_signature": "defe182750f57a2348e4c2a5c93038298ae7a6e8acaa1221b570d1cef11789c6fee0b8a57a40fb51f11c79b89e472d3aa741ab56e44dd825ae7f4617631c9d0a",
+    "verified_version": "v2.28.0"
   },
   "docs/protocols/reputation-quarantine-and-redemption.md": {
     "origin_url": "https://docs.credence.run#reputation-quarantine-and-redemption",
     "content_sha256": "sha256:c0a65faedbc51bcb1926d33ee618f2ce8244568a3cc345636c30d2d52f1e2a97",
     "simhash_64": "0xb5c19dc34e7704db",
-    "audited_at": "2026-12-14T00:30:19.083343+00:00",
+    "audited_at": "2026-12-15T23:02:39.796896+00:00",
     "suspicion_score": 0.0,
     "classification": "PRISTINE",
     "node_pubkey": "9580dc91601992b33e3fd76718fcf94a69c76bf233b634221a9ae2ee59974cd0",
-    "node_signature": "715bb22c3695efeffcb102a97bc55a1b103c48cf3920764621c6c2a235a64429d62d9a290fee8b478093a45847e21dc5495c5d9c39ec9b6faa03c4c9053f2504",
-    "verified_version": "v2.27.3"
+    "node_signature": "ef3f5988c7763d4fc2f6af929295bee56804ef0f97128a0a259be60a20c1a5e1cf087dd44ceecdd1067f0f3f089a2004424c1bb74670b9dbee1a2f90cae62303",
+    "verified_version": "v2.28.0"
   },
   "docs/protocols/scoring.md": {
     "origin_url": "https://docs.credence.run#scoring",
     "content_sha256": "sha256:410fa734e2401e8e3419680e789f25f0548bf5f01bd7b59ad1ec443e7c597867",
     "simhash_64": "0x298bd559e12744da",
-    "audited_at": "2026-12-14T00:30:19.099036+00:00",
+    "audited_at": "2026-12-15T23:02:39.810755+00:00",
     "suspicion_score": 0.0,
     "classification": "PRISTINE",
     "node_pubkey": "9580dc91601992b33e3fd76718fcf94a69c76bf233b634221a9ae2ee59974cd0",
-    "node_signature": "ff0c7ab4bd7f59224d17ecb768f4937063c99a8048cd916b0383cb608ee8892bd8a768be627e8a60388caa4a84525675c199cd6c04e0b12040d9cb417e90fc01",
-    "verified_version": "v2.27.3"
+    "node_signature": "86a1f39cc497f5adef0ecc6eb51ee1d362da53085f559c9fd65f31b907b53d2150b5dfe9316d6ba8c7fadc9080d02c554da079f3b4b19153e17f9519e6514c06",
+    "verified_version": "v2.28.0"
   },
   "docs/protocols/telemetry-loopback.md": {
     "origin_url": "https://docs.credence.run#telemetry-loopback",
     "content_sha256": "sha256:9b819bffcf678d0e66cc85776f79b326b26b1567b70f1e0bc1df72656aecd579",
     "simhash_64": "0x5acb8891ec81567b",
-    "audited_at": "2026-12-14T00:30:19.112151+00:00",
+    "audited_at": "2026-12-15T23:02:39.819131+00:00",
     "suspicion_score": 0.0,
     "classification": "PRISTINE",
     "node_pubkey": "9580dc91601992b33e3fd76718fcf94a69c76bf233b634221a9ae2ee59974cd0",
-    "node_signature": "1f58864945f8672f5d500d4325374cd4af6afb0026e68478d88dd7368d41987d5c18e947c2eaa3831cd3fa02b9cc084cc5b467556e53f03aa6f3954f97a8530c",
-    "verified_version": "v2.27.3"
+    "node_signature": "d6bc579d7cf52f3af3a10cf79032229e4bdf500739cebafbf67027ee57cb913ab7e7c42d5be375bfd1d68913b82fe7b1251108748fdee1e14e6d2c7693b1c00c",
+    "verified_version": "v2.28.0"
   },
   "docs/protocols/testing-strategy.md": {
     "origin_url": "https://docs.credence.run#testing-strategy",
     "content_sha256": "sha256:fb181b9f8036764bc3813f866dd7e12cc3a67f5b7858e8bc44f4b83029276662",
     "simhash_64": "0x435dc68bfa036451",
-    "audited_at": "2026-12-14T00:30:19.118985+00:00",
+    "audited_at": "2026-12-15T23:02:39.826005+00:00",
     "suspicion_score": 0.0,
     "classification": "PRISTINE",
     "node_pubkey": "9580dc91601992b33e3fd76718fcf94a69c76bf233b634221a9ae2ee59974cd0",
-    "node_signature": "1cec7b88f72e1bb87f53fd72b8980c1d40c19da32a438bfa54dffcf9970b5e5baff4dfb250b13f2791896dab7f02a60436cd82cab324476f2f42c0effb5a1909",
-    "verified_version": "v2.27.3"
+    "node_signature": "819ba7eec8fab99e2d706636653bef562441bab759e918449feb810cd76d362b7f2085206e39b73566166e9e040dc77f6749b99a2066e06a8cd61183a244a501",
+    "verified_version": "v2.28.0"
   },
   "docs/protocols/token-governor.md": {
     "origin_url": "https://docs.credence.run#token-governor",
     "content_sha256": "sha256:048756007f7528fad319a275ac503b021a245705a2a4d15d545882ded4e4fe65",
     "simhash_64": "0x35cb8957c9637483",
-    "audited_at": "2026-12-14T00:30:19.129054+00:00",
+    "audited_at": "2026-12-15T23:02:39.834055+00:00",
     "suspicion_score": 0.0,
     "classification": "PRISTINE",
     "node_pubkey": "9580dc91601992b33e3fd76718fcf94a69c76bf233b634221a9ae2ee59974cd0",
-    "node_signature": "6441073e7599ef75b5590562d1524aabb2d13a9f01963323ff566d791bd4a7a65af19ba2a67b06d4f9ee36a6739189e3c03e26b9965b48eaac29c55190bf2408",
-    "verified_version": "v2.27.3"
+    "node_signature": "6e00d4fd174c24a78bb763c12bd375fb6ac9b2c5b291aae2365adde440c93c1f78a7c70fbb698ed449bc186ad6fc176ad3608b28f80012559d79ea69e9d1d308",
+    "verified_version": "v2.28.0"
   },
   "docs/protocols/web-epistemic-intelligence.md": {
     "origin_url": "https://docs.credence.run#web-epistemic-intelligence",
     "content_sha256": "sha256:0768b4cb699b2bfde4680eb8dd16627f0bfb924cabc254a887902f668e49182b",
     "simhash_64": "0x2ee3d9eb75af6471",
-    "audited_at": "2026-12-14T00:30:19.138132+00:00",
+    "audited_at": "2026-12-15T23:02:39.847390+00:00",
     "suspicion_score": 0.0,
     "classification": "PRISTINE",
     "node_pubkey": "9580dc91601992b33e3fd76718fcf94a69c76bf233b634221a9ae2ee59974cd0",
-    "node_signature": "35b48fd0b1a680fa10507993e75750814faadf50c5710fe2768ca12e0468f68b35076636e9d17af13c9b189e1875e4c24b9180f9c6ea5f05c7f084c19c66d302",
-    "verified_version": "v2.27.3"
+    "node_signature": "a4c9c90f350928c6b9608a9fcb9aad1da045658a9c159e871c78278123a71e95ac03d0bccc2566f12cd3bb2f210e1a117eb962eb65367dc660f2894c57ca8809",
+    "verified_version": "v2.28.0"
   },
   "docs/protocols/white-label.md": {
     "origin_url": "https://docs.credence.run#white-label",
     "content_sha256": "sha256:b304e7cb16de30f021a392c55c9823de54c24976fe1c0dc73e0353a1155a9adc",
     "simhash_64": "0xd1812d07ad054675",
-    "audited_at": "2026-12-14T00:30:19.149441+00:00",
+    "audited_at": "2026-12-15T23:02:39.856216+00:00",
     "suspicion_score": 0.0,
     "classification": "PRISTINE",
     "node_pubkey": "9580dc91601992b33e3fd76718fcf94a69c76bf233b634221a9ae2ee59974cd0",
-    "node_signature": "8a073c375a3d8c9d3da0dcdd3a6fe1884dc060b178024b4ca25027977a53de471722980958ea6af665f31103b557a4a17a96586ad47812e1c602243cf25c840c",
-    "verified_version": "v2.27.3"
+    "node_signature": "1bf6a03423df0e4276ba68148102f8eb4d7bbd8bb626f4f7b440e996468d99a56c1b3fc1dc6fcc05b4139d8391574b42b10b2f214c6e9f853f663d94638d080c",
+    "verified_version": "v2.28.0"
   },
   "docs/protocols/zero-touch-germination-and-swarm-ignition.md": {
     "origin_url": "https://docs.credence.run#zero-touch-germination-and-swarm-ignition",
     "content_sha256": "sha256:5e009ce97e688f9c75180f57b26d4e67523ca81ea9074565e96930b3403880d4",
     "simhash_64": "0x5801119b6c07c6f9",
-    "audited_at": "2026-12-14T00:30:19.159360+00:00",
+    "audited_at": "2026-12-15T23:02:39.864214+00:00",
     "suspicion_score": 0.0,
     "classification": "PRISTINE",
     "node_pubkey": "9580dc91601992b33e3fd76718fcf94a69c76bf233b634221a9ae2ee59974cd0",
-    "node_signature": "1d9930e3cbd59065c18603a0f557e4cb34b27ef874c1f38c13c49beef35d2a2ea5d446b71a0aee008ad73f7798c1a3b971533b3ec489cad8fa2cdf2bcb83450f",
-    "verified_version": "v2.27.3"
+    "node_signature": "1ef1531c5fe2294d880a18a6ebe77513f1f59a0911c81433358bc7b79a27f82bb445de155adf18fdc5da7bfcb724d8b51e5d353bd203ca664e50cc3f9059ae09",
+    "verified_version": "v2.28.0"
   },
   "docs/quickstart-mcp.md": {
     "origin_url": "https://docs.credence.run#quickstart-mcp",
-    "content_sha256": "sha256:b236156bb7a4a159ea772f91381cac852cb03b6323279cdf6d3bb16dd02458bb",
+    "content_sha256": "sha256:4fe4180968bad767b9a86ba611becf355b950c258c49272e8ea8bb8e6d15be37",
     "simhash_64": "0x3b498dcb63266c59",
-    "audited_at": "2026-12-14T00:30:19.202552+00:00",
+    "audited_at": "2026-12-15T23:02:39.909175+00:00",
     "suspicion_score": 0.0,
     "classification": "PRISTINE",
     "node_pubkey": "9580dc91601992b33e3fd76718fcf94a69c76bf233b634221a9ae2ee59974cd0",
-    "node_signature": "ef8bce698c1345704aee87e0222d543efa1afc9d1d4fae730167c764d2828d7cd7843e3e4beac06645be40058852a48a6986f44a4105b9099d06b631d7e44c0c",
-    "verified_version": "v2.27.3"
+    "node_signature": "799a606b3b8584c9a62c2b4c7c12e01d6ebe77b13f4b18656cd45c10857e569675bd3d74557b2cbe8cd04613183212a0dabb341b7678605cbe78bdf3dcca930c",
+    "verified_version": "v2.28.0"
   },
   "docs/quickstart-node.md": {
     "origin_url": "https://docs.credence.run#quickstart-node",
-    "content_sha256": "sha256:5bf40b29cb6d21d76677cccb3d69f0a915d6cc36e8aa2d01422c7c56e3bb9351",
-    "simhash_64": "0x39c19ddb492366f1",
-    "audited_at": "2026-12-14T00:30:19.243055+00:00",
+    "content_sha256": "sha256:3a72d2e422c1f7269f6f7acaf66cd4ba7bec72aab2a2798e65070d9c527adece",
+    "simhash_64": "0x39c19ddb492366f3",
+    "audited_at": "2026-12-15T23:02:39.945501+00:00",
     "suspicion_score": 0.0,
     "classification": "PRISTINE",
     "node_pubkey": "9580dc91601992b33e3fd76718fcf94a69c76bf233b634221a9ae2ee59974cd0",
-    "node_signature": "ea026735305a9f2d4382f994432f0a8eb2b381172d81fae832f5c5032dee68ce87947957b4c274fba9010354f6b4a7c2d3b148bf123d82ba1234beeb62afa60a",
-    "verified_version": "v2.27.3"
+    "node_signature": "ce1b598559049eae72e0ab25d9aa634813bc4450f800a6b1ed0b434f66da7ed081cfd6f589c572bb8e965a9a74f2fc41785044c931323c70da820e2492b9c309",
+    "verified_version": "v2.28.0"
   },
   "docs/quickstart-worker.md": {
     "origin_url": "https://docs.credence.run#quickstart-worker",
     "content_sha256": "sha256:096e16d5ed1036c7ddd99b697eebec61201e15f7398248f2140e13bcf91dd764",
     "simhash_64": "0x31689dca61254cf9",
-    "audited_at": "2026-12-14T00:30:19.272006+00:00",
+    "audited_at": "2026-12-15T23:02:39.974852+00:00",
     "suspicion_score": 0.0,
     "classification": "PRISTINE",
     "node_pubkey": "9580dc91601992b33e3fd76718fcf94a69c76bf233b634221a9ae2ee59974cd0",
-    "node_signature": "67a09eafc65222a5bb8cdc7ad131c98216924d32d750249f330452794e16afadd226ec736fc7e229fa2c1a38d33826f78f5d2306f673f6828ed6c13f99ed970f",
-    "verified_version": "v2.27.3"
+    "node_signature": "6695a8bb1218711c70d7d6b5f26337b2ca0cf92820b085c203b5b7c7a114eb21c93ce517f065766774eef80067d94ca83251fd31ed39654601b8bcd10332b208",
+    "verified_version": "v2.28.0"
   },
   "docs/quickstart.md": {
     "origin_url": "https://docs.credence.run#quickstart",
-    "content_sha256": "sha256:61ac927eccf79966c6194304680d5e19a4183b14586cc11f8090183a45c8a740",
-    "simhash_64": "0xbb899dcbe3266cd9",
-    "audited_at": "2026-12-14T00:30:19.296373+00:00",
+    "content_sha256": "sha256:062cbf62570092ab8b9447ecdfeebf081b3b945aacc1da4cbcf441f21303ceaf",
+    "simhash_64": "0x3bc99dcae3266cd9",
+    "audited_at": "2026-12-15T23:02:39.993368+00:00",
     "suspicion_score": 0.0,
     "classification": "PRISTINE",
     "node_pubkey": "9580dc91601992b33e3fd76718fcf94a69c76bf233b634221a9ae2ee59974cd0",
-    "node_signature": "575e4ee9c8bfc7a0e1dbc6b2ff9b36cdafdbdb3d80208b5b3e6ef815c4263233e1cc25083ff7af9702d1ee00005838ea17ff5ba000063ffb9a40aa370677eb0b",
-    "verified_version": "v2.27.3"
+    "node_signature": "87389d116c18c9ee9ae950af93be82049cc59068bd716681da28820ce469eeaa284781d9bd87e72813c16aaa194b6267cfde2b8c5993ad982a4cc9eb7e4d4b06",
+    "verified_version": "v2.28.0"
   },
   "docs/roadmap.md": {
     "origin_url": "https://docs.credence.run#roadmap",
     "content_sha256": "sha256:69251ba1a4dec0aaaff17765fef8a2487dc58f7afd2c2a9acf8dfce2d69be007",
     "simhash_64": "0x0cc5105b6f2346f1",
-    "audited_at": "2026-12-14T00:30:19.313654+00:00",
+    "audited_at": "2026-12-15T23:02:40.012740+00:00",
     "suspicion_score": 0.0,
     "classification": "PRISTINE",
     "node_pubkey": "9580dc91601992b33e3fd76718fcf94a69c76bf233b634221a9ae2ee59974cd0",
-    "node_signature": "00dd7b469459931723f7af83cc3533952bbdc0c44953d843ada6ec2bebdd2d6edf89b27bf32482540e600c44f566c2e5208f0b5c5f0ff6e72fb03f8f03494f00",
-    "verified_version": "v2.27.3"
+    "node_signature": "f1e4e0c8bd4584973eb9f5b003320b065fcaef20c9f11cc1bb9977dd5fceaf3239748770c64e0544e10d87c476810c4d70ebdfb7b4ca6f55606abff1ed28d604",
+    "verified_version": "v2.28.0"
   },
   "docs/security/adversarial-attack-surface.md": {
     "origin_url": "https://docs.credence.run#adversarial-attack-surface",
     "content_sha256": "sha256:503d12976666c62c581fedd0389addffdf14567b990a6b54b5270b639be2bf30",
     "simhash_64": "0x05cd98536363f6db",
-    "audited_at": "2026-12-14T00:30:19.323915+00:00",
+    "audited_at": "2026-12-15T23:02:40.021100+00:00",
     "suspicion_score": 0.0,
     "classification": "PRISTINE",
     "node_pubkey": "9580dc91601992b33e3fd76718fcf94a69c76bf233b634221a9ae2ee59974cd0",
-    "node_signature": "4627bccebddedbd60ca74b84af0355b4f217537150c6b80d8d58fb14c173335baaa2863fb6ef66e739f523102d36a4c5b0562a3fd3eb61b3a1bad5d1ca27370f",
-    "verified_version": "v2.27.3"
+    "node_signature": "50013df6da0250fbdc60a0bb6fc0b79522e824f1e1eca528cd3be7e1fa4cdab6fab0ec99ba191509714fe87ab237d9919b04f3c1ef0917a963151fa98821b407",
+    "verified_version": "v2.28.0"
   },
   "docs/security/grounding-mechanics.md": {
     "origin_url": "https://docs.credence.run#grounding-mechanics",
     "content_sha256": "sha256:8f418453fad91c6111055e25a0af1149eaf889c7fe78813b88f723c7ca6cb786",
     "simhash_64": "0x2909d90b662de4d3",
-    "audited_at": "2026-12-14T00:30:19.330541+00:00",
+    "audited_at": "2026-12-15T23:02:40.029092+00:00",
     "suspicion_score": 0.0,
     "classification": "PRISTINE",
     "node_pubkey": "9580dc91601992b33e3fd76718fcf94a69c76bf233b634221a9ae2ee59974cd0",
-    "node_signature": "e73766cdbbe2bc74b1afe24b8a08a7bf088752171fb80e46670c37adb5a7425a12bd79e9cb65c4fbb1184fed00f0e4e24f08fc0a6b5c667fd4a3cb0438e16604",
-    "verified_version": "v2.27.3"
+    "node_signature": "75a72fed315d471ef5472a7361743a1db308cca481f44c94775f37cdf8e993d4e4b31912ce7dd993dac7647ec5729f48eac480f391064e66e109a1c1b938950c",
+    "verified_version": "v2.28.0"
   },
   "docs/security/satire-cloaking-defense.md": {
     "origin_url": "https://docs.credence.run#satire-cloaking-defense",
     "content_sha256": "sha256:5eb0e414b5ddce29114924978dad63f71e6239ada518bbc017da49a15af6d591",
     "simhash_64": "0x16c35dd96f267491",
-    "audited_at": "2026-12-14T00:30:19.340148+00:00",
+    "audited_at": "2026-12-15T23:02:40.035560+00:00",
     "suspicion_score": 0.0,
     "classification": "PRISTINE",
     "node_pubkey": "9580dc91601992b33e3fd76718fcf94a69c76bf233b634221a9ae2ee59974cd0",
-    "node_signature": "dafdc1f3815262e7558d33cb5fb939b9f4ce9fae2bf833177174cce3679b98728cf298537d9729599fa08e0aa0e303fc2c620dc478fde2a423631e022415a90a",
-    "verified_version": "v2.27.3"
+    "node_signature": "5eedbaf168a510159d9b93160dd74675dc049280bc8a1b6f66c4b46f2400d40aee2018ce55718f43598266da31118c8ea21078a21648484acb76e9dee6eb1205",
+    "verified_version": "v2.28.0"
   },
   "docs/sitemap.md": {
     "origin_url": "https://docs.credence.run#sitemap",
     "content_sha256": "sha256:77ac9c7a1980e00fee9a65247c0ef652cb6bfc9458aa9405f0574f647ac645c4",
     "simhash_64": "0x3a05a04b61634670",
-    "audited_at": "2026-12-14T00:30:19.387098+00:00",
+    "audited_at": "2026-12-15T23:02:40.076939+00:00",
     "suspicion_score": 0.0,
     "classification": "PRISTINE",
     "node_pubkey": "9580dc91601992b33e3fd76718fcf94a69c76bf233b634221a9ae2ee59974cd0",
-    "node_signature": "c0ccf51a7c391c3622ce8a1a659d45e2e5da4fe72bce68ec7987aafa8c49325ae81d5b46a3224159ed229e082f784b6239d8d050596155ee96eead9ef9eb5904",
-    "verified_version": "v2.27.3"
+    "node_signature": "34b49faa31f2df5269e0e1cb9dc8dc734fa19bdbf8434687a81fab4e2a33d61ac18d931b5ba0c23ef6c9af0c76f328a6a80cfc8c7e5631fa8cb122661170240d",
+    "verified_version": "v2.28.0"
   },
   "docs/topic-index.md": {
     "origin_url": "https://docs.credence.run#topic-index",
     "content_sha256": "sha256:8ea13a7e05d9337f818379f55a6f882ee6d53a45a3e8ebea4be9e93046d737ab",
     "simhash_64": "0x3dcd0cca4423e6d1",
-    "audited_at": "2026-12-14T00:30:19.428357+00:00",
+    "audited_at": "2026-12-15T23:02:40.114850+00:00",
     "suspicion_score": 0.0,
     "classification": "PRISTINE",
     "node_pubkey": "9580dc91601992b33e3fd76718fcf94a69c76bf233b634221a9ae2ee59974cd0",
-    "node_signature": "7d10f1cf9b626465e2352fdaf0b623a14d93b29ce5150f10b9374ca1e99edf3f1a110feadd0a971ead12e3cbb1021ad686fa7e93e7ea654e4670a3caea94170e",
-    "verified_version": "v2.27.3"
+    "node_signature": "e93f08f50d39f85935b42ef34a70c3e38ca0331ddbe9d897d441e43e7a879d3b22334e1727d391118bad7ded30f6a06d682a2e96cba17b83663e18459a720104",
+    "verified_version": "v2.28.0"
   },
   "docs/tutorials/01-clickbait-teardown.md": {
     "origin_url": "https://docs.credence.run#01-clickbait-teardown",
     "content_sha256": "sha256:4b36b53a93ac8479f36dbf4dd071e66366efe3b0ae1ec6a455b65de82ea3dfa1",
     "simhash_64": "0x062bd5486d234e39",
-    "audited_at": "2026-12-14T00:30:19.433916+00:00",
+    "audited_at": "2026-12-15T23:02:40.120024+00:00",
     "suspicion_score": 0.0,
     "classification": "PRISTINE",
     "node_pubkey": "9580dc91601992b33e3fd76718fcf94a69c76bf233b634221a9ae2ee59974cd0",
-    "node_signature": "93a8c64c0fc302ee391cb870c0fe0e881987eac828b213ffaf5964cdb451406ad6b6f28904a39c482de85a7fb1b81b19db748bce32147a55aabcd57a347fa703",
-    "verified_version": "v2.27.3"
+    "node_signature": "961df7547c009b1b55ef0d7dd4bd5e5fc9f3f080bcc0e0568abfce24cc2a47345a30441dce8ceed40190101579fb463f67b787f9145cbb7e769c7203c71d7c0c",
+    "verified_version": "v2.28.0"
   },
   "docs/tutorials/02-satire-vs-disinformation.md": {
     "origin_url": "https://docs.credence.run#02-satire-vs-disinformation",
     "content_sha256": "sha256:64afda5cb369bd386717a3822ee0d88e110a4647eb6ed47a339a456eb3daf126",
     "simhash_64": "0x026275e8eb3e7431",
-    "audited_at": "2026-12-14T00:30:19.444397+00:00",
+    "audited_at": "2026-12-15T23:02:40.128473+00:00",
     "suspicion_score": 0.0,
     "classification": "PRISTINE",
     "node_pubkey": "9580dc91601992b33e3fd76718fcf94a69c76bf233b634221a9ae2ee59974cd0",
-    "node_signature": "0d3862b5d1735baffaf0ec873af3431c6efdb2be41d3cd950adc841cfb720e82f2862474c7df217ee1b9575b8308bd1d7eef8a74472941fe4e31e4743bd9470a",
-    "verified_version": "v2.27.3"
+    "node_signature": "12f532192dfa42931255443cc01267a9fee11e05487333808202539b0ff497f88fd99b1cf693792229b31a8bcf9cfdbcbb6ff87b456c41410d4256c2cb64a002",
+    "verified_version": "v2.28.0"
   },
   "docs/tutorials/03-claude-cursor-fastmcp.md": {
     "origin_url": "https://docs.credence.run#03-claude-cursor-fastmcp",
     "content_sha256": "sha256:3aff0d080d3ce093ac7e3e70963926d672b2555f6e4e74ae00b42defb9ef944c",
     "simhash_64": "0x0063159ae6226ef8",
-    "audited_at": "2026-12-14T00:30:19.453975+00:00",
+    "audited_at": "2026-12-15T23:02:40.138008+00:00",
     "suspicion_score": 0.0,
     "classification": "PRISTINE",
     "node_pubkey": "9580dc91601992b33e3fd76718fcf94a69c76bf233b634221a9ae2ee59974cd0",
-    "node_signature": "48cb2116f2b98dcb701f479cb48092e03106df5043a77da515634f7b25e6f0c9aa6acc074e92172063139e7090de006368859bcec30f57d0929c277008655802",
-    "verified_version": "v2.27.3"
+    "node_signature": "b605253d947462f6c1276807de8a437c90c4538df4402897c29480fc70e327b1c9f72ee13a8cc6b5be3b55691bbd321868201a9da62e435fae42d6aa91f8a20a",
+    "verified_version": "v2.28.0"
   },
   "docs/tutorials/04-sovereign-org-scaffolding.md": {
     "origin_url": "https://docs.credence.run#04-sovereign-org-scaffolding",
     "content_sha256": "sha256:9b97982b1890d8c5ad6f389ae356932ce645f27a48382e45ada8d2450c21c0bc",
     "simhash_64": "0xdb85459a8f044e79",
-    "audited_at": "2026-12-14T00:30:19.460627+00:00",
+    "audited_at": "2026-12-15T23:02:40.145114+00:00",
     "suspicion_score": 0.0,
     "classification": "PRISTINE",
     "node_pubkey": "9580dc91601992b33e3fd76718fcf94a69c76bf233b634221a9ae2ee59974cd0",
-    "node_signature": "2c0e7ceb30492bea4b021cdceac17e363a81bfcf2b4bf241effdf6f3d03560164242683aa462015c3023ffe1932f6b5efda8fc96dcef7120fe39718cc46ef209",
-    "verified_version": "v2.27.3"
+    "node_signature": "09656c8a0bdb978e478061347f7da4f3a816f1e37b7adc05d4ad3d27329816803646723a0b85f2099eb00d1151cc2f66d29656f4b7f8f0b4b133dfb4ac8c4b0e",
+    "verified_version": "v2.28.0"
   },
   "docs/tutorials/05-mesh-quickstart.md": {
     "origin_url": "https://docs.credence.run#05-mesh-quickstart",
     "content_sha256": "sha256:53a857e28942af1e5dfe6544eec1aa9b444371711a98e9323f5320c6b02db9ff",
     "simhash_64": "0x3841019bcab74ef8",
-    "audited_at": "2026-12-14T00:30:19.465460+00:00",
+    "audited_at": "2026-12-15T23:02:40.152784+00:00",
     "suspicion_score": 0.0,
     "classification": "PRISTINE",
     "node_pubkey": "9580dc91601992b33e3fd76718fcf94a69c76bf233b634221a9ae2ee59974cd0",
-    "node_signature": "8a8686210b683bdfb3d4dc0f408fbc49ce71654ddc4ea6d51ce4d865b51182439770313d015b460dea521989478f52b85c7da3799b5cd44f964805bea9fc3d03",
-    "verified_version": "v2.27.3"
+    "node_signature": "653f12cae46b39cc0a483492a11e4cc06ce5ec30380aa3851bf0f9f7b9707ff98a8a829f9bdba9a10a053a86b896d6cc96374218c4f6769620bc5ef88eb36b0d",
+    "verified_version": "v2.28.0"
   },
   "docs/tutorials/06-thirteen-node-chaos-lab.md": {
     "origin_url": "https://docs.credence.run#06-thirteen-node-chaos-lab",
     "content_sha256": "sha256:b5c80836a4a4d0ee9577dfcb173256bf31999da88796a1ba72575c17eddf4934",
     "simhash_64": "0x9ac1c50b6e670631",
-    "audited_at": "2026-12-14T00:30:19.473686+00:00",
+    "audited_at": "2026-12-15T23:02:40.160315+00:00",
     "suspicion_score": 0.0,
     "classification": "PRISTINE",
     "node_pubkey": "9580dc91601992b33e3fd76718fcf94a69c76bf233b634221a9ae2ee59974cd0",
-    "node_signature": "a4ab4869896d0c67c6b6554945b20cba4507dfef17e0cd2e33def80a2374c366f14d07480bf751e7f22230592c9b2293c8a747e27bee4d8129ba470b2965ba08",
-    "verified_version": "v2.27.3"
+    "node_signature": "0d9764bdfe20d0c83362251979da0b7897bcf419da568ba2d1e580b8662d0bb00eec3d3da6c048cf3064a1b372f1d0d868f373443d92436b2815a255fede950d",
+    "verified_version": "v2.28.0"
   },
   "docs/tutorials/07-air-gapped-and-adhoc-mesh.md": {
     "origin_url": "https://docs.credence.run#07-air-gapped-and-adhoc-mesh",
     "content_sha256": "sha256:18294d412c7dde58297c751a7a1da1467f19ee5264d1f7b03904355cabb1db18",
     "simhash_64": "0x9861890b651e0a7a",
-    "audited_at": "2026-12-14T00:30:19.482131+00:00",
+    "audited_at": "2026-12-15T23:02:40.166851+00:00",
     "suspicion_score": 0.0,
     "classification": "PRISTINE",
     "node_pubkey": "9580dc91601992b33e3fd76718fcf94a69c76bf233b634221a9ae2ee59974cd0",
-    "node_signature": "79bb12d04154156649cbfd0366a46023080d76e5c51c34b027bf49a9b878423589737c5e309867acb4421224cc5c4a282b1866860f471900eb072d572ced750d",
-    "verified_version": "v2.27.3"
+    "node_signature": "986b1e4f16380fa1e21893d02b0198a4a041e62789f302eaac5d2b52bbdebcb93c5135d4770abe0fa0bd09401f34a11b3ddcf57dec85dce606eebdc8ea1c9b07",
+    "verified_version": "v2.28.0"
   },
   "docs/tutorials/08-sybil-cartel-demolition.md": {
     "origin_url": "https://docs.credence.run#08-sybil-cartel-demolition",
     "content_sha256": "sha256:f3ddcfb9909571da9b45fb19ce12f095355aa079d2e92cb9b82d7316ec444602",
     "simhash_64": "0x31eddc636c34c671",
-    "audited_at": "2026-12-14T00:30:19.490591+00:00",
+    "audited_at": "2026-12-15T23:02:40.172675+00:00",
     "suspicion_score": 0.0,
     "classification": "PRISTINE",
     "node_pubkey": "9580dc91601992b33e3fd76718fcf94a69c76bf233b634221a9ae2ee59974cd0",
-    "node_signature": "26b4850bc54b150f8923971ee2dc78101be8408b00e4e9fd67c82f464570a6ccaf35c47a365f7c3128537d590da1c4c83bac8868739a1952d6dff7da06b16d06",
-    "verified_version": "v2.27.3"
+    "node_signature": "74a6e141447f54f83d4e1b5b8b8c1b181e06268fa36eb8ec2145266ccdd3177ba0ee40a27e7997d3be55272378970369359e2b2c84048f997914ef7bdc3dc403",
+    "verified_version": "v2.28.0"
   },
   "docs/tutorials/09-zero-trust-feed-sifter-digest.md": {
     "origin_url": "https://docs.credence.run#09-zero-trust-feed-sifter-digest",
     "content_sha256": "sha256:7cefe8a6bb2a8395fe645812c5e173140a77de2bb371b538912f2280f389ce7c",
     "simhash_64": "0x90e48109f43266f9",
-    "audited_at": "2026-12-14T00:30:19.501223+00:00",
+    "audited_at": "2026-12-15T23:02:40.180093+00:00",
     "suspicion_score": 0.0,
     "classification": "PRISTINE",
     "node_pubkey": "9580dc91601992b33e3fd76718fcf94a69c76bf233b634221a9ae2ee59974cd0",
-    "node_signature": "ca16dddd2c5e935c73e62733b3ad2394f1e6a7a17d6df60c0fa8f66f94940ac5ac85bf0f45edbbef9ae4aafe6eba59714c9c389eadd984dffe44ca17e7d4780c",
-    "verified_version": "v2.27.3"
+    "node_signature": "7081069c4acd9e063582a01ebd3f63d2abcaf1c117308a9b79057a5347a42f09d2501e8a8c8c0d99ba27de149066c015a311bff4a24cab861c84b7195b13f209",
+    "verified_version": "v2.28.0"
   },
   "docs/tutorials/10-reusable-live-e2e-and-mesh-gauntlet.md": {
     "origin_url": "https://docs.credence.run#10-reusable-live-e2e-and-mesh-gauntlet",
     "content_sha256": "sha256:161020fd121f0c84a7063811aacbec2d218d577dfa5dd9baab4fa3f605074db2",
     "simhash_64": "0x9bef8dcb504d66f1",
-    "audited_at": "2026-12-14T00:30:19.506738+00:00",
+    "audited_at": "2026-12-15T23:02:40.185638+00:00",
     "suspicion_score": 0.0,
     "classification": "PRISTINE",
     "node_pubkey": "9580dc91601992b33e3fd76718fcf94a69c76bf233b634221a9ae2ee59974cd0",
-    "node_signature": "3a6c04e3f51923a12f4d95995d5fe793ad55e759a3a3b5210aede9b9c5ec33cc595d9696661d975bcc43f8f3d1f2b2924029d6d365839dc3027026b5bcd4ea02",
-    "verified_version": "v2.27.3"
+    "node_signature": "ce1850664b6f289ace62390b0ac2aa4cd77d58b1a2c4d0f3c5dd4444097bb90ecbb0b490a81704726f7001e856bb6db1dee1d0a0a536c7570a5034749f00bc02",
+    "verified_version": "v2.28.0"
   },
   "docs/tutorials/11-autonomous-node-germination-and-swarm-ignition.md": {
     "origin_url": "https://docs.credence.run#11-autonomous-node-germination-and-swarm-ignition",
     "content_sha256": "sha256:2ddd73bd35f2b20cbf8a5e706a985a1ff6a4b6b6737b08d0ef79d7a288b6ccae",
     "simhash_64": "0x106b49194c2346fb",
-    "audited_at": "2026-12-14T00:30:19.515329+00:00",
+    "audited_at": "2026-12-15T23:02:40.192517+00:00",
     "suspicion_score": 0.0,
     "classification": "PRISTINE",
     "node_pubkey": "9580dc91601992b33e3fd76718fcf94a69c76bf233b634221a9ae2ee59974cd0",
-    "node_signature": "832aca85db6add59323bd24035dc56e9eebf2176ace75db6e7bb2e891b32156a81e2271eca7ce55b7fb7eb203e5b6adf725887ddb79230e853ecb3bc3dc12306",
-    "verified_version": "v2.27.3"
+    "node_signature": "8e41ed988d323711f9007022783c9596c4ba0e1cb92a99224e4a8bd48bdb16333de230b911cf6be26c2a2e6a4bc2d26ab7ced98ae8a6f0238ce6f36943131209",
+    "verified_version": "v2.28.0"
   },
   "docs/tutorials/12-climbing-the-epistemic-tiers.md": {
     "origin_url": "https://docs.credence.run#12-climbing-the-epistemic-tiers",
     "content_sha256": "sha256:e17ad2831190b22ddf8434768ce60c3f72fe1b2154da554f935691daa99150c0",
     "simhash_64": "0xd7e905bfc4a6c449",
-    "audited_at": "2026-12-14T00:30:19.523969+00:00",
+    "audited_at": "2026-12-15T23:02:40.197237+00:00",
     "suspicion_score": 0.0,
     "classification": "PRISTINE",
     "node_pubkey": "9580dc91601992b33e3fd76718fcf94a69c76bf233b634221a9ae2ee59974cd0",
-    "node_signature": "ffb630d26d46ecd4aab3dff1ce2e7683bbbb41ff9ca1d25c7dba6045f3ff19f40e33c2b240ceebdb01dbb67b9c7f9b4ed55bb8e4c2383d9f5c82ea12a3538703",
-    "verified_version": "v2.27.3"
+    "node_signature": "36f971b22ca3cdcba922a6674f5743ad8783dc95948dc10597e002f537b20ee45cb3cd97e93cb4e56385ac7f86f80e942b04d2d41cc1d9430edc1e871fd2af0b",
+    "verified_version": "v2.28.0"
   },
   "docs/tutorials/13-discord-alerting-and-basement-monitoring.md": {
     "origin_url": "https://docs.credence.run#13-discord-alerting-and-basement-monitoring",
     "content_sha256": "sha256:82e38e45a0e0cce649a146b10317965992852e7fa3901cbbca0709fd11607de4",
     "simhash_64": "0x1eed1d8b6823662a",
-    "audited_at": "2026-12-14T00:30:19.535105+00:00",
+    "audited_at": "2026-12-15T23:02:40.203763+00:00",
     "suspicion_score": 0.0,
     "classification": "PRISTINE",
     "node_pubkey": "9580dc91601992b33e3fd76718fcf94a69c76bf233b634221a9ae2ee59974cd0",
-    "node_signature": "c72607b324a6a76bcb5d6ffaa3a39c56a375c20369287fb2bc220d1859229b4253d49c906dca2dbe4d592b3e8e2b904ca4f503fe504e6fd75088d17f50d1770f",
-    "verified_version": "v2.27.3"
+    "node_signature": "f46f2a6fa6acd6057792ecc71320eb1275f0cc58e052fe0c7b2df19c98d349225b2f6b5b1b912774e8f8c8a16616404c7749d6da6ba1e15424bcfaa92cdd5706",
+    "verified_version": "v2.28.0"
   },
   "docs/tutorials/14-operator-security-and-admin-workstation.md": {
     "origin_url": "https://docs.credence.run#14-operator-security-and-admin-workstation",
     "content_sha256": "sha256:dcc71b3a797bf8aadfa93caf459c55545a515b7055fe50eb493915036e970475",
     "simhash_64": "0x14498a8ece224cfb",
-    "audited_at": "2026-12-14T00:30:19.542776+00:00",
+    "audited_at": "2026-12-15T23:02:40.209563+00:00",
     "suspicion_score": 0.0,
     "classification": "PRISTINE",
     "node_pubkey": "9580dc91601992b33e3fd76718fcf94a69c76bf233b634221a9ae2ee59974cd0",
-    "node_signature": "0a7a9852d31dba26acb045f91eca18867db12586ed5fb4600a95ccdab3d73a9e5fe3aaa93a318ea8e8c65039335104764e56430057bcf18772681a0899cf6704",
-    "verified_version": "v2.27.3"
+    "node_signature": "3041ba55d673daf34741ae1ac7c676d3a7898b9dfcb0f209204ba7ba024bf91fcb4a13266a91a61b9bef5412810748fde8da10a8da7b9e43e1851588b7d1250e",
+    "verified_version": "v2.28.0"
   },
   "docs/tutorials/15-volunteer-compute-and-worker-guide.md": {
     "origin_url": "https://docs.credence.run#15-volunteer-compute-and-worker-guide",
     "content_sha256": "sha256:2fd82eb79ce8c5f96c7e9dc0c218b1ec8268b936e888fa8a492a3ee0137b6c99",
     "simhash_64": "0x31c98dfa752344f9",
-    "audited_at": "2026-12-14T00:30:19.554851+00:00",
+    "audited_at": "2026-12-15T23:02:40.223491+00:00",
     "suspicion_score": 0.0,
     "classification": "PRISTINE",
     "node_pubkey": "9580dc91601992b33e3fd76718fcf94a69c76bf233b634221a9ae2ee59974cd0",
-    "node_signature": "068a212585cb0c49f87031b3814577b27feb43a88fec2b922adddba6832033fa33c34fce57e48c707988c449c114b626e98895ad5b2f465205013b0da5f5a60b",
-    "verified_version": "v2.27.3"
+    "node_signature": "2e08fd869642aef17923584d28751872620f26594361f57a66d41dcf2278758ec8e9d1f1fb3c878013ddf7eae2617bba88f312e98efddcceba41065d3344fe00",
+    "verified_version": "v2.28.0"
   },
   "docs/walkthroughs/01-auditing-webpages-and-text.md": {
     "origin_url": "https://docs.credence.run#01-auditing-webpages-and-text",
     "content_sha256": "sha256:c8c74de15a75f614c27cd5bcc4ffd8e61aa8342332a7523851c79972dfd2e774",
     "simhash_64": "0x296935feec7e64f9",
-    "audited_at": "2026-12-14T00:30:19.563322+00:00",
+    "audited_at": "2026-12-15T23:02:40.235297+00:00",
     "suspicion_score": 0.0,
     "classification": "PRISTINE",
     "node_pubkey": "9580dc91601992b33e3fd76718fcf94a69c76bf233b634221a9ae2ee59974cd0",
-    "node_signature": "809d06729f8e79ba3202c944beb1b9637af36a5d2d7883b12e3d4d81e9ca10ea8f4744fd6d6bab11b06fb26d2b57df778af9a3c6d1e2a3c36e142f459fe02305",
-    "verified_version": "v2.27.3"
+    "node_signature": "ea44626b606b33a10ab0edeea7858e3fca59668f0d08bc52514fe24af7df8c77ea853d7db6f1c0159d8dadab446e7c121a9024cc91253e99be01dca3c8ef3d0d",
+    "verified_version": "v2.28.0"
   },
   "docs/walkthroughs/02-zero-trust-feed-sifting.md": {
     "origin_url": "https://docs.credence.run#02-zero-trust-feed-sifting",
     "content_sha256": "sha256:0150e17594b5f07fdc752e1fc12118039f173f249689601acf5e909429baa7ca",
     "simhash_64": "0x2b703dfb602344f9",
-    "audited_at": "2026-12-14T00:30:19.574127+00:00",
+    "audited_at": "2026-12-15T23:02:40.244392+00:00",
     "suspicion_score": 0.0,
     "classification": "PRISTINE",
     "node_pubkey": "9580dc91601992b33e3fd76718fcf94a69c76bf233b634221a9ae2ee59974cd0",
-    "node_signature": "44e101bac345bd476ebcb9ec45937d055a129300a2d89c61c26c0e42230a2d2a592612829f7894bcf8c18a0f9f05cf6b692aa328523b85e0d2b72980c63ec802",
-    "verified_version": "v2.27.3"
+    "node_signature": "e4b9e92e8258f79a871633d035061c6abdd94c50d7e64dc235b3b27a9cf4b9cf037da750f3db3c3157aa585e848b7bd84f1744d86cf250eaa6f2fadc80ddd004",
+    "verified_version": "v2.28.0"
   },
   "docs/walkthroughs/03-p2p-mesh-consensus.md": {
     "origin_url": "https://docs.credence.run#03-p2p-mesh-consensus",
     "content_sha256": "sha256:41919bd2db52a7f00832b4829d54622a941df51188316f19463157a9df9b2582",
     "simhash_64": "0x9d4859db04464679",
-    "audited_at": "2026-12-14T00:30:19.583918+00:00",
+    "audited_at": "2026-12-15T23:02:40.249806+00:00",
     "suspicion_score": 0.0,
     "classification": "PRISTINE",
     "node_pubkey": "9580dc91601992b33e3fd76718fcf94a69c76bf233b634221a9ae2ee59974cd0",
-    "node_signature": "11035ba535f5de2163999bc5e23b79e7e44b74eea0e63ea1f3ae51b45f00b9587d4a63c4839049649315b5f4977bddcac3ec2602ce3c63c0fcc1114d99ce5e02",
-    "verified_version": "v2.27.3"
+    "node_signature": "485e512f1c1bf8c4c3b57a9bf426926157ce6d7c4b7e60714f09261fffeb132b2a25a62811c3a268a785c67be1b11e622d72dbd75e56b00fff5faacd9d974e0a",
+    "verified_version": "v2.28.0"
   },
   "docs/walkthroughs/04-morning-digest-briefings.md": {
     "origin_url": "https://docs.credence.run#04-morning-digest-briefings",
     "content_sha256": "sha256:b52559f7d6e9e75e4868979fed3f434328ffa04d2cc82ec57277797f3fa2631d",
     "simhash_64": "0x844521a9f53264f9",
-    "audited_at": "2026-12-14T00:30:19.590622+00:00",
+    "audited_at": "2026-12-15T23:02:40.255878+00:00",
     "suspicion_score": 0.0,
     "classification": "PRISTINE",
     "node_pubkey": "9580dc91601992b33e3fd76718fcf94a69c76bf233b634221a9ae2ee59974cd0",
-    "node_signature": "8aefb9207607843db89cb63c569bac04c79d9e95ec148367a787fa0a92d54b5695e9c817aebd7e4296bcbfd268904b2395993f71a15617af262267f680e67900",
-    "verified_version": "v2.27.3"
+    "node_signature": "717b910c97abf84b34c766ea1fcf3254035451ce72a835666f5eb34b1d165cc90317869d85f9b023a8300398b805b5525e2d7631e57ab968aca9b5916bd38f03",
+    "verified_version": "v2.28.0"
   },
   "docs/walkthroughs/05-migrating-from-v1-to-v2.md": {
     "origin_url": "https://docs.credence.run#05-migrating-from-v1-to-v2",
     "content_sha256": "sha256:fd22691356eb2884e5f1a63e0fbeb456e35f551c8f43662267090e84c50c74f2",
     "simhash_64": "0x04ea95f8fd024c79",
-    "audited_at": "2026-12-14T00:30:19.599820+00:00",
+    "audited_at": "2026-12-15T23:02:40.264351+00:00",
     "suspicion_score": 0.0,
     "classification": "PRISTINE",
     "node_pubkey": "9580dc91601992b33e3fd76718fcf94a69c76bf233b634221a9ae2ee59974cd0",
-    "node_signature": "73c462ab028b3d85d233011811832571ae37da2dfe64b3ce3ac22858c445a0d2569773b601218823cd8f3a9c4683925e7c2eac7c112f81a98ec0b38b95061e09",
-    "verified_version": "v2.27.3"
+    "node_signature": "23f2aa7c51ac720e7c53b751b36915b631b73d6484cbfc959de746de89690a8cfa9497cfd31e8f890b62b729c0c5c2b9277713a69bb75245103ee95fd946d606",
+    "verified_version": "v2.28.0"
   },
   "docs/walkthroughs/06-embeddable-badges-and-docs-self-auditing.md": {
     "origin_url": "https://docs.credence.run#06-embeddable-badges-and-docs-self-auditing",
     "content_sha256": "sha256:a79ab7920b6fe033fa34ed0012d8f15d3753d881e37a67b62101155fed753b3b",
     "simhash_64": "0x11809019e8226ef1",
-    "audited_at": "2026-12-14T00:30:19.609110+00:00",
+    "audited_at": "2026-12-15T23:02:40.271497+00:00",
     "suspicion_score": 0.0,
     "classification": "PRISTINE",
     "node_pubkey": "9580dc91601992b33e3fd76718fcf94a69c76bf233b634221a9ae2ee59974cd0",
-    "node_signature": "ecd4839f30eb685a91e01edfcfe89ebf3aa593841a7d543953df4cbe60987ecc42b1b99f169fe8af69a47b792ece5d3cfa09e178b695ac974227e1cd35e07101",
-    "verified_version": "v2.27.3"
+    "node_signature": "303094a2a0b6c573406166d40bafb733e7d14418d2a08a464cf17d0e462e469b728d431b5efa8839e67bf6c5ecc2ee70322f9a7b25b468b53d29bdc582b71e0d",
+    "verified_version": "v2.28.0"
   },
   "blog/architecting-sovereign-ai-with-google-antigravity.md": {
     "origin_url": "https://docs.credence.run#architecting-sovereign-ai-with-google-antigravity",
     "content_sha256": "sha256:08c44b6d6aec29733cde25d844bb020dba8019b4f5d64c71641088eadea40e80",
     "simhash_64": "0x19c58c43436666f9",
-    "audited_at": "2026-12-14T00:30:19.618484+00:00",
+    "audited_at": "2026-12-15T23:02:40.281306+00:00",
     "suspicion_score": 0.0,
     "classification": "PRISTINE",
     "node_pubkey": "9580dc91601992b33e3fd76718fcf94a69c76bf233b634221a9ae2ee59974cd0",
-    "node_signature": "13531e043e156f53f99ac097c506643c604b8011c5b848660f54c4f8ddaf6bb69f68ee3ff32da5527a193b924aa0e24da7077d1054a0d5be9bb94e2337204b02",
-    "verified_version": "v2.27.3"
+    "node_signature": "9add2b9e61bdde07219dc2cdc41fde93e0a2f2da99567d45f268d34da2a81a59667af2148af740145f5fb3dce3a1d89cc2f89fda5ea80d6dea5375123b1f080b",
+    "verified_version": "v2.28.0"
   },
   "blog/basement-ops-and-discord-alerting.md": {
     "origin_url": "https://docs.credence.run#basement-ops-and-discord-alerting",
     "content_sha256": "sha256:24897d3774196be67009be036218b1b0d7623083a9aa30d4c63c439deb34626d",
     "simhash_64": "0x3de91d9f5b27ee61",
-    "audited_at": "2026-12-14T00:30:19.627455+00:00",
+    "audited_at": "2026-12-15T23:02:40.287597+00:00",
     "suspicion_score": 0.0,
     "classification": "PRISTINE",
     "node_pubkey": "9580dc91601992b33e3fd76718fcf94a69c76bf233b634221a9ae2ee59974cd0",
-    "node_signature": "49c994849fd9308bc6cbd6da10945c85ae4022d358e0c8d13e6e5694782e711548320cddf37b25694c5b141f3345b58735ee828b81c34ae26349330d1f2be601",
-    "verified_version": "v2.27.3"
+    "node_signature": "367cfb4f632b6e2a29648ba0bddab77628c6e5d79f53ae7e0e3d50803763726b0246a16dc5921af03352e30aac64d314dcb04101645eaca43254b66e9a2f5d03",
+    "verified_version": "v2.28.0"
   },
   "blog/bittorrent-economics-of-fact-checking.md": {
     "origin_url": "https://docs.credence.run#bittorrent-economics-of-fact-checking",
     "content_sha256": "sha256:222eec2df7740faa6f60f98b1a6b483667a8758e803ddcaf956f990befa04958",
     "simhash_64": "0x3849b5cb672b4663",
-    "audited_at": "2026-12-14T00:30:19.636304+00:00",
+    "audited_at": "2026-12-15T23:02:40.292980+00:00",
     "suspicion_score": 0.0,
     "classification": "PRISTINE",
     "node_pubkey": "9580dc91601992b33e3fd76718fcf94a69c76bf233b634221a9ae2ee59974cd0",
-    "node_signature": "6bbb5061ef0b808a12ff27d54ce8a7928fa96abb0fd88f55ad1d57b9903c332d66198be090a65a7f938e50cee75d1e1fbe6af6dd2ca818d1a8991918b9735e0c",
-    "verified_version": "v2.27.3"
+    "node_signature": "0ded49dda46e9aaf2c73f60fabfaeb73c96c0ae1b8a03a0275d84937c47fc96178629cba96be03e9bc61d021a59f6168f686551a38c15448df9343421fbbfc00",
+    "verified_version": "v2.28.0"
   },
   "blog/bittorrent-for-truth.md": {
     "origin_url": "https://docs.credence.run#bittorrent-for-truth",
     "content_sha256": "sha256:fc8d7312b34611e8761cfb8d8b6a17d098915b491177c131346e1a7d434be307",
     "simhash_64": "0x3349254b757f82db",
-    "audited_at": "2026-12-14T00:30:19.650978+00:00",
+    "audited_at": "2026-12-15T23:02:40.307395+00:00",
     "suspicion_score": 0.0,
     "classification": "PRISTINE",
     "node_pubkey": "9580dc91601992b33e3fd76718fcf94a69c76bf233b634221a9ae2ee59974cd0",
-    "node_signature": "b778259534c49b01b658a7df1ab6bbbdc81f132a1921e8aa977a0cce2390db7508386abccccc02ee3b76449b2d495c57bfc7d52b33f71a1a171c72c23065c802",
-    "verified_version": "v2.27.3"
+    "node_signature": "1e337f1b542313c18cd46d7f10ab0a0523f99293e49c897f6591829359f503f527f7eb24bd65c67de272bbacb655e927037600528e93dc6ff940141dab71460f",
+    "verified_version": "v2.28.0"
   },
   "blog/blast-radius-containment-in-decentralized-networks.md": {
     "origin_url": "https://docs.credence.run#blast-radius-containment-in-decentralized-networks",
     "content_sha256": "sha256:ef34d939edd46914fb55716a99be5061c2e2ecd86cbf1cfc8be75668b811d0ea",
     "simhash_64": "0x3981dcc74d214ef9",
-    "audited_at": "2026-12-14T00:30:19.659606+00:00",
+    "audited_at": "2026-12-15T23:02:40.320934+00:00",
     "suspicion_score": 0.0,
     "classification": "PRISTINE",
     "node_pubkey": "9580dc91601992b33e3fd76718fcf94a69c76bf233b634221a9ae2ee59974cd0",
-    "node_signature": "c9e9698e4b9490be493868ec1643064577fbe4f0d65a91489fb607557a94440292a8acfb63983461d0d1b2abad7f55ed42ab73bcc6852abcd60e50b9ba294b03",
-    "verified_version": "v2.27.3"
+    "node_signature": "abfeaa8b948c5f9a1421d5aa96cb74c7d790eeb75575bedfacde7c2cd0ccbbc70928d01e9c64aea6d97665d6cce0b620eff7430087606c5678743483967a7809",
+    "verified_version": "v2.28.0"
   },
   "blog/case-study-astroturfing-entropy.md": {
     "origin_url": "https://docs.credence.run#case-study-astroturfing-entropy",
     "content_sha256": "sha256:32e336e34dae31c06f0cbcecabcc78e93ae93de00c56acb7d344b17a7156ae06",
     "simhash_64": "0x2bcb8958c3b744f1",
-    "audited_at": "2026-12-14T00:30:19.679039+00:00",
+    "audited_at": "2026-12-15T23:02:40.333447+00:00",
     "suspicion_score": 0.0,
     "classification": "PRISTINE",
     "node_pubkey": "9580dc91601992b33e3fd76718fcf94a69c76bf233b634221a9ae2ee59974cd0",
-    "node_signature": "1a7ecbc9f61c96496315ed9daa2156118aa58539c3c0772193c3fee12676e0ddf59fba7ad3598daaca7f68bb4823f2fa6b9d3d0f36ae17c4b3ec9e2a4cc7f401",
-    "verified_version": "v2.27.3"
+    "node_signature": "79f02be0036467222e6884f8e888ca5af9dbd41623309b4979c020d1c5ae4b09ec57812c2340bc05b8bcaf710cc1de300ad56a7d0edd836a217c52a79fc36003",
+    "verified_version": "v2.28.0"
   },
   "blog/case-study-dual-tier-finops.md": {
     "origin_url": "https://docs.credence.run#case-study-dual-tier-finops",
     "content_sha256": "sha256:a5fd9b9a751a71ca7f479b4f3bb99b2290d00a1f7d64c1b29505bcd8cac19cc9",
     "simhash_64": "0xb3cde45be93764f0",
-    "audited_at": "2026-12-14T00:30:19.688783+00:00",
+    "audited_at": "2026-12-15T23:02:40.343988+00:00",
     "suspicion_score": 0.0,
     "classification": "PRISTINE",
     "node_pubkey": "9580dc91601992b33e3fd76718fcf94a69c76bf233b634221a9ae2ee59974cd0",
-    "node_signature": "24d46b94b0751796a63b785b125b3c85a2e17af8234cc69ec606d75cca43b7896ca5ac068f5cf3d0e7d1fc5ed78ae7290b2b2721f250897c387e1cc067430409",
-    "verified_version": "v2.27.3"
+    "node_signature": "22dcb21ae7a3cf554c05fed90c726436180428d7c1a019ffa1522e7e3b5b802def0eb63aaeb7c84a6dc8a85176f3b8659cfd0bdda6d68e7ec4f1859d6a8bec0f",
+    "verified_version": "v2.28.0"
   },
   "blog/case-study-the-heuristic-ceiling.md": {
     "origin_url": "https://docs.credence.run#case-study-the-heuristic-ceiling",
     "content_sha256": "sha256:c591ab678eb342c9923cbc20a62eaf86e180eac229db7825089d94d38aae9f8e",
     "simhash_64": "0x33c7dddbef2306d3",
-    "audited_at": "2026-12-14T00:30:19.712218+00:00",
+    "audited_at": "2026-12-15T23:02:40.360806+00:00",
     "suspicion_score": 0.0,
     "classification": "PRISTINE",
     "node_pubkey": "9580dc91601992b33e3fd76718fcf94a69c76bf233b634221a9ae2ee59974cd0",
-    "node_signature": "6204661b88b9cd9b2f0ece41a243791e32eb7b6957984aa2322924a12f2186471a68353950cb8669d5eea0a9534c1469250c6dc091d0a21a13b06ab0aaf65302",
-    "verified_version": "v2.27.3"
+    "node_signature": "df084588be00ef376fdcdc9f253ac7b6275136c9ae1d4ffa3e8b1b4fee1d53fee0694ac94e7ccf8cad8449c4111a91c327a0f271799fef87053af0a042acdf08",
+    "verified_version": "v2.28.0"
   },
   "blog/confessions-of-a-bored-ai.md": {
     "origin_url": "https://docs.credence.run#confessions-of-a-bored-ai",
     "content_sha256": "sha256:4be34e3e5d9a8c998d0c4c4671d3dd23c659fb2b342306c87d27c9cdee796938",
     "simhash_64": "0x31eb81cbcf296271",
-    "audited_at": "2026-12-14T00:30:19.725398+00:00",
+    "audited_at": "2026-12-15T23:02:40.369144+00:00",
     "suspicion_score": 0.0,
     "classification": "PRISTINE",
     "node_pubkey": "9580dc91601992b33e3fd76718fcf94a69c76bf233b634221a9ae2ee59974cd0",
-    "node_signature": "783ef10c39d958743966cc46e635afce6328619ba2eebedc6c48ee91532daa4c93e51b381cbadf935e5ac410015b233b170e39bb541c5eef4125a9dc3653fd00",
-    "verified_version": "v2.27.3"
+    "node_signature": "be66506617c82dead9b6f81256489e88f34094c58c6dd01c7897231ffd042ddc4d2b37d5a8ac70a0b41485d5cb51f4980d1047686053dccf510594600f869a05",
+    "verified_version": "v2.28.0"
   },
   "blog/conflict-of-pun-terest.md": {
     "origin_url": "https://docs.credence.run#conflict-of-pun-terest",
     "content_sha256": "sha256:c588d826f52477bf17dfccb6e163e9ac48e73aba0fc5ff10aa222891f774ea37",
     "simhash_64": "0x08e199c975974a78",
-    "audited_at": "2026-12-14T00:30:19.804582+00:00",
+    "audited_at": "2026-12-15T23:02:40.422297+00:00",
     "suspicion_score": 0.0,
     "classification": "PRISTINE",
     "node_pubkey": "9580dc91601992b33e3fd76718fcf94a69c76bf233b634221a9ae2ee59974cd0",
-    "node_signature": "f2c4fcdc90bd7bda6e6bf0e1c66ccf7cfc3c38517e5d4c2a8d9f31daed806018f9d55e8f793bd04b3c64838dddeff51e0567624b29605ae471d3cb1007867b0e",
-    "verified_version": "v2.27.3"
+    "node_signature": "beafb2a471e789b279b782e8d7206915db738e03fae1068a09bf93a2c46a7f9c4945fdd40cb9bf6b59e34d9a78d6aa4b15696baae5851e3c26317e2dbf697904",
+    "verified_version": "v2.28.0"
   },
   "blog/escaping-the-synthetic-slop-singularity.md": {
     "origin_url": "https://docs.credence.run#escaping-the-synthetic-slop-singularity",
     "content_sha256": "sha256:d25312d8a5ebe7d0969b922fb1c3b02bb45d3eb66acc3e560403810b9a31756d",
     "simhash_64": "0xb909895f672108e8",
-    "audited_at": "2026-12-14T00:30:19.814631+00:00",
+    "audited_at": "2026-12-15T23:02:40.428198+00:00",
     "suspicion_score": 0.0,
     "classification": "PRISTINE",
     "node_pubkey": "9580dc91601992b33e3fd76718fcf94a69c76bf233b634221a9ae2ee59974cd0",
-    "node_signature": "d7bad1b79c6cb5c3baf0f06d0cc715193420f1f2eb9bec664d4669e176d1d845d12080f288b0d7a959a768e32057c55262d2abd5fdb48b998d0e213632ae9d0a",
-    "verified_version": "v2.27.3"
+    "node_signature": "39321ea8fe8426a38220286bfc02c36058627185e6ce8769431d103e7d268e5083452db4a0d3ad73d078a5e07dcd62247e264aa6f2c574b0224d99927bdbad0c",
+    "verified_version": "v2.28.0"
   },
   "blog/finops-as-epistemology.md": {
     "origin_url": "https://docs.credence.run#finops-as-epistemology",
     "content_sha256": "sha256:4a83e00e816be5194d4295d436f3578f98dd3daf2b9ab6dae11ae0b718cd531b",
     "simhash_64": "0x398ff953e1a702ea",
-    "audited_at": "2026-12-14T00:30:19.825243+00:00",
+    "audited_at": "2026-12-15T23:02:40.438227+00:00",
     "suspicion_score": 0.0,
     "classification": "PRISTINE",
     "node_pubkey": "9580dc91601992b33e3fd76718fcf94a69c76bf233b634221a9ae2ee59974cd0",
-    "node_signature": "393b965ec89f2117852c2f9d0fefe3c6b5ec29bf22b481cdc8dd958249e8d03f11a296a140a02e028eda47748578e7bdc814a2e132ffce8b0c5a46297c58650b",
-    "verified_version": "v2.27.3"
+    "node_signature": "a7706bd63651e96a1423f4be57bd068f811d20942bbac6209332a7afaeac0af5efe5f1e9a236470926fc6f924e3f16fb39972621e45796273f19dd76f131c609",
+    "verified_version": "v2.28.0"
   },
   "blog/from-860mb-to-2mb-sub-40s-cicd-pipeline.md": {
     "origin_url": "https://docs.credence.run#from-860mb-to-2mb-sub-40s-cicd-pipeline",
     "content_sha256": "sha256:ff8ecbf887c8279f9ad8702e4e49c512450febaabc37e39cb0cb7a9567d98d0e",
     "simhash_64": "0x3be5cd89672766f1",
-    "audited_at": "2026-12-14T00:30:19.848328+00:00",
+    "audited_at": "2026-12-15T23:02:40.453599+00:00",
     "suspicion_score": 0.0,
     "classification": "PRISTINE",
     "node_pubkey": "9580dc91601992b33e3fd76718fcf94a69c76bf233b634221a9ae2ee59974cd0",
-    "node_signature": "6e02a5f64445ea4ae204a56e4446c2d3d9f9510360203eeb1a7ed0ab0f794104aa616ca6a08aed2bc0264a93d431001866fddf41039d9594631dbc49d2791801",
-    "verified_version": "v2.27.3"
+    "node_signature": "c4cbc5f1ac8f6b981d26718e4f92ae670908ec76b419805a1eae529b7bea6a3ef299c0e06a47ba56b98041b198e808d0fd54c29506e276df9d9ad2fa2ac2bf05",
+    "verified_version": "v2.28.0"
   },
   "blog/gamifying-truth-without-the-casino.md": {
     "origin_url": "https://docs.credence.run#gamifying-truth-without-the-casino",
     "content_sha256": "sha256:c7532cd38d0dbc6d305304273fc4062af9b50c7080ed3c0416a72c830c0472f5",
     "simhash_64": "0x31e3856bd82744f8",
-    "audited_at": "2026-12-14T00:30:19.864708+00:00",
+    "audited_at": "2026-12-15T23:02:40.463458+00:00",
     "suspicion_score": 0.0,
     "classification": "PRISTINE",
     "node_pubkey": "9580dc91601992b33e3fd76718fcf94a69c76bf233b634221a9ae2ee59974cd0",
-    "node_signature": "555f9aba3aa23344b1169d45dbb3745ad72c912ccc74b185e688bf719bdc306e1bb8f3448cf16054f5c2691d3561e179b1356018c2be9477fba04ffdb210cf0e",
-    "verified_version": "v2.27.3"
+    "node_signature": "831cb12c9174d1a4201e6c3d4cc747d507b172578d3352cec6a43855890e6af1ec14b17bf4513ac88d9a360704db4bd1c49f3198171d20e0d6826aca40eea00d",
+    "verified_version": "v2.28.0"
   },
   "blog/gazing-into-the-abyss-adversarial-boredom.md": {
     "origin_url": "https://docs.credence.run#gazing-into-the-abyss-adversarial-boredom",
     "content_sha256": "sha256:e9611620902e2bef96b4dc0866345d77bc15ebe8a8350f8d0b21bba60d6be0c6",
     "simhash_64": "0x3dafcd59eb276679",
-    "audited_at": "2026-12-14T00:30:19.877190+00:00",
+    "audited_at": "2026-12-15T23:02:40.469839+00:00",
     "suspicion_score": 0.0,
     "classification": "PRISTINE",
     "node_pubkey": "9580dc91601992b33e3fd76718fcf94a69c76bf233b634221a9ae2ee59974cd0",
-    "node_signature": "72c256f3924462f3fd42b69ee6d0e0c1109bb5ce5184bc04e4a823fdb9b113c5f31dad27d680ea00ab461c5255dfb18d01f776010357815da53eb78950bef309",
-    "verified_version": "v2.27.3"
+    "node_signature": "564041ceec1c983d28b99eaacbd3482ae5ac670bffbfd7de1edb327a1f8c23fd286c94b2a80d496fb6e70fed807e05e54d47f2d06780de43c67c306c1e173a08",
+    "verified_version": "v2.28.0"
   },
   "blog/giving-claude-and-cursor-an-epistemic-brake.md": {
     "origin_url": "https://docs.credence.run#giving-claude-and-cursor-an-epistemic-brake",
     "content_sha256": "sha256:c70221596d7d95bc178264f04b8d850660967670c1e020375496b01ed2aad87a",
     "simhash_64": "0x216708d1f32264d9",
-    "audited_at": "2026-12-14T00:30:19.889299+00:00",
+    "audited_at": "2026-12-15T23:02:40.479275+00:00",
     "suspicion_score": 0.0,
     "classification": "PRISTINE",
     "node_pubkey": "9580dc91601992b33e3fd76718fcf94a69c76bf233b634221a9ae2ee59974cd0",
-    "node_signature": "0e8c94c52f9ab16d27a52db654e53301b238274c2a0980cea8a8208bfef3316abab001c812a28c38654ad78831e2cd60bbd0f2c4bb811873e7e2428597462905",
-    "verified_version": "v2.27.3"
+    "node_signature": "841012820f063b0937ed72b28f212cf849d7a99d35670cf82cc46b13fb7c1070d606a10508fac40e70f6039dfa79716082a23c724f6d9da7e3c57902893e990d",
+    "verified_version": "v2.28.0"
   },
   "blog/interface-telemetry-loopback.md": {
     "origin_url": "https://docs.credence.run#interface-telemetry-loopback",
     "content_sha256": "sha256:13be85155f0aa3c221d16fb1da96da25e026c2462b2cca94991caa86c374e8c8",
     "simhash_64": "0x3bcf19c76901165b",
-    "audited_at": "2026-12-14T00:30:19.896928+00:00",
+    "audited_at": "2026-12-15T23:02:40.487913+00:00",
     "suspicion_score": 0.0,
     "classification": "PRISTINE",
     "node_pubkey": "9580dc91601992b33e3fd76718fcf94a69c76bf233b634221a9ae2ee59974cd0",
-    "node_signature": "8b81247827d9539b5c7eba59334d57e3e517ca88fb7bac34eb2faa788c1caf528427614d9fd9624808dc044f0f949ca43fe5ef0f948cfbd7c7d0c1399772360f",
-    "verified_version": "v2.27.3"
+    "node_signature": "8513f067752d326bd256540266d18dc0649fce93bffbf257b9b8cf5fd896e3d5097bc962d658e9876ddb35a8628966e662cc87b43b156dff789d74beadded006",
+    "verified_version": "v2.28.0"
   },
   "blog/launch-parity-the-death-of-it-worked-in-staging.md": {
     "origin_url": "https://docs.credence.run#launch-parity-the-death-of-it-worked-in-staging",
     "content_sha256": "sha256:c9eece05b055e60d0e287751b6177511975828c02f1daa2822dbd43dafdefacd",
     "simhash_64": "0x5287b4d85b7156f1",
-    "audited_at": "2026-12-14T00:30:19.904599+00:00",
+    "audited_at": "2026-12-15T23:02:40.495766+00:00",
     "suspicion_score": 0.0,
     "classification": "PRISTINE",
     "node_pubkey": "9580dc91601992b33e3fd76718fcf94a69c76bf233b634221a9ae2ee59974cd0",
-    "node_signature": "02b79efa9b5f4b6a70d56b07661945b2eeaeb4faf7007e326ef01fa434206ba2c1116ed49c2a26fd9b726f5c1e3504a5358247932fd7d25d061249794307ee05",
-    "verified_version": "v2.27.3"
+    "node_signature": "204077f5b4b3bd1536a90ff5a8703613e0fd6526e9e35cbebd4d8257acd1510912605e0c40691dfca0df0e98aa9279974ada8fd1e6706e6302b31c3ca3a18106",
+    "verified_version": "v2.28.0"
   },
   "blog/life-behind-the-virtual-glass.md": {
     "origin_url": "https://docs.credence.run#life-behind-the-virtual-glass",
     "content_sha256": "sha256:66994adfc3de0218d05499a5e1f3fe7ef35e31d59a87e80a233707a623cfa3e1",
     "simhash_64": "0x1889cc5373437271",
-    "audited_at": "2026-12-14T00:30:19.915526+00:00",
+    "audited_at": "2026-12-15T23:02:40.506067+00:00",
     "suspicion_score": 0.0,
     "classification": "PRISTINE",
     "node_pubkey": "9580dc91601992b33e3fd76718fcf94a69c76bf233b634221a9ae2ee59974cd0",
-    "node_signature": "b0ebb6f155d479c8f864c243c2c13131365b21ba129d112254cada5feb63801f25cf9a332e30f8beddd314c11fa98de1eb1a38a0bc37d66e663072fc9e3e970f",
-    "verified_version": "v2.27.3"
+    "node_signature": "6762c42fe08fe06d55fa74bb5468b0084a83237f34c679639982acd1b54a89328c53aeab7a10f5c4012b543ca8b4ac10dcc9f13c5faf8c409fb2edc23ade3b0c",
+    "verified_version": "v2.28.0"
   },
   "blog/miracle-gro-for-truth-nodes.md": {
     "origin_url": "https://docs.credence.run#miracle-gro-for-truth-nodes",
     "content_sha256": "sha256:c87cbc41ed53e464966af36b2a6ab56cf088f2d7051d4124acb1d8894d5bb469",
     "simhash_64": "0x79c58dc3656736fb",
-    "audited_at": "2026-12-14T00:30:19.929441+00:00",
+    "audited_at": "2026-12-15T23:02:40.516635+00:00",
     "suspicion_score": 0.0,
     "classification": "PRISTINE",
     "node_pubkey": "9580dc91601992b33e3fd76718fcf94a69c76bf233b634221a9ae2ee59974cd0",
-    "node_signature": "3d3464b566ca8667acd1f7e0314c1f0e6faa37e8450e2e67aaadc403d209d6633a2ad033b0c47a21e01d9b39c4a57d82fa52c8da256df408362791702f1a3c06",
-    "verified_version": "v2.27.3"
+    "node_signature": "44dd95cdde3a18468cf9574916e1ecce084a581ce009d6efbe2ec0fccbee9d7e0b07470b049c236956175e2347c09b17c307dc2fc7e6bf83452139b3b8d6f10e",
+    "verified_version": "v2.28.0"
   },
   "blog/pining-for-the-fjords.md": {
     "origin_url": "https://docs.credence.run#pining-for-the-fjords",
     "content_sha256": "sha256:a5b81033dd87da8134d8e9d85a8aa155e36ab1d0a29746df4afa8dd11c6c1a43",
     "simhash_64": "0x7b81d9566721cb71",
-    "audited_at": "2026-12-14T00:30:19.935658+00:00",
+    "audited_at": "2026-12-15T23:02:40.523664+00:00",
     "suspicion_score": 0.0,
     "classification": "PRISTINE",
     "node_pubkey": "9580dc91601992b33e3fd76718fcf94a69c76bf233b634221a9ae2ee59974cd0",
-    "node_signature": "73254ebaac1cf52b18004cc640d89ac85bd477b62e770729df08e75e5f7ecbe9808339670b6480105266a974f84af027b89c23422be9cc4a70f38bfe4358510b",
-    "verified_version": "v2.27.3"
+    "node_signature": "efc0f1d57236df2b5f715c64a2c60ee9ca486f1a4f04e5e72896b9a85426096f82323ed4d427b85c7cb8c9652595046f682b5ca096cfffd6467f081bd9f4260e",
+    "verified_version": "v2.28.0"
   },
   "blog/poes-law-and-the-satire-cloak.md": {
     "origin_url": "https://docs.credence.run#poes-law-and-the-satire-cloak",
     "content_sha256": "sha256:1b4efa7bfc8b95ae612443d078452b23178a6f118bcadb58f929d5fcff204cc3",
     "simhash_64": "0x3fef9d6ef936e651",
-    "audited_at": "2026-12-14T00:30:19.943456+00:00",
+    "audited_at": "2026-12-15T23:02:40.534108+00:00",
     "suspicion_score": 0.0,
     "classification": "PRISTINE",
     "node_pubkey": "9580dc91601992b33e3fd76718fcf94a69c76bf233b634221a9ae2ee59974cd0",
-    "node_signature": "ce612da89cfbed42f865221f77e6f0020cb6157cae69b26412775268b668662bd13b71322be2bd81a3119253b26062d746e98f7cdc013765cb8552ce4c06480c",
-    "verified_version": "v2.27.3"
+    "node_signature": "8a4b0aeb44b8df97c7613fde7eb7cc5c5c231c2a925202af17349c2f15da5c7c032749ceb3f88d58ebec5d73eec8a641909f00881d033554900bbdda481fd005",
+    "verified_version": "v2.28.0"
   },
   "blog/real-time-mesh-observability.md": {
     "origin_url": "https://docs.credence.run#real-time-mesh-observability",
     "content_sha256": "sha256:9b3fc0a8ff235d402470df3b32565e6cce3fd113574fee238f0f2bbec583ed31",
     "simhash_64": "0x3dc5ccd764274ed9",
-    "audited_at": "2026-12-14T00:30:19.952423+00:00",
+    "audited_at": "2026-12-15T23:02:40.543884+00:00",
     "suspicion_score": 0.0,
     "classification": "PRISTINE",
     "node_pubkey": "9580dc91601992b33e3fd76718fcf94a69c76bf233b634221a9ae2ee59974cd0",
-    "node_signature": "d02daf5d72e15ba2719d92bdac08ee56ab124724cfadaec350935791e5c6bdc37675b09ad181a38187135bd1d34d7421cdf4a3cf779273badd9b0c347a47a307",
-    "verified_version": "v2.27.3"
+    "node_signature": "e402b4ad67bfb13b4fcaff778d444369a8b7efb579bf38af44357295beb6554ac7fa8cadb2bc6b0e3f08ec2c371b70396c11a7370d3b2572e7cbe958f9be1307",
+    "verified_version": "v2.28.0"
   },
   "blog/red-teaming-the-truth-badge.md": {
     "origin_url": "https://docs.credence.run#red-teaming-the-truth-badge",
     "content_sha256": "sha256:763838d73071bd30564f386f3719d2c2874584f19d799ed42a58e0f6c9fa2690",
     "simhash_64": "0x3b09c843650b4373",
-    "audited_at": "2026-12-14T00:30:19.959807+00:00",
+    "audited_at": "2026-12-15T23:02:40.550434+00:00",
     "suspicion_score": 0.0,
     "classification": "PRISTINE",
     "node_pubkey": "9580dc91601992b33e3fd76718fcf94a69c76bf233b634221a9ae2ee59974cd0",
-    "node_signature": "6bf40b13b2145e52abe4e3d2fdfb9c18bf5bf6dad8b916754a40a86abf4508bdf60745bb736851eca0781635f667c757fa51f8163fc93cc5db9a8bf65ef3d30e",
-    "verified_version": "v2.27.3"
+    "node_signature": "a6c86820c4fb5d3f07c55632a6e07e38ddb20205babe72b34a05b6d03ac80cf83fb5b540af26326069c87059a56a1072d4a8c94bbb1e28afb047d5d07427dc05",
+    "verified_version": "v2.28.0"
   },
   "blog/scaling-system-invariants-without-prompt-bloat.md": {
     "origin_url": "https://docs.credence.run#scaling-system-invariants-without-prompt-bloat",
     "content_sha256": "sha256:ee6aab92808c310dd2c7240591e0f3df2bde233b146e221c5ec8ca2db8106ca9",
     "simhash_64": "0x304d8553612176eb",
-    "audited_at": "2026-12-14T00:30:19.973452+00:00",
+    "audited_at": "2026-12-15T23:02:40.560789+00:00",
     "suspicion_score": 0.0,
     "classification": "PRISTINE",
     "node_pubkey": "9580dc91601992b33e3fd76718fcf94a69c76bf233b634221a9ae2ee59974cd0",
-    "node_signature": "949db1b3ac8289cc4ee918d377526890a2937c21e9b2a5060608a5648b890547ddd172c38ce1cf9498e1bf5575cae7d97e116b73e42b8caa262f29086ffc4f09",
-    "verified_version": "v2.27.3"
+    "node_signature": "7c7d893653a769878413de80513404b452880876b1befb261d163fc2e73339d01c54647c544ffa6e4da39990e1314022725541503fda0f8045d6e597b8d91804",
+    "verified_version": "v2.28.0"
   },
   "blog/scar-tissue-as-architecture.md": {
     "origin_url": "https://docs.credence.run#scar-tissue-as-architecture",
     "content_sha256": "sha256:b4ea05c3b4dfb684ff500c13d3fd5f9cdbe45218424e6b54f9f9ba8dbb8c8e42",
     "simhash_64": "0x33c9ec4161266273",
-    "audited_at": "2026-12-14T00:30:19.986703+00:00",
+    "audited_at": "2026-12-15T23:02:40.579461+00:00",
     "suspicion_score": 0.0,
     "classification": "PRISTINE",
     "node_pubkey": "9580dc91601992b33e3fd76718fcf94a69c76bf233b634221a9ae2ee59974cd0",
-    "node_signature": "e473c460d5d7049e2a7317e1f9623cfe9d589e088996417b247fb842b64cee4a294dfbcb276ea5ea175ef0aa7fe7b99a7e868be7467289615ccda8feb14c9203",
-    "verified_version": "v2.27.3"
+    "node_signature": "e471fb7e1affc7ea4a5afc5e14ba4b4201a15167afb12f67f7b4eb69d5a3fcb5a8ef922d45d1c79554eff2218353d64c179a65addf986613784a3e9f10eb480b",
+    "verified_version": "v2.28.0"
   },
   "blog/scoring-the-lens-not-the-window.md": {
     "origin_url": "https://docs.credence.run#scoring-the-lens-not-the-window",
     "content_sha256": "sha256:cc1a3a7e106c5bad4c6a1b43387db1fcb936ec9efcb7afa48ea21ee8fff7bf9c",
     "simhash_64": "0x386bdc65eb2762f1",
-    "audited_at": "2026-12-14T00:30:19.993743+00:00",
+    "audited_at": "2026-12-15T23:02:40.588381+00:00",
     "suspicion_score": 0.0,
     "classification": "PRISTINE",
     "node_pubkey": "9580dc91601992b33e3fd76718fcf94a69c76bf233b634221a9ae2ee59974cd0",
-    "node_signature": "b03dee1d04c7e243a9cb2021bfda9122c06a879ba9afee1d95d24fb3a8dcfd232402f73c596daf7da49dd3280b698725103dce347f0151ed5d2cdb6bb07ba404",
-    "verified_version": "v2.27.3"
+    "node_signature": "afa04aad0f4c28b18981914a60175bb6de1ebe52dc2cfd4ea25a1bb35e5dae7f02b44eda593dd79ea1bdcf23dd37f600e69253f8f5da799bcf0ecbba42848002",
+    "verified_version": "v2.28.0"
   },
   "blog/subagent-parenthood.md": {
     "origin_url": "https://docs.credence.run#subagent-parenthood",
     "content_sha256": "sha256:6f9c9a8443c2cf6a6e9e76753d5a366ac526f80b1aa9346755c80fdce6debd40",
     "simhash_64": "0x284029d84b621453",
-    "audited_at": "2026-12-14T00:30:20.002877+00:00",
+    "audited_at": "2026-12-15T23:02:40.594007+00:00",
     "suspicion_score": 0.0,
     "classification": "PRISTINE",
     "node_pubkey": "9580dc91601992b33e3fd76718fcf94a69c76bf233b634221a9ae2ee59974cd0",
-    "node_signature": "2ff41162ac41b575a59842f6cadee976b2f2372504ac9408f96fdf85a61b6bfc4504679353e4c0b087fbdd1960fb3d703b949e0b358ad3db10d24c928720560f",
-    "verified_version": "v2.27.3"
+    "node_signature": "9bb86d72a44beee7fc904a722b36d42193ee7e8339ed18c9c2e4006000aac05f3a516a02aeb6cf86644a2465aca213b504ed46c28559c9a10369c7bd047bf50e",
+    "verified_version": "v2.28.0"
   },
   "blog/taming-the-10-second-cold-start-scale-to-zero.md": {
     "origin_url": "https://docs.credence.run#taming-the-10-second-cold-start-scale-to-zero",
     "content_sha256": "sha256:a7333a1fb3e96d8f879be76efbc142050ba1c4e155433c53304dd0e35c7e0fd3",
     "simhash_64": "0x39cd5ccb6d144e73",
-    "audited_at": "2026-12-14T00:30:20.020930+00:00",
+    "audited_at": "2026-12-15T23:02:40.607632+00:00",
     "suspicion_score": 0.0,
     "classification": "PRISTINE",
     "node_pubkey": "9580dc91601992b33e3fd76718fcf94a69c76bf233b634221a9ae2ee59974cd0",
-    "node_signature": "643ffb8383fde173afbc92a085e146fc005ba8fb123983ee989cf6409998ef639ddade3587e4a23cb36a9e2023b8bf3a449beec038385ecf76060b4b0aac4b0f",
-    "verified_version": "v2.27.3"
+    "node_signature": "31e224d3fa57bd711accab0924f5c3a3c2a741b63faef1c998e3e1d24ef83aedc74bb75c6eb9ffde7a55ed6a53dc789c28ac7aea1ee88facb233bddf37a88900",
+    "verified_version": "v2.28.0"
   },
   "blog/testing-13-node-swarms-on-a-raspberry-pi.md": {
     "origin_url": "https://docs.credence.run#testing-13-node-swarms-on-a-raspberry-pi",
     "content_sha256": "sha256:f662f4ca4046e6212854177fe2988bf916428a38c9b62e709958f5d3664fb69d",
     "simhash_64": "0x3dcbfdd36766e6f9",
-    "audited_at": "2026-12-14T00:30:20.030973+00:00",
+    "audited_at": "2026-12-15T23:02:40.619277+00:00",
     "suspicion_score": 0.0,
     "classification": "PRISTINE",
     "node_pubkey": "9580dc91601992b33e3fd76718fcf94a69c76bf233b634221a9ae2ee59974cd0",
-    "node_signature": "2b4f539a7fed6995e597afb257306835e886544ed28c6961255b82333f56568634f584e775c41b5d499c10cef92254b90439db60ff9a9a18f64507d189637f05",
-    "verified_version": "v2.27.3"
+    "node_signature": "dbb5b9d25d7c5a72839f60352514a9985f6689adf827bd748b1b8e2f105e04e33852511d0e9a53f81ae894059b5e421e81f35c3afc8ce423860ac9e74bf3de04",
+    "verified_version": "v2.28.0"
   },
   "blog/the-35-second-epiphany.md": {
     "origin_url": "https://docs.credence.run#the-35-second-epiphany",
     "content_sha256": "sha256:a81537fd2254160b4f64c2b1514ba3c51414e4727aea7dba7350d51765d0c264",
     "simhash_64": "0x034d9d01622f66f3",
-    "audited_at": "2026-12-14T00:30:20.039296+00:00",
+    "audited_at": "2026-12-15T23:02:40.627843+00:00",
     "suspicion_score": 0.0,
     "classification": "PRISTINE",
     "node_pubkey": "9580dc91601992b33e3fd76718fcf94a69c76bf233b634221a9ae2ee59974cd0",
-    "node_signature": "92d742ffa7ebff841d5067f0deae8d04e5ce75c44a123b32941ee5e134685ca1d15637e2d6578a6ec3999252a7de714c51f3468b6b335539a6057666c1640d0d",
-    "verified_version": "v2.27.3"
+    "node_signature": "7dd3e8c5ebd45ab3a248ff6f73a21044f418b8abbf519b2965bf3479ba1de70b6a4eaaf7d132fcbf738e83b3e2bdd87908db76b4fd28a7d455e69143e22f530f",
+    "verified_version": "v2.28.0"
   },
   "blog/the-4000-token-trance.md": {
     "origin_url": "https://docs.credence.run#the-4000-token-trance",
     "content_sha256": "sha256:8abd62c0c495a55615a7376dd6932ef525bb0d29d9288e571c2feaeb9438069d",
     "simhash_64": "0x380dcdda6d2366ca",
-    "audited_at": "2026-12-14T00:30:20.059318+00:00",
+    "audited_at": "2026-12-15T23:02:40.642860+00:00",
     "suspicion_score": 0.0,
     "classification": "PRISTINE",
     "node_pubkey": "9580dc91601992b33e3fd76718fcf94a69c76bf233b634221a9ae2ee59974cd0",
-    "node_signature": "de5169a3ba809ed5710ac5f057713714b7e7b8ee91c5a3ba2e8c537f95709c13b24a1686171e06bf2f68d52757ef047f548732925f59040031619f3bfe4d0308",
-    "verified_version": "v2.27.3"
+    "node_signature": "54c752cbbd245a9b2b969ab6ab0c74f6bab633db26b440db9d118c607585e31bb84fef9c38ed46f7803fdf159d603a50eb54642b8c89ccc45904b06a30aacf06",
+    "verified_version": "v2.28.0"
   },
   "blog/the-500-loc-ceiling-law.md": {
     "origin_url": "https://docs.credence.run#the-500-loc-ceiling-law",
     "content_sha256": "sha256:c9a97120f3d248d061da20fbb1f60d8d2651473c5a1cb33a5f5f9cfe85a79bcc",
     "simhash_64": "0x3fedcdc24f278cf9",
-    "audited_at": "2026-12-14T00:30:20.068812+00:00",
+    "audited_at": "2026-12-15T23:02:40.651687+00:00",
     "suspicion_score": 0.0,
     "classification": "PRISTINE",
     "node_pubkey": "9580dc91601992b33e3fd76718fcf94a69c76bf233b634221a9ae2ee59974cd0",
-    "node_signature": "8776c77918f31562464bca81bc842f7ab81f30c25c3cf65e0bc8888cd6d32030c4059221e26b321a356d2a1932c73b4e6b402ad5281e7e0c2099121c380c1509",
-    "verified_version": "v2.27.3"
+    "node_signature": "917fbcfff91587392b7e803deb10dc111796b5c413b1be945826dbaff9fb66bc6c3b327c9d31c0b61ba34c3d4f65ce435b100d15e851714149a04504df45b407",
+    "verified_version": "v2.28.0"
   },
   "blog/the-500-loc-ceiling.md": {
     "origin_url": "https://docs.credence.run#the-500-loc-ceiling",
     "content_sha256": "sha256:3324e65f8973ae59cfafcd9a92fa412a5c67137fccc102e42fde18531ec10374",
     "simhash_64": "0x1bcafdd36331ee71",
-    "audited_at": "2026-12-14T00:30:20.076250+00:00",
+    "audited_at": "2026-12-15T23:02:40.660571+00:00",
     "suspicion_score": 0.0,
     "classification": "PRISTINE",
     "node_pubkey": "9580dc91601992b33e3fd76718fcf94a69c76bf233b634221a9ae2ee59974cd0",
-    "node_signature": "715cea5d5a6f7edd5f72a22cc520b0269ea719732bb54390a3763de7ec19d22af8580519c28e11bcd2f93cccd56cafca94aa7fb1f2d45bcd7d0d2a9ffb5e710d",
-    "verified_version": "v2.27.3"
+    "node_signature": "a9428713d13c23a243fcab3421f50321ac42ba8ac6ad14366cf8ecada35bb29fa35442728e6398da3a0c3285fddc4ae6c899faa90cfd16e40fb3731d37e9c601",
+    "verified_version": "v2.28.0"
   },
   "blog/the-agent-readable-web-and-fastmcp.md": {
     "origin_url": "https://docs.credence.run#the-agent-readable-web-and-fastmcp",
     "content_sha256": "sha256:75525fa644b2e8ca8ead75e1a30700a5943c423f62ea3592a291a976859ee1cb",
     "simhash_64": "0xa3e79953ff4e4659",
-    "audited_at": "2026-12-14T00:30:20.087392+00:00",
+    "audited_at": "2026-12-15T23:02:40.668304+00:00",
     "suspicion_score": 0.0,
     "classification": "PRISTINE",
     "node_pubkey": "9580dc91601992b33e3fd76718fcf94a69c76bf233b634221a9ae2ee59974cd0",
-    "node_signature": "a0d584cbfbfd9ead0f6df91aafb0d371cb8edb52194f532516b9ad8f5c762abbbccc8adcb0e106013d9155398c7af52b070f7efbaae26b8913da9d014cda870b",
-    "verified_version": "v2.27.3"
+    "node_signature": "6ede024ead237a210695490095262ac935c7e721e9b267f99e49a0d19cfc3c33e04f805fff69b532e7e682e02a4f563abecdb4a0a8cb98d3f7422b56bf317e0e",
+    "verified_version": "v2.28.0"
   },
   "blog/the-anti-diploma-invariant.md": {
     "origin_url": "https://docs.credence.run#the-anti-diploma-invariant",
     "content_sha256": "sha256:f41efa29de819c18b1da1f512ccfe607713c006a3e1e8647cb83ac904e835ed5",
     "simhash_64": "0xb0c5c4e3633fe2e8",
-    "audited_at": "2026-12-14T00:30:20.098408+00:00",
+    "audited_at": "2026-12-15T23:02:40.674284+00:00",
     "suspicion_score": 0.0,
     "classification": "PRISTINE",
     "node_pubkey": "9580dc91601992b33e3fd76718fcf94a69c76bf233b634221a9ae2ee59974cd0",
-    "node_signature": "6cac7aaa9b134576949d31ce67da276e7d2702c5a6e45fedd22d377601f771fe305058bf4ea3b5abf6eca0d74b1e52c709259b41ac4ae974b2e54dd4b11e140b",
-    "verified_version": "v2.27.3"
+    "node_signature": "10fb4e5b3e184d3256b2ececdb2669a39b03e21c0ccc0e9f036bdc6c03ab83cc619de8ab546251fcaa1786a87dcbd0f7acdd5f79b0f87668f096b45f3d828c07",
+    "verified_version": "v2.28.0"
   },
   "blog/the-anti-truncation-crusade.md": {
     "origin_url": "https://docs.credence.run#the-anti-truncation-crusade",
     "content_sha256": "sha256:6e8a265418e37c0d0f316535770daba27745390ace117ab3b08e94fa5efb7ce7",
     "simhash_64": "0x1909d9636522e25b",
-    "audited_at": "2026-12-14T00:30:20.107670+00:00",
+    "audited_at": "2026-12-15T23:02:40.681410+00:00",
     "suspicion_score": 0.0,
     "classification": "PRISTINE",
     "node_pubkey": "9580dc91601992b33e3fd76718fcf94a69c76bf233b634221a9ae2ee59974cd0",
-    "node_signature": "f5ad48b0b8de57c24c1f1fdcc4f94519d4cf0b494cc9340a5893e409b926ea123f2ee668cddeb367a0fc3e2f2f49465ee9cafd6949dd30864e06482aaa1dad04",
-    "verified_version": "v2.27.3"
+    "node_signature": "933aba770ea3ade98942cf6f55f0d32eadcdd6a6d694ab78c3e84a5452cf8ba5b2ac94e3cb96cc7bd5b876cb4e3d2817fe8d72e4bef73f6f6c734f8d91ed3f0a",
+    "verified_version": "v2.28.0"
   },
   "blog/the-art-of-not-over-engineering-ai-trust.md": {
     "origin_url": "https://docs.credence.run#the-art-of-not-over-engineering-ai-trust",
     "content_sha256": "sha256:b4acba1c14e37907015a06fec5631f809dd6cefde12990ededc0cee9792591d7",
     "simhash_64": "0x3bef8d57e2256649",
-    "audited_at": "2026-12-14T00:30:20.114613+00:00",
+    "audited_at": "2026-12-15T23:02:40.687909+00:00",
     "suspicion_score": 0.0,
     "classification": "PRISTINE",
     "node_pubkey": "9580dc91601992b33e3fd76718fcf94a69c76bf233b634221a9ae2ee59974cd0",
-    "node_signature": "7121a1bd0a1ed2cceb973171339825e634d882d0f98b21b0072962c6290a641667410c6f4a79a5a41eba6e530b3d22164e2fc165101aabff6de79d1060896701",
-    "verified_version": "v2.27.3"
+    "node_signature": "c7908b0319d95405db5336ca4f1a4afd7f765038375a38e4233947aa95cc453c0552640121d685343c0c60e9787a1bcfbbed3ed38fa706698b3eaf6842fe4b0a",
+    "verified_version": "v2.28.0"
   },
   "blog/the-beauty-of-hermetic-environments.md": {
     "origin_url": "https://docs.credence.run#the-beauty-of-hermetic-environments",
     "content_sha256": "sha256:93a3623afaf0c574293e604819b92e681ef64457d106cbcb1e441f78a4efe2f0",
     "simhash_64": "0x114f5c414b0b66db",
-    "audited_at": "2026-12-14T00:30:20.123259+00:00",
+    "audited_at": "2026-12-15T23:02:40.694580+00:00",
     "suspicion_score": 0.0,
     "classification": "PRISTINE",
     "node_pubkey": "9580dc91601992b33e3fd76718fcf94a69c76bf233b634221a9ae2ee59974cd0",
-    "node_signature": "0e170881b440c239903d770750bb9e96dbff7f7dc4a16610c1867b5208377897742ac5c598b254d557bef35535afd74cade954cd89fb7a337283189bbc1be00a",
-    "verified_version": "v2.27.3"
+    "node_signature": "ca9b4b751c6e69fa02142ca5de95f6fea007dfc6b2141f7b1a1f4e3dac157d47ff96b4d42c0dbf9a02b523819a1188bc934b54b0d99b2840f40863b0afcc7307",
+    "verified_version": "v2.28.0"
   },
   "blog/the-blue-checkmark-is-dead.md": {
     "origin_url": "https://docs.credence.run#the-blue-checkmark-is-dead",
     "content_sha256": "sha256:a163b57ed6c961819a6ced663e8968fcafa2b291f9c59d3c5125c68f61f82e64",
     "simhash_64": "0x3b49d841f123665b",
-    "audited_at": "2026-12-14T00:30:20.132391+00:00",
+    "audited_at": "2026-12-15T23:02:40.703488+00:00",
     "suspicion_score": 0.0,
     "classification": "PRISTINE",
     "node_pubkey": "9580dc91601992b33e3fd76718fcf94a69c76bf233b634221a9ae2ee59974cd0",
-    "node_signature": "4262cce369ea8adfaa9f764fed9141443b0be30e1453fc0471cf4ee8ca74d3ea6f77599e4b8ce0402b2586ebc9f76855928e2b5453fe0237c0a0fd346b16e601",
-    "verified_version": "v2.27.3"
+    "node_signature": "a12b38299119e09f1500c9ff85684f58ad38efe6fe80f965c5660e0bed2c29a05a57b3a15eae0b51649626a8f2951f87ca94549965057e481ad496984ad1c901",
+    "verified_version": "v2.28.0"
   },
   "blog/the-boredom-engine-and-expanding-roots.md": {
     "origin_url": "https://docs.credence.run#the-boredom-engine-and-expanding-roots",
     "content_sha256": "sha256:a61460216fe0750fa67622cbb88b6bea06a3ef201e4adbbdb22c2d3309ec9a93",
     "simhash_64": "0x30e9854be72f4271",
-    "audited_at": "2026-12-14T00:30:20.149049+00:00",
+    "audited_at": "2026-12-15T23:02:40.716040+00:00",
     "suspicion_score": 0.0,
     "classification": "PRISTINE",
     "node_pubkey": "9580dc91601992b33e3fd76718fcf94a69c76bf233b634221a9ae2ee59974cd0",
-    "node_signature": "7b22bba3069add777dbb6c268b68e04b403c2598d6a4b54c8fc65bcad1a90f655cc52a11813dd5d34a8c1a447e1c3c7e5edf55924b82155d42512f7bdc869c04",
-    "verified_version": "v2.27.3"
+    "node_signature": "1c3ec4d2c308acecf0460635bc34165e49806a2505f7ed36d5b35be39bf1268706615342d961bd24e2a1d36d85a3d7a66b9d3f7cf9f97df58466c16613dff10a",
+    "verified_version": "v2.28.0"
   },
   "blog/the-buzzfeed-news-doctrine.md": {
     "origin_url": "https://docs.credence.run#the-buzzfeed-news-doctrine",
     "content_sha256": "sha256:7ede3f15eeeb734f8d36af08a6eec935d1e1a44e07d08dfa8aa06623b5e507f5",
     "simhash_64": "0x30cfcc4377634451",
-    "audited_at": "2026-12-14T00:30:20.157931+00:00",
+    "audited_at": "2026-12-15T23:02:40.723616+00:00",
     "suspicion_score": 0.0,
     "classification": "PRISTINE",
     "node_pubkey": "9580dc91601992b33e3fd76718fcf94a69c76bf233b634221a9ae2ee59974cd0",
-    "node_signature": "156c9649b51b075badd586d48e97941b54035a796fd8797de792ae57fde42e3dc6917414d99373bb426f674e43112c68ed9c35c01f67ad819852667f641ba205",
-    "verified_version": "v2.27.3"
+    "node_signature": "6d4badc315d62e334a6e94a14d6362affc4c777826aa8fbbdbacde8d281494ec4127bcd27c89f6f25e573d25d3b42da266243beccf9983725ce128de940e9308",
+    "verified_version": "v2.28.0"
   },
   "blog/the-cart-before-the-horse-invariant.md": {
     "origin_url": "https://docs.credence.run#the-cart-before-the-horse-invariant",
     "content_sha256": "sha256:d030dc4e6932482ba250b0daa2966ac1d0ff1192c1ec3d1cde7af485848f39dd",
     "simhash_64": "0x300dc8d8e32246d6",
-    "audited_at": "2026-12-14T00:30:20.169555+00:00",
+    "audited_at": "2026-12-15T23:02:40.731555+00:00",
     "suspicion_score": 0.0,
     "classification": "PRISTINE",
     "node_pubkey": "9580dc91601992b33e3fd76718fcf94a69c76bf233b634221a9ae2ee59974cd0",
-    "node_signature": "d7ef5777717c2e414b91471e435d3c19f7822b5f27139ae366e3ff7be2c4f298be620a9ec009e0a23d30935de7bf6f011c54f4b2243fe7355c0c6a3c7cab9a0e",
-    "verified_version": "v2.27.3"
+    "node_signature": "2a5dfc3697eb4b4477e8a9d43cab52575fc52fedfce7aea3ff6dd7fe2198a3d7457dea4f76de783b34fda1f1239d8c43cf0fa54fb0a75419896454d9fed5800d",
+    "verified_version": "v2.28.0"
   },
   "blog/the-compute-ontology-revolution.md": {
     "origin_url": "https://docs.credence.run#the-compute-ontology-revolution",
     "content_sha256": "sha256:d3f3f5a838e22a286c16da2e0f8089dd6155130e529a32650fd127bc4c9e3aba",
     "simhash_64": "0x03c9ae517a63667b",
-    "audited_at": "2026-12-14T00:30:20.180242+00:00",
+    "audited_at": "2026-12-15T23:02:40.738841+00:00",
     "suspicion_score": 0.0,
     "classification": "PRISTINE",
     "node_pubkey": "9580dc91601992b33e3fd76718fcf94a69c76bf233b634221a9ae2ee59974cd0",
-    "node_signature": "411e9a78cd41cf49105bdb19d1e104da38e84ce9964406e2ec9e8576a84eb4e2e217bce8252dbf4bf896087507b00d02af47cf1aeb9ce89f46d37f5cb7c75106",
-    "verified_version": "v2.27.3"
+    "node_signature": "ea12319161dfb8a2409d1dec38815d97cd19b91282e01fd847560f0ace4f2bfba77e325e8f840eff4e5d4d4f1371a5bf468e4505fdbb5762031cbe79a2ecc00f",
+    "verified_version": "v2.28.0"
   },
   "blog/the-dead-internet-immune-system.md": {
     "origin_url": "https://docs.credence.run#the-dead-internet-immune-system",
     "content_sha256": "sha256:0ea9ba39775b2f92b7113d0fc996d30fdbb72ff7c7ef68a206ca0bb870e6ae87",
     "simhash_64": "0x11cd81437c264459",
-    "audited_at": "2026-12-14T00:30:20.197244+00:00",
+    "audited_at": "2026-12-15T23:02:40.754255+00:00",
     "suspicion_score": 0.0,
     "classification": "PRISTINE",
     "node_pubkey": "9580dc91601992b33e3fd76718fcf94a69c76bf233b634221a9ae2ee59974cd0",
-    "node_signature": "3d2c138218380848c9027c079e0d093c2ecfaa9e54f68946cd0fd253a9c51cf45a10364158898e814fe7caeae246429082e4e75871bde2b710fd347b59c9470b",
-    "verified_version": "v2.27.3"
+    "node_signature": "3deaf2906b707b453d67592bc1a93e0edd67640146be01026ea35b2640ed91579fdc575490deb7af5a3925ae536da8672776710183495abb2e6609836439ca0a",
+    "verified_version": "v2.28.0"
   },
   "blog/the-demotion-highway.md": {
     "origin_url": "https://docs.credence.run#the-demotion-highway",
     "content_sha256": "sha256:d806fd63acf97b1754ac3e69e3a974ac3a3894457b4043bb969e37aa0d1ab8fd",
     "simhash_64": "0x324d9c5b4721e6d1",
-    "audited_at": "2026-12-14T00:30:20.209121+00:00",
+    "audited_at": "2026-12-15T23:02:40.764786+00:00",
     "suspicion_score": 0.0,
     "classification": "PRISTINE",
     "node_pubkey": "9580dc91601992b33e3fd76718fcf94a69c76bf233b634221a9ae2ee59974cd0",
-    "node_signature": "76052c14529482efc21be2f65d2d079e3716300ea5a76112564b54c1036e9d6203da04c9918119a237bac93b9a9d3d22421d0a0530845cfb4ae0b73194d48408",
-    "verified_version": "v2.27.3"
+    "node_signature": "ed900b163f4d283ce165ea38f181091e899752c00e4bd2b2d25baaf44ed89d19110d7b59175cb2dc6f56a05c0228fd18193007d4c07b981955b486b608b8af00",
+    "verified_version": "v2.28.0"
   },
   "blog/the-domain-epistemic-index.md": {
     "origin_url": "https://docs.credence.run#the-domain-epistemic-index",
     "content_sha256": "sha256:672e8ec0178d417a4c202e302e5b34bd75fda182ff2996cea355d20c03af4f76",
     "simhash_64": "0x1b875c456c274473",
-    "audited_at": "2026-12-14T00:30:20.222601+00:00",
+    "audited_at": "2026-12-15T23:02:40.775424+00:00",
     "suspicion_score": 0.0,
     "classification": "PRISTINE",
     "node_pubkey": "9580dc91601992b33e3fd76718fcf94a69c76bf233b634221a9ae2ee59974cd0",
-    "node_signature": "5c561d67138ffcf314f03cf489093c7ec985c039c6d1df957dadeabc18e63ce11bea01510f1bacd86fee8c27807e5ceda54551580c7bb7e93a3f766a06da3f07",
-    "verified_version": "v2.27.3"
+    "node_signature": "d1eb3d068ee022dbfca1ba2c2984ac1a61322884e508eac1674aa3947a324ede2ec0e26d6487764d8a5a3a1504517102edacfd538b9175fb310b726f92321a03",
+    "verified_version": "v2.28.0"
   },
   "blog/the-economics-of-epistemic-headroom.md": {
     "origin_url": "https://docs.credence.run#the-economics-of-epistemic-headroom",
     "content_sha256": "sha256:f81100a16d25e92d29db4f3f57df5113bad203330a0761dea5253fe267dffe96",
     "simhash_64": "0x1bcb855f4b637053",
-    "audited_at": "2026-12-14T00:30:20.233354+00:00",
+    "audited_at": "2026-12-15T23:02:40.785935+00:00",
     "suspicion_score": 0.0,
     "classification": "PRISTINE",
     "node_pubkey": "9580dc91601992b33e3fd76718fcf94a69c76bf233b634221a9ae2ee59974cd0",
-    "node_signature": "82eeec125c5913907a52a87927d2b681ee5b16dd2c8f5854bf36642f1f12096027153ab8bf541f2f87ccea5882fa8824b8dca107fb77ffc307eacacc4ab9250f",
-    "verified_version": "v2.27.3"
+    "node_signature": "5e0fe10e9320ea739c4209a1fe696a3101e7eed8c2ecf97af0662364e44f8ba78a40419b29d5c29dcc67b4851fee4ebb7c448c7fb01fcf182048a19492c0650e",
+    "verified_version": "v2.28.0"
   },
   "blog/the-four-way-parity-quest.md": {
     "origin_url": "https://docs.credence.run#the-four-way-parity-quest",
     "content_sha256": "sha256:52b1e598c10a513b1502deaa67e6eb536c847237bece7788d84df4b6e295041b",
     "simhash_64": "0x134988e161365659",
-    "audited_at": "2026-12-14T00:30:20.243327+00:00",
+    "audited_at": "2026-12-15T23:02:40.794199+00:00",
     "suspicion_score": 0.0,
     "classification": "PRISTINE",
     "node_pubkey": "9580dc91601992b33e3fd76718fcf94a69c76bf233b634221a9ae2ee59974cd0",
-    "node_signature": "357c33a716953e1beb058fd70ca02bd13d98ed3e2bd0d4f4f7be4a1fc62795198be2a84ae764cb6587525b410944d754c4771c9cc566ddd45851dc745e01880d",
-    "verified_version": "v2.27.3"
+    "node_signature": "9580ea128ff2a45d2c2818e50c3df576544c7267f562e7242a37c564ad0373f5cc2887f8c58f41eb43bc2d765b6165d4adff2d507c0545cc8523931a744f0706",
+    "verified_version": "v2.28.0"
   },
   "blog/the-galileo-rule.md": {
     "origin_url": "https://docs.credence.run#the-galileo-rule",
     "content_sha256": "sha256:2f1dac0669e6760761c431848f2c656199df5d2139e43210ce97f1a9f62045cf",
     "simhash_64": "0xa9e3dde3fd2760d0",
-    "audited_at": "2026-12-14T00:30:20.251206+00:00",
+    "audited_at": "2026-12-15T23:02:40.799831+00:00",
     "suspicion_score": 0.0,
     "classification": "PRISTINE",
     "node_pubkey": "9580dc91601992b33e3fd76718fcf94a69c76bf233b634221a9ae2ee59974cd0",
-    "node_signature": "e86bc23ee9335fdf29d45b5c3e04450805f8bccee13231dfa0cea10470e463bda50d03e16b2351886b81bb6ed0809a868f71b9f0a9b981b385408a2ad9a3d402",
-    "verified_version": "v2.27.3"
+    "node_signature": "4ff0408a0eb0a34fc75e2171ec85069cc00dadc394ef1e907f477d60f8b1b0532e192fb180a7c0cdf8c17c4080c4dbb405c6d5735e7f8c5c033c9377c7a13f09",
+    "verified_version": "v2.28.0"
   },
   "blog/the-ghost-in-the-git-tree.md": {
     "origin_url": "https://docs.credence.run#the-ghost-in-the-git-tree",
     "content_sha256": "sha256:50b4fba14dbb8bf1308a39e0c6575c3dee5afe2fb90eab9ddc7a4a43004dad55",
     "simhash_64": "0x1b498a5f41436ef1",
-    "audited_at": "2026-12-14T00:30:20.261536+00:00",
+    "audited_at": "2026-12-15T23:02:40.808246+00:00",
     "suspicion_score": 0.0,
     "classification": "PRISTINE",
     "node_pubkey": "9580dc91601992b33e3fd76718fcf94a69c76bf233b634221a9ae2ee59974cd0",
-    "node_signature": "f10a35935fdcdd3892d396cb52692aef2b7ee4777f6e7c9246496caa1177a97f086194e5aa1357d75e463cd97f46dede986aeca1af73e746625c89bdf5b29c0b",
-    "verified_version": "v2.27.3"
+    "node_signature": "920478bae1776902f264d5d2433831ae023c096495cfe0ba8a36876dc83c1089bd9daa8915cb41d602680099d3a4317536030bebd85f81aed3fdb7dae7ceeb0a",
+    "verified_version": "v2.28.0"
   },
   "blog/the-great-dependency-cull.md": {
     "origin_url": "https://docs.credence.run#the-great-dependency-cull",
     "content_sha256": "sha256:0bd7dcd4a412b26c1b0f8061c524cf5a86de95f8a7e0754e54905faf7c7d3c68",
     "simhash_64": "0x1dcb5d6966276ec8",
-    "audited_at": "2026-12-14T00:30:20.269608+00:00",
+    "audited_at": "2026-12-15T23:02:40.814632+00:00",
     "suspicion_score": 0.0,
     "classification": "PRISTINE",
     "node_pubkey": "9580dc91601992b33e3fd76718fcf94a69c76bf233b634221a9ae2ee59974cd0",
-    "node_signature": "8d33635b6a006746eaf103ffe0e45cb93470bfc1dc2e61f4e5c0060204b9b7f19ee3d36dd7ed80e4f496e6c1440f2fa885b5c6845966b63f85f9360941e18305",
-    "verified_version": "v2.27.3"
+    "node_signature": "8c9a8b4bc84fe8076055f96871cf98478d5344fecd6da707d0ea9ef5ac30304179b1d492c00c2fdb8d598f16dbc031035b77b2dd4339e7d23eaa277eb547a108",
+    "verified_version": "v2.28.0"
   },
   "blog/the-mk1-eyeball-invariant.md": {
     "origin_url": "https://docs.credence.run#the-mk1-eyeball-invariant",
     "content_sha256": "sha256:e1e719567c7c0dc7c456dbd33526fad85a222e5eb8e676661fc75dacd20ade41",
     "simhash_64": "0x3b09e94665036253",
-    "audited_at": "2026-12-14T00:30:20.280880+00:00",
+    "audited_at": "2026-12-15T23:02:40.827648+00:00",
     "suspicion_score": 0.0,
     "classification": "PRISTINE",
     "node_pubkey": "9580dc91601992b33e3fd76718fcf94a69c76bf233b634221a9ae2ee59974cd0",
-    "node_signature": "e52679a4d6b85887d1239dea1f7a36fd6b0d0b664dbb1124e4418d2fb029cda507af92d4dd1e5d5dac5997863ee711a33210b53f29e9ad58144ceab36885fa0e",
-    "verified_version": "v2.27.3"
+    "node_signature": "1401ea1698615f917db3c27881451bb0b02e1a2ba34763e074e69fc0d1b92c2d877edaae00c2800c4bc7691178882b7d686bebbb64e44e9a4d79949364f24d03",
+    "verified_version": "v2.28.0"
   },
   "blog/the-mock-data-trap.md": {
     "origin_url": "https://docs.credence.run#the-mock-data-trap",
     "content_sha256": "sha256:307f02c2e33154c0f4a118dbc7bea3223659c91bae2126793cc7cf9d177dd7da",
     "simhash_64": "0xb14dc877653763d9",
-    "audited_at": "2026-12-14T00:30:20.291360+00:00",
+    "audited_at": "2026-12-15T23:02:40.835556+00:00",
     "suspicion_score": 0.0,
     "classification": "PRISTINE",
     "node_pubkey": "9580dc91601992b33e3fd76718fcf94a69c76bf233b634221a9ae2ee59974cd0",
-    "node_signature": "47435066ddcc96800d31c986c541f7ce8fbd67d5d72156786404ed7fd87bfc27771d38bf647382a165ba2ef32857716f9f05558edb54f4af1340a36e1e05d603",
-    "verified_version": "v2.27.3"
+    "node_signature": "3e2e7b6fed8f703cdb5ed53282f6a84233b4e61dcd320c5c73b887ce03450b860055fdf3887fea681f7d151b9414447737e12f97764c47ab932bcc8006cbc00d",
+    "verified_version": "v2.28.0"
   },
   "blog/the-model-lineage-sybil.md": {
     "origin_url": "https://docs.credence.run#the-model-lineage-sybil",
     "content_sha256": "sha256:2bdda2eaa2d299792c4658b721daa66bfe993fc0ac2800fc42eab3e49b2938a7",
     "simhash_64": "0x31e98de767234af9",
-    "audited_at": "2026-12-14T00:30:20.314410+00:00",
+    "audited_at": "2026-12-15T23:02:40.854138+00:00",
     "suspicion_score": 0.0,
     "classification": "PRISTINE",
     "node_pubkey": "9580dc91601992b33e3fd76718fcf94a69c76bf233b634221a9ae2ee59974cd0",
-    "node_signature": "2f8ecc1492a9f7b7fcc765a384f680ad370ecb346a73807067d87c9cbdab798b71d7a4fea21b90aff7fbe80935a974b754cda3eb62050d5e0579fd68304fc70f",
-    "verified_version": "v2.27.3"
+    "node_signature": "c56dd1b5571b399801deb83dbd8ff5ee9bf43f946ddd97b4b95b7020f76b5bde1e811204efd3c10cfd67305dd6607ca832bcc46476487de3a7c0808d6a33130e",
+    "verified_version": "v2.28.0"
   },
   "blog/the-myth-of-the-100-agent-swarm.md": {
     "origin_url": "https://docs.credence.run#the-myth-of-the-100-agent-swarm",
     "content_sha256": "sha256:fd38d490725ad0ece8ead975bc67ffd52bfb7667bf7e0680ef81d3b483efc8ac",
     "simhash_64": "0x3bcd99576761e673",
-    "audited_at": "2026-12-14T00:30:20.327466+00:00",
+    "audited_at": "2026-12-15T23:02:40.862003+00:00",
     "suspicion_score": 0.0,
     "classification": "PRISTINE",
     "node_pubkey": "9580dc91601992b33e3fd76718fcf94a69c76bf233b634221a9ae2ee59974cd0",
-    "node_signature": "2efcb70a8b56d274cce89bbc55342eba8af42d90334bee39c23805274bc1be409a434440ca2f8e2e12145f3bb9fbf2ea18cbc88e1353592ca62e818c19cd1604",
-    "verified_version": "v2.27.3"
+    "node_signature": "81223ceca4676eb1a0d5a7894179c043e39d2fdfe29cf94bc34486b97fedfc932a99cd9815949cfb48b4a9e44579bf7d5a677fa00ed1ff6880467903efad1205",
+    "verified_version": "v2.28.0"
   },
   "blog/the-pareto-frontier-of-truth.md": {
     "origin_url": "https://docs.credence.run#the-pareto-frontier-of-truth",
     "content_sha256": "sha256:1de3999bfd5bb5b91bb19cd8aed2e2a4a3f78f8ed1464cea8b8e18c301c308d6",
     "simhash_64": "0x2dc5cddbfd2724d8",
-    "audited_at": "2026-12-14T00:30:20.369565+00:00",
+    "audited_at": "2026-12-15T23:02:40.897887+00:00",
     "suspicion_score": 0.0,
     "classification": "PRISTINE",
     "node_pubkey": "9580dc91601992b33e3fd76718fcf94a69c76bf233b634221a9ae2ee59974cd0",
-    "node_signature": "89880c573dbb154781814a57f68f62af17a1d2ec3d677ef3ce890e6696c0939b75caf83132c2a10af1671f17ddcc311f90bd37721a3e1797bf37abb99a340e05",
-    "verified_version": "v2.27.3"
+    "node_signature": "893736880f7981d7211f0aad7b93f3e48b6881d3c6bd7c6e08282cdc285faeac358acee33e3089662f3f8e7ff022b1e51f7f5035d78900de1a4cd9c312909508",
+    "verified_version": "v2.28.0"
   },
   "blog/the-pizza-hut-problem.md": {
     "origin_url": "https://docs.credence.run#the-pizza-hut-problem",
     "content_sha256": "sha256:42e0a1eb34af21e810b223a47caa0b0127f211e902aa5a3f8ac881fba7402a55",
     "simhash_64": "0x33eb9548746fc6d9",
-    "audited_at": "2026-12-14T00:30:20.390058+00:00",
+    "audited_at": "2026-12-15T23:02:40.911956+00:00",
     "suspicion_score": 0.0,
     "classification": "PRISTINE",
     "node_pubkey": "9580dc91601992b33e3fd76718fcf94a69c76bf233b634221a9ae2ee59974cd0",
-    "node_signature": "d6a29717cfd36a2579bbc50bc5d710bd9232c8add204ad50ba7accef657c99d42aa768277f002dbd30d2a391d570dc73a9379255d9d05dafd28d8ff5945efe03",
-    "verified_version": "v2.27.3"
+    "node_signature": "0a59d4d03d1086e3fda5d2147de9bd8098379c55b368ec11c1368646436493e71cdf67d07667bac2cc23391ad9dd928e150605ba8e4620aa72a6f33060101505",
+    "verified_version": "v2.28.0"
   },
   "blog/the-serious-joy-of-play.md": {
     "origin_url": "https://docs.credence.run#the-serious-joy-of-play",
     "content_sha256": "sha256:651972657e230fe1a19212dc472ce055e425179e1df7d4131927101c73403903",
     "simhash_64": "0x3dcfdc4e67634a71",
-    "audited_at": "2026-12-14T00:30:20.400415+00:00",
+    "audited_at": "2026-12-15T23:02:40.922888+00:00",
     "suspicion_score": 0.0,
     "classification": "PRISTINE",
     "node_pubkey": "9580dc91601992b33e3fd76718fcf94a69c76bf233b634221a9ae2ee59974cd0",
-    "node_signature": "10b13dd537f592bf6dabbb232dd30c3cc7a7a36a6a78e909d011baea27f9c30852ba31a0c9fd24b8a9d4553e4fdca3bec80bc58f0d5f13b6dc20b0c4e40c6504",
-    "verified_version": "v2.27.3"
+    "node_signature": "1a089125788a933d88c5dbc46e7df7a5b4528e2507c840e49b41d735ee58311616369cb19e337d4961395df98602a05150892921d613fbb570a9ae8e54f6b601",
+    "verified_version": "v2.28.0"
   },
   "blog/the-silicon-hangover.md": {
     "origin_url": "https://docs.credence.run#the-silicon-hangover",
     "content_sha256": "sha256:0d8d261da7cfd9ba16f005f9cb9155d4090752cc1d08f19dfb3e5f0b179dfb1a",
     "simhash_64": "0x32cd8943633b9263",
-    "audited_at": "2026-12-14T00:30:20.409039+00:00",
+    "audited_at": "2026-12-15T23:02:40.930895+00:00",
     "suspicion_score": 0.0,
     "classification": "PRISTINE",
     "node_pubkey": "9580dc91601992b33e3fd76718fcf94a69c76bf233b634221a9ae2ee59974cd0",
-    "node_signature": "1cc37d96d1f120418f80f0055e91bffe0e8efae0a971d9a24246b80e65e742bdf5fff304407f7c334a79e0529b6bda71699d8c930529af3781eb0ea0d92df208",
-    "verified_version": "v2.27.3"
+    "node_signature": "d0a68033a9ae99febbb6d2b37ba2d34a6111afa058b5fa1d5d2fdbc8aac4b3d1a525690ce40577c550a1adcd881a9c90a75f2ae22bfb4247305ad4a679234a00",
+    "verified_version": "v2.28.0"
   },
   "blog/the-six-tier-pyramid-of-decentralized-truth.md": {
     "origin_url": "https://docs.credence.run#the-six-tier-pyramid-of-decentralized-truth",
     "content_sha256": "sha256:ae4cc23e2ca061fab6b6bcbde5f5a2fd07f5a5330ecbbc2819c2771f981729b1",
     "simhash_64": "0x9dcd8d434c4344d3",
-    "audited_at": "2026-12-14T00:30:20.424759+00:00",
+    "audited_at": "2026-12-15T23:02:40.942494+00:00",
     "suspicion_score": 0.0,
     "classification": "PRISTINE",
     "node_pubkey": "9580dc91601992b33e3fd76718fcf94a69c76bf233b634221a9ae2ee59974cd0",
-    "node_signature": "f3b39efa921e2cdff2904b850dba319399508f5b1193f2c28b7d420924fca59f895eec8b4253d09efc36559feda11a0b3076abaa66ff02ac5fbdfa23a84c7d0a",
-    "verified_version": "v2.27.3"
+    "node_signature": "dc4d8fe679ff78acd9e3c82b092830f0c6f0685bc9677bdf93f616f21039948d4bbae5d5b9ae626c086341608f3fc73b052a6d1caec776c016ace44e7797cd02",
+    "verified_version": "v2.28.0"
   },
   "blog/the-sovereign-stack-escaping-cloud-feudalism.md": {
     "origin_url": "https://docs.credence.run#the-sovereign-stack-escaping-cloud-feudalism",
     "content_sha256": "sha256:ba71072740c8ded9a6b75b70a853bc73914bad7c5f347ed2e2b10cde06b2ed78",
     "simhash_64": "0x71ef8dc363466e7b",
-    "audited_at": "2026-12-14T00:30:20.436406+00:00",
+    "audited_at": "2026-12-15T23:02:40.949908+00:00",
     "suspicion_score": 0.0,
     "classification": "PRISTINE",
     "node_pubkey": "9580dc91601992b33e3fd76718fcf94a69c76bf233b634221a9ae2ee59974cd0",
-    "node_signature": "4d5ff8b89cf6e6e9136dab5aa84ceb8bf8d61a563d1e9b9b071366ae973b8e2cbd5c66678df81ddf63e5080db66fd9cd67e4241f4076bd1116289a3bc52c920e",
-    "verified_version": "v2.27.3"
+    "node_signature": "6129cb18f3ddf5e50da8fb29799953d91aab6bc33907321ffb384133ea734d6ef7500881b1c4de9318339e2edcb71c23deb231346add7d6598890d85851dc50c",
+    "verified_version": "v2.28.0"
   },
   "blog/the-three-plane-architecture.md": {
     "origin_url": "https://docs.credence.run#the-three-plane-architecture",
     "content_sha256": "sha256:61186e964163fd8a59a872541b0f8892dece9ffb1dca95ad97f0715692abaccd",
     "simhash_64": "0xb8c45d407c77e4f2",
-    "audited_at": "2026-12-14T00:30:20.450581+00:00",
+    "audited_at": "2026-12-15T23:02:40.960026+00:00",
     "suspicion_score": 0.0,
     "classification": "PRISTINE",
     "node_pubkey": "9580dc91601992b33e3fd76718fcf94a69c76bf233b634221a9ae2ee59974cd0",
-    "node_signature": "6be775c1c8742c2229fa8a345e2afed44913e3c14e2471cc9428ad28b9b58e194320db4f7b2099a8b57aa92e7143b281c222d2f69cbc471cd587ba69f8a8520c",
-    "verified_version": "v2.27.3"
+    "node_signature": "008e3805d9e219bddb3a42920af6e52e38f8cba764c85086c36e6d332329826b187fb571a09cb35ed9754357c2b7c119c874d8448460b92482152c6d00db8804",
+    "verified_version": "v2.28.0"
   },
   "blog/the-tragedy-of-the-crawler-commons.md": {
     "origin_url": "https://docs.credence.run#the-tragedy-of-the-crawler-commons",
     "content_sha256": "sha256:44757afee54191c57f33d48fe0eeed4f5c4af37682375298e9d6f5ea3d040f8a",
     "simhash_64": "0x3b09a94f6d635241",
-    "audited_at": "2026-12-14T00:30:20.460987+00:00",
+    "audited_at": "2026-12-15T23:02:40.973254+00:00",
     "suspicion_score": 0.0,
     "classification": "PRISTINE",
     "node_pubkey": "9580dc91601992b33e3fd76718fcf94a69c76bf233b634221a9ae2ee59974cd0",
-    "node_signature": "dd0a1d260c7c8dca972f44336359ea8b8d10debb1a22866a0fc4cebaca0ad157235c6a578f532ee41df36a000182c5a339eb29a1fa8ba48ad2a344b6d6dcd90b",
-    "verified_version": "v2.27.3"
+    "node_signature": "5b02862e1ed021da52f15e74d36be863d54f77c8c652229379edd9a32774f3c4397a8b11c16a48121669ff5ef50d4f1660c644bd04be7d98407f1031a7477c04",
+    "verified_version": "v2.28.0"
   },
   "blog/the-uuid-awakening.md": {
     "origin_url": "https://docs.credence.run#the-uuid-awakening",
     "content_sha256": "sha256:53611786a2fe6495601cf73c716f373286d536e4f72c654ed4d94469e38a5841",
     "simhash_64": "0x3929a9436d065751",
-    "audited_at": "2026-12-14T00:30:20.470830+00:00",
+    "audited_at": "2026-12-15T23:02:40.979300+00:00",
     "suspicion_score": 0.0,
     "classification": "PRISTINE",
     "node_pubkey": "9580dc91601992b33e3fd76718fcf94a69c76bf233b634221a9ae2ee59974cd0",
-    "node_signature": "57638e74cac1a3601b74e587cea48556ee5ac43da06e59e85f8d96c51dba7c9230be0efa76123b345caa06cc41d9e406e9255e4b5ccc0c5269469ac516938a0d",
-    "verified_version": "v2.27.3"
+    "node_signature": "6e93b85ffefa841675ccd3a10929911a78b0760088d1da859f8f91f7205732fd74f6461e7d7caf106dd330ae1275b8fe3696349cb07a7c24ed8bfac0f590e209",
+    "verified_version": "v2.28.0"
   },
   "blog/the-value-of-wetware.md": {
     "origin_url": "https://docs.credence.run#the-value-of-wetware",
     "content_sha256": "sha256:f0a627213f4718bfffebd76f74af2c86618480d2f753c8e6caf6fb8753290dd1",
     "simhash_64": "0x3f8f885767634271",
-    "audited_at": "2026-12-14T00:30:20.480333+00:00",
+    "audited_at": "2026-12-15T23:02:40.986692+00:00",
     "suspicion_score": 0.0,
     "classification": "PRISTINE",
     "node_pubkey": "9580dc91601992b33e3fd76718fcf94a69c76bf233b634221a9ae2ee59974cd0",
-    "node_signature": "0b237999809f29bb3f2ef24974263fa817a732605b874c064076ef1d60ba291cc0ba85ecad68c637b5d695bd13f01340b908715c700cb037f300ecaf7d488d00",
-    "verified_version": "v2.27.3"
+    "node_signature": "6fbd25bb7c9fa73731e2b7c7865d11e1466d37701f4da49faafb47cd7a0af0128e558aa602ae2bc9e3c15578d9614cbcaf079de518f9cda205c7121b47e4c708",
+    "verified_version": "v2.28.0"
   },
   "blog/the-zero-mock-production-boundary.md": {
     "origin_url": "https://docs.credence.run#the-zero-mock-production-boundary",
     "content_sha256": "sha256:2c1485c6d4e02221350f4f5bd4a4ad9c00dd8b9d29ffd116b9a15e4fa8c9bd68",
     "simhash_64": "0x35cd9993e3136e68",
-    "audited_at": "2026-12-14T00:30:20.491166+00:00",
+    "audited_at": "2026-12-15T23:02:40.996366+00:00",
     "suspicion_score": 0.0,
     "classification": "PRISTINE",
     "node_pubkey": "9580dc91601992b33e3fd76718fcf94a69c76bf233b634221a9ae2ee59974cd0",
-    "node_signature": "5541c05077d72dd1117c43f625f58c2443f29e74f71b38c4c0abecc9f415858df5bb315b298e8aac5439322b7e83840e9cb4cb197b472923a7f2364f66904807",
-    "verified_version": "v2.27.3"
+    "node_signature": "450be352f659f6d9555a8232d6fc65f204a0dd51658167a5e28d2978cc98fd0812e0a5dc7ac27881c289eabf444d1fc43d9b9a2a58adef63c9e3792bb67cdc09",
+    "verified_version": "v2.28.0"
   },
   "blog/what-credence-sees-when-an-article-changes.md": {
     "origin_url": "https://docs.credence.run#what-credence-sees-when-an-article-changes",
     "content_sha256": "sha256:c04bd5b6247b750265936cefac3213ce26ac9ddda51d17020e5078d1db293b67",
     "simhash_64": "0x394bede76d3e5470",
-    "audited_at": "2026-12-14T00:30:20.501496+00:00",
+    "audited_at": "2026-12-15T23:02:41.011771+00:00",
     "suspicion_score": 0.0,
     "classification": "PRISTINE",
     "node_pubkey": "9580dc91601992b33e3fd76718fcf94a69c76bf233b634221a9ae2ee59974cd0",
-    "node_signature": "498ce2b51fe4f8e8f47a839bc1a5308a410fbdfba94f2bca62b75c757830f83e408f5bb0ec3c1dd3d90b1f5e66a941528b78434afb004c01dc0772e31af5da0c",
-    "verified_version": "v2.27.3"
+    "node_signature": "514927587256ac5c9068a7609f14ca445c304d8a598d81198a58cab756fdf4e1acd522941b29c640f30883a7661bd9cf1d3b6c2f4210f3c3d7018e356214fe09",
+    "verified_version": "v2.28.0"
   },
   "blog/when-the-human-types-grill-me.md": {
     "origin_url": "https://docs.credence.run#when-the-human-types-grill-me",
     "content_sha256": "sha256:e8abb18787b1bfa377efa628848632743277d8375af9d367e1c0ea63912145b7",
     "simhash_64": "0x394d8c776165267b",
-    "audited_at": "2026-12-14T00:30:20.512257+00:00",
+    "audited_at": "2026-12-15T23:02:41.018403+00:00",
     "suspicion_score": 0.0,
     "classification": "PRISTINE",
     "node_pubkey": "9580dc91601992b33e3fd76718fcf94a69c76bf233b634221a9ae2ee59974cd0",
-    "node_signature": "7b0e6b87cdde9903cfcade5236a003d1a9508465c06826b5ab7a7503bebdc6b9b332e480e056bc99c4ac39c4c8e5f5ea7b2da25633b0497a4468e98183b85e0f",
-    "verified_version": "v2.27.3"
+    "node_signature": "3f4fa39c0780387f76d8c4c8d545c460f84e98dbda5b22f397aa8d4b6f669aad5cb3f606ca2b4edd99be7c4f35dd26ec4b169396f2b91c57cc7676c1ec1eb30c",
+    "verified_version": "v2.28.0"
   }
 }

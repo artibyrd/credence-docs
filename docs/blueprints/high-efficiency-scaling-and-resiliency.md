@@ -2,8 +2,8 @@
 title: 'Technical Blueprint: High-Efficiency Scaling & Resiliency Architecture'
 description: Sub-35s test execution, in-memory SQLite WAL, theoretical 92.3% 13-node P2P work-sharing, and zero-npm edge performance.
 since_version: v1.14.0
-verified_version: v2.27.3
-last_verified: 2026-12-13
+verified_version: v2.28.0
+last_verified: 2026-12-15
 sidebar:
   order: 3
 ---

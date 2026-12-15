@@ -2,11 +2,35 @@
 title: Release Changelog
 description: Version history, release notes, and milestone accomplishments across the Credence network.
 since_version: v1.0.0
-verified_version: v2.27.3
-last_verified: 2026-12-13
+verified_version: v2.28.0
+last_verified: 2026-12-15
 ---
 
 # Release Changelog
+
+## [2.28.0] - 2026-12-15
+
+### Security
+- **Transport-Agnostic Auth Seam & Strict `security.py` Hardening (`P0-5`, `P0-9`, `credence`)**:
+  - Deleted hardcoded `"dev_admin_key"` / `"local_admin_token"` fallbacks from `credence/server/middleware/security.py` and `credence/server/api/queue_guards.py`, and wired a real Secret Manager `CREDENCE_ADMIN_API_KEY` into `.github/workflows/deploy-dev.yml`.
+  - Changed `Settings.ENV` default in `credence/config.py` from `"development"` to `"production"` and gated implicit `LOCAL_LOOPBACK` operator elevation behind explicit `CREDENCE_TRUST_LOOPBACK=1` + `ENV != "production"` + absence of proxy forwarding headers (`X-Forwarded-For`, `Forwarded`, `CF-Connecting-IP`, `X-Real-IP`).
+  - Removed the dead unverified Mode 2 base64 JWT block and raw `Cf-Access-Authenticated-User-Email` header trust; replaced Cloudflare Access operator authentication with cryptographic RS256 JWKS verification of `Cf-Access-Jwt-Assertion` using existing `cryptography` (zero new dependencies), pinning `alg="RS256"`, `kid` + `kty="RSA"` ($\ge$ 2048-bit), `iss`, `aud`, `exp`/`nbf`/`iat`, strict `CREDENCE_CF_ACCESS_TEAM_DOMAIN` validation, bounded TTL JWKS caching with unknown-`kid` refetch cooldown, and fail-closed defaults when verification settings are unset.
+  - Exported shared action-level `require_operator(ctx_or_request, transport_mode="http", *, allow_loopback=True)` and `OperatorAuthError`, unified `queue_guards.is_authenticated_operator` onto `get_auth_identity`, fixed constant-time UTF-8 byte comparisons, and fixed an inverted `_check_admin_auth` guard on `POST /api/config/profile` in `credence/server/api/system.py`.
+- **Least-Privilege HTTP/SSE vs. `stdio` MCP Tool Surfaces, Paid-LLM Gating & CORS (`P0-1`, `P1-1`, `ADR-0001`, `credence`)**:
+  - Split `create_mcp_server(transport_mode=...)` in `credence/server/mcp/server.py` so `http`/`sse` registers only the 23-tool `PUBLIC_HTTP_MCP_TOOLS` allowlist with a fail-closed post-registration assertion, while all 24 privileged/mutating/egress/paid/local-read tools register only on `stdio` and enforce handler-level `require_operator(..., allow_loopback=False)` defense-in-depth.
+  - Redacted local filesystem paths (`key_path`, `storage_gravity.database_path`) from public HTTP MCP resources/tools and made domain reputation lookups strictly read-only.
+  - Hardened anonymous HTTP `credence_check_url` to strictly cache-or-enqueue with shared public enqueue rate limiting (`check_public_enqueue_rate_limit`), ignoring caller `force`/`profile` upgrades and returning `queued` (or `rate_limited`) without ever invoking synchronous coordinator `audit_url`; hardened anonymous HTTP `credence_evaluate_text` to strictly unsigned offline heuristics while preserving `ADR-0001` worker-signature enforcement on `credence_verify_and_anchor`.
+  - Hardened CORS policy (`credence/server/middleware/cors.py`, `credence/server/app.py`) so wildcard `allow_origins=["*"]` never pairs with `allow_credentials=True` (enabling credentials only for explicit non-wildcard `CREDENCE_CORS_ALLOW_ORIGINS`).
+- **Egress SSRF Prevention & Fail-Closed DNS-Rebinding Pinning (`P0-2`, `P1-4`, `credence`)**:
+  - Hardened `credence/ingestion/security.py` and `credence/ingestion/snapshot.py` with single-lookup DNS resolution (`resolve_and_pin_ip`), fail-closed `is_safe_domain(..., require_resolvable=True)` on `socket.gaierror`, IPv4-mapped/6to4/Teredo/NAT64 IPv6 unwrapping + `not ip.is_global` blocking (closing CGNAT `100.64.0.0/10`), and `_PinnedIPAsyncTransport` wired into `create_safe_async_client` preserving IDNA `Host` headers and TLS `sni_hostname` while validating and pinning every redirect hop with `trust_env=False` and `max_keepalive_connections=0`.
+  - Hardened `credence/server/mcp/mesh_tools.py` (`credence_submit_mesh_attestation`, `credence_submit_mesh_batch`, `credence_get_seed_nodes`) and `credence/mesh/discovery.py` with HTTP(S)-only `validate_safe_url`, `create_safe_async_client`, and non-JSON upstream error-body redaction.
+
+### Fixed
+- **Dynamic `DB_PATH` → `DATABASE_URL` Sync (`P1-21`, `credence`)**: Added a Pydantic `@model_validator(mode="after")` and `_DefaultAwareDotEnvSource` on `Settings` in `credence/config.py` so overriding `DB_PATH` (via env, kwargs, or `.env`) dynamically derives `DATABASE_URL` whenever `DATABASE_URL` was not explicitly overridden.
+
+### Changed
+- **Onboarding Documentation Security Alignment (`credence-docs`)**: Updated `docs/quickstart-node.md`, `docs/quickstart-mcp.md`, and `docs/quickstart.md` to match locked-down HTTP `/mcp`/`/sse`, `ENV="production"` default, `DB_PATH` sync, anonymous HTTP `queued`/`rate_limited` mempool behavior, unsigned offline heuristic `credence_evaluate_text`, and `ADR-0001`.
+- **Security & Auth Regression Coverage (`credence`)**: Added `tests/unit/server/test_security_middleware.py`, `tests/integration/test_mcp_http_auth.py`, and `tests/unit/ingestion/test_ssrf_dns_pinning.py`, and migrated existing operator-auth tests off hardcoded dev keys.
 
 ## [2.27.3] - 2026-12-13
 

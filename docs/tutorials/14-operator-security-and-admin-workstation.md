@@ -2,8 +2,8 @@
 title: 'Tutorial 14: Operator Security & Admin Workstation Setup'
 description: Secure your production node with Cloudflare Access Zero Trust, Ed25519 operator tokens, and admin cockpit controls.
 since_version: v1.13.0
-verified_version: v2.27.3
-last_verified: 2026-12-13
+verified_version: v2.28.0
+last_verified: 2026-12-15
 sidebar:
   order: 14
 ---

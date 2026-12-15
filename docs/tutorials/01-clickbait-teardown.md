@@ -2,8 +2,8 @@
 title: 'Tutorial 01: Dissecting Sensationalized Headlines & Clickbait'
 description: Learn how Credence uses offline heuristic regexes and syllogistic reasoning to tear down hyperbolic headlines.
 since_version: v1.0.0
-verified_version: v2.27.3
-last_verified: 2026-12-13
+verified_version: v2.28.0
+last_verified: 2026-12-15
 sidebar:
   order: 1
 ---
