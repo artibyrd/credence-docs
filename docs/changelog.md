@@ -2,11 +2,35 @@
 title: Release Changelog
 description: Version history, release notes, and milestone accomplishments across the Credence network.
 since_version: v1.0.0
-verified_version: v2.28.1
+verified_version: v2.29.0
 last_verified: 2026-12-16
 ---
 
 # Release Changelog
+
+## [2.29.0] - 2026-12-16
+
+### Security
+- **Mempool Public Quorum Floor, Pre-Consensus Staging, Server-Side Score Verification & Proxy-Safe Rate Limits (`P0-3`, `credence`)**:
+  - Enforced a public quorum floor of $\ge 3$ workers across $\ge 2$ distinct model families (`compute_effective_quorum`, `has_met_consensus_quorum`, `validate_enqueue_payload` clamping non-operator `target_quorum` to `[3, 7]`), added additive SQLite migrations (`AuditJob.is_operator_enqueued`, `AuditJob.enqueued_by_pubkey`, `AuditJob.staged_submissions_json`, `DomainMetric.seen_domains_json`), and applied the same quorum floor to anonymous remote MCP `credence_check_url` enqueues.
+  - Replaced pre-consensus `Audit` row inserts with structural staging on `AuditJob.staged_submissions_json`, materializing public `Snapshot`/`Audit`/`Violation` rows only once `has_met_consensus_quorum` finalizes (and never for anonymous `text://` jobs), closing pre-consensus leaks across `/api/badge/attestation/{url}`, `/api/v1/history/{url}`, MCP resources, and cache lookups; added read-time quorum validation in `eval_tools.py` to block legacy quorum-1 cached rows.
+  - Added server-side evidence-to-score and classification verification (`validate_score_and_classification_consistency` in `credence/pipeline/scoring.py`) on `/api/queue/submit` and `credence_verify_and_anchor`, rejecting zero-evidence high scores (`violations == []` and `suspicion_score > 15.0`), out-of-tolerance score tampering (`> 15.0` pts), fabricated classifications, and unsubstantiated `is_satire=True` whitewashing while preserving `CLOAKED_DISINFORMATION` parity.
+  - Removed the `text://` rate-limit exemption in `credence/server/api/queue.py`, hardened client IP extraction (`extract_client_ip` / `compute_rate_limit_key`) to read the rightmost untrusted proxy hop with IPv6 `/64` bucketing and configurable `TRUSTED_PROXY_HOPS` (`K_SERVICE` default `1`, local default `0`), and mounted per-client LRU-bounded `HttpRateLimitMiddleware` (`ServerRateLimiter`) in `credence/server/app.py` (exempting `/health` and `/api/health`) with automatic test reset in `tests/conftest.py`.
+- **Galileo Verified Authority Maturity Gate & Real `seen_domains_json` FQDN Deduplication (`P0-4`, `credence`)**:
+  - Hardened `extract_root_domain` in `credence/ingestion/extractor.py` and wired `DomainMetric.seen_domains_json` in `credence/subjects/expertise.py` so `unique_domains_count` reflects deduplicated normalized root domains (capped at 50 deterministically sorted FQDNs) instead of incrementing blindly per evaluation.
+  - Applied an Empirical Bayes maturity ramp (`EXPERTISE_MATURITY_EVALS = 20`) in `compute_subject_expertise` and required earned multi-peer history (`evaluations_count >= 25` and `unique_domains_count >= 5`) inside `_is_verified_authority` (`credence/mesh/consensus.py`), closing 1-job Galileo Verified Authority farming while preserving `test_subject_consensus_beekeeper_vs_dogwalker` and `test_subject_consensus_canine_reversal`.
+  - Extracted `credence/server/api/worker_telemetry.py` so domain expertise and worker reputation telemetry (`bounties_cleared`, `quality_score`, badges) accrue strictly on finalized multi-peer `http(s)://` consensus jobs (never on pre-consensus, quorum `< 3`, `< 2` model families, anonymous `text://`, or operator self-enqueued jobs), and restricted `enqueued_by_pubkey` binding to authenticated operators only.
+- **Anchor Timestamp/Classification Clamping, Remote Anchor Isolation, Pre-Quorum Prompt Isolation & Model-Slug Binding (`P1-2`, `P1-3`, `P1-5`, `ADR-0001`, `credence`)**:
+  - Hardened `execute_verify_and_anchor` in `credence/server/mcp/anchor_service.py` to validate `model_name` via `MODEL_SLUG_REGEX`, enforce `validate_score_and_classification_consistency`, clamp `audited_at` to `[now - 365d, now + 5m]` in UTC, persist unauthenticated remote worker-signed anchors with `evaluation_method = "fastmcp_remote_worker_anchor"` (preserving `ADR-0001`), and enforce `public_audit_clause()` across all public `Audit` queries and `Violation` aggregates backed by Tier 2 AST gate `test_all_audit_queries_enforce_public_audit_clause`.
+  - Gated `_COMPLETED_REPORTS` and `_COMPLETION_EVENTS` in `credence/server/api/queue.py` strictly on `is_consensus_ready` (serving finalized consensus summaries, never raw pre-quorum worker JSON) and wrapped worker-authored `quote_or_element`, `reasoning`, `line_or_selector`, and `satire_notes` returned by MCP tools/resources in `<untrusted_source_text>...</untrusted_source_text>` with tag-breakout escaping (`wrap_untrusted_mcp_text`).
+  - Replaced unanchored `"phi"` / `"llama"` substring matching in `credence/worker/leases.py` with delimiter-anchored regexes (fixing `dolphin-*` -> `microsoft/phi` and `ollama/*` -> `meta/llama` collisions) and enforced lease-to-submit `model_slug`, `model_family`, and `report.evaluation_model` binding (`HTTP 422` on mismatch) on `/api/queue/submit`.
+
+### Added
+- **Volunteer Worker `--no-fetch` Opt-Out (`P2-2`, `credence`)**: Added `credence worker --no-fetch` (`cli/main.py`, `cli/dispatch.py`, `worker/daemon.py`) so workers peering with third-party coordinators skip URL-only jobs lacking `normalized_text` and release the lease without initiating direct outbound HTTP fetches.
+- **Mempool Admission & Verdict Integrity Regression Suites (`credence`)**: Added `tests/integration/test_mempool_admission_integrity.py` and `tests/integration/test_mempool_anchor_prompt_model_integrity.py` covering Vectors 16–21, pre-consensus staging isolation, remote anchor isolation, `<untrusted_source_text>` breakout escaping, and `--no-fetch` opt-out.
+
+### Changed
+- **Onboarding & Lexicon Synchronization (`credence-docs`)**: Updated `docs/quickstart.md`, `docs/quickstart-worker.md`, and Section 9 (`Worker Verdict`) of `docs/blueprints/terminology-and-ontology-lexicon.md` to document consensus-only verdict gating and `credence worker --no-fetch`.
 
 ## [2.28.1] - 2026-12-16
 

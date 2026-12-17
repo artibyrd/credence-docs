@@ -2,7 +2,7 @@
 title: Election & Civic Information Integrity Blueprint
 description: Pre-publication newsroom verification, polling methodology forensics, official ballot cross-checks, and SPJ ethical standards.
 since_version: v1.11.0
-verified_version: v2.28.1
+verified_version: v2.29.0
 last_verified: 2026-12-16
 sidebar:
   order: 8
