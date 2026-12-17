@@ -2,7 +2,7 @@
 title: "Quickstart: Volunteer Worker Daemon (Open Mempool Compute)"
 description: "Donate spare compute, claim mempool audit bounties, earn cryptographic merit badges, and climb the leaderboard with uvx in under 2 minutes."
 since_version: v2.22.0
-verified_version: v2.28.1
+verified_version: v2.29.0
 last_verified: 2026-12-16
 ---
 
@@ -20,7 +20,7 @@ When you run a **Volunteer Worker Daemon** (a long-running terminal process that
 
 1. **Polls the Open Mempool (Zero Signup)**: No account or registration is required — your **Ed25519** (digital signature) keypair auto-registers on its first claim. Your worker continuously checks the coordinator's queue for pending audit jobs via `POST /api/queue/claim` with an Ed25519 **proof-of-possession signature** (a signed timestamp proving you control the private key).
 2. **Performs Blind Evaluation**: Your worker evaluates the coordinator-captured article text independently — **blind** to other workers' scores — against standardized journalism (**SPJ** — Society of Professional Journalists) and logical fallacy (**IEP** — Internet Encyclopedia of Philosophy) rules using your configured model. Articles are truncated to the `max_article_words` limit of your active `CREDENCE_PROFILE` (Credence's cost-preset env var, defaulting to `ECONOMY` at `2,500` words), keeping per-job token usage bounded.
-3. **Protects Your Home IP**: Public coordinator jobs always include the coordinator-captured source text, so your worker never fetches untrusted public URLs from your home IP. (A fallback standard HTTP(S) fetch only runs if a custom/self-hosted coordinator enqueues a URL-only job with empty text, and still enforces the built-in [SSRF — Server-Side Request Forgery — guard](invariants.md#inv-untrusted-ingestion) blocking private LAN, `localhost`, and internal cloud-provider credential addresses.)
+3. **Protects Your Home IP**: Public coordinator jobs always include the coordinator-captured source text, so your worker never fetches untrusted public URLs from your home IP. (A fallback standard HTTP(S) fetch only runs if a custom/self-hosted coordinator enqueues a URL-only job with empty text — pass `--no-fetch` to strictly skip URL-only jobs without initiating direct outbound HTTP fetches; otherwise fallback fetches still enforce the built-in [SSRF — Server-Side Request Forgery — guard](invariants.md#inv-untrusted-ingestion) blocking private LAN, `localhost`, and internal cloud-provider credential addresses.)
 4. **Extracts Verbatim Grounding ($G=1.00$)**: Your worker filters ungrounded quotes locally before submitting, and the coordinator independently re-verifies every quote character-for-character against the captured source text (100% verbatim grounding ratio, $G=1.00$). Any tampered or malformed submission containing ungrounded quotes is rejected by the coordinator with HTTP 422 (validation error) and increments $R_{\text{reject}}$ (your lifetime rejection penalty counter, detailed below).
 5. **Signs and Submits Attestations**: Your worker signs the completed audit receipt (**attestation**) using its unique Ed25519 keypair and submits it back to the mempool via `POST /api/queue/submit`.
 6. **Drives Quality-Weighted Consensus**: Multiple workers running independent AI model families (Gemini, Claude, GPT, DeepSeek, Llama, Mistral, Qwen) converge on a quality-weighted consensus score. If a lone worker discovers an undeniable, $G=1.00$ grounded deception that other models missed, **The Galileo Rule** protects that dissenter from being outvoted or penalized ("slashed") so truth prevails over consensus.
@@ -86,13 +86,13 @@ uvx --from git+https://github.com/artibyrd/credence credence worker --node https
 ```
 :::
 
-### Job Caps, Concurrency & Expected Output
+### Job Caps, Concurrency, `--no-fetch` & Expected Output
 
-When attaching a paid cloud API key, bound per-run volume and concurrency with `--max-jobs`, `--once`, and `--concurrency` (parallel jobs at once; default `1`, hard cap `1–3`; note `credence worker` bounds runs by job count rather than `--profile` — for node-wide daily dollar ceilings, see the [Token Governor Protocol](protocols/token-governor.md)):
+When attaching a paid cloud API key or peering with a third-party coordinator, bound per-run volume, concurrency, and outbound fetches with `--max-jobs`, `--once`, `--concurrency` (parallel jobs at once; default `1`, hard cap `1–3`), and `--no-fetch` (skip URL-only jobs lacking coordinator-captured text instead of fetching URLs directly; note `credence worker` bounds runs by job count rather than `--profile` — for node-wide daily dollar ceilings, see the [Token Governor Protocol](protocols/token-governor.md)):
 
 ```bash
-# Process at most 10 bounties with concurrency 1, then exit cleanly
-uvx --from git+https://github.com/artibyrd/credence credence worker --node https://credence.run --model google/gemini-3.8-flash --key-file ~/.credence/worker.key --max-jobs 10 --concurrency 1
+# Process at most 10 bounties with concurrency 1 and strict zero-outbound-URL-fetch guard, then exit cleanly
+uvx --from git+https://github.com/artibyrd/credence credence worker --node https://credence.run --model google/gemini-3.8-flash --key-file ~/.credence/worker.key --max-jobs 10 --concurrency 1 --no-fetch
 
 # Or test a single poll cycle and exit immediately (pass your --model, e.g. ollama/llama3.1:8b)
 uvx --from git+https://github.com/artibyrd/credence credence worker --node https://credence.run --model ollama/llama3.1:8b --key-file ~/.credence/worker.key --once

@@ -2,7 +2,7 @@
 title: 'The Ghost in the Git Tree: Finding and Banishing Stale Artifacts in Agentic Workflows'
 description: How autonomous agents can leave invisible technical debt in repositories, and how shift-left governance keeps trees immaculate.
 since_version: v1.13.0
-verified_version: v2.28.1
+verified_version: v2.29.0
 last_verified: 2026-12-16
 sidebar:
   order: 31
