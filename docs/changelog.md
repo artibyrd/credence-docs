@@ -2,11 +2,20 @@
 title: Release Changelog
 description: Version history, release notes, and milestone accomplishments across the Credence network.
 since_version: v1.0.0
-verified_version: v2.29.0
+verified_version: v2.29.1
 last_verified: 2026-12-16
 ---
 
 # Release Changelog
+
+## [2.29.1] - 2026-12-16
+
+### Changed
+- **Wave 1 Plan B `/learn` Governance & Ops Hygiene (`credence`, `credence-agent`)**:
+  - Tightened Tier 2 AST governance gate `test_all_audit_queries_enforce_public_audit_clause` in `tests/governance/test_architecture_governance.py` to also flag `.join(Audit)` / `.outerjoin(Audit)` queries lacking `public_audit_clause()`.
+  - Updated `credence-agent/skills/mesh-cluster/SKILL.md` to codify `v2.29.0` mempool quorum floors, structural pre-consensus staging (`AuditJob.staged_submissions_json`), remote anchor isolation, `<untrusted_source_text>` MCP wrapping, earned Galileo authority gates, and `credence worker --no-fetch`.
+  - Updated Cloud Run fallback URLs in `credence/just/cloud.just`, `credence-agent/skills/cloudrun-ops/SKILL.md`, and `credence-agent/overrides/pr-brief.md` (synced via `just sync-overlays`) to the live active service URLs (`credence-dev-wukzqiyqbq-uc.a.run.app` / `credence-server-psgqr4nwoq-uc.a.run.app`) and documented the explicit `User-Agent` header requirement when probing Cloudflare-proxied domains from Python.
+  - Companion upstream plugin guardrails PR: `artibyrd/antigravity-customizations#12`.
 
 ## [2.29.0] - 2026-12-16
 
