@@ -2,8 +2,8 @@
 title: "Tutorial 02: Distinguishing Satire from Disinformation (Poe's Law)"
 description: Learn how Credence protects political parody while catching malicious defamation cloaked as satire.
 since_version: v1.0.0
-verified_version: v2.28.0
-last_verified: 2026-12-15
+verified_version: v2.28.1
+last_verified: 2026-12-16
 sidebar:
   order: 2
 ---

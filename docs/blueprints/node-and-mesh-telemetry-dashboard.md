@@ -2,8 +2,8 @@
 title: 'Technical Blueprint: Operator Telemetry & Mesh Dashboard'
 description: Real-time operator metrics, WebSocket ring buffer aggregation, D3/SVG vector telemetry, and zero-mock production boundary.
 since_version: v1.12.0
-verified_version: v2.28.0
-last_verified: 2026-12-15
+verified_version: v2.28.1
+last_verified: 2026-12-16
 sidebar:
   order: 11
 ---

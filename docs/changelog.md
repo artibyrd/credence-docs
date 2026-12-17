@@ -2,11 +2,23 @@
 title: Release Changelog
 description: Version history, release notes, and milestone accomplishments across the Credence network.
 since_version: v1.0.0
-verified_version: v2.28.0
-last_verified: 2026-12-15
+verified_version: v2.28.1
+last_verified: 2026-12-16
 ---
 
 # Release Changelog
+
+## [2.28.1] - 2026-12-16
+
+### Fixed
+- **Hermetic Unit Test Settings-Singleton & Provider Isolation (`credence`)**:
+  - Extended `auto_hermetic_unit_env` in `tests/conftest.py` to scrub both all ambient LLM provider env vars (`CREDENCE_GEMINI_API_KEY`, `CREDENCE_LLM_PROVIDER`, `CREDENCE_MODEL_API_KEY`, `DEEPSEEK_API_KEY`, `OLLAMA_HOST`, `OLLAMA_BASE_URL`, `OPENAI_COMPATIBLE_BASE_URL`, `VERTEX_BEARER_TOKEN`, etc.) and pre-loaded `credence.config.settings` singleton attributes during `@pytest.mark.unit` runs, preventing unsandboxed `just release` or developer shells with `.env` from leaking into live LLM API calls.
+  - Upgraded `test_hermetic_unit_env_scrubs_ambient_llm_keys` in `tests/governance/test_architecture_governance.py` to assert `get_llm_provider() is None` end-to-end inside unit tests.
+
+### Changed
+- **Cloud Run Secret Version Preflight & Live URL Alignment (`credence-agent`)**:
+  - Updated `credence-agent/skills/cloudrun-ops/SKILL.md` with a **Secret Version Readiness Preflight** guardrail for `--set-secrets` rollouts and refreshed stale Cloud Run URLs to match `just/cloud.just` (`credence-dev-865363499314.us-central1.run.app` and `credence-server-663899237633.us-central1.run.app`).
+  - Companion upstream plugin guardrails PR: `artibyrd/antigravity-customizations#10`.
 
 ## [2.28.0] - 2026-12-15
 

@@ -2,8 +2,8 @@
 title: 'The Art of Not Over-Engineering AI Trust: Why Simple Heuristics Beat Complex Moats'
 description: Why combining 46 regex heuristics with calibrated reasoning models outperforms fragile, bloated AI architectures.
 since_version: v1.12.0
-verified_version: v2.28.0
-last_verified: 2026-12-15
+verified_version: v2.28.1
+last_verified: 2026-12-16
 sidebar:
   order: 20
 ---

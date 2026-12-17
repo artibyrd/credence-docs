@@ -2,8 +2,8 @@
 title: 'Tutorial 05: Bootstrapping a 3-Node Local P2P Mesh in 5 Minutes'
 description: Boot three independent local nodes on separate ports, peer them via WebSockets, and watch attestation gossip in action.
 since_version: v1.0.0
-verified_version: v2.28.0
-last_verified: 2026-12-15
+verified_version: v2.28.1
+last_verified: 2026-12-16
 sidebar:
   order: 5
 ---

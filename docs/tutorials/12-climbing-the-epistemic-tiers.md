@@ -2,8 +2,8 @@
 title: 'Tutorial 12: Climbing the Epistemic Tiers (From Sprout to Sovereign)'
 description: Progress through the 5 node tiers, earn empirical domain expertise, and unlock live SVG merit badges.
 since_version: v1.12.0
-verified_version: v2.28.0
-last_verified: 2026-12-15
+verified_version: v2.28.1
+last_verified: 2026-12-16
 sidebar:
   order: 12
 ---

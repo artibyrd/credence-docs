@@ -2,8 +2,8 @@
 title: Unified Epistemic Merit & Attestation Badge System
 description: Comprehensive architectural blueprint for high-DPI vector SVG badges and interactive Web Components across the Credence network.
 since_version: v2.1.5
-verified_version: v2.28.0
-last_verified: 2026-12-15
+verified_version: v2.28.1
+last_verified: 2026-12-16
 ---
 
 # Unified Epistemic Merit & Attestation Badge System 🛡️
