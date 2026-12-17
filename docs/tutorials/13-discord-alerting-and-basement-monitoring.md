@@ -2,8 +2,8 @@
 title: 'Tutorial 13: Discord Alerting & Basement Homelab Monitoring'
 description: Configure real-time Discord webhook notifications, systemd service daemons, and low-power basement monitoring.
 since_version: v1.12.0
-verified_version: v2.28.0
-last_verified: 2026-12-15
+verified_version: v2.28.1
+last_verified: 2026-12-16
 sidebar:
   order: 13
 ---
