@@ -2,8 +2,8 @@
 title: "Quickstart: Sovereign Node & Coordinator (Full-Stack Hosting)"
 description: "Host a sovereign Credence node, manage mempool queues, germinate cryptographic keys, and unlock the browser Admin Command Deck in under 5 minutes."
 since_version: v2.22.0
-verified_version: v2.27.3
-last_verified: 2026-12-13
+verified_version: v2.28.0
+last_verified: 2026-12-15
 ---
 
 # Quickstart: Sovereign Node & Coordinator (Full-Stack Hosting) 🏛️
@@ -19,7 +19,7 @@ A **Sovereign Node** is a self-hosted, independent coordinator where you own you
 When you host a node:
 
 1. **Hosts the Open Mempool Queue**: Exposes `/api/queue/*` REST endpoints allowing local or remote volunteer workers to claim bounties and submit signed evaluations.
-2. **Maintains the Verification Store**: Persists audits, signed receipts (**attestations**), and worker stats/quality scores in a local SQLite database using WAL (Write-Ahead Logging for concurrent reads/writes) at `data/credence.db`, or managed PostgreSQL via `DATABASE_URL` (see [PostgreSQL Cloud Scaling](operations/postgresql-cloud-scaling.md)).
+2. **Maintains the Verification Store**: Persists audits, signed receipts (**attestations**), and worker stats/quality scores in a local SQLite database using WAL (Write-Ahead Logging for concurrent reads/writes) at `data/credence.db` (override via `DB_PATH`, which automatically updates `DATABASE_URL` unless `DATABASE_URL` is set explicitly), or managed PostgreSQL via `DATABASE_URL` (see [PostgreSQL Cloud Scaling](operations/postgresql-cloud-scaling.md)).
 3. **P2P Mesh Peering & Gossip**: By default, `credence serve` stays single-port HTTP (`:8000`). When you want multi-node federation (independent nodes sharing verified receipts without a central authority), run a separate `credence mesh start --port 8765` process for peer-to-peer **gossip** (sharing signed receipts with neighboring nodes) over a Watts-Strogatz small-world graph (a sparse peer network connecting nodes in a few hops).
 4. **Hosts the Admin Command Deck**: Serves a local browser dashboard (`http://localhost:8000/credence.nexus/#admin` — `/credence.nexus/` is the embedded local UI route — or your own domain) to inspect token burn rates, adjust daily spending circuit breakers, view peer topologies, and manage RSS feeds.
 5. **Runs Autonomous Feed Sifting & Curiosity Loop**: Enabled by default (`CREDENCE_SIFTER_ENABLED=true`, `CREDENCE_BOREDOM_ENABLED=true` — opt out with `=false`), background loops sift monitored RSS/Atom feeds against promotional **astroturfing** (fake grassroots marketing) and **topic entropy collapse** (when a publication narrows into repetitive promotional topics). When idle, a bounded curiosity loop ("boredom engine") explores linked topics (see [Boredom & Root Expansion Protocol](protocols/boredom-and-root-expansion.md)); both respect your daily [Token Governor](protocols/token-governor.md) cap (`$0.15/day` on default `ECONOMY`, pausing autonomous LLM calls at `$0.105` spent).
@@ -38,7 +38,7 @@ Credence coordinator nodes are lightweight (with a zero-build static Web UI), ru
 Clone the repository, run `just ignite` to bootstrap everything automatically, optionally add an LLM key to `.env`, and start the local stack:
 
 * **What `just ignite` does:** Installs dependencies + Playwright Chromium (~150–300 MB headless browser for JS-heavy pages), creates your `.env` operator token at the repo root, **germinates** (one-time bootstrap creating your Ed25519 digital signature keypair, starter audit receipts, and starter feeds), and runs self-tests. *(For strictly air-gapped setup, see [Strictly Air-Gapped Boot](#strictly-air-gapped-boot) below instead of `just ignite`.)*
-* **Network safety (`just dev`):** `just dev` binds `0.0.0.0:8000` (all LAN/Wi-Fi interfaces) with unauthenticated `/mcp`, `/sse`, and `/api/queue/*` — meaning anyone on the same network could query cached audits or trigger LLM audits against your API key/budget. On shared Wi-Fi, use the localhost-only `127.0.0.1` command commented below instead (it still reads your repo-root `.env` and `CREDENCE_ADMIN_API_KEY` automatically).
+* **Network safety (`just dev`):** `just dev` binds `0.0.0.0:8000` (all LAN/Wi-Fi interfaces). HTTP `/mcp` and `/sse` are locked down to the public read-only and rate-limited mempool allowlist — anonymous callers can query cached receipts, queue Mempool Audit Jobs, or run unsigned `$0.00` offline heuristics, and **cannot** invoke admin/cost/feed mutators or trigger paid coordinator LLM audits against your API key/budget. On shared Wi-Fi, use the localhost-only `127.0.0.1` command commented below to keep your node and `/api/queue/*` private (it still reads your repo-root `.env` and `CREDENCE_ADMIN_API_KEY` automatically).
 * **Background loops & spend:** If an LLM key is exported in your shell or `.env`, enabled-by-default background loops spend up to `$0.105/day` on default `ECONOMY`. Append `CREDENCE_SIFTER_ENABLED=false` and `CREDENCE_BOREDOM_ENABLED=false` to `.env` at Step 2b to disable them.
 
 ```bash
@@ -168,10 +168,10 @@ In under 5 seconds, germination automatically:
 
 ## 🔐 Operator Security & Unlocking the Browser Admin Deck
 
-To protect your node from unauthorized mutation, Credence enforces **Bearer token** authentication (a secret API key sent in HTTP `Authorization` headers, stored in `CREDENCE_ADMIN_API_KEY`) on all administrative endpoints.
+To protect your node from unauthorized mutation, Credence defaults to fail-closed production mode (`ENV=production`, with zero hardcoded dev keys) and enforces **Bearer token** authentication (`CREDENCE_ADMIN_API_KEY`) or cryptographically verified Cloudflare Access RS256 JWTs (`Cf-Access-Jwt-Assertion` verified against `CREDENCE_CF_ACCESS_TEAM_DOMAIN` and `CREDENCE_CF_ACCESS_AUD`) on all administrative endpoints. Local loopback requests are **not** implicitly trusted unless you explicitly opt in with both `ENV=development` and `CREDENCE_TRUST_LOOPBACK=1`.
 
 > [!IMPORTANT]
-> **Network Exposure Boundary:** `CREDENCE_ADMIN_API_KEY` protects administrative routes (`/api/admin/*`, `/api/db/*`, etc.). By design, `/mcp`, `/sse`, and `/api/queue/*` have **no built-in bearer auth** so clients and workers can connect directly. For private team nodes, bind `--host 127.0.0.1` (or Docker `-p 127.0.0.1:8000:8000`) or place your node behind a reverse proxy (a gateway server adding HTTPS and auth, like Nginx/Caddy), VPN/Tailscale, or private cloud firewall — and keep `MAX_DAILY_BUDGET_USD` set as a quota safety net.
+> **Network Exposure Boundary:** `CREDENCE_ADMIN_API_KEY` (or verified Cloudflare Access JWTs) gates administrative routes (`/api/admin/*`, `/api/db/*`, budget/feed mutators) and operator-only actions. Over HTTP, `/mcp` and `/sse` expose **only** the public read-only and mempool allowlist: anonymous callers can query cached receipts, enqueue rate-limited Mempool Audit Jobs (`credence_check_url` returns `queued` if no volunteer worker finishes in time — never triggering paid coordinator LLM fallback), run unsigned `$0.00` offline heuristics (`credence_evaluate_text`), or submit caller-signed attestations over server-captured snapshots (`credence_verify_and_anchor`). Administrative, cost, feed, and mesh-submission MCP tools are disabled on HTTP/SSE (available only in local `stdio` mode). For private team nodes, bind `--host 127.0.0.1` (or Docker `-p 127.0.0.1:8000:8000`) or place your node behind a reverse proxy (a gateway server adding HTTPS and auth, like Nginx/Caddy), VPN/Tailscale, or private cloud firewall — and keep `MAX_DAILY_BUDGET_USD` set as a quota safety net.
 
 ### 1. Locate Your Operator Admin Token
 
@@ -196,7 +196,7 @@ just auth-token
 
 3. Once unlocked, you have full operational control over:
    - **Cost Governance & Token Breaker**: Adjust daily LLM budget ceilings (`MAX_DAILY_BUDGET_USD` / cost profiles) and the 30% headroom circuit breaker (switches autonomous LLM calls to offline heuristics at 70% daily spend; Admin Deck changes are in-memory runtime overrides — mirror them in `.env` or container environment variables to persist across restarts).
-   - **Mempool Coordinator**: Inspect queued bounties, active worker leases (temporary job locks preventing duplicate work), and consensus convergence times.
+   - **Mempool Coordinator**: Inspect queued Mempool Audit Jobs, active worker leases (temporary job locks preventing duplicate work), and consensus convergence times.
    - **P2P Mesh Peers**: Monitor active gossip connections and automatic DNS peer discovery (finding peers via DNS records, when running the separate P2P mesh daemon).
    - **Starter Seed Import ("Seed Inoculation")**: Trigger immediate feed sweeps or import **Genesis packs** (pre-signed starter bundles of canonical audits).
 

@@ -3,8 +3,8 @@ title: Introduction & Overview
 description: 'Welcome to Credence: the open epistemic trust engine for AI and the
   web.'
 since_version: v1.0.0
-verified_version: v2.27.3
-last_verified: 2026-12-13
+verified_version: v2.28.0
+last_verified: 2026-12-15
 ---
 
 # Welcome to Credence 🛡️

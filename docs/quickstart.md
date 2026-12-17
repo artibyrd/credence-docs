@@ -2,8 +2,8 @@
 title: "The Credence Graduation Path & Quickstart Directory"
 description: "Explore the 3 ways to use Credence and follow the progressive graduation path from MCP AI assistant to volunteer worker to sovereign coordinator node."
 since_version: v1.0.0
-verified_version: v2.27.3
-last_verified: 2026-12-13
+verified_version: v2.28.0
+last_verified: 2026-12-15
 ---
 
 # The Credence Graduation Path & Quickstart Directory 🧭
@@ -57,7 +57,7 @@ When you connect to **Free Cloud MCP (Remote Mode)** — or your own self-hosted
 ![Figure 1.2: Three-role network diagram showing consumer requests, coordinator mempool dispatch, and volunteer worker signed receipts](assets/illustrations/mempool-worker-consensus.svg)
 
 1. **Consumers Create Demand**: When your AI assistant asks a hosted coordinator over MCP to verify a URL, the coordinator checks its saved results (**cache**) first.
-2. **Nodes Manage Coordination**: If the URL has not been audited yet (and active workers are online), the coordinator places an audit job ("bounty") on the open mempool and waits up to 25 seconds for the first signed worker verdict — and if none arrives in time, falls back to evaluating the article itself using its own configured AI model (LLM) or offline pattern-matching rules (heuristics).
+2. **Nodes Manage Coordination**: If the URL has not been audited yet, the coordinator places a rate-limited **Mempool Audit Job** (an unpaid volunteer task) on the open mempool and waits up to 25 seconds for the first signed **Worker Verdict**. If none arrives in time (or no volunteer workers are online), remote HTTP MCP callers receive `{"status": "queued", "job_id": "..."}` instead of triggering paid coordinator LLM fallback (poll `credence_get_audit` once a worker completes the job).
 3. **Workers Provide Truth**: Distributed volunteer workers across multiple independent AI model families (like Gemini, Claude, GPT, and Llama) claim the job, evaluate the coordinator-captured source text, verify exact verbatim citations (100% grounding ratio, $G=1.00$), and sign the verdict with their **Ed25519** digital signature (a tamper-proof cryptographic stamp).
 4. **Consensus Resolves**: The coordinator returns the first signed worker verdict immediately (without waiting for full consensus). As additional workers across distinct model families report in, it combines them via quality-weighted consensus (giving more weight to workers with a proven accuracy track record) — with **The Galileo Rule** protecting a lone dissenter backed by exact verbatim quotes from being outvoted or penalized. Once **quorum** (the minimum number of independent worker votes) is reached, the coordinator archives the finalized signed receipt (**attestation**) and serves it from cache to subsequent queries (see [Open Epistemic Mempool Protocol](protocols/open-epistemic-mempool.md)).
 
@@ -92,7 +92,7 @@ If you are comfortable with a terminal window and want a standalone CLI audit or
 > - **Prerequisites:** Requires `git`, Python 3.12+, and [`uv`](https://docs.astral.sh/uv/) (which provides `uvx` — macOS/Linux: `curl -LsSf https://astral.sh/uv/install.sh | sh`; Windows PowerShell: `irm https://astral.sh/uv/install.ps1 | iex`; restart your terminal afterward).
 > - **Command syntax:** In `uvx --from git+.../credence credence <cmd>`, `--from` names the GitHub repo and the second `credence` is the CLI command name (not a typo).
 > - **Run & explore:** `audit` runs `$0.00` offline pattern-matching heuristics if no LLM key is set (expect `0.0 / CLEAN` on `example.com` without an LLM key) and populates the local DB that `tui` displays (press `1`–`9` to switch tabs, `q` or `Ctrl+C` to quit; see the [Auditing Webpages & Text Walkthrough](walkthroughs/01-auditing-webpages-and-text.md)).
-> - **Git repo hygiene:** By default these commands create `./data/credence.db` and `./data/node_identity.key` (your auto-generated Ed25519 signing key) in your current directory — run outside a Git repo, or export `DATABASE_URL` and `NODE_KEY_PATH` below first.
+> - **Git repo hygiene:** By default these commands create `./data/credence.db` and `./data/node_identity.key` (your auto-generated Ed25519 signing key) in your current directory — run outside a Git repo, or export `DB_PATH` (which automatically derives `DATABASE_URL`) or `DATABASE_URL` along with `NODE_KEY_PATH` below first.
 
 ```bash
 uvx --from git+https://github.com/artibyrd/credence credence audit https://example.com

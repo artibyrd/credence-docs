@@ -2,8 +2,8 @@
 title: 'The Model Lineage Sybil: Red-Teaming Distributed LLM Consensus'
 description: What we learned subjecting open multi-model mempools, volunteer compute, and Byzantine quorums to 14 adversarial red team attack vectors.
 since_version: v2.22.0
-verified_version: v2.27.3
-last_verified: 2026-12-13
+verified_version: v2.28.0
+last_verified: 2026-12-15
 sidebar:
   order: 48
 ---

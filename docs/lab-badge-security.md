@@ -3,8 +3,8 @@ title: 'Playground 14: Adversarial Badge Security Lab (Break the Badge)'
 description: Interactive zero-build sandbox testing the anti-tamper defenses of <credence-badge> against Bait-and-Switch, signature forgery, and domain spoofing.
 category: Interactive Playgrounds
 since_version: v2.1.0
-verified_version: v2.27.3
-last_verified: 2026-12-13
+verified_version: v2.28.0
+last_verified: 2026-12-15
 ---
 
 # Playground 14: Adversarial Badge Security Lab (Break the Badge) 🛡️

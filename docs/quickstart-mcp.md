@@ -2,8 +2,8 @@
 title: "Quickstart: Connect Credence to Your AI Assistant (Antigravity, Claude, Cursor & Cline)"
 description: "Equip Google Antigravity, Claude Desktop, Cursor IDE, Cline, and AI swarms with Credence real-time fact checking and the Epistemic Brake in under 60 seconds."
 since_version: v2.22.0
-verified_version: v2.27.3
-last_verified: 2026-12-13
+verified_version: v2.28.0
+last_verified: 2026-12-15
 ---
 
 # Quickstart: Connect Credence to Your AI Assistant (Antigravity, Claude, Cursor & Cline) ⚡
@@ -36,7 +36,7 @@ AI assistants are great at writing and research, but they can invent plausible-s
 No Python, terminal commands, or accounts needed *(zero downloads in Antigravity, Cursor, Cline, and paid Claude Desktop plans; free Claude Desktop plans use a quick free Node.js helper install)*. You'll connect to this behind-the-scenes server address inside your AI app below (do **not** open this link in Chrome/Safari — it is not a normal webpage):
 
 * **Server URL (Recommended):** `https://mcp.credence.run/mcp` *(only if an older AI app shows a connection error, try `https://mcp.credence.run/sse` instead)*
-* **How it works:** On a cache miss (a fresh link not audited yet), the public coordinator dispatches an unpaid volunteer audit job ("bounty", `$0.00` cost to you) and waits up to 25 seconds for a worker verdict — and if none arrives in time, falls back to evaluating the article itself using its own configured AI model (LLM) or offline pattern-matching rules (heuristics).
+* **How it works:** On a cache miss (a fresh link not audited yet), the public coordinator enqueues a rate-limited **Mempool Audit Job** (an unpaid volunteer verification task, `$0.00` cost to you) and waits up to 25 seconds for a signed **Worker Verdict**. If no volunteer worker finishes in time (or none are online), `credence_check_url` returns `{"status": "queued", "job_id": "..."}` so you can poll `credence_get_audit` later — anonymous remote calls never trigger paid coordinator LLM fallback. Unauthenticated remote `credence_evaluate_text` runs fast `$0.00` **offline heuristics** without a coordinator signature or public catalog persistence.
 * **Privacy note:** Public cloud mode sends checked URLs and pasted text to the public server and saves URL receipts in the shared public catalog. For private/confidential text, use **Option B (Private Local Mode — requires installing terminal tools)** or host your own Sovereign Node.
 * → **Ready?** Jump straight to **Connect Your AI App** below!
 
@@ -48,7 +48,7 @@ Runs privately on your own computer (`stdio` = your AI app launches Credence in 
   - Windows PowerShell: `irm https://astral.sh/uv/install.ps1 | iex`
   - Restart your terminal after installing `uv`. In `uvx --from git+.../credence credence serve --mcp`, `--from` names the GitHub repo and the second `credence` is the CLI command name (not a typo).
 * **Pre-warm once before restarting your AI app:** Run `uvx --from git+https://github.com/artibyrd/credence credence --help` once in a terminal so `uvx` finishes downloading Credence from GitHub before your AI app's startup timer expires.
-* **Do not run `credence serve --mcp` directly in a terminal** (it waits for JSON-RPC input and appears to hang) — paste the Local Stdio JSON snippet into your AI app below. Audits save to your own SQLite database (`DATABASE_URL`, default `sqlite+aiosqlite:///data/credence.db`) and auto-generated **Ed25519** (tamper-proof digital signature) key (`NODE_KEY_PATH`, default `data/node_identity.key`).
+* **Do not run `credence serve --mcp` directly in a terminal** (it waits for JSON-RPC input and appears to hang) — paste the Local Stdio JSON snippet into your AI app below. Audits save to your own SQLite database (`DB_PATH` or `DATABASE_URL`, default `sqlite+aiosqlite:///data/credence.db`) and auto-generated **Ed25519** (tamper-proof digital signature) key (`NODE_KEY_PATH`, default `data/node_identity.key`).
 * **IDE Command:** `uvx --from git+https://github.com/artibyrd/credence credence serve --mcp`
 
 === Option C: Installed Credence CLI (Terminal Users)
@@ -231,7 +231,7 @@ Once your first test works, you can tell your AI app to automatically run Creden
 ### What You Will Receive Back
 
 Your AI assistant will summarize the result in plain English. If you click to expand the tool-call output in chat, you'll see the raw structured data behind it (like the example below):
-* **`status`**: `"cached"` (returned instantly from saved past results), `"completed"` (fresh verdict from volunteer workers in the mempool [shared job queue]), `"rejected"` (blocked by a built-in security check if you pass a private/local address like a company intranet page or `localhost` link instead of a public webpage), or omitted when the server checks a brand-new link directly.
+* **`status`**: `"cached"` (returned instantly from saved past results), `"completed"` (fresh signed **Worker Verdict** from volunteer workers in the mempool [shared job queue]), `"queued"` (the Mempool Audit Job is waiting for a volunteer worker — poll `credence_get_audit` with the returned `job_id`), `"rate_limited"` (too many uncached URL submissions from your IP in one minute), `"rejected"` (blocked by the SSRF security check for private, loopback, metadata, or unresolvable addresses), or omitted in local `stdio` mode when checking a link directly.
 * **`confidence_score`**: How sure the checker is (`0.0` = low certainty to `1.0` = very certain — separate from the `0–100` suspicion score below).
 
 > [!NOTE]
@@ -262,7 +262,7 @@ Your AI assistant will summarize the result in plain English. If you click to ex
   - `DECEPTIVE` (`>70.0–100.0`)
   - `SATIRE_PARODY` (`0.0` neutralized for verified humor/parody)
 * **Grounding Evidence (100% Exact-Quote Grounding, $G=1.00$)**: Exact word-for-word quotes extracted from the original text showing where bias, unnamed sources, or fallacies occurred.
-* **Tamper-Proof Receipt (Cryptographic Attestation)**: Every audit carries a tamper-proof **Ed25519** digital stamp (`node_pubkey` and `node_signature` in the data above) in standardized formatting so anyone can verify it anywhere. Browse archived public URL receipts anytime in your browser at [`https://credence.report/viewer.html`](https://credence.report/viewer.html) and search by your article's link *(pasted text from `credence_evaluate_text` is not published to the public catalog; see [FastMCP 2.0 Protocol Specification](protocols/fastmcp.md) for full schemas)*.
+* **Tamper-Proof Receipt (Cryptographic Attestation)**: Cached URL receipts, volunteer **Worker Verdicts**, and local `stdio` audits carry a tamper-proof **Ed25519** digital stamp (`node_pubkey` and `node_signature` in the data above) in standardized RFC 8785 formatting so anyone can verify them offline. Unauthenticated remote `credence_evaluate_text` calls return **unsigned** `$0.00` offline heuristic results (no coordinator signature and no public catalog persistence). Browse archived public URL receipts anytime in your browser at [`https://credence.report/viewer.html`](https://credence.report/viewer.html) and search by your article's link *(see [FastMCP 2.0 Protocol Specification](protocols/fastmcp.md) for full schemas)*.
 
 ---
 
@@ -274,7 +274,7 @@ When connected to a **hosted or self-hosted coordinator** (Option A), your MCP c
 
 1. When you request an audit via `credence_check_url`, the coordinator checks its saved results (**cache**) first.
 2. If the URL was recently audited, you receive an instant cached receipt in milliseconds with zero token (AI credit) spend.
-3. If the URL is novel and volunteer workers are online, the coordinator places an unpaid volunteer audit job ("bounty", `$0.00` cost to you) on the **Open Epistemic Mempool** (shared job queue) and waits up to 25 seconds for a signed worker verdict — and if none arrives in time, falls back to evaluating the article itself using its own configured LLM or offline heuristics.
+3. If the URL is novel, the coordinator places a rate-limited **Mempool Audit Job** (an unpaid volunteer task, `$0.00` cost to you) on the **Open Epistemic Mempool** (shared job queue) and waits up to 25 seconds for a signed **Worker Verdict**. If none arrives in time (or no volunteer workers are online), it returns `{"status": "queued", "job_id": "..."}` without triggering paid coordinator LLM fallback; once a volunteer worker completes the job, the signed receipt is available via `credence_get_audit` or subsequent `credence_check_url` calls.
 
 ---
 
