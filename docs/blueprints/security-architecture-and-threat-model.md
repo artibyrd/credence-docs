@@ -32,8 +32,8 @@ This document outlines the holistic **Security Architecture & STRIDE Threat Mode
 
 ## 2. Cryptographic Custody Architecture
 
-1. **Root Public Key (`root.pub`)**: Published at `https://keys.credence.foundation/root.pub` to sign canonical governance catalogs and standard schemas.
-2. **Node Keypairs (`node.key`)**: Stored locally with POSIX `0600` permissions.
+1. **Network Root Authority Public Key (`root.pub`)**: Single unified Ed25519 trust anchor (`9580dc91601992b33e3fd76718fcf94a69c76bf233b634221a9ae2ee59974cd0`), pinned identically at repository `root.pub` and `https://keys.credence.foundation/root.pub`, used to sign canonical governance catalogs, standard schemas, and `peers.json` bootstrap seed manifests.
+2. **Node Identity Keypairs (`node.key`)**: Per-node Ed25519 keypairs stored locally with POSIX `0600` permissions that sign individual `AuditReport` attestations. Architecturally distinct from the Network Root Authority key (`GENESIS_NODE_PUBLIC_KEY_HEX` vs. `NETWORK_ROOT_PUBLIC_KEY_HEX`; co-custodied during initial genesis bootstrap until air-gapped HSM rotation splits root vs. node custody).
 3. **Keyless CI/CD Authentication**: Workload Identity Federation (WIF) eliminates static private keys in CI pipelines.
 
 ---
