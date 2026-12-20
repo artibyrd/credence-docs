@@ -4,7 +4,7 @@ description: How human-agent pair programming with Google Antigravity accelerate
   complex software engineering through planning mode, asynchronous background tasks,
   and human gating.
 since_version: v1.0.0
-verified_version: v2.30.0
+verified_version: v2.30.1
 last_verified: 2026-12-19
 tags:
 - antigravity

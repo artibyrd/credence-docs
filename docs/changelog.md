@@ -2,11 +2,20 @@
 title: Release Changelog
 description: Version history, release notes, and milestone accomplishments across the Credence network.
 since_version: v1.0.0
-verified_version: v2.30.0
+verified_version: v2.30.1
 last_verified: 2026-12-19
 ---
 
 # Release Changelog
+
+## [2.30.1] - 2026-12-19
+
+### Changed
+- **Wave 1 Plan C `/learn` Governance & Crypto Testing Hygiene (`credence`, `credence-agent`)**:
+  - Added Tier 2 AST governance gate `test_zero_hardcoded_absolute_tool_paths_in_tests` in `tests/governance/test_architecture_governance.py` enforcing portable `shutil.which(...)` / `PATH` binary resolution in tests instead of OS-specific `/usr/bin/...` or `/usr/local/bin/...` paths.
+  - Updated `credence-agent/skills/invariant-audit/SKILL.md` to reference deep fail-closed `verifyAuditReport`, the 205-item 3-catalog Python/Node Ed25519 parity gate, and the headless Chromium `just test-web-crypto` Playwright suite.
+  - Updated `credence-agent/overrides/architecture-review.md` (synced via `just sync-overlays`) to codify the fail-closed `<credence-badge>` boot contract (`UNVERIFIED` default, ignored spoofed HTML attributes, `window.location` cross-URL replay guard `OTHER_URL`, and byte-identical widget parity across `credence` and `credence-docs`).
+  - Companion upstream plugin guardrails PR: `artibyrd/antigravity-customizations#16`.
 
 ## [2.30.0] - 2026-12-19
 
