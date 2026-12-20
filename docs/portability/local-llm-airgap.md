@@ -2,7 +2,7 @@
 title: 'Zero-Cloud Sovereign Operations: Local LLMs'
 description: Running a 100% private, air-gapped Credence node using calibrated local open-weights reasoning models with Ollama.
 since_version: v1.0.0
-verified_version: v2.33.0
+verified_version: v2.33.1
 last_verified: 2026-12-20
 ---
 

@@ -2,7 +2,7 @@
 title: "The Grounding Paradox: Why 100% Verbatim Citations Don't Stop a 70B Model from Flunking ProPublica"
 description: What happened when we benchmarked six open-weights models on real journalism—why quoting text word-for-word didn't stop 8B–70B non-reasoning models from flagging NPR and ProPublica, and how a 14B reasoning model broke the stalemate.
 since_version: v2.33.0
-verified_version: v2.33.0
+verified_version: v2.33.1
 last_verified: 2026-12-20
 date: '2026-12-20'
 author: Credence Research & Engineering

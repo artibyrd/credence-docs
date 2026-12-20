@@ -3,7 +3,7 @@ title: The Economics of Decentralized Truth
 description: Economic modeling of BitTorrent-style attestation sharing, token budget
   optimization, and the theoretical 92.3% 13-node compute-savings ceiling.
 since_version: v1.0.0
-verified_version: v2.33.0
+verified_version: v2.33.1
 last_verified: 2026-12-20
 ---
 

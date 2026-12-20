@@ -2,7 +2,7 @@
 title: "Cookbook: Zero-API-Spend Open-Weights Benchmarking on Google Colab GPUs"
 description: Step-by-step guide to running Credence's dual-track open-weights benchmark (synthetic Track A + real-news Track B) on Google Colab GPUs with Ollama and colab-mcp at $0.00 external API spend.
 since_version: v2.33.0
-verified_version: v2.33.0
+verified_version: v2.33.1
 last_verified: 2026-12-20
 ---
 

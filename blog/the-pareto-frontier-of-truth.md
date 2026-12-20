@@ -2,7 +2,7 @@
 title: 'The Pareto Frontier of Truth: Why Calibrated Models Beat Unconstrained Flagships at Fact-Checking'
 description: Live-measured evaluation of 15 frontier, open-weights, and deterministic engines across the synthetic N=104 calibration corpus and a real N=12 archived news DOM cohort. Proves calibrated low/medium thinking and reasoning-distilled models beat unconstrained flagships and uncalibrated open-weights scales.
 since_version: v1.0.0
-verified_version: v2.33.0
+verified_version: v2.33.1
 last_verified: 2026-12-20
 slug: the-pareto-frontier-of-truth
 date: '2026-08-18'
