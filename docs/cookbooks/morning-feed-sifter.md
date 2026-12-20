@@ -3,15 +3,15 @@ title: Automated Morning Feed Sifter & Epistemic Digest
 description: Setting up zero-trust feed autodiscovery, dynamic quality governance,
   background sifting daemons, and automated executive intelligence briefings.
 since_version: v1.0.0
-verified_version: v2.31.1
-last_verified: 2026-12-19
+verified_version: v2.32.0
+last_verified: 2026-12-20
 ---
 
 # Automated Morning Feed Sifter & Epistemic Digest
 
 Newsrooms, OSINT analysts, enterprise compliance teams, and executive researchers spend hours filtering through hundreds of RSS, Atom, and JSON feeds every morning.
 
-This cookbook shows how to set up an autonomous, zero-trust **Credence Morning Feed Sifter** that discovers feeds dynamically, executes pre-flight forensic audits against commercial takeover (the "Pizza Hut Problem"), partitions workloads across P2P mesh peers, and compiles daily executive epistemic digests at **92.3% compute savings**.
+This cookbook shows how to set up an autonomous, zero-trust **Credence Morning Feed Sifter** that discovers feeds dynamically, executes pre-flight forensic audits against commercial takeover (the "Pizza Hut Problem"), partitions workloads across P2P mesh peers, and compiles daily executive epistemic digests at up to a **theoretical 92.3% 13-node compute-savings ceiling** ($1 - 1/13$).
 
 ---
 

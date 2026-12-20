@@ -2,8 +2,8 @@
 title: "Credence Ecosystem Terminology & Ontology Lexicon"
 description: "Canonical living dictionary of terminology, mathematical definitions, architectural metaphors, and ontology governance across Credence v2.0.0, organized across 5 cohesive thematic families and proportional complexity tiers."
 since_version: v2.0.0
-verified_version: v2.31.1
-last_verified: 2026-12-19
+verified_version: v2.32.0
+last_verified: 2026-12-20
 ---
 
 # Credence Ecosystem Terminology & Ontology Lexicon
@@ -80,7 +80,7 @@ Across the **52 terms** governing Credence (16 Industry Standards + 36 Credence 
 | :--- | :--- | :--- | :--- | :--- |
 | **Macro Telemetry** | Truth Forecast | Epistemic Weather | Category Atmospheric Health Index | `credence.subjects.weather` |
 | **Trust Decay** | Trust Degradation | Epistemic Drift | Longitudinal Sourcing Concept Drift | `credence.subjects.analytics` |
-| **Spam Defense** | Spam & PR Filter | Astroturf Entropy Defense | MATTR Topic Entropy ($H_{\text{MATTR}}$) & Top-3 Concentration Penalty | `credence.pipeline.entropy` |
+| **Spam Defense** | Spam & PR Filter | Astroturf Entropy Defense | Penalized MATTR Topic Entropy ($H_{\text{penalized}} = H_{\text{norm}}(1 - C_{\text{top3}}) \min(1.0, \text{MATTR}_{W=50} \times 1.1)$, quarantine `< 0.30`, `< 20` token fallback `0.5`) | `credence.pipeline.entropy` |
 | **Promo Hijacking** | Commercial Hijacking | "The Pizza Hut Problem" | Syndicated Promo Concentration Anomaly | `credence.feeds.boredom` |
 | **Newsroom Partition** | News vs Viral Split | The Newsroom Partition Principle| "BuzzFeed News Doctrine" Recovery Function | `credence.feeds.reputation` |
 | **Humor Protection** | Satire Shield | Humor Shield & Malice Override | Algorithmic Satire Exception Engine (`SPJ-1.6`) | `credence.pipeline.scoring` |
@@ -114,7 +114,7 @@ Across the **52 terms** governing Credence (16 Industry Standards + 36 Credence 
 | **Idle Capacity** | Spare Audit Capacity | Curiosity Headroom | Capacity Utilization Ratio ($Q_{\text{boredom}}$) | `credence.feeds.boredom` |
 | **Spend Protection** | Spend Protection | Token Safety Governor | Real-Time Headroom Circuit Breaker (30%) | `credence.pipeline.governor` |
 | **Reasoning Optimum** | Thinking Budget Sweet Spot | Thinking-Level Pareto Calibration | Gemini 3.8 / 4 `thinkingLevel` Pareto Calibration | `credence.pipeline` |
-| **P2P Work Sharing** | Shared Fact-Checking | BitTorrent Attestation Relay | Distributed P2P Audit Reuse Model (92.3%) | `credence.mesh.relay` |
+| **P2P Work Sharing** | Shared Fact-Checking | BitTorrent Attestation Relay | Distributed P2P Audit Reuse Model (up to 92.3% theoretical 13-node ceiling, $1 - 1/13$) | `credence.mesh.relay` |
 | **Swarm Activation** | Live Swarm Activation | Swarm Quorum Transition | Byzantine Quorum Threshold ($N \ge 4$) | `credence.mesh.topology` |
 | **3-Plane Sovereign Cloud**| 3-Plane System | 3-Plane Sovereign Architecture | Decoupled Edge / Compute / Infra Planes | `credence.server` |
 | **Fast Cold Start** | Fast Serverless Boot | Scale-to-Zero Optimization | 5-Pillar Cold Start Engineering Engine | `credence.server` |
@@ -200,7 +200,7 @@ Across the **52 terms** governing Credence (16 Industry Standards + 36 Credence 
 | **MCP Connection Modes** | Free Cloud Mode vs. Private Local Mode | Hosted Remote MCP (`https://mcp.credence.run/mcp`) vs. Local Stdio (`credence serve --mcp`) | Shared-Cache Remote Transport vs. Single-User Local JSON-RPC Process | ⚡ Self-Regulating Engine | `credence.server.mcp` |
 | **Confidence Score** | Checker Certainty (`0.0–1.0`) | Evaluation Confidence Score (`confidence_score`) | Calibration Certainty Bound ($\le 0.25$ cap in heuristic-only mode; distinct from Suspicion Score) | 🔭 Optical Grounding | `credence.pipeline.scoring` |
 | **Cost Profiles** | Spend Presets (`OFFLINE` to `ULTRA`) | Cost Profiles (`OFFLINE`, `FREE`, `ECONOMY`, `BALANCED`, `ULTRA`) | Daily Token Governor Policy (`FREE` = Gemini free-tier `250k tok/day` quota, not a paid-key shutoff; `OFFLINE` = `$0.00` heuristics on CLI/MCP/Node, not enforced by `credence worker`) | ⚡ Self-Regulating Engine | `credence.config`, `credence.pipeline.governor` |
-| **MATTR Topic Entropy** | Article Topic Variety Score | Moving-Average Type-Token Ratio (MATTR) Entropy | Length-Invariant Moving-Window Lexical Diversity ($H_{\text{MATTR}}$) | 🌤️ Meteorological Epistemics | `credence.pipeline.entropy` |
+| **MATTR Topic Entropy** | Article Topic Variety Score | Moving-Average Type-Token Ratio (MATTR) Entropy | Scaled Moving-Window Lexical Diversity ($\min(1.0, \text{MATTR}_{W=50} \times 1.1)$, `1.0` for $N < 20$, scaled global TTR for $20 \le N < 50$, threshold `0.30`) | 🌤️ Meteorological Epistemics | `credence.pipeline.entropy` |
 | **Longitudinal Audit Replay** | Historical Re-Audit Check | Longitudinal Audit Replay (`credence replay`) | Deterministic Archived-Snapshot Regression & Spearman Rank-Correlation Gate | 🔭 Optical Grounding | `credence.pipeline.replay` |
 | **Skill Overlays** | Project-Specific Skill Rules | Portable Skill Overlays (`.agents/overrides/<skill>.md`) | 3-Section (`Overrides` / `Extensions` / `Disabled`) Repo-Local Delta Layer | 🏛️ Sovereign Governance | `credence-agent/overrides/` |
 

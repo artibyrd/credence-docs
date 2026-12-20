@@ -2,8 +2,8 @@
 title: Defining & Adopting Custom Standards in Credence
 description: Complete operator and researcher handbook for authoring epistemic rule catalogs, executing the synthetic benchmark gauntlet, and achieving autonomous decentralized mesh adoption.
 since_version: v2.16.0
-verified_version: v2.31.1
-last_verified: 2026-12-19
+verified_version: v2.32.0
+last_verified: 2026-12-20
 ---
 
 # Defining & Adopting Custom Standards in Credence

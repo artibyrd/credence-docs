@@ -2,8 +2,8 @@
 title: Synthetic AI Content & Media Provenance Blueprint
 description: Shannon topic entropy collapse, C2PA cryptographic provenance, top-token concentration, and AI content farm detection.
 since_version: v1.11.0
-verified_version: v2.31.1
-last_verified: 2026-12-19
+verified_version: v2.32.0
+last_verified: 2026-12-20
 sidebar:
   order: 4
 ---
@@ -34,20 +34,23 @@ Automated Astroturfing Quarantine & Score Penalty
 
 ## 2. Mathematical Detection Formulation
 
-### 2.1 Lexical Shannon Topic Entropy ($H_{\text{topic}}$)
-Let $p_i$ be the normalized frequency of token $i$ across a 50-article sliding window from a publisher domain:
+### 2.1 Canonical Penalized MATTR Topic Entropy ($H_{\text{penalized}}$)
+Implemented in `credence/pipeline/entropy.py`, Credence tokenizes stop-word-filtered alphabetic content tokens (length `3–15`), computes normalized Shannon entropy $H_{\text{norm}} = -\frac{1}{\log_2 V} \sum_{i=1}^{V} p_i \log_2(p_i)$ (`0.0` if $V \le 1$), and multiplies by $(1.0 - C_{\text{top3}})$ and a scaled length-invariant Moving-Average Type-Token Ratio ($\text{MATTR}_{W}$ over a sliding window of $W = 50$ content tokens):
 
-$$H_{\text{topic}} = -\sum_{i=1}^{V} p_i \log_2(p_i)$$
+$$H_{\text{penalized}} = \min\!\left(1.0,\; \max\!\left(0.0,\; H_{\text{norm}} \times (1.0 - C_{\text{top3}}) \times \min(1.0,\; \text{MATTR}_{W=50} \times 1.1)\right)\right)$$
 
-- **Authentic Editorial Newsrooms**: $H_{\text{topic}} \ge 0.75$ (Rich lexical variation, diverse topic coverage).
-- **Synthetic Content Farms / Bot Swarms**: $H_{\text{topic}} < 0.30$ (Extreme keyword concentration on commercial affiliate topics).
+Short-corpus edge cases in `entropy.py`:
+- When total content tokens $N < 20$ (`_MATTR_MIN_TOKENS = 20`), $\text{MATTR}_{W}$ returns `1.0` and $H_{\text{penalized}}$ returns the neutral fallback `0.5` (`default_below_min_tokens = 0.5`).
+- When $20 \le N < 50$ (`total < window_size`), $\text{MATTR}_{W}$ uses scaled global TTR $\min(1.0,\; (V / N) \times 1.1)$.
+- **Authentic Editorial Newsrooms**: $H_{\text{penalized}} \ge 0.75$ (rich lexical variation, e.g., `0.871–0.891` across real newsrooms in `v2.27.0` replay).
+- **Synthetic Content Farms / Bot Swarms**: $H_{\text{penalized}} < 0.30$ (`ASTROTURF_ENTROPY_THRESHOLD = 0.30`, with `min_articles = 5` in `is_astroturf_flagged`).
 
 ### 2.2 Top-3 Token Concentration ($C_{\text{top3}}$)
-Measures the proportion of total noun/verb phrases occupied by the top 3 most frequent non-stopword tokens:
+Measures the proportion of total content tokens occupied by the top 3 most frequent non-stopword tokens:
 
 $$C_{\text{top3}} = \frac{\sum_{j=1}^{3} f_{\text{top}_j}}{\sum_{k=1}^{V} f_k}$$
 
-When $C_{\text{top3}} > 0.40$ and $H_{\text{topic}} < 0.30$, the system triggers an autonomous **Astroturfing Alert** and applies a $40.0$ point suspicion floor.
+High $C_{\text{top3}}$ directly attenuates $H_{\text{penalized}}$ via $(1.0 - C_{\text{top3}})$. When $H_{\text{penalized}} < 0.30$ across at least `5` articles (`min_articles = 5`), `is_astroturf_flagged` triggers an autonomous **Astroturfing Quarantine Alert**.
 
 ---
 

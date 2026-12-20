@@ -4,8 +4,8 @@ description: How Credence solves the Cold-Start Ghost Town problem in decentrali
   verification through 5-phase botanical germination, HRW Rendezvous Hashing, and
   zero-token mesh adoption.
 since_version: v1.6.0
-verified_version: v2.31.1
-last_verified: 2026-12-19
+verified_version: v2.32.0
+last_verified: 2026-12-20
 date: '2026-08-18'
 author: Credence Core Architecture Team
 ---
@@ -68,7 +68,7 @@ When Node 1 audits a ProPublica investigation, it signs an RFC 8785 Ed25519 atte
 | **1 Node** | 3 articles | 3 articles | 3 articles | Baseline ($0.003 spend) |
 | **3 Nodes** | 9 (redundant) | 9 (orthogonal) | 9 articles | **66.7%** savings |
 | **7 Nodes** | 21 (redundant) | 21 (orthogonal) | 21 articles | **85.7%** savings |
-| **13 Nodes** | 39 (redundant) | 39 (orthogonal) | 39 articles | **92.3%** savings |
+| **13 Nodes** | 39 (redundant) | 39 (orthogonal) | 39 articles | **92.3%** theoretical ceiling ($1 - 1/13$) |
 
 By turning competitive compute waste into cooperative peer adoption, a 13-node newsroom mesh spends less than **$0.04 total** across all nodes to populate a comprehensive multi-category verification catalog in under 15 seconds.
 

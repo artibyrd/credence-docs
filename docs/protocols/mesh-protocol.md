@@ -2,8 +2,8 @@
 title: Mesh Protocol & P2P Consensus
 description: Watts-Strogatz small-world lattice, Ed25519 gossip envelopes, TTL bounds, and Bayesian consensus.
 since_version: v1.0.0
-verified_version: v2.31.1
-last_verified: 2026-12-19
+verified_version: v2.32.0
+last_verified: 2026-12-20
 sidebar:
   order: 2
 ---
@@ -192,6 +192,6 @@ $ credence mesh query https://example.com/article --min-peers 3
 * 🕸️ [Tutorial 05: 3-Node Mesh Local Quickstart](../tutorials/05-mesh-quickstart.md)
 * 💥 [Tutorial 06: 13-Node Chaos Lab & Byzantine Cartel Defense](../tutorials/06-thirteen-node-chaos-lab.md)
 * 📐 [Mathematics of Robust Consensus & Galileo Rule Proof](../mathematics/robust-consensus-proofs.md)
-* 💰 [Economics of Decentralized Truth (92.3% Work-Sharing Model)](../mathematics/economics-of-truth.md)
+* 💰 [Economics of Decentralized Truth (Theoretical 92.3% 13-Node Work-Sharing Ceiling)](../mathematics/economics-of-truth.md)
 * 💾 [Air-Gapped Truth Bundles & Sneakernet Distribution](../mesh-engineering/airgapped-sneakernets.md)
 * 🎮 [Interactive 13-Node Mesh Simulator in Browser](../playground.md)

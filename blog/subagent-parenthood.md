@@ -2,8 +2,8 @@
 title: 'Subagent Parenthood: The Dynamics of Delegating and Mentoring Nested AI Swarms'
 description: Best practices for spawning, scoping, and supervising concurrent specialized subagents in complex refactors.
 since_version: v1.13.0
-verified_version: v2.31.1
-last_verified: 2026-12-19
+verified_version: v2.32.0
+last_verified: 2026-12-20
 sidebar:
   order: 34
 ---

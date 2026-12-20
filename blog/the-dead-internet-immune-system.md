@@ -2,15 +2,15 @@
 title: 'The Dead Internet Immune System: Surviving and Thriving in a Crawler-Dominant Web'
 description: How Credence navigates the synthetic slop collapse of the 2026 web through BitTorrent work-sharing, Shannon topic entropy filters, and cryptographic verbatim grounding.
 since_version: v2.15.0
-verified_version: v2.31.1
-last_verified: 2026-12-19
+verified_version: v2.32.0
+last_verified: 2026-12-20
 slug: the-dead-internet-immune-system
 date: '2026-08-23'
 series: 'Dead Internet & Agentic Citizenship'
 category: 'Dead Internet & Agentic Citizenship'
 author: Credence Research & Architecture Team
 read_time: 9 min read
-summary: An architectural deep-dive into how Credence acts as both a polite web citizen (cutting crawl volume by 92.3%) and an epistemic immune system against synthetic bot astroturfing and recursive LLM hallucinations.
+summary: An architectural deep-dive into how Credence acts as both a polite web citizen (targeting a theoretical 92.3% 13-node crawl-reduction ceiling) and an epistemic immune system against synthetic bot astroturfing and recursive LLM hallucinations.
 ---
 
 # The Dead Internet Immune System: Surviving and Thriving in a Crawler-Dominant Web 🧟‍♂️
@@ -116,7 +116,7 @@ Truth is empirical, not democratic. Under **The Galileo Rule** ([`inv-galileo-ru
 
 | Invariant Dimension | Credence Operational Policy in a Dead Internet World | Mathematical / Architectural Guardrail |
 | :--- | :--- | :--- |
-| **Consuming the Web** | BitTorrent work-sharing, exponential backoff on slop, citation soil discovery | 92.3% fewer crawls; $T_{\text{poll}} \times 2^{\min(\text{deceptions}, 6)}$; $G=1.00, \text{Susp} \le 25.0$ |
+| **Consuming the Web** | BitTorrent work-sharing, exponential backoff on slop, citation soil discovery | Up to 92.3% theoretical 13-node crawl ceiling ($1 - 1/13$); $T_{\text{poll}} \times 2^{\min(\text{deceptions}, 6)}$; $G=1.00, \text{Susp} \le 25.0$ |
 | **Evaluating Content** | Shannon Topic Entropy filters, verbatim DOM grounding, multi-model sovereignty | $H_{\text{penalized}} \ge 0.30$; exact character matching; 5 decoupled adapters |
 | **Serving the Web** | Zero-npm static HTML, native FastMCP 2.0 & RFC 8785 canonical endpoints | Sub-millisecond TTFB; scale-to-zero compute cold boots |
 | **Mesh Defense** | $3f+1$ Byzantine cartel isolation, Anti-Diploma domain entropy, Galileo Rule | $W_i = 0.20 Q_i + 0.80 E_i$; $\ge 5$ distinct FQDNs; grounded minority override |

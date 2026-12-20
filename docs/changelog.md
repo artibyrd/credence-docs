@@ -2,11 +2,35 @@
 title: Release Changelog
 description: Version history, release notes, and milestone accomplishments across the Credence network.
 since_version: v1.0.0
-verified_version: v2.31.1
-last_verified: 2026-12-19
+verified_version: v2.32.0
+last_verified: 2026-12-20
 ---
 
 # Release Changelog
+
+## [2.32.0] - 2026-12-20
+
+### Added
+- **Live Colab GPU Open-Weights Volunteer-Worker Benchmark (`data/benchmarks/tournament_v2_32_open_weights.json`, `credence`)**:
+  - Executed a live dual-track open-weights benchmark via Ollama `0.40.25` across `NVIDIA L4` (`23,034 MiB`) and `NVIDIA A100-SXM4-40GB` (`40,960 MiB`) GPUs (`$0.00` external API spend) covering 6 quantized models (`ollama/llama3.1:8b`, `ollama/gemma3:12b`, `ollama/qwen2.5:14b`, `ollama/deepseek-r1:14b`, `ollama/gemma3:27b`, and `ollama/llama3.3:70b-instruct-q3_K_M`).
+  - Evaluated both **Track A** (`calibration_corpus_v1.json`, `N=104` synthetic LLM-labeled ~27-word corpus at `batch_size=1` `single_article_ms` + 24-article `batch_size=4` probe) and **Track B** (real archived DOM replay cohort `N=12`: `6` `inmaricopa.com` + `6` investigative controls across `themarkup.org`, `www.npr.org`, and `www.propublica.org`, 180 full multi-agent calls per model), establishing that reasoning-distilled `ollama/deepseek-r1:14b` achieves the highest open-weights `RuleMicroF1` (`0.3784`) and strongest real-DOM separation (`InMaricopaMean=57.72` vs. `ControlsMean=34.23`, `FP>LOW=2/6`, Spearman $\rho=0.5552$), whereas non-reasoning open-weights models (`llama3.1:8b`, `gemma3:12b`, `gemma3:27b`, `llama3.3:70b`) collapse to `6/6` control false positives.
+- **Evidence Integrity Shift-Left Gates (`credence/tests/governance/test_docs_integrity.py`)**:
+  - Added Gate 17 (`test_zero_test_files_write_into_data_benchmarks`) scanning `credence/tests/` via AST to guarantee zero test files write or copy into `data/benchmarks/`.
+  - Added Gate 18 (`test_entropy_formula_constants_parity_with_invariants_doc`) enforcing exact anchored regex parity between `credence/pipeline/entropy.py` constants (`ASTROTURF_ENTROPY_THRESHOLD`, `_MATTR_MIN_TOKENS`, `_MATTR_SCALE_FACTOR`, `mattr_window`, `default_below_min_tokens`, `min_articles`) and `credence-docs/docs/invariants.md`.
+
+### Fixed
+- **Live Profile Model Routing, Cross-Vendor Guard, Fail-Closed Spend Cap & `agy models` Catalog Gate (`P1-15`, `P1-16`, `P1-17`, `P2-1`, `credence`)**:
+  - Extended `get_llm_provider(provider_override, model_id)` in `credence/pipeline/adapters.py` (441 LOC) with `resolve_compatible_model_id` in `credence/pipeline/adapters_thinking.py` and wired `evaluate_snapshot` + `credence/pipeline/evaluator_routing.py` (keeping `evaluator.py` at 443 LOC) so `COST_PROFILES` (`primary_model`, `triage_model`, `escalation_model`) execute live for Gemini/Antigravity/Vertex while preserving vendor defaults for Anthropic, OpenAI, Ollama, DeepSeek, and custom OpenAI-compatible environments.
+  - Hardened `compute_call_cost_usd` in `credence/pipeline/cross_model_scoring.py` to fail closed (`UnpricedModelError(ValueError)`) on unregistered models when dispatching to billable API venues (`venue="api"` or default `allow_unpriced=False`).
+  - Updated `credence/pipeline/model_registry.py` (`gemini-helium` registered; `"antigravity-harness"` removed from rotated-off `gemini-3.8-flash`, `gemini-4-argon`, `gpt-oss-120b`), extended `credence models check --live` in `credence/cli/commands/models.py` to inspect `agy models` via `shutil.which("agy")` with graceful sandbox error handling alongside the Gemini REST API, aligned `COST_PROFILES` (`FREE`/`ECONOMY`/`BALANCED`) and worker CLI default onto `google/gemini-4-hydrogen`, and expanded `credence check --profile` and `credence evaluate --profile` in `credence/cli/main.py` to accept all 5 profiles (`offline`, `free`, `economy`, `balanced`, `ultra`).
+
+### Changed
+- **Benchmark Provenance Integrity, Case-Study Reconciliation & Docs Parity (`P0-7`, `P1-11`–`P1-14`, `P1-18`, `P1-19`, `credence`, `credence-docs`, `credence-agent`)**:
+  - Relabeled `data/benchmarks/model_garden_tournament_results.json` (`"run_mode": "illustrative_projection"` with explicit `projection_notice`) and refactored `test_cross_model_benchmark.py` and `test_thinking_token_benchmark.py` as deterministic unit-test projections isolated strictly to `tmp_path`.
+  - Annotated `data/benchmarks/tournament_v2_26_results.json` with `corpus_label`, `latency_methodology_note`, and per-model `latency_metric` (`amortized_batch_ms` vs. `single_article_ms`) without mutating any measured metrics.
+  - Rewrote `blog/the-pareto-frontier-of-truth.md`, `docs/protocols/cross-model-pareto-benchmark.md`, `blog/case-study-the-heuristic-ceiling.md`, `blog/the-4000-token-trance.md`, `docs/portability/gemini-economic-rationale.md`, `docs/agentic/04-multi-model-pareto-and-token-governance.md`, `blog/case-study-dual-tier-finops.md`, and `blog/the-art-of-not-over-engineering-ai-trust.md` to retract `v2.19.0` projection claims and lead with authentic `v2.26.0` Antigravity + `v2.32.0` Colab GPU open-weights measurements.
+  - Reconciled `blog/conflict-of-pun-terest.md` and `modules/case-study.js` programmatically against `web/credence.report/reports.json` (`50` signed `inmaricopa.com` reports, `80.1` catalog DCI / `86.5` composite DCI, `84.0%` named bylines / `16.0%` generic staff, real `content_sha256` digests, zero-ellipsis verbatim quotes, and real verifiable Ed25519 `signable_payload` + `node_signature` receipts).
+  - Synced `credence/CHANGELOG.md` (`2.23.1` → `2.32.0`), `docs/quickstart-worker.md`, `credence/README.md`, and `credence-agent/skills/epistemic-benchmark/SKILL.md` onto `google/gemini-4-hydrogen` and `v2.32.0` open-weights guidance; aligned `docs/invariants.md` and 4 entropy docs with exact `entropy.py` constants; and qualified all remaining `92.3%` references across `credence-docs/` as theoretical ceilings.
 
 ## [2.31.1] - 2026-12-19
 

@@ -2,8 +2,8 @@
 title: "Quickstart: Volunteer Worker Daemon (Open Mempool Compute)"
 description: "Donate spare compute, claim mempool audit bounties, earn cryptographic merit badges, and climb the leaderboard with uvx in under 2 minutes."
 since_version: v2.22.0
-verified_version: v2.31.1
-last_verified: 2026-12-19
+verified_version: v2.32.0
+last_verified: 2026-12-20
 ---
 
 # Quickstart: Volunteer Worker Daemon (Open Mempool Compute) 🐝
@@ -29,7 +29,7 @@ When you run a **Volunteer Worker Daemon** (a long-running terminal process that
 
 ## 🚀 2-Minute Quickstart: 1-Command Launch via uvx
 
-You can run a volunteer worker immediately with **zero installation** using `uvx` (included with `uv`, runs Python CLIs in a temporary isolated environment — in `uvx --from git+.../credence credence worker`, `--from` names the GitHub repo and the second `credence` is the CLI command to invoke, not a typo; or install permanently via `uv tool install git+https://github.com/artibyrd/credence` and replace `uvx --from git+https://github.com/artibyrd/credence credence` with `credence`). By default, `--node` connects to `https://credence.run` and `--model` defaults to `google/gemini-3.8-flash`.
+You can run a volunteer worker immediately with **zero installation** using `uvx` (included with `uv`, runs Python CLIs in a temporary isolated environment — in `uvx --from git+.../credence credence worker`, `--from` names the GitHub repo and the second `credence` is the CLI command to invoke, not a typo; or install permanently via `uv tool install git+https://github.com/artibyrd/credence` and replace `uvx --from git+https://github.com/artibyrd/credence credence` with `credence`). By default, `--node` connects to `https://credence.run` and `--model` defaults to `google/gemini-4-hydrogen`.
 
 > [!NOTE]
 > **Prerequisites & First-Run Safety:**
@@ -42,28 +42,32 @@ You can run a volunteer worker immediately with **zero installation** using `uvx
 > - **Identity & Bounties:** Pin `--key-file ~/.credence/worker.key` (Credence auto-creates missing parent folders) so your identity stays consistent across directories. Worker jobs ("bounties") are unpaid volunteer contributions earning merit badges rather than cash payouts.
 
 :::tabs
-=== Option A: Google Gemini 3.8 Flash (Default / Ultra-Low Cost)
+=== Option A: Google Gemini 4 Hydrogen (Default / Ultra-Low Cost)
 ```bash
 # Set your Gemini API key (or generic CREDENCE_MODEL_API_KEY — --model picks the provider automatically)
 export GEMINI_API_KEY="<your-gemini-api-key>"
 
 # Launch a bounded worker connecting to the public network (remove --max-jobs to run continuously)
-uvx --from git+https://github.com/artibyrd/credence credence worker --node https://credence.run --model google/gemini-3.8-flash --key-file ~/.credence/worker.key --max-jobs 10
+uvx --from git+https://github.com/artibyrd/credence credence worker --node https://credence.run --model google/gemini-4-hydrogen --key-file ~/.credence/worker.key --max-jobs 10
 ```
 
 === Option B: 100% Local Inference via Ollama ($0.00 API Spend)
 If you have Ollama running locally, all LLM inference stays on your machine with zero API fees (the worker only connects to the coordinator to claim and submit bounties):
 
 ```bash
-# 1. Install Ollama (https://ollama.com/), ensure it is running (`ollama serve` on Linux if needed), and pull an 8B model (~5 GB; 8 GB RAM/VRAM min)
-ollama pull llama3.1:8b
+# 1. Install Ollama (https://ollama.com/), ensure it is running (`ollama serve` on Linux if needed), and pull a reasoning model (recommended on 16-24 GB GPUs: deepseek-r1:14b) or lightweight 8B model for quick smoke tests
+ollama pull deepseek-r1:14b
 
 # 2. Optional: uncomment only if overriding the default Ollama endpoint (http://localhost:11434)
 # export OLLAMA_HOST="http://localhost:11434"
 
-# 3. Launch worker using local Llama 3.1 8B via Ollama (runs continuously until Ctrl+C; add --max-jobs 10 to bound it)
-uvx --from git+https://github.com/artibyrd/credence credence worker --node https://credence.run --model ollama/llama3.1:8b --key-file ~/.credence/worker.key
+# 3. Launch worker using local DeepSeek-R1 14B via Ollama (runs continuously until Ctrl+C; add --max-jobs 10 to bound it)
+uvx --from git+https://github.com/artibyrd/credence credence worker --node https://credence.run --model ollama/deepseek-r1:14b --key-file ~/.credence/worker.key
 ```
+
+> [!TIP]
+> **Choosing an Open-Weights Model for Real Journalism (`v2.32.0` Colab GPU Benchmark):**
+> In Credence's live open-weights benchmark (`credence/data/benchmarks/tournament_v2_32_open_weights.json`, Track B real archived news cohort `N=12`), reasoning-distilled **`ollama/deepseek-r1:14b`** (`Q4_K_M` on a 24 GB NVIDIA L4) achieved the highest open-weights Rule Micro-F1 (`0.3784`) and strongest real-world separation (`InMaricopaMean = 57.72` vs. `ControlsMean = 34.23`, `FP > LOW = 2/6`, Spearman $\rho = 0.5552$, scoring NPR `0.0 CLEAN` and The Markup `11.0 CLEAN`). By contrast, non-reasoning models—including `ollama/llama3.1:8b` (`Satire = 0.0000`, flagging 100% of synthetic inputs) as well as larger `ollama/gemma3:27b` and `ollama/llama3.3:70b`—over-flagged `6/6` legitimate investigative control articles above `LOW_SUSPICION`. Prefer reasoning-distilled local models like `deepseek-r1:14b` for live public mempool contributions; see [Cross-Model Pareto Benchmark](protocols/cross-model-pareto-benchmark.md).
 
 === Option C: Anthropic Claude 3.7 Sonnet
 ```bash
@@ -92,17 +96,17 @@ When attaching a paid cloud API key or peering with a third-party coordinator, b
 
 ```bash
 # Process at most 10 bounties with concurrency 1 and strict zero-outbound-URL-fetch guard, then exit cleanly
-uvx --from git+https://github.com/artibyrd/credence credence worker --node https://credence.run --model google/gemini-3.8-flash --key-file ~/.credence/worker.key --max-jobs 10 --concurrency 1 --no-fetch
+uvx --from git+https://github.com/artibyrd/credence credence worker --node https://credence.run --model google/gemini-4-hydrogen --key-file ~/.credence/worker.key --max-jobs 10 --concurrency 1 --no-fetch
 
-# Or test a single poll cycle and exit immediately (pass your --model, e.g. ollama/llama3.1:8b)
-uvx --from git+https://github.com/artibyrd/credence credence worker --node https://credence.run --model ollama/llama3.1:8b --key-file ~/.credence/worker.key --once
+# Or test a single poll cycle and exit immediately (pass your --model, e.g. ollama/deepseek-r1:14b)
+uvx --from git+https://github.com/artibyrd/credence credence worker --node https://credence.run --model ollama/deepseek-r1:14b --key-file ~/.credence/worker.key --once
 ```
 
 A healthy worker prints its full 64-character Ed25519 public key at startup and logs each cleared bounty (when the mempool queue is empty, continuous mode backs off quietly between polls and `--once` exits cleanly — see the [Volunteer Compute & Worker Guide](tutorials/15-volunteer-compute-and-worker-guide.md) for empty-queue smoke testing):
 
 ```text
   Worker Pubkey:   a3f9c1048b2d7e5190c3f4a1628e7d40b5f192a8c3e7d0614f2b8a9c5e1d3042
-  Model Slug:      google/gemini-3.8-flash
+  Model Slug:      google/gemini-4-hydrogen
   Model Family:    google/gemini
   Coordinator:     https://credence.run
   Ready to process peer evaluation bounties. Press Ctrl+C to exit.
@@ -186,13 +190,13 @@ export GEMINI_API_KEY="<your-gemini-api-key>"
 Run via `uvx`:
 
 ```bash
-uvx --from git+https://github.com/artibyrd/credence credence worker --node https://credence.run --model google/gemini-3.8-flash --max-jobs 10
+uvx --from git+https://github.com/artibyrd/credence credence worker --node https://credence.run --model google/gemini-4-hydrogen --max-jobs 10
 ```
 
 Or run inside the official Docker image (`-e VAR` forwards the exported shell variables into the container):
 
 ```bash
-docker run --rm -e CREDENCE_NODE_KEY_PEM -e GEMINI_API_KEY ghcr.io/artibyrd/credence:latest credence worker --node https://credence.run --model google/gemini-3.8-flash --max-jobs 10
+docker run --rm -e CREDENCE_NODE_KEY_PEM -e GEMINI_API_KEY ghcr.io/artibyrd/credence:latest credence worker --node https://credence.run --model google/gemini-4-hydrogen --max-jobs 10
 ```
 
 ---

@@ -2,8 +2,8 @@
 title: 'Technical Blueprint: High-Efficiency Scaling & Resiliency Architecture'
 description: Sub-35s test execution, in-memory SQLite WAL, theoretical 92.3% 13-node P2P work-sharing, and zero-npm edge performance.
 since_version: v1.14.0
-verified_version: v2.31.1
-last_verified: 2026-12-19
+verified_version: v2.32.0
+last_verified: 2026-12-20
 sidebar:
   order: 3
 ---
@@ -17,8 +17,8 @@ Credence is engineered under extreme efficiency constraints: delivering enterpri
 ## 1. The 5 Value Pillars of Credence Architecture
 
 THE 5 HIGH-EFFICIENCY VALUE PILLARS
-1. Scale-to-Zero  | 2. 92.3% 13-Node  | 3. Zero-npm    | 4. Sub-35s
-Compute ($0/mo)|    Sharing Swarm  |    Edge Plane  |    Hermetic CI
+1. Scale-to-Zero  | 2. Theoretical 92.3% | 3. Zero-npm    | 4. Sub-35s
+Compute ($0/mo)|    13-Node Ceiling   |    Edge Plane  |    Hermetic CI
 5. WAL-Safe Sovereign Storage & BitTorrent Epistemic Economics
 
 1. **Scale-to-Zero Compute Plane**: Google Cloud Run v2 container instances scale to exactly 0 instances when idle, incurring $0.00 cloud compute charges during quiet hours.
