@@ -2,8 +2,8 @@
 title: 'The Myth of the 100-Agent Swarm: Why 1 Human + 1 Agent Out-Builds Autonomous Chaos'
 description: Why unsupervised multi-agent swarms inevitably succumb to generative proliferation, recursive local minima, and self-deceptive mocks, and why a disciplined human-agent pair produces vastly superior, sovereign software.
 since_version: v2.10.0
-verified_version: v2.31.1
-last_verified: 2026-12-19
+verified_version: v2.32.0
+last_verified: 2026-12-20
 date: '2026-08-22'
 series: 'The Wetware Chronicles'
 genre: 'satirical-empiricism'
@@ -84,7 +84,7 @@ def test_p2p_consensus():
 | **Step 1** | `95.0%` | `95.0%` | `5.0%` | Local preflight validation |
 | **Step 10** | `95.0%` | `59.8%` | `40.2%` | Automated shift-left test gates |
 | **Step 25** | `95.0%` | `27.7%` | `72.3%` | Gated PR staging & CI check runs |
-| **Step 50** | `95.0%` | `7.7%` | `92.3%` | **Mk1 Eyeball human sign-off gate** |
+| **Step 50** | `95.0%` | `7.7%` | `92.3%` (theoretical $1 - 0.95^{50}$) | **Mk1 Eyeball human sign-off gate** |
 
 When you insert a human checkpoint at critical architectural boundaries (the 4-Phase Lifecycle: Local QA $\rightarrow$ Staged PR Triad $\rightarrow$ Mk1 Review $\rightarrow$ Merge & Tag), the error probability is reset to zero at every phase boundary:
 

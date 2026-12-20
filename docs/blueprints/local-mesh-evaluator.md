@@ -2,8 +2,8 @@
 title: 'Technical Blueprint: Decentralized Local Evaluator & Egalitarian Mesh Ingestion'
 description: Zero-privilege public mesh submission, RFC 8785 Ed25519 attestation proofs, and 5-factor adversarial defense gate.
 since_version: v2.18.0
-verified_version: v2.31.1
-last_verified: 2026-12-19
+verified_version: v2.32.0
+last_verified: 2026-12-20
 sidebar:
   order: 22
 ---
@@ -55,12 +55,12 @@ $$G = \frac{|\text{Quoted Tokens} \cap \text{DOM Tokens}|}{|\text{Quoted Tokens}
 
 If any specialist finding contains hallucinated or fabricated text ($G < 1.00$), the entire report is rejected and the node's reputation score is slashed.
 
-### Factor 4: Topic Entropy Floor Defense ($H \ge 0.30$) ([`inv-topic-entropy-defense`](/docs/invariants#inv-topic-entropy-defense))
-To prevent adversarial astroturfing and repetitive synthetic slop attacks, submissions must meet or exceed the normalized Shannon word entropy threshold:
+### Factor 4: Topic Entropy Floor Defense ($H_{\text{penalized}} \ge 0.30$) ([`inv-topic-entropy-defense`](/docs/invariants#inv-topic-entropy-defense))
+To prevent adversarial astroturfing and repetitive synthetic slop attacks, submissions are evaluated by `credence/pipeline/entropy.py` against the canonical penalized Shannon topic entropy floor (`ASTROTURF_ENTROPY_THRESHOLD = 0.30`, `min_articles = 5` for corpus flagging):
 
-$$H_{\text{penalized}} = H_{\text{normalized}} \times (1 - C_{\text{top3}}) \times \text{TTR} \ge 0.30$$
+$$H_{\text{penalized}} = \min\!\left(1.0,\; \max\!\left(0.0,\; H_{\text{norm}} \times (1.0 - C_{\text{top3}}) \times \text{MATTR}_{W}\right)\right) \ge 0.30$$
 
-Where $C_{\text{top3}}$ is the concentration of the top three most frequent tokens and $\text{TTR}$ is the Type-Token Ratio.
+Where $H_{\text{norm}} = H / \log_2(V)$ is normalized Shannon entropy over stop-word-filtered alphabetic content tokens (length `3–15`), $C_{\text{top3}}$ is the share of the top three most frequent tokens, and $\text{MATTR}_{W} = \min(1.0,\; \text{MATTR}_{\text{raw}}(W=50) \times 1.1)$ is the scaled length-invariant Moving-Average Type-Token Ratio over sliding windows of $W = 50$ tokens (returning `1.0` when token count $N < 20$, scaled global TTR $\min(1.0, (V/N) \times 1.1)$ when $20 \le N < 50$, and fallback `0.5` for $H_{\text{penalized}}$ when $N < 20$).
 
 ### Factor 5: Zero-Token SQLite Inoculation & Model Provenance
 Once an attestation passes all four verification filters, it is committed to SQLite storage without invoking downstream LLM inference. The audit is recorded under `evaluation_method="mesh_contributed"` and is immediately indexed for model comparison queries.

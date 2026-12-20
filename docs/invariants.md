@@ -3,8 +3,8 @@ title: 'The Invariant Bible: Living Canon of System-Wide Invariants & Protocols'
 description: Canonical reference for all mathematical rules, runtime safety guardrails,
   cryptographic protocols, and presentation invariants governing Credence.
 since_version: v1.0.0
-verified_version: v2.31.1
-last_verified: 2026-12-19
+verified_version: v2.32.0
+last_verified: 2026-12-20
 tags:
 - invariants
 - architecture
@@ -961,14 +961,14 @@ Mandatory invariants, mathematical formulas, runtime guardrails, and agentic eng
     <table class="variable-anatomy-table">
       <thead><tr><th>Symbol</th><th>Component Factor</th><th>Weight</th><th>Epistemic Role</th></tr></thead>
       <tbody>
-        <tr><td><code>H_{\text{norm}}</code></td><td><strong>Normalized Shannon Entropy</strong></td><td><code>1.0</code></td><td>Baseline unigram vocabulary entropy normalized by $\log_2 V$ across stop-word-filtered content tokens.</td></tr>
+        <tr><td><code>H_{\text{norm}}</code></td><td><strong>Normalized Shannon Entropy</strong></td><td><code>1.0</code></td><td>Baseline unigram vocabulary entropy normalized by $\log_2 V$ across stop-word-filtered alphabetic content tokens (length 3–15; `0.0` when $V \le 1$).</td></tr>
         <tr><td><code>C_{\text{top3}}</code></td><td><strong>Top-3 Concentration</strong></td><td><code>1.0</code></td><td>Frequency share of the top 3 most repeated content tokens.</td></tr>
-        <tr><td><code>\text{MATTR}_{W}</code></td><td><strong>Moving-Average Type-Token Ratio</strong></td><td><code>1.0</code></td><td>Length-invariant lexical richness averaged over sliding windows of $W = 50$ content tokens, resisting Heaps' Law decay on longform journalism and 50+ article feeds.</td></tr>
-        <tr><td><code>H_{\text{penalized}}</code></td><td><strong>Adjusted Entropy</strong></td><td><code>1.0</code></td><td>Penalized diversity score. Values &lt; 0.30 trigger astroturfing quarantine.</td></tr>
+        <tr><td><code>\text{MATTR}_{W}</code></td><td><strong>Scaled Moving-Average TTR</strong></td><td><code>1.1x</code> (capped at <code>1.0</code>)</td><td>Length-invariant lexical richness averaged over sliding windows of $W = 50$ content tokens and scaled as $\min(1.0,\; \text{MATTR}_{\text{raw}} \times 1.1)$, resisting Heaps' Law decay on longform journalism and 50+ article feeds. Edge cases: returns <code>1.0</code> when total content tokens $N &lt; 20$, and $\min(1.0,\; (V / N) \times 1.1)$ when $20 \le N &lt; 50$.</td></tr>
+        <tr><td><code>H_{\text{penalized}}</code></td><td><strong>Adjusted Entropy</strong></td><td><code>1.0</code></td><td>Clamped penalized diversity score in $[0.0, 1.0]$ (returns fallback <code>0.5</code> when $N &lt; 20$). Values &lt; 0.30 (<code>ASTROTURF_ENTROPY_THRESHOLD</code>, with <code>min_articles = 5</code>) trigger astroturfing quarantine.</td></tr>
       </tbody>
     </table>
   </div>
-  <div class="invariant-formula-display">$$H_{\text{penalized}} = H_{\text{norm}} \times (1.0 - C_{\text{top3}}) \times \text{MATTR}_{W}$$</div>
+  <div class="invariant-formula-display">$$H_{\text{penalized}} = \min\!\left(1.0,\; \max\!\left(0.0,\; H_{\text{norm}} \times (1.0 - C_{\text{top3}}) \times \min(1.0,\; \text{MATTR}_{W=50} \times 1.1)\right)\right)$$</div>
 </div>
 <details class="agent-translation">
   <summary class="agent-summary"><span class="agent-icon">🤖</span> <strong>Agent Deontic Specification</strong> <span class="agent-slug-pill"><code>inv-topic-entropy-defense</code></span></summary>
@@ -976,8 +976,8 @@ Mandatory invariants, mathematical formulas, runtime guardrails, and agentic eng
     <div class="agent-spec-section">
       <span class="agent-spec-label">Deontic Execution Rules:</span>
       <ul class="agent-rules-list">
-        <li><span class='deontic-must'>MUST</span> calculate topic diversity via the canonical module (<code>credence/pipeline/entropy.py</code>) incorporating Top-3 Token Concentration ($C_{\text{top3}}$) and length-invariant Moving-Average Type-Token Ratio ($\text{MATTR}_{W}$).</li>
-        <li><span class='deontic-must'>MUST</span> trigger autonomous feed quarantine or slop rejection when $H_{\text{penalized}} < 0.30$ (<code>ASTROTURF_ENTROPY_THRESHOLD</code>).</li>
+        <li><span class='deontic-must'>MUST</span> calculate topic diversity via the canonical module (<code>credence/pipeline/entropy.py</code>) using normalized Shannon entropy ($H_{\text{norm}}$), Top-3 Token Concentration ($C_{\text{top3}}$), and scaled Moving-Average Type-Token Ratio ($\text{MATTR}_{W=50}$, scale factor <code>1.1</code> clamped to <code>1.0</code>, with <code>_MATTR_MIN_TOKENS = 20</code> returning <code>1.0</code> for $N &lt; 20$, scaled global TTR for $20 \le N &lt; 50$, and fallback <code>0.5</code> for $H_{\text{penalized}}$ when $N &lt; 20$).</li>
+        <li><span class='deontic-must'>MUST</span> trigger autonomous feed quarantine or slop rejection when $H_{\text{penalized}} < 0.30$ (<code>ASTROTURF_ENTROPY_THRESHOLD = 0.30</code>, <code>min_articles = 5</code>).</li>
       </ul>
     </div>
     <div class="agent-spec-meta">

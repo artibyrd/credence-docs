@@ -1,10 +1,10 @@
 ---
 title: The Economics of Decentralized Truth
 description: Economic modeling of BitTorrent-style attestation sharing, token budget
-  optimization, and 92.3% compute savings.
+  optimization, and the theoretical 92.3% 13-node compute-savings ceiling.
 since_version: v1.0.0
-verified_version: v2.31.1
-last_verified: 2026-12-19
+verified_version: v2.32.0
+last_verified: 2026-12-20
 ---
 
 # The Economics of Decentralized Truth
@@ -57,7 +57,7 @@ To ensure zero unexpected cost overruns:
 * **Inference Economics**: [Google Gemini 3.7 Flash Pricing & Performance Guide](https://ai.google.dev/pricing)
 
 ### 🔗 Related Economic Guides in Credence
-* ✍️ [Essay: BitTorrent for Truth & 92.3% Compute Savings](../../blog/bittorrent-for-truth.md)
+* ✍️ [Essay: BitTorrent for Truth & the Theoretical 92.3% Compute-Savings Ceiling](../../blog/bittorrent-for-truth.md)
 * 💡 [ADR: Why Gemini 3.7 Flash & 4k Thinking Tokens](../portability/gemini-economic-rationale.md)
 * 🛡️ [Token Safety Governor Protocol & 30% Headroom](../protocols/token-governor.md)
 * 💰 [Operational Cost Profiles (FREE, BALANCED, ULTRA)](../protocols/token-governor.md)

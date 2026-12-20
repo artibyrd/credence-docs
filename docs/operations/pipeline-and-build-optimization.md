@@ -3,8 +3,8 @@ title: Multi-Plane Pipeline & Build Optimization Handbook
 description: Operational engineering reference for developer workstation tuning, multi-core
   pytest parallelization, lean container builds, and sub-40s QA gates.
 since_version: v1.14.1
-verified_version: v2.31.1
-last_verified: 2026-12-19
+verified_version: v2.32.0
+last_verified: 2026-12-20
 ---
 
 # Multi-Plane Pipeline & Build Optimization Handbook

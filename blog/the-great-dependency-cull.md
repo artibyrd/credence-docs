@@ -2,8 +2,8 @@
 title: 'The Great Dependency Cull: How We Cut 40 Dependencies and Accelerated CI by 90%'
 description: How eliminating third-party npm libraries, bloated ORMs, and heavy frameworks resulted in a sub-35s hermetic architecture.
 since_version: v1.13.0
-verified_version: v2.31.1
-last_verified: 2026-12-19
+verified_version: v2.32.0
+last_verified: 2026-12-20
 sidebar:
   order: 27
 ---

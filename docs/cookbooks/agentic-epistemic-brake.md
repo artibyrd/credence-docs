@@ -3,8 +3,8 @@ title: The Agentic Epistemic Brake Cookbook
 description: Integration patterns for LangGraph, CrewAI, Antigravity SDK, and Cursor
   to halt or flag unreliable web citations.
 since_version: v1.0.0
-verified_version: v2.31.1
-last_verified: 2026-12-19
+verified_version: v2.32.0
+last_verified: 2026-12-20
 ---
 
 # The Agentic Epistemic Brake Cookbook

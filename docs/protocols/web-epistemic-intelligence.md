@@ -2,8 +2,8 @@
 title: Global Web Intelligence, DCI & Epistemic Weather
 description: Real-time epistemic intelligence protocol, publisher domain trust indices, and network weather forecasting.
 since_version: v1.12.0
-verified_version: v2.31.1
-last_verified: 2026-12-19
+verified_version: v2.32.0
+last_verified: 2026-12-20
 sidebar:
   order: 6
 ---
@@ -34,8 +34,9 @@ The network computes four core macro-telemetry indices to describe the informati
 ### 2.1 Metric Definitions
 
 1. **Global Grounding Index ($G_{\text{global}}$)**: The network-wide percentage of factual claims backed by exact, verbatim DOM citations ($G=1.00$).
-2. **Topic Entropy ($H_{\text{topic}}$)**: Shannon entropy of lexical token distributions across published articles, detecting synchronized bot farm narrative seeding:
-   $$H_{\text{topic}} = -\sum_{i=1}^{K} p_i \log_2(p_i)$$
+2. **Penalized MATTR Topic Entropy ($H_{\text{penalized}}$)**: Canonical lexical diversity score implemented in `credence/pipeline/entropy.py`, combining normalized Shannon entropy ($H_{\text{norm}} = -\frac{1}{\log_2 V}\sum_{i=1}^{V} p_i \log_2(p_i)$ over stop-word-filtered 3–15 char tokens), Top-3 token concentration ($C_{\text{top3}}$), and scaled Moving-Average Type-Token Ratio ($\text{MATTR}_{W} = \min(1.0,\; \text{MATTR}_{\text{raw}}(W=50) \times 1.1)$, returning `1.0` if $N < 20$ or scaled global TTR if $20 \le N < 50$, with `0.5` fallback for $H_{\text{penalized}}$ when $N < 20$):
+   $$H_{\text{penalized}} = \min\!\left(1.0,\; \max\!\left(0.0,\; H_{\text{norm}} \times (1.0 - C_{\text{top3}}) \times \text{MATTR}_{W}\right)\right)$$
+   Astroturfing quarantine triggers when $H_{\text{penalized}} < 0.30$ (`ASTROTURF_ENTROPY_THRESHOLD`, `min_articles = 5`).
 3. **Astroturfing Velocity ($V_{\text{astro}}$)**: Rate of near-duplicate article propagation across distinct domains measured via SimHash-64 Hamming distances ($d_H \le 3$).
 4. **Stealth Mutation Frequency ($M_{\text{stealth}}$)**: The frequency with which publisher domains perform unacknowledged substantive edits to live articles after initial indexing.
 

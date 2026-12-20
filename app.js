@@ -4,7 +4,7 @@
  */
 
 // Canonical ecosystem version
-export const CURRENT_ECOSYSTEM_VERSION = 'v2.31.1';
+export const CURRENT_ECOSYSTEM_VERSION = 'v2.32.0';
 
 // Navigation structure and complete catalog
 export const DOCS_REGISTRY = [
@@ -285,7 +285,7 @@ export const DOCS_REGISTRY = [
       { id: "blog/the-galileo-rule", title: "The Galileo Rule: Asymmetric Truth", path: "blog/the-galileo-rule.md", desc: "Why a single verified citation outweighs an ungrounded consensus.", keywords: ["blog", "galileo", "citation", "evidence", "consensus", "truth"] },
       { id: "blog/bittorrent-for-truth", title: "BitTorrent for Truth (92.3% Savings)", path: "blog/bittorrent-for-truth.md", desc: "How work-sharing cuts compute bills across federated peer nodes.", keywords: ["blog", "bittorrent", "work sharing", "savings", "p2p", "mesh"] },
       { id: "blog/bittorrent-economics-of-fact-checking", title: "BitTorrent Economics of Fact-Checking", path: "blog/bittorrent-economics-of-fact-checking.md", desc: "Economic dynamics of decentralized cooperative auditing.", keywords: ["blog", "economics", "fact checking", "bittorrent", "cooperative"] },
-      { id: "blog/the-pareto-frontier-of-truth", title: "The $0.34 Pareto Frontier", path: "blog/the-pareto-frontier-of-truth.md", desc: "Achieving high epistemic precision for pennies per 1,000 articles.", keywords: ["blog", "pareto", "cost", "economics", "efficiency", "pricing"] },
+      { id: "blog/the-pareto-frontier-of-truth", title: "The Pareto Frontier of Truth", path: "blog/the-pareto-frontier-of-truth.md", desc: "Live-measured frontier and open-weights Pareto benchmarks across synthetic and real news cohorts.", keywords: ["blog", "pareto", "cost", "economics", "efficiency", "pricing"] },
       { id: "blog/the-anti-diploma-invariant", title: "The Anti-Diploma Invariant", path: "blog/the-anti-diploma-invariant.md", desc: "Authority must be continuously earned through grounded performance.", keywords: ["blog", "anti diploma", "reputation", "merit", "performance"] },
       { id: "blog/the-six-tier-pyramid-of-decentralized-truth", title: "The 6-Tier Verification Pyramid", path: "blog/the-six-tier-pyramid-of-decentralized-truth.md", desc: "From raw DOM capture to Bayesian multi-node consensus.", keywords: ["blog", "pyramid", "verification", "tiers", "consensus", "evidence"] },
       { id: "blog/gamifying-truth-without-the-casino", title: "Folding@home for Truth (No Casino)", path: "blog/gamifying-truth-without-the-casino.md", desc: "Why decentralized truth works like Folding@home without speculative crypto tokens.", keywords: ["blog", "folding", "gamification", "tokens", "casino", "philosophy"] },

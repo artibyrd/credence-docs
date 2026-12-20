@@ -1,14 +1,14 @@
 ---
-title: 'BitTorrent for Truth: The 92.3% Work-Sharing Economics of Decentralized Epistemics'
-description: How P2P gossip distribution allows peer nodes to share Ed25519 audit receipts, cutting aggregate network inference costs by up to 92.3% in a 13-node cooperative mesh.
+title: 'BitTorrent for Truth: The Theoretical 92.3% Work-Sharing Ceiling of Decentralized Epistemics'
+description: How P2P gossip distribution allows peer nodes to share Ed25519 audit receipts, reaching a theoretical 92.3% aggregate network inference reduction ceiling (1 - 1/13) in a 13-node cooperative mesh.
 since_version: v1.0.0
-verified_version: v2.31.1
-last_verified: 2026-12-19
+verified_version: v2.32.0
+last_verified: 2026-12-20
 sidebar:
   order: 1
 ---
 
-# BitTorrent for Truth: The 92.3% Work-Sharing Economics of Decentralized Epistemics
+# BitTorrent for Truth: The Theoretical 92.3% Work-Sharing Ceiling of Decentralized Epistemics
 
 In the early 2000s, Bram Cohen revolutionized internet data distribution with the BitTorrent protocol. Instead of forcing a centralized server to upload identical file chunks to millions of downloaders, BitTorrent turned downloaders into uploaders, allowing peers to share chunks with each other. The cost of distribution scaled inversely with popularity.
 
@@ -61,7 +61,7 @@ When Node B receives a query for that URL:
 
 ---
 
-## Byzantine Resistance and The 92.3% Dividend
+## Byzantine Resistance and The Theoretical 92.3% Dividend
 
 What if Node A is malicious and signs a falsified receipt?
 - Credence nodes enforce **The Galileo Rule**: if an adversarial peer claims an article is clean ($S=0.0$), but another specialist node provides verbatim character-offset citations ($G=1.00$) showing fraud, the grounded evidence overrides the false receipt.

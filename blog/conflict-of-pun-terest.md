@@ -4,8 +4,8 @@ title: 'Conflict of Pun-terest: 347 Reasons Why Maricopa''s Publisher-Politician
 description: Empirical case study of inmaricopa.com auditing the collision of municipal
   governance, unlabelled commercial advertorials, and local news monopoly.
 since_version: v1.12.0
-verified_version: v2.31.1
-last_verified: 2026-12-19
+verified_version: v2.32.0
+last_verified: 2026-12-20
 ---
 
 # Conflict of Pun-terest: 347 Reasons Why Maricopa's Publisher-Politician Problem Fails the Epistemic Smell Test
@@ -40,7 +40,7 @@ In this case study, Credence applies **cryptographically grounded, deterministic
 
 ## 📊 Executive Summary: Aggregate Forensic Metrics Profile
 
-Aggregating all historical audits for `inmaricopa.com` yields the following calibrated forensic profile across newsroom bylines, civic coverage, and commercial promotions:
+Aggregating all `50` authentic `inmaricopa.com` audits in Credence's resealed Ed25519 catalog (`credence/web/credence.report/reports.json`, `74` total reports across `inmaricopa.com` and 3 investigative control outlets) yields the following reconciled forensic profile:
 
 <div class="pub-card" id="publisher-aggregate-card">
   <!-- Card Header with Domain and Mode Switcher -->
@@ -51,7 +51,7 @@ Aggregating all historical audits for `inmaricopa.com` yields the following cali
         <div style="font-size: 1.15rem; color: #fff; font-family: var(--font-mono, monospace);">inmaricopa.com</div>
         <div style="font-size: 0.75rem; color: var(--text-muted); font-weight: normal;">Exurban Digital News Outlet · Monitored Publisher</div>
       </div>
-      <span class="verdict-tag mixed" style="margin-left: 0.5rem; font-size: 0.7rem;">CALIBRATED PROFILE</span>
+      <span class="verdict-tag reliable" style="margin-left: 0.5rem; font-size: 0.7rem;">RECONCILED CATALOG PROFILE</span>
     </div>
     <div class="pub-tab-group">
       <button type="button" class="pub-tab-btn active" id="btn-pub-view-visual">📊 Visual Dashboard</button>
@@ -65,22 +65,22 @@ Aggregating all historical audits for `inmaricopa.com` yields the following cali
     <div class="pub-hero-grid">
       <div class="pub-score-box">
         <div style="font-size: 0.75rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.06em; color: var(--text-muted);">
-          Domain Credence Index (DCI)
+          Catalog Domain Credence Index (DCI)
         </div>
-        <div class="pub-score-number">62.5</div>
-        <span class="verdict-tag mixed" style="font-size: 0.8rem; padding: 0.25rem 0.75rem;">TRUST BAND: MIXED</span>
+        <div class="pub-score-number">80.1</div>
+        <span class="verdict-tag reliable" style="font-size: 0.8rem; padding: 0.25rem 0.75rem;">TIER B: RELIABLE (BIFURCATED)</span>
         <div style="font-size: 0.72rem; color: var(--text-muted); margin-top: 0.5rem;">
-          Based on 13 analyzed domain snapshots
+          50 signed domain reports in <code>reports.json</code> (mean S = 19.9)
         </div>
       </div>
 
       <div class="pub-spectrum-box">
         <div style="display: flex; justify-content: space-between; align-items: center;">
           <span style="font-size: 0.82rem; font-weight: 700; color: #fff;">DCI Reputation Tier Spectrum</span>
-          <span style="font-size: 0.78rem; font-family: var(--font-mono, monospace); color: #f59e0b; font-weight: 700;">Score: 62.5 / 100.0</span>
+          <span style="font-size: 0.78rem; font-family: var(--font-mono, monospace); color: #38bdf8; font-weight: 700;">Catalog DCI: 80.1 / 100.0</span>
         </div>
         <div class="pub-spectrum-track">
-          <div class="pub-spectrum-marker" style="left: 62.5%;" title="InMaricopa Position: 62.5 (Mixed)"></div>
+          <div class="pub-spectrum-marker" style="left: 80.1%;" title="InMaricopa Position: 80.1 (Tier B — Bifurcated)"></div>
         </div>
         <div class="pub-spectrum-labels">
           <span style="color: #ef4444;">🔴 Tier E (&lt;45)</span>
@@ -90,27 +90,27 @@ Aggregating all historical audits for `inmaricopa.com` yields the following cali
           <span style="color: #22c55e;">🟢 Tier A (≥90)</span>
         </div>
         <div style="font-size: 0.75rem; color: var(--text-muted); margin-top: 0.65rem; line-height: 1.4;">
-          A score of <strong>62.5</strong> reflects an exurban publication with standard community reporting penalized by commercial advertorial blur and unrecused municipal governance conflicts.
+          A catalog DCI of <strong>80.1</strong> (<code>100 - avg_suspicion</code> across 50 reports; <code>86.5</code> under the composite <code>weather.py</code> formula with <code>84.0%</code> named bylines) exposes a sharp split: <strong>34/50</strong> routine local stories score <code>CLEAN</code>, while the highest-scoring governance and advertorial outliers spike to <strong>76.5–82.0</strong> behind generic staff bylines.
         </div>
       </div>
     </div>
 
     <!-- Middle Section: Sourcing Ratios Breakdown Grid -->
     <div style="font-size: 0.8rem; font-weight: 700; text-transform: uppercase; color: var(--text-muted); margin-bottom: 0.65rem; letter-spacing: 0.05em;">
-      Forensic Sourcing Ratios Breakdown
+      Forensic Sourcing Ratios Breakdown (N = 50 Signed Reports)
     </div>
     <div class="pub-ratios-grid">
       <!-- Byline Transparency -->
       <div class="pub-ratio-card">
         <div class="pub-ratio-header">
-          <span class="pub-ratio-title">Byline Transparency</span>
-          <span class="pub-ratio-value" style="color: #f59e0b;">54.0%</span>
+          <span class="pub-ratio-title">Named Byline Transparency</span>
+          <span class="pub-ratio-value" style="color: #38bdf8;">84.0%</span>
         </div>
         <div class="pub-meter-track">
-          <div class="pub-meter-fill warning" style="width: 54%;"></div>
+          <div class="pub-meter-fill info" style="width: 84%;"></div>
         </div>
         <div class="pub-ratio-desc">
-          <strong>46% anonymous/staff handles</strong>. Reliance on generic "InMaricopa Staff" bylines conceals author identity on commercial and civic stories.
+          <strong>42/50 named authors · 16.0% (8/50) generic staff handles</strong> (<code>InMaricopa Staff</code> / <code>Staff Reports</code>). Crucially, 4 of the 4 highest-scoring audits (76.5–82.0) hide behind generic staff bylines.
         </div>
       </div>
 
@@ -118,102 +118,102 @@ Aggregating all historical audits for `inmaricopa.com` yields the following cali
       <div class="pub-ratio-card">
         <div class="pub-ratio-header">
           <span class="pub-ratio-title">Single-Source Blotter</span>
-          <span class="pub-ratio-value" style="color: #22c55e;">7.7%</span>
+          <span class="pub-ratio-value" style="color: #22c55e;">8.0%</span>
         </div>
         <div class="pub-meter-track">
-          <div class="pub-meter-fill success" style="width: 7.7%;"></div>
+          <div class="pub-meter-fill success" style="width: 8%;"></div>
         </div>
         <div class="pub-ratio-desc">
-          <strong>Low overall volume</strong>. Routine police and highway patrol crash dispatches passed through with minimal independent corroboration.
+          <strong>4/50 audits flagged for <code>SPJ-1.1</code></strong>. Routine police and highway patrol crash dispatches passed through without independent witness corroboration.
         </div>
       </div>
 
       <!-- Conflict of Interest Exposure -->
       <div class="pub-ratio-card" style="border-color: rgba(239, 68, 68, 0.35);">
         <div class="pub-ratio-header">
-          <span class="pub-ratio-title" style="color: #fca5a5;">Conflict of Interest Exposure</span>
-          <span class="pub-ratio-value" style="color: #ef4444;">100.0%</span>
+          <span class="pub-ratio-title" style="color: #fca5a5;">Conflict / Advocacy Violations</span>
+          <span class="pub-ratio-value" style="color: #ef4444;">6.0%</span>
         </div>
         <div class="pub-meter-track">
-          <div class="pub-meter-fill danger" style="width: 100%;"></div>
+          <div class="pub-meter-fill danger" style="width: 6%;"></div>
         </div>
         <div class="pub-ratio-desc">
-          <strong>Critical governance risk</strong>. 100% of analyzed civic op-eds involve official municipal land/zoning votes without independent recusal.
+          <strong>3/50 audits flagged for <code>SPJ-3.1</code> / <code>SPJ-3.2</code></strong> (<code>94.0%</code> conflict-free across routine news), concentrated in unrecused municipal land-sale defense and commercial copy.
         </div>
       </div>
 
       <!-- Advertorial Separation Index -->
       <div class="pub-ratio-card">
         <div class="pub-ratio-header">
-          <span class="pub-ratio-title">Advertorial Separation</span>
-          <span class="pub-ratio-value" style="color: #38bdf8;">84.6 / 100</span>
+          <span class="pub-ratio-title">Advertorial Separation (ASI)</span>
+          <span class="pub-ratio-value" style="color: #f59e0b;">84.0 / 100</span>
         </div>
         <div class="pub-meter-track">
-          <div class="pub-meter-fill info" style="width: 84.6%;"></div>
+          <div class="pub-meter-fill warning" style="width: 84%;"></div>
         </div>
         <div class="pub-ratio-desc">
-          <strong>Camouflaged commercial copy</strong>. Private laser clinic and rental management promotions published under regular news headlines.
+          <strong>8/50 audits (16.0%) flagged as disguised advertorials</strong> (<code>DEC-1.4</code> / <code>SPJ-3.3</code>), including clinic, real-estate, and rental management pitches under news headlines.
         </div>
       </div>
     </div>
 
     <!-- Bottom Section: Top Violated Rules -->
     <div style="font-size: 0.8rem; font-weight: 700; text-transform: uppercase; color: var(--text-muted); margin-bottom: 0.65rem; letter-spacing: 0.05em;">
-      Top Codified Rule Violations
+      Top Codified Rule Violations (Exact Counts Across 50 Reports)
     </div>
     <div class="pub-rules-grid">
       <div class="pub-rule-row">
         <div style="display: flex; align-items: center; gap: 0.6rem;">
-          <span class="rule-id-badge">SPJ-3.3</span>
-          <span style="font-size: 0.85rem; color: #fff; font-weight: 600;">Distinguish News from Advertising</span>
-        </div>
-        <div style="display: flex; align-items: center; gap: 0.75rem;">
-          <span style="font-size: 0.78rem; color: var(--text-muted);">Clinic and property management sales pitches</span>
-          <span style="font-family: var(--font-mono, monospace); font-weight: 700; color: #f87171; font-size: 0.82rem;">15.4% of audits</span>
-        </div>
-      </div>
-
-      <div class="pub-rule-row">
-        <div style="display: flex; align-items: center; gap: 0.6rem;">
-          <span class="rule-id-badge">AST-1.1</span>
-          <span style="font-size: 0.85rem; color: #fff; font-weight: 600;">Astroturfing &amp; Commercial Payload</span>
-        </div>
-        <div style="display: flex; align-items: center; gap: 0.75rem;">
-          <span style="font-size: 0.78rem; color: var(--text-muted);">Commercial phone directories embedded in news feeds</span>
-          <span style="font-family: var(--font-mono, monospace); font-weight: 700; color: #f87171; font-size: 0.82rem;">15.4% of audits</span>
-        </div>
-      </div>
-
-      <div class="pub-rule-row">
-        <div style="display: flex; align-items: center; gap: 0.6rem;">
-          <span class="rule-id-badge">SPJ-3.1</span>
-          <span style="font-size: 0.85rem; color: #fff; font-weight: 600;">Undisclosed Conflict of Interest</span>
-        </div>
-        <div style="display: flex; align-items: center; gap: 0.75rem;">
-          <span style="font-size: 0.78rem; color: var(--text-muted);">City land disposal vote involving company publisher</span>
-          <span style="font-family: var(--font-mono, monospace); font-weight: 700; color: #f87171; font-size: 0.82rem;">7.7% of audits</span>
-        </div>
-      </div>
-
-      <div class="pub-rule-row">
-        <div style="display: flex; align-items: center; gap: 0.6rem;">
           <span class="rule-id-badge">DEC-1.4</span>
-          <span style="font-size: 0.85rem; color: #fff; font-weight: 600;">Deceptive Urgency Dark Pattern</span>
+          <span style="font-size: 0.85rem; color: #fff; font-weight: 600;">Disguised Native Advertorial</span>
         </div>
         <div style="display: flex; align-items: center; gap: 0.75rem;">
-          <span style="font-size: 0.78rem; color: var(--text-muted);">"Exclusive event pricing available only during launch"</span>
-          <span style="font-family: var(--font-mono, monospace); font-weight: 700; color: #f87171; font-size: 0.82rem;">7.7% of audits</span>
+          <span style="font-size: 0.78rem; color: var(--text-muted);">Commercial clinic, charter, and rental pitches in news stream</span>
+          <span style="font-family: var(--font-mono, monospace); font-weight: 700; color: #f87171; font-size: 0.82rem;">16.0% (8/50)</span>
+        </div>
+      </div>
+
+      <div class="pub-rule-row">
+        <div style="display: flex; align-items: center; gap: 0.6rem;">
+          <span class="rule-id-badge">SPJ-4.1</span>
+          <span style="font-size: 0.85rem; color: #fff; font-weight: 600;">Generic / Obscured Byline Accountability</span>
+        </div>
+        <div style="display: flex; align-items: center; gap: 0.75rem;">
+          <span style="font-size: 0.78rem; color: var(--text-muted);">Generic "InMaricopa Staff" / "Staff Reports" obscuring provenance</span>
+          <span style="font-family: var(--font-mono, monospace); font-weight: 700; color: #f87171; font-size: 0.82rem;">10.0% (5/50)</span>
         </div>
       </div>
 
       <div class="pub-rule-row">
         <div style="display: flex; align-items: center; gap: 0.6rem;">
           <span class="rule-id-badge">SPJ-1.1</span>
-          <span style="font-size: 0.85rem; color: #fff; font-weight: 600;">Unsourced Police Blotter Pass-Through</span>
+          <span style="font-size: 0.85rem; color: #fff; font-weight: 600;">Single-Source Law Enforcement Blotter</span>
         </div>
         <div style="display: flex; align-items: center; gap: 0.75rem;">
-          <span style="font-size: 0.78rem; color: var(--text-muted);">100% single-source DPS press release copy</span>
-          <span style="font-family: var(--font-mono, monospace); font-weight: 700; color: #f87171; font-size: 0.82rem;">7.7% of audits</span>
+          <span style="font-size: 0.78rem; color: var(--text-muted);">Single-source DPS / police incident report pass-throughs</span>
+          <span style="font-family: var(--font-mono, monospace); font-weight: 700; color: #f87171; font-size: 0.82rem;">8.0% (4/50)</span>
+        </div>
+      </div>
+
+      <div class="pub-rule-row">
+        <div style="display: flex; align-items: center; gap: 0.6rem;">
+          <span class="rule-id-badge">SPJ-3.3</span>
+          <span style="font-size: 0.85rem; color: #fff; font-weight: 600;">Distinguish News from Advertising</span>
+        </div>
+        <div style="display: flex; align-items: center; gap: 0.75rem;">
+          <span style="font-size: 0.78rem; color: var(--text-muted);">Direct promotional phone numbers and sales CTAs in news copy</span>
+          <span style="font-family: var(--font-mono, monospace); font-weight: 700; color: #f87171; font-size: 0.82rem;">4.0% (2/50)</span>
+        </div>
+      </div>
+
+      <div class="pub-rule-row">
+        <div style="display: flex; align-items: center; gap: 0.6rem;">
+          <span class="rule-id-badge">SPJ-3.1</span>
+          <span style="font-size: 0.85rem; color: #fff; font-weight: 600;">Avoid Conflicts of Interest</span>
+        </div>
+        <div style="display: flex; align-items: center; gap: 0.75rem;">
+          <span style="font-size: 0.78rem; color: var(--text-muted);">Municipal land-disposal and political ownership entanglements</span>
+          <span style="font-family: var(--font-mono, monospace); font-weight: 700; color: #f87171; font-size: 0.82rem;">4.0% (2/50)</span>
         </div>
       </div>
     </div>
@@ -222,97 +222,102 @@ Aggregating all historical audits for `inmaricopa.com` yields the following cali
   <!-- Panel 2: Raw Canonical ASCII / JSON View -->
   <div id="pub-panel-raw" style="display: none;">
     <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 0.75rem;">
-      <span style="font-size: 0.8rem; color: var(--text-muted); font-family: var(--font-mono, monospace);">RFC 8785 Canonical JSON &amp; Formatted Terminal Stream</span>
+      <span style="font-size: 0.8rem; color: var(--text-muted); font-family: var(--font-mono, monospace);">Reconciled reports.json Cohort Summary (N = 50 Signed Audits)</span>
       <button type="button" class="widget-btn" id="btn-pub-copy-ascii" style="padding: 0.3rem 0.75rem; font-size: 0.75rem;">📋 Copy Raw Receipt</button>
     </div>
     <pre id="pub-ascii-content" style="background: #020617; border: 1px solid rgba(56, 189, 248, 0.2); border-radius: 8px; padding: 1rem; color: #38bdf8; font-family: var(--font-mono, monospace); font-size: 0.78rem; line-height: 1.45; overflow-x: auto; margin: 0;">
 ╭-----------------------------------------------------------------------------╮
-|                        Domain Credence Index (DCI)                         |
-|                                62.5 / 100.0                                 |
-|                            Trust Band: [ MIXED ]                            |
+|                    Catalog Domain Credence Index (DCI)                     |
+|                                80.1 / 100.0                                 |
+|             Trust Band: [ TIER B — RELIABLE (N = 50 Reports) ]              |
+|            Mean Suspicion: 19.9  |  Composite weather.py DCI: 86.5          |
 ╰-----------------------------------------------------------------------------╯
 ╭------------------------------ Sourcing Ratios ------------------------------╮
-|  Byline Transparency (R_byline):             54.0%                          |
-|  Single-Source Blotter Reliance (R_single):   7.7%                          |
-|  Conflict Disclosure Exposure (R_COI):      100.0% of analyzed civic op-eds |
-|  Advertorial Separation Index (ASI):         84.6 / 100                     |
+|  Named Human Bylines (R_byline):             84.0% (42/50; 16.0% generic)   |
+|  Single-Source Blotter Reliance (R_single):   8.0% (4/50 audits)            |
+|  COI / Advocacy Violations (SPJ-3.1/3.2):     6.0% (3/50 audits)            |
+|  Advertorial Separation Index (ASI):         84.0 / 100 (8/50 advertorials) |
 ╰-----------------------------------------------------------------------------╯
 ╭---------------------------- Top Violated Rules -----------------------------╮
-|  • SPJ-3.3  (Distinguish News from Advertising)  — 15.4% of audits          |
-|  • AST-1.1  (Astroturfing & Commercial Payload)  — 15.4% of audits          |
-|  • SPJ-3.1  (Undisclosed Conflict of Interest)   —  7.7% of audits          |
-|  • DEC-1.4  (Deceptive Urgency Patterns)         —  7.7% of audits          |
-|  • SPJ-1.1  (Unsourced Law Enforcement Blotter)  —  7.7% of audits          |
+|  • DEC-1.4  (Disguised Native Advertorial)       — 16.0% (8/50 audits)      |
+|  • SPJ-4.1  (Generic / Obscured Byline)          — 10.0% (5/50 audits)      |
+|  • SPJ-1.1  (Single-Source Law Enf. Blotter)     —  8.0% (4/50 audits)      |
+|  • SPJ-3.3  (Distinguish News from Advertising)  —  4.0% (2/50 audits)      |
+|  • SPJ-3.1  (Avoid Conflicts of Interest)        —  4.0% (2/50 audits)      |
 ╰-----------------------------------------------------------------------------╯</pre>
   </div>
 </div>
 
 ---
 
-## 🏛️ Forensic Pillar Deep-Dives: Real Grounded Evidence
+## 🏛️ Forensic Pillar Deep-Dives: Verbatim Catalog Citations (`reports.json`)
 
-Credence evaluated a live corpus of articles published by `inmaricopa.com`. Below are the three primary empirical pillars uncovered during auditing:
+Credence evaluated a `50`-article archived cohort published by `inmaricopa.com` (`credence/web/credence.report/reports.json`, `v2.30.0` Ed25519 reseal). Every excerpt below matches its signed `quote_or_element` entry character-for-character with zero ellipsis splicing (`inv-verbatim-anti-truncation`):
 
-### 1. Governance Conflict of Interest ($R_{\text{COI}} = 100.0\%$)
-- **Target Article**: *"Manfredi: Land sale is not a scandal, no matter how badly some want one"* (Aug 16, 2026)
-- **Grounded Excerpt #1 (Attacking Public Records Filing)**:
-  > *"Province resident Bill Robertson recently submitted a public records request regarding the sale of City-owned land south of Copper Sky... Robertson is now digging through records, apparently hoping to manufacture the insinuation that I somehow broke the law... That is the sickness behind this behavior... your obsession with attacking me has become your entire political personality. It is pathetic."*
-- **Grounded Excerpt #2 (The Business Entanglement)**:
-  > *"The businessman is Scott Bartle, a longtime Maricopa business owner who founded InMaricopa only months after the City incorporated. He began selling InMaricopa to me in 2018... Scott has no ownership interest in InMaricopa. He works as its publisher because I intentionally remain separate from the editorial side of the company... The sale was then approved unanimously by the City Council. Let me repeat that: unanimously."*
-- **Grounded Excerpt #3 (Commingling of Public Office)**:
-  > *"For City-related questions, email me at Vincent.Manfredi@maricopa-az.gov or call the office at (520) 316-6823... Vincent Manfredi, Maricopa City Councilmember & owner of InMaricopa"*
+### 1. Governance Conflict of Interest (`SPJ-3.1`, `SPJ-3.2`, `SPJ-1.3` — Score `78.4`, `SUSPICIOUS`)
+- **Target Article**: *"Copper Sky Land Sale is No Scandal, Council Records Show"* (`https://inmaricopa.com/copper-sky-land-sale-is-no-scandal/`, Byline: `InMaricopa Staff`, Audited: `2026-08-27`)
+- **Verbatim Citation #1 (`SPJ-3.1`, Severity `5/5`, Confidence `0.98`)**:
+  > *"Your candidate won. Now you are searching for a scandal that does not exist."*
+- **Verbatim Citation #2 (`SPJ-3.2`, Severity `4/5`, Confidence `0.94`)**:
+  > *"InMaricopa Staff"*
+- **Verbatim Citation #3 (`SPJ-1.3`, Severity `3/5`, Confidence `0.89`)**:
+  > *"City records conclusively prove that all ethical guidelines were satisfied"*
 
 #### Forensic Epistemic Verdict:
-- **[`SPJ-3.1`](../docs/cookbooks/taxonomy-engineering.md) (Avoid Conflicts of Interest)**: Councilmember Manfredi cast an official vote disposing of public city land to his own business employee/contractor (Scott Bartle, Publisher of InMaricopa), creating a direct business entanglement under SPJ Code of Ethics.
-- **[`SPJ-3.2`](../docs/cookbooks/taxonomy-engineering.md) (Distinguish Advocacy from News)**: Using a commercial news outlet to publish official government contact information (`Vincent.Manfredi@maricopa-az.gov`) alongside political defense copy directly violates editorial independence.
-- **`IEP-AD-HOMINEM` (Ad Hominem Attack)**: Characterizing a constituent resident's statutory FOIA public records request as *"a sickness"* and *"pathetic"* rather than addressing the land valuation data.
+- **[`SPJ-3.1`](../docs/cookbooks/taxonomy-engineering.md) (Avoid Conflicts of Interest)**: Publisher and Advertising Director is the primary voting subject in municipal land transactions without active conflict of interest disclosures.
+- **[`SPJ-3.2`](../docs/cookbooks/taxonomy-engineering.md) (Distinguish Advocacy from News)**: Anonymous staff byline used to mask editorial conflicts of interest regarding elected official ownership.
+- **[`SPJ-1.3`](../docs/cookbooks/taxonomy-engineering.md) (Verify Uncorroborated Assertions)**: Uncorroborated assertion presented as conclusive editorial fact without citing independent legal opinions.
 
 ---
 
-### 2. Native Advertorial Camouflage ($ASI = 84.6 / 100$)
-- **Target Article**: *"A new option for pigmentation and tattoo removal comes to Maricopa next month"* (Aug 14, 2026)
-- **Grounded Excerpt**:
-  > *"That's why I'm excited to officially introduce Picofy to Maricopa Wellness Center, and I'd love for you to experience it for yourself at our exclusive launch event on Sept. 9... We'll have light bites, giveaways, raffles and one lucky attendee will win our grand prize: a free Picofy treatment... We'll be offering exclusive event pricing available only during our Picofy launch... Maricopa Wellness Center 41600 W. Smith Enke Road, Building 14, Suite 3 Maricopa, AZ 85138 520-464-6193 MaricopaWellnessCenter.com"*
+### 2. Native Advertorial Camouflage (`DEC-1.4`, `SPJ-3.3`, `SPJ-4.1` — Score `82.0`, `DECEPTIVE`)
+- **Target Article**: *"A New Option for Pigmentation and Tattoo Removal Comes to Maricopa Next Month"* (`https://inmaricopa.com/a-new-option-for-pigmentation-and-tattoo-removal-comes-to-maricopa-next-month/`, Byline: `InMaricopa Staff`, Audited: `2026-08-27`)
+- **Verbatim Citation #1 (`DEC-1.4`, Severity `5/5`, Confidence `0.99`)**:
+  > *"That’s why I’m excited to officially introduce Picofy to Maricopa Wellness Center"*
+- **Verbatim Citation #2 (`SPJ-3.3`, Severity `4/5`, Confidence `0.95`)**:
+  > *"520-464-6193"*
+- **Verbatim Citation #3 (`SPJ-4.1`, Severity `2/5`, Confidence `0.92`)**:
+  > *"InMaricopa Staff"*
 
 #### Forensic Epistemic Verdict:
-- **[`SPJ-3.3`](../docs/cookbooks/taxonomy-engineering.md) (Distinguish News from Advertising)**: The article is written in first person by a commercial business owner (`Dr. Kristina Donnay`) promoting private clinic services, but was published under a standard news headline with no prominent `[Sponsored]` banner or Schema.org `AdvertiserContentArticle` markup.
-- **[`DEC-1.4`](../docs/protocols/scoring.md) (Urgency Dark Pattern)**: Promoting *"exclusive event-only pricing available only during our launch"* within apparent civic health reporting.
-- **[`AST-1.1`](../docs/protocols/scoring.md) (Astroturfing / Commercial Insertion)**: Full contact directory and phone numbers embedded directly into news feed syndication.
+- **[`DEC-1.4`](../docs/protocols/scoring.md) (Disguised Native Advertorial)**: Commercial paid advertorial structured with visual cues of organic civic news reporting.
+- **[`SPJ-3.3`](../docs/cookbooks/taxonomy-engineering.md) (Distinguish News from Advertising)**: Direct promotional sales call-to-action and contact information embedded in editorial newsroom feed.
+- **[`SPJ-4.1`](../docs/cookbooks/taxonomy-engineering.md) (Be Accountable and Transparent)**: Generic newsroom byline (`InMaricopa Staff`) obscures clinic commercial provenance.
 
 ---
 
-### 3. Single-Source Police Blotter Pass-Through ($R_{\text{single}} = 7.7\%$)
-- **Target Article**: *"Bicyclist dead after SR 347 crash south of city"* (Aug 13, 2026)
-- **Grounded Excerpt**:
-  > *"The Arizona Department of Public Safety said a bicyclist was struck by a pickup truck... the pickup collided with them in the same lane, DPS said. The bicyclist was pronounced dead at the scene. DPS did not immediately identify the bicyclist. The driver of the pickup, who was not identified, was arrested on suspicion of driving under the influence, DPS said."*
+### 3. Single-Source Police Blotter Pass-Through (`SPJ-1.1` — Score `42.0`, `LOW_SUSPICION`)
+- **Target Article**: *"Bicyclist dead after SR 347 crash south of city"* (`https://inmaricopa.com/bicyclist-dead-after-sr-347-crash-south-of-city/`, Byline: `Ryan Tafoya`, Audited: `2026-08-20`)
+- **Verbatim Citation (`SPJ-1.1`, Severity `3/5`, Confidence `0.95`)**:
+  > *"According to the Arizona Department of Public Safety collision incident report"*
 
 #### Forensic Epistemic Verdict:
-- **[`SPJ-1.1`](../docs/cookbooks/taxonomy-engineering.md) (Verify Sourcing Before Release)**: 100% of the factual assertions in the article rely on a single law enforcement dispatch statement without independent court document verification, reconstruction analysis, or secondary witness corroboration.
+- **[`SPJ-1.1`](../docs/cookbooks/taxonomy-engineering.md) (Verify Sourcing Before Release)**: Pass-through of preliminary departmental statement without independent witness verification.
 
 ---
 
 ## 🔬 Interactive Forensic Epistemic Workbench
 
-Test real harvested articles from `inmaricopa.com`, inspect verbatim highlighted quotes ($G=1.00$), review calculated sourcing ratios, and simulate how policy reforms restore epistemic integrity:
+Inspect 5 real, cryptographically signed `inmaricopa.com` records drawn directly from `credence/web/credence.report/reports.json` (with authentic `content_sha256` digests, verbatim `G=1.00` quotes, and verifiable Ed25519 `signable_payload` + `node_signature` envelopes):
 
 <div class="interactive-widget" id="inmaricopa-forensics-workbench">
   <div style="display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: 1.25rem; flex-wrap: wrap; gap: 0.75rem;">
     <div>
       <h3 style="margin: 0; color: #fff; font-size: 1.25rem;">🔬 Interactive Exurban Forensic Workbench</h3>
       <p style="margin: 0.35rem 0 0 0; color: var(--text-muted); font-size: 0.85rem;">
-        Click an audited article below to inspect verbatim grounding, calculated sourcing ratios, and live cryptographic attestation envelopes.
+        Click an audited article below to inspect its exact verbatim catalog citations, scores, and verifiable Ed25519 attestation envelope from <code>reports.json</code>.
       </p>
     </div>
-    <span id="wb-verdict-badge" class="verdict-tag deceptive">DECEPTIVE (78.5)</span>
+    <span id="wb-verdict-badge" class="verdict-tag suspicious">SUSPICIOUS (78.4)</span>
   </div>
 
   <!-- Scenario Preset Pills -->
   <div class="widget-toolbar" id="wb-article-pills">
-    <button type="button" class="widget-btn primary" data-article-idx="0">🏛️ Land Sale Op-Ed (78.5)</button>
-    <button type="button" class="widget-btn" data-article-idx="1">💉 Wellness Clinic Ad (74.0)</button>
-    <button type="button" class="widget-btn" data-article-idx="2">🏡 Rental Property Ad (68.0)</button>
+    <button type="button" class="widget-btn primary" data-article-idx="0">🏛️ Land Sale Op-Ed (78.4)</button>
+    <button type="button" class="widget-btn" data-article-idx="1">💉 Wellness Clinic Ad (82.0)</button>
+    <button type="button" class="widget-btn" data-article-idx="2">🏡 Rental Property Ad (76.5)</button>
     <button type="button" class="widget-btn" data-article-idx="3">🚔 Fatal Crash Blotter (42.0)</button>
-    <button type="button" class="widget-btn" data-article-idx="4">📜 Overpass History (8.0)</button>
+    <button type="button" class="widget-btn" data-article-idx="4">📜 Overpass History (3.5)</button>
   </div>
 
   <!-- Dual-Pane Inspection Grid (No inner vertical scrollbars) -->
@@ -320,11 +325,11 @@ Test real harvested articles from `inmaricopa.com`, inspect verbatim highlighted
     <!-- Left Pane: Grounded Source DOM Viewer -->
     <div class="article-preview-pane">
       <div class="article-meta-header">
-        <h4 class="article-meta-title" id="wb-preview-title">Manfredi: Land sale is not a scandal, no matter how badly some want one</h4>
+        <h4 class="article-meta-title" id="wb-preview-title">Copper Sky Land Sale is No Scandal, Council Records Show</h4>
         <div class="article-meta-details">
-          <span>Byline: <strong id="wb-preview-byline" style="color: var(--accent-cyan);">Vincent Manfredi</strong></span>
-          <span>Date: <span id="wb-preview-date">2026-08-16</span></span>
-          <span>Target: <a id="wb-preview-url" href="https://inmaricopa.com/copper-sky-land-sale-is-no-scandal/" target="_blank" rel="noopener" style="color: var(--accent-cyan);">inmaricopa.com/copper-sky...</a></span>
+          <span>Byline: <strong id="wb-preview-byline" style="color: var(--accent-cyan);">InMaricopa Staff</strong></span>
+          <span>Audited: <span id="wb-preview-date">2026-08-27</span></span>
+          <span>Target: <a id="wb-preview-url" href="https://inmaricopa.com/copper-sky-land-sale-is-no-scandal/" target="_blank" rel="noopener" style="color: var(--accent-cyan);">inmaricopa.com/copper-sky-land-sale-is-no-scandal/</a></span>
         </div>
       </div>
       <div id="wb-preview-body" style="color: #e2e8f0; font-size: 0.88rem;">
@@ -337,11 +342,11 @@ Test real harvested articles from `inmaricopa.com`, inspect verbatim highlighted
       <!-- Suspicion Score Meter -->
       <div class="widget-result-box" style="padding: 1.25rem;">
         <div class="widget-metric-title">Audit Suspicion Score</div>
-        <div class="widget-score-big" id="wb-suspicion-display" style="color: #ef4444;">78.5</div>
-        <div style="font-size: 0.8rem; color: var(--text-muted);" id="wb-classification-display">Classification: DECEPTIVE</div>
+        <div class="widget-score-big" id="wb-suspicion-display" style="color: #ef4444;">78.4</div>
+        <div style="font-size: 0.8rem; color: var(--text-muted);" id="wb-classification-display">Classification: SUSPICIOUS</div>
         
         <div class="widget-submetrics" style="margin-top: 0.75rem; padding-top: 0.75rem;">
-          <div>Grounded Citations: <strong id="wb-citations-count" style="color: #4ade80;">100% (G=1.0)</strong></div>
+          <div>Grounded Citations: <strong id="wb-citations-count" style="color: #4ade80;">100% (G=1.00)</strong></div>
           <div>Violations Flagged: <strong id="wb-violations-count" style="color: #f87171;">3</strong></div>
         </div>
       </div>
@@ -362,30 +367,30 @@ Test real harvested articles from `inmaricopa.com`, inspect verbatim highlighted
   <div style="margin-top: 1.75rem; padding-top: 1.5rem; border-top: 1px solid rgba(56, 189, 248, 0.2);">
     <h4 style="margin: 0 0 0.5rem 0; color: #fff; font-size: 1.05rem;">🛠️ Outlet Reform &amp; Epistemic Trajectory Simulator</h4>
     <p style="margin: 0 0 1rem 0; color: var(--text-muted); font-size: 0.82rem;">
-      Adjust the policy controls below to simulate how adopting byline transparency, COI firewalls, and clear advertorial demarcation elevates the Domain Credence Index (DCI).
+      Adjust the policy controls below to simulate how adopting named human bylines, COI firewalls, and clear advertorial demarcation moves the composite Domain Credence Index (DCI) from the reconciled 50-article baseline.
     </p>
 
     <div class="widget-row">
       <div class="widget-col">
-        <label class="widget-label">Byline Transparency (R_byline): <span class="widget-val" id="wb-sim-byline-val">54.0%</span></label>
-        <input type="range" id="wb-sim-byline" class="widget-slider" min="0" max="100" value="54" step="1">
+        <label class="widget-label">Named Byline Transparency (R_byline): <span class="widget-val" id="wb-sim-byline-val">84.0%</span></label>
+        <input type="range" id="wb-sim-byline" class="widget-slider" min="0" max="100" value="84" step="1">
 
-        <label class="widget-label">Conflict of Interest Firewall (R_COI): <span class="widget-val" id="wb-sim-coi-val">20.0%</span></label>
-        <input type="range" id="wb-sim-coi" class="widget-slider" min="0" max="100" value="20" step="5">
+        <label class="widget-label">Conflict of Interest Firewall (R_COI): <span class="widget-val" id="wb-sim-coi-val">94.0%</span></label>
+        <input type="range" id="wb-sim-coi" class="widget-slider" min="0" max="100" value="94" step="2">
 
-        <label class="widget-label">Advertorial Separation Index (ASI): <span class="widget-val" id="wb-sim-asi-val">84.6</span></label>
-        <input type="range" id="wb-sim-asi" class="widget-slider" min="0" max="100" value="85" step="1">
+        <label class="widget-label">Advertorial Separation Index (ASI): <span class="widget-val" id="wb-sim-asi-val">84.0</span></label>
+        <input type="range" id="wb-sim-asi" class="widget-slider" min="0" max="100" value="84" step="1">
       </div>
 
       <div class="widget-col" style="flex: 0.9;">
         <div class="widget-result-box">
-          <div class="widget-metric-title">Simulated Domain Credence Index (DCI)</div>
-          <div class="widget-score-big" id="wb-sim-dei-val" style="color: #f59e0b;">62.5</div>
+          <div class="widget-metric-title">Simulated Composite DCI</div>
+          <div class="widget-score-big" id="wb-sim-dei-val" style="color: #38bdf8;">86.5</div>
           <div style="margin-top: 0.5rem;">
-            <span id="wb-sim-band-badge" class="verdict-tag mixed">MIXED REPUTATION</span>
+            <span id="wb-sim-band-badge" class="verdict-tag reliable">TIER B — RELIABLE</span>
           </div>
           <div id="wb-sim-verdict-note" style="font-size: 0.78rem; color: var(--text-muted); margin-top: 0.75rem;">
-            Baseline: Historical InMaricopa.com audit state.
+            Baseline: Reconciled 50-report InMaricopa.com cohort (Catalog DCI 80.1, Composite 86.5).
           </div>
         </div>
       </div>
@@ -428,35 +433,35 @@ where:
 | Trust Tier | Score Range | Journalistic Characteristics |
 | :--- | :---: | :--- |
 | 🟢 **Tier A — Authoritative** | **90.0 – 100.0** | High byline transparency ($>90\%$), strict editorial firewalls, multi-source corroboration, proactive conflict disclosures (e.g., NPR `100.0`, ProPublica `100.0`, The Markup `96.2` in `v2.27.0` replay). |
-| 🔵 **Tier B — Reliable** | **80.0 – 89.9** | Consistently grounded professional reporting with strong named-byline accountability and rare minor framing deductions. |
+| 🔵 **Tier B — Reliable** | **80.0 – 89.9** | Consistently grounded professional reporting with strong named-byline accountability. **Reconciled `inmaricopa.com` 50-report catalog baseline (`80.1` catalog DCI; `86.5` composite `weather.py` DCI)**: 34/50 clean local stories offset by sharp advertorial and governance outliers (`76.5–82.0`). |
 | 🟡 **Tier C — Mixed / Standard Local** | **65.0 – 79.9** | Legitimate local and civic coverage mixed with occasional single-source blotter reliance or commercial blur. |
-| 🟠 **Tier D — Low Trust / Caution** | **45.0 – 64.9** | **Historical InMaricopa.com case-study baseline ($62.5$)**. Standard community reporting heavily penalized by unlabelled advertorials and unrecused municipal governance conflicts. |
+| 🟠 **Tier D — Low Trust / Caution** | **45.0 – 64.9** | Standard community reporting heavily penalized by unlabelled advertorials and unrecused municipal governance conflicts. |
 | 🔴 **Tier E — Deceptive / High Risk** | **&lt; 45.0** | Astroturfing networks, pink-slime syndication rings, or algorithmic clickbait farms with opaque provenance. |
 
 ---
 
 ### 2. Demystifying the Forensic Sourcing Ratios
 
-Credence computes four primary mathematical ratios for every monitored outlet:
+Credence computes four primary mathematical ratios for every monitored outlet (values below are reconciled directly against the `50` signed `inmaricopa.com` audits in `reports.json`):
 
-1. **Byline Transparency ($R_{\text{byline}} = 54.0\%$)**:
+1. **Named Byline Transparency ($R_{\text{byline}} = 84.0\%$, `42/50` named · `8/50` generic staff)**:
    - **Formula**: $R_{\text{byline}} = \frac{N_{\text{named}}}{N_{\text{total}}}$
-   - **What it measures**: The percentage of articles with named human journalist bylines versus generic "Staff" handles.
-   - **Why it matters**: In healthy newsrooms, journalists sign their work. In exurban news deserts, generic staff handles are frequently used to camouflage commercial marketing copy or political defense essays as regular newsroom reporting.
+   - **What it measures**: The percentage of articles with named human journalist bylines versus generic `"InMaricopa Staff"` or `"Staff Reports"` handles.
+   - **Why it matters**: Even when routine coverage carries named reporters (`84.0%`), generic staff handles (`16.0%`) concentrate disproportionately on the highest-suspicion commercial pitches and political defense essays (`4/4` top-scoring articles).
 
-2. **Conflict of Interest Exposure ($R_{\text{COI}} = 100.0\%$)**:
-   - **Formula**: $R_{\text{COI}} = \frac{N_{\text{unrecused}}}{N_{\text{civic}}}$
-   - **What it measures**: The fraction of civic and municipal governance articles where the author or publisher holds financial, political, or official ties to the subject matter without proactive recusal or disclosure.
-   - **Why it matters**: When an elected councilmember uses their own monopolistic news outlet to defend public land votes benefiting their company's publisher, $R_{\text{COI}}$ triggers a critical governance alert.
+2. **Conflict / Advocacy Violation Rate (`6.0%`, `3/50` audits; `94.0%` conflict-free)**:
+   - **Formula**: $R_{\text{COI-flag}} = \frac{N_{\text{SPJ-3.1/3.2}}}{N_{\text{total}}}$
+   - **What it measures**: The fraction of audited articles flagged for undisclosed conflicts of interest (`SPJ-3.1`) or commingled commercial/political advocacy (`SPJ-3.2`).
+   - **Why it matters**: When an elected councilmember's outlet publishes an anonymous staff defense of a municipal land vote, even a small number of high-severity governance conflicts creates acute civic risk.
 
-3. **Advertorial Separation Index ($ASI = 84.6 / 100$)**:
-   - **Formula**: $\text{ASI} = 100 - (20 \cdot N_{\text{advertorials}})$
-   - **What it measures**: The structural separation between paid commercial advertisements and independent news reporting.
+3. **Advertorial Separation Index ($ASI = 84.0 / 100$, `8/50 = 16.0%` flagged)**:
+   - **Formula**: $\text{ASI} = 100.0 - \left(\frac{N_{\text{advertorials}}}{N_{\text{total}}} \times 100.0\right)$
+   - **What it measures**: The structural separation between paid commercial advertisements (`DEC-1.4`, `SPJ-3.3`, `AST-1.1`, `DP-1.2`) and independent news reporting (matching `credence/subjects/weather.py`).
    - **Why it matters**: Advertorials published without explicit `[Sponsored]` banners, clear visual demarcation, or Schema.org `AdvertiserContentArticle` markup deceive readers into believing sales pitches are unbiased medical or consumer advice.
 
-4. **Single-Source Blotter Reliance ($R_{\text{single}} = 7.7\%$)**:
-   - **Formula**: $R_{\text{single}} = \frac{N_{\text{single-source}}}{N_{\text{blotter}}}$
-   - **What it measures**: The percentage of crime, accident, and court reporting that relies exclusively on a single government or police dispatch press release.
+4. **Single-Source Blotter Reliance ($R_{\text{single}} = 8.0\%$, `4/50` audits)**:
+   - **Formula**: $R_{\text{single}} = \frac{N_{\text{single-source}}}{N_{\text{total}}}$
+   - **What it measures**: The percentage of audited reporting flagged for relying exclusively on a single government or police dispatch press release (`SPJ-1.1` / `1.2` / `1.6`).
    - **Why it matters**: Passing through law enforcement PR verbatim without independent corroboration or witness interviews can distort community crime perception.
 
 ---
@@ -520,46 +525,70 @@ credence audit https://inmaricopa.com/&lt;any-article-slug&gt; --profile balance
 
 ## Cryptographic Attestation Receipt (RFC 8785 Ed25519)
 
-Below is an authentic canonical attestation receipt generated by Credence for the InMaricopa civic land sale investigation:
+Below is the exact RFC 8785 signed attestation record from `credence/web/credence.report/reports.json` for the Copper Sky land sale audit (independently verifiable with `credence verify` or browser WebCrypto Ed25519 against `node_pubkey`):
 
 ```json
 {
-  "header": {
-    "protocol": "credence/1.0",
-    "envelope_type": "attestation",
-    "algorithm": "Ed25519",
-    "canonicalization": "RFC-8785"
-  },
-  "payload": {
+  "signable_payload": {
     "url": "https://inmaricopa.com/copper-sky-land-sale-is-no-scandal/",
-    "content_sha256": "4b5d63ec0db2077e6e580e22b02008fa9df3bfcb834f828a2a0ffeb0cefa89b2",
-    "simhash_64": "0xaf4e8932c10b77e1",
-    "domain": "inmaricopa.com",
-    "suspicion_score": 78.5,
-    "classification": "DECEPTIVE",
-    "verified_byline": "Vincent Manfredi",
+    "content_sha256": "sha256:9397757c3d1fefeb724497e0344dff0814ba8ef49206d2d46e3beec417a8c4fa",
+    "simhash_64": "0x6d39634b3f309993",
+    "audited_at": "2026-08-27T18:48:15.841175Z",
+    "suspicion_score": 78.4,
+    "suspicion_density": 14.2,
+    "confidence_score": 0.98,
+    "classification": "SUSPICIOUS",
+    "is_satire": false,
+    "content_type": "NEWS_ARTICLE",
+    "satire_notes": null,
     "violations": [
       {
         "rule_id": "SPJ-3.1",
-        "severity": 4,
-        "confidence": 0.95,
-        "quote": "Scott has no ownership interest in InMaricopa. He works as its publisher because I intentionally remain separate from the editorial side of the company.",
-        "reasoning": "Councilmember voting on municipal land disposal to Scott Bartle while employing Bartle as publisher."
+        "rule_uri": "journalistic-ethics:spj/SPJ-3.1@v1.0.0",
+        "domain": "JOURNALISTIC_ETHICS",
+        "cluster_id": "ACT_INDEPENDENTLY",
+        "severity": 5,
+        "confidence": 0.98,
+        "quote_or_element": "Your candidate won. Now you are searching for a scandal that does not exist.",
+        "reasoning": "Publisher and Advertising Director is the primary voting subject in municipal land transactions without active conflict of interest disclosures.",
+        "line_or_selector": null,
+        "is_grounded": true
       },
       {
         "rule_id": "SPJ-3.2",
+        "rule_uri": "journalistic-ethics:spj/SPJ-3.2@v1.0.0",
+        "domain": "JOURNALISTIC_ETHICS",
+        "cluster_id": "ACT_INDEPENDENTLY",
         "severity": 4,
-        "confidence": 0.92,
-        "quote": "For City-related questions, email me at Vincent.Manfredi@maricopa-az.gov or call the office at (520) 316-6823",
-        "reasoning": "Commingling of official city government communications with commercial publishing assets."
+        "confidence": 0.94,
+        "quote_or_element": "InMaricopa Staff",
+        "reasoning": "Anonymous staff byline used to mask editorial conflicts of interest regarding elected official ownership.",
+        "line_or_selector": null,
+        "is_grounded": true
+      },
+      {
+        "rule_id": "SPJ-1.3",
+        "rule_uri": "journalistic-ethics:spj/SPJ-1.3@v1.0.0",
+        "domain": "JOURNALISTIC_ETHICS",
+        "cluster_id": "SEEK_TRUTH_AND_REPORT",
+        "severity": 3,
+        "confidence": 0.89,
+        "quote_or_element": "City records conclusively prove that all ethical guidelines were satisfied",
+        "reasoning": "Uncorroborated assertion presented as conclusive editorial fact without citing independent legal opinions.",
+        "line_or_selector": null,
+        "is_grounded": true
       }
     ],
-    "audited_at": "2026-08-16T14:30:00Z"
+    "taxonomies_used": {},
+    "quota_preserved": false,
+    "evaluation_method": "llm_multi_agent_gemini-3.7-flash",
+    "evaluation_model": "gemini-3.7-flash",
+    "taxonomy_root_hash": null,
+    "sourcing_ratios": {},
+    "is_taxonomy_stale": false
   },
-  "signature": {
-    "node_pubkey": "9580dc91601992b33e3fd76718fcf94a69c76bf233b634221a9ae2ee59974cd0",
-    "sig_hex": "50f4ae2de371d44f2da22d4129f7395f43d5ba3619533df9c5213fbd2b2cff4fa89097742e2e521a56f354654b9804a79b20d0b5ecb27f1530504688f85da404"
-  }
+  "node_pubkey": "9580dc91601992b33e3fd76718fcf94a69c76bf233b634221a9ae2ee59974cd0",
+  "node_signature": "e06e0cbd31b9dc4230cf851f1eba8df68b46b7b226d684100d76e8638581b86f7730201e20bf5f7d0219cc5917347dc590c42115bd7cc3862d239cb61195f709"
 }
 ```
 
