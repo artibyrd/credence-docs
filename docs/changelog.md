@@ -2,11 +2,31 @@
 title: Release Changelog
 description: Version history, release notes, and milestone accomplishments across the Credence network.
 since_version: v1.0.0
-verified_version: v2.30.1
+verified_version: v2.31.0
 last_verified: 2026-12-19
 ---
 
 # Release Changelog
+
+## [2.31.0] - 2026-12-19
+
+### Security
+- **Zero-Mock Web Surfaces, DOM XSS Defense & Inline-Script Anti-God-File Rail (`P0-8`, `P1-9`, `P1-10`, `credence`)**:
+  - Purged all fabricated web datasets (`SAMPLE_DATABASE`, `PUBLISHER_DATABASE`, `GENESIS_AUDIT_REGISTRY`, `MOCK_PUBLISHER_DATA`, `AUTHENTIC_CASE_STUDIES`, hardcoded publisher tables, synthetic `HEALTHY 100%` Nexus fallback nodes, fake Foundation `13/13` RATIFIED RFC tallies/hashes, and `'000...000'` Copy Key literals) across `credence.report/{index,viewer,history}.html`, `credence.nexus/index.html`, and `credence.foundation/index.html`. All views now render exclusively from real catalogs (`reports.json`, `/api/reports`, `/api/analytics/publishers`, `/api/v1/history/*`, `/api/rfcs`, `/keys/root.pub`) and fail closed to `.ws-empty-card` when un-audited or unreachable.
+  - Added shared zero-npm DOM safety primitives in `web/assets/pages/dom-safety.js` (`escapeHtml`, `escapeAttr`, `safeHttpUrl`, `safeHref`, `createEl`), neutralized 32+ `innerHTML` XSS sinks and inline `onclick` string interpolations across report, viewer, history, nexus, and foundation views, replaced HTML string split/join reader highlighting with DOM `Text`-node `<mark>` construction, and escaped `<` in `#schema-claim-review` JSON-LD output.
+  - Extracted 6,238+ lines of inline HTML `<script>` monoliths into 28 cohesive `<500`-LOC zero-npm ES modules under `web/assets/pages/` while preserving `v2.30.0` WebCrypto Ed25519 `verifyAuditReport` and SHA-256 CAS verification parity.
+  - Extended `test_1000_loc_anti_god_file_safety_rail` in `tests/governance/test_architecture_governance.py` to count inline `<script>` lines across `web/**/*.html` and `credence-docs/**/*.html`, and added zero-mock, cross-module import/syntax, and offline Playwright behavioral XSS/Copy-Key/deep-link/history tests in `tests/governance/test_web.py`.
+- **Cloudflare Edge Origin-Secret & Dual-Ingress Client-IP Attribution (`Follow-Up N3`, `credence`)**:
+  - Updated `web/_worker.js` to strip untrusted incoming `X-Credence-Edge-Auth` headers across all 3 proxy builders, inject `env.CREDENCE_EDGE_ORIGIN_SECRET` exclusively on Cloud Run backend requests using `redirect: 'manual'`, and fail cleanly when unset.
+  - Added `CREDENCE_EDGE_ORIGIN_SECRET: Optional[str] = None` in `credence/config.py` (scrubbed in `tests/conftest.py` unit runs) and hardened `extract_client_ip` in `credence/server/middleware/rate_limit.py` to trust validated `CF-Connecting-IP` only upon constant-time `hmac.compare_digest` verification of `X-Credence-Edge-Auth`, failing closed to rightmost-hop `TRUSTED_PROXY_HOPS` whenever unset or unauthenticated.
+  - Pinned `TRUSTED_PROXY_HOPS=1` explicitly in `.github/workflows/deploy-dev.yml` and `deploy-backend.yml` and aligned `CREDENCE_ADMIN_API_KEY` secret parity in `deploy-backend.yml` (holding `CREDENCE_EDGE_ORIGIN_SECRET` Cloud Run secret mounts until Secret Manager + Cloudflare Workers provisioning completes).
+
+### Fixed
+- **Measured-or-Null Backend Telemetry & AST Literal Gate (`P0-8`, `credence`)**:
+  - Replaced hardcoded `work_sharing_savings` in `credence/server/api/system.py` (492 LOC) and synthetic telemetry defaults (`uptime_pct`, `memory_mb`, `grounding_quotient`, `avg_grounding_quotient`, `score_delta_stdev`, `galileo_convergence_pct`, `signature_verified: True`, stale `root_pubkey`, fallback version strings, and `adopted_from_mesh * 4200` estimates) in `credence/mesh/topology.py` (494 LOC) and `credence/mesh/stats.py` (425 LOC) with measured-or-null helpers backed by `public_audit_clause()` DB queries, live `verify_seed_file`, unified `root.pub`, and `credence.__version__`.
+  - Added an AST telemetry literal gate in `tests/governance/test_production_telemetry_boundary.py` rejecting hardcoded numeric/boolean telemetry literals across `credence/server/` and `credence/mesh/`.
+- **Hosted One-Line Installer GitHub Source (`P1-20`, `credence`)**:
+  - Updated `web/credence.run/install.sh` to verify `git` availability and install from `git+https://github.com/artibyrd/credence` via `uv tool install --upgrade` → `pipx` → `python3 -m pip install --user --upgrade` while remaining POSIX `sh -n` clean.
 
 ## [2.30.1] - 2026-12-19
 
