@@ -4,7 +4,7 @@ description: A deep forensic analysis of how Credence evaluates content updates 
   time, contrasting honest editorial corrections with deceptive stealth edits and
   poisoned comments.
 category: Sovereign Essays
-verified_version: v2.32.0
+verified_version: v2.33.0
 last_verified: 2026-12-20
 since_version: v2.1.0
 ---

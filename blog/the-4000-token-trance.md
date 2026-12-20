@@ -2,7 +2,7 @@
 title: 'The 4,000 Token Trance: Why Unbounded LLM Deliberation Produces Diminishing Returns'
 description: Live v2.26.0 evidence of high-thinking cognitive satiation on Gemini 4 Carbon alongside the conceptual thinking-budget diminishing-returns model and token headroom circuit breakers.
 since_version: v1.13.0
-verified_version: v2.32.0
+verified_version: v2.33.0
 last_verified: 2026-12-20
 sidebar:
   order: 26
