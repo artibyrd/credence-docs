@@ -2,7 +2,7 @@
 title: 'Technical Blueprint: Sovereign Data Gravity & CAS Portability'
 description: Content-Addressable Storage (CAS), S3-compatible object storage, portable truth bundles, and zero vendor lock-in.
 since_version: v1.13.0
-verified_version: v2.31.0
+verified_version: v2.31.1
 last_verified: 2026-12-19
 sidebar:
   order: 12

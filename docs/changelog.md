@@ -2,11 +2,20 @@
 title: Release Changelog
 description: Version history, release notes, and milestone accomplishments across the Credence network.
 since_version: v1.0.0
-verified_version: v2.31.0
+verified_version: v2.31.1
 last_verified: 2026-12-19
 ---
 
 # Release Changelog
+
+## [2.31.1] - 2026-12-19
+
+### Changed
+- **Wave 2 Plan D `/learn` Ops, Secret Preflight & Web Guardrails (`credence`, `credence-agent`)**:
+  - Expanded `credence-agent/skills/cloudrun-ops/SKILL.md` with a 3-part GCP Secret Manager readiness preflight (secret creation, newline-trimmed `:latest` version, and `roles/secretmanager.secretAccessor` IAM binding on the active Cloud Run revision service account) plus interactive `$SHELL` detection before emitting copy-paste operator commands.
+  - Updated `credence-agent/overrides/architecture-review.md` (synced to `credence/.agents/overrides/architecture-review.md` via `just sync-overlays`) to record inline HTML `<script>` coverage in the 1,000-LOC anti-god-file safety rail and the shared `web/assets/pages/dom-safety.js` contract.
+  - Updated `credence-agent/skills/invariant-audit/SKILL.md` to document the `v2.31.0` inline `<script>` LOC rail, backend AST telemetry literal gate, cross-module ESM checks, and Playwright XSS/Copy-Key/deep-link/history behavioral suite.
+  - Companion upstream plugin guardrails PR: `artibyrd/antigravity-customizations#18`.
 
 ## [2.31.0] - 2026-12-19
 
