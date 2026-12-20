@@ -2,8 +2,8 @@
 title: 'Operational Guide: Zero-Downtime Database Migrations'
 description: SQLite WAL online migrations, PostgreSQL Alembic phased schema evolution, and backwards-compatible table cutover.
 since_version: v1.14.0
-verified_version: v2.29.1
-last_verified: 2026-12-16
+verified_version: v2.30.0
+last_verified: 2026-12-19
 sidebar:
   order: 14
 ---

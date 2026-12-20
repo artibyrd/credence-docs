@@ -2,11 +2,26 @@
 title: Release Changelog
 description: Version history, release notes, and milestone accomplishments across the Credence network.
 since_version: v1.0.0
-verified_version: v2.29.1
-last_verified: 2026-12-16
+verified_version: v2.30.0
+last_verified: 2026-12-19
 ---
 
 # Release Changelog
+
+## [2.30.0] - 2026-12-19
+
+### Security
+- **RFC 8785 JCS Parity, Deep `verifyAuditReport`, Root Key Unification & CLI `credence verify` (`P0-10`, `P1-7`, `P1-8`, `credence`, `credence-docs`)**:
+  - Normalized `credence/identity.py::canonical_json_bytes` to true RFC 8785 ES6 number formatting (`6.0` -> `6`, `-0.0` -> `0`, rejecting `NaN`/`Infinity`/lone surrogates/cycles, UTF-16BE key sort), caught `RecursionError` in `verify_ed25519_payload_signature`, and implemented byte-matching `canonicalizeJson(obj)` + deep fail-closed `verifyAuditReport(report, options)` in `web/assets/workstation-crypto.js` (strict 64/128-hex validation, required `AuditReport` schema validation, outer envelope consistency checks, cloned verified `payload`, and `trustedSigner` provenance against `GENESIS_NODE_PUBLIC_KEY_HEX`), verified across Python-vs-Node (`/usr/bin/node`) parity tests.
+  - Unified `credence/root.pub` with `credence/web/credence.foundation/keys/root.pub` (`9580dc91601992b33e3fd76718fcf94a69c76bf233b634221a9ae2ee59974cd0`), re-signed `web/credence.nexus/peers.json`, pinned `BootstrapDiscovery.trusted_root_pubkey` default fallback to `NETWORK_ROOT_PUBLIC_KEY_HEX`, replaced 8-hex prefix Genesis provenance matching in `audits.py` and `weather.py` with exact 64-hex equality, and documented Network Root Authority vs. Genesis Node Identity in `docs/blueprints/security-architecture-and-threat-model.md`.
+  - Fixed `credence/cli/dispatch.py` to pass `[args.file]` and propagate exit codes (`sys.exit(run_verify_command([args.file]))`) and hardened `credence/cli/commands/verify.py` to defensively normalize string arguments, verify Ed25519 signatures and canonical payloads, distinguish trusted Genesis vs. unknown/sovereign signers, and return `0` on valid bundles and `1` on missing, corrupt, or tampered files.
+- **Pack & Germination Signature Enforcement & Resealed Third-Party-Verifiable Static Catalogs (`P1-6`, `P1-7`, `credence`)**:
+  - Hardened `credence/storage/backup/packs.py` (`import_attestation_pack`, `export_attestation_pack`, `persist_verified_attestation`, `build_signed_attestation_from_db`) and `credence/germinate.py` (`_inoculate_single_attestation`, `inoculate_from_mesh_seeds_with_stats`, `export_catalog_to_disk`, keeping `germinate.py` under 500 LOC and preserving `public_audit_clause()`) to verify outer `bundle_signature` and every per-item Ed25519 signature, reject tampered/unsigned items with explicit `rejected_invalid_signatures` counts, pin default bundled Genesis germination to `GENESIS_NODE_PUBLIC_KEY_HEX`, prevent `content_sha256` squatting by allowing Genesis attestations to supersede untrusted rows, preserve original signed `audited_at` timestamps, and skip corrupt stored DB signatures on export.
+  - Resealed all 3 static catalogs (`web/credence.report/reports.json` — 74 items, `web/credence.nexus/genesis_attestations.json` — 76 items, `credence/seeds/genesis_attestations.json` — 55 items) with complete reproducible `signable_payload`s and valid per-item + bundle Ed25519 signatures, backed by a Tier 2 governance gate verifying all 205 items in both Python and Node WebCrypto.
+- **Fail-Closed WebCrypto UI, `<credence-badge>` Hardening & Headless Playwright Behavioral Gates (`P0-6`, `credence`, `credence-docs`)**:
+  - Fixed `web/credence.report/viewer.html` and `web/credence.report/index.html` to call `window.CredenceWS.verifyAuditReport`, branch strictly on `result && result.valid === true && result.payload`, auto-verify on live user card clicks/searches (eliminating static `"Verified Evaluation"` / `"Ed25519 Signed"` claims), prefer signed catalog entries over `SAMPLE_DATABASE` without grafting signed envelopes onto samples, render verified scores/evidence from `result.payload`, escape all report-derived HTML interpolations + block non-`http(s)` `rule_uri` schemes against DOM XSS, and enforce strict 64-hex `computedSha === sha` checks in unsigned CAS fallback branches.
+  - Hardened `<credence-badge>` (`credence/web/assets/credence-widget.js` synced byte-for-byte with `credence-docs/assets/credence-widget.js`) to boot fail-closed (`status: 'UNVERIFIED'`, `score: null`, `isHashMatch: false`), ignore spoofed status/score HTML attributes, verify Ed25519 receipts via real WebCrypto, and bind receipts to `window.location` (flagging cross-URL replays as `OTHER_URL` / `VERIFIED · OTHER URL`), documented in `docs/blueprints/embeddable-attestation-badges-and-anti-tamper.md`.
+  - Added headless Chromium Playwright behavioral tests (`tests/governance/test_web_crypto_playwright.py`) wired into `just check` (`test-web-crypto`) proving valid vs. 1-byte-tampered signatures, XSS immunity, real user-flow verification, unsigned CAS branches, and `<credence-badge>` fail-closed/replay behavior.
 
 ## [2.29.1] - 2026-12-16
 

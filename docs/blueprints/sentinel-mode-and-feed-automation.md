@@ -2,8 +2,8 @@
 title: 'Technical Blueprint: Sentinel Mode & Sovereign Feed Automation'
 description: Decentralized newsroom RSS/Atom feed automation, sentinel source subscriptions, auto-discovery, and zero-token serving relays.
 since_version: v2.17.0
-verified_version: v2.29.1
-last_verified: 2026-12-16
+verified_version: v2.30.0
+last_verified: 2026-12-19
 sidebar:
   order: 21
 ---

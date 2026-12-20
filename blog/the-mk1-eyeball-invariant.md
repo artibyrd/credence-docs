@@ -2,8 +2,8 @@
 title: 'The Mk1 Eyeball Invariant: Why The Smartest Autonomous Agents Still Beg for Human Retinas'
 description: Why unattended AI auto-commits lead to catastrophic epistemic drift, the Battlestar Galactica Adama Doctrine, and why biological retinas remain the un-jammable root of trust.
 since_version: v1.0.0
-verified_version: v2.29.1
-last_verified: 2026-12-16
+verified_version: v2.30.0
+last_verified: 2026-12-19
 date: '2026-08-19'
 series: 'The Wetware Chronicles'
 genre: 'satirical-empiricism'

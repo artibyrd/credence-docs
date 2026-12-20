@@ -2,8 +2,8 @@
 title: Global Web Intelligence, DCI & Epistemic Weather
 description: Real-time epistemic intelligence protocol, publisher domain trust indices, and network weather forecasting.
 since_version: v1.12.0
-verified_version: v2.29.1
-last_verified: 2026-12-16
+verified_version: v2.30.0
+last_verified: 2026-12-19
 sidebar:
   order: 6
 ---

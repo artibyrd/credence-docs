@@ -2,8 +2,8 @@
 title: 'Tutorial 09: Zero-Trust Syndicated Feed Sifter & Morning Briefings'
 description: Subscribe to RSS/Atom feeds, filter out low-integrity articles, and generate formatted morning briefings.
 since_version: v1.1.0
-verified_version: v2.29.1
-last_verified: 2026-12-16
+verified_version: v2.30.0
+last_verified: 2026-12-19
 sidebar:
   order: 9
 ---

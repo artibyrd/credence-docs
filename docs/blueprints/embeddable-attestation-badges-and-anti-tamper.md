@@ -2,8 +2,8 @@
 title: 'Architectural Blueprint: Embeddable Badges, WebCrypto Hashing & Anti-Tamper'
 description: Client-side DOM canonicalization, inline WebCrypto Ed25519 verification, and defenses against scrubber cloaking.
 since_version: v1.11.0
-verified_version: v2.29.1
-last_verified: 2026-12-16
+verified_version: v2.30.0
+last_verified: 2026-12-19
 sidebar:
   order: 7
 ---
@@ -54,6 +54,10 @@ To ensure that the content SHA-256 calculated by the browser matches the hash au
 - **Attack**: An attacker hides false claims inside `[data-credence-ignore="true"]` attributes.
 - **Defense**: The crawler audits and flags pages where ignored elements constitute $>30\%$ of total body prose.
 
+### 3.4 Cross-URL Receipt Replay & Attribute Spoofing
+- **Attack**: A malicious site copies a genuine Genesis-signed receipt minted for a reputable article (e.g., `propublica.org`) onto an unrelated page, or injects spoofed `status="VERIFIED"` / `score="100.0"` / `url="..."` HTML attributes directly onto `<credence-badge>`.
+- **Defense**: `<credence-badge>` boots strictly fail-closed (`status: 'UNVERIFIED'`, `score: null`, `isHashMatch: false`, `isUrlMatch: false`) and ignores HTML `status`, `score`, `pubkey`, and `violations` attributes for attestation badges. After verifying the Ed25519 signature over RFC 8785 canonical JSON, it compares the signed payload's `url` (or `origin_url`) against normalized `window.location` (never the embedding page's `url` attribute). Replayed receipts from another host or path transition to `OTHER_URL` (`VERIFIED · OTHER URL`, `isUrlMatch: false`) rather than plain `VERIFIED`, and valid signatures from non-Genesis keys transition to `UNTRUSTED_SIGNER`.
+
 ---
 
 ## 4. Integration Recipes & Embed Code
@@ -81,10 +85,14 @@ The `<credence-badge>` Custom Element provides a zero-npm, embeddable trust indi
 
 | Badge State | Visual Styling | Verification Criteria | User Action on Click |
 | :--- | :--- | :--- | :--- |
-| **PRISTINE** | Emerald Green Pill (`#10b981`) | Suspicion $<20.0$, Grounding $G=1.00$, Ed25519 Verified | Opens modal with verified DOM quotes |
-| **NOTABLE_FLAGS** | Amber Warning Pill (`#f59e0b`) | Suspicion $20.0–60.0$, Minor rule violations | Displays specific journalistic issues |
-| **UNRELIABLE** | Crimson Alert Pill (`#ef4444`) | Suspicion $>60.0$, Major ungrounded claims | Warns reader of deceptive assertions |
-| **TAMPERED** | High-Contrast Purple (`#a855f7`)| DOM SHA-256 does not match signed envelope | Shows cryptographic tamper receipt |
+| **UNVERIFIED** | Neutral Slate Pill (`#cbd5e1`) | Initial boot default (`score: null`, `isHashMatch: false`, `isUrlMatch: false`); ignores spoofed `status`/`score` HTML attributes | Displays unverified status awaiting signed receipt |
+| **VERIFIED** | Emerald Green Pill (`#10b981`) | Genesis Ed25519 verified over RFC 8785 JCS, `window.location` matches signed URL, suspicion $\le 20.0$, DOM match (when `<article>` present) | Opens modal with verified cryptographic custody & quotes |
+| **ATTENTION** | Amber Warning Pill (`#f59e0b`) | Genesis Ed25519 verified, URL bound, suspicion $20.0–69.9$ | Displays specific journalistic issues |
+| **FLAGGED** | Crimson Alert Pill (`#ef4444`) | Genesis Ed25519 verified, URL bound, suspicion $\ge 70.0$ | Warns reader of high-suspicion claims |
+| **OTHER_URL** | Amber Replay Warning (`#fbbf24`) | Valid Genesis Ed25519 signature, but `window.location` host/path differs from signed receipt URL (`VERIFIED · OTHER URL`) | Reveals signed receipt origin URL vs. current page |
+| **UNTRUSTED_SIGNER** | Amber Signer Warning (`#fbbf24`) | Valid Ed25519 signature, but signer public key is not pinned to the Genesis Node authority | Displays full signer Ed25519 public key fingerprint |
+| **SIGNATURE_MISMATCH** | Crimson Alert Pill (`#ef4444`) | Malformed receipt, schema/envelope mismatch, or failed Ed25519 verification (`score: null`) | Shows cryptographic verification failure reason |
+| **MODIFIED** | Orange Alert Pill (`#fb923c`) | Live `<article>` / `.article-body` SHA-256 differs from signed receipt `content_sha256` | Shows live DOM hash vs. signed receipt hash |
 
 ```html
 <!-- Canonical Embed Snippet for Web Publishers -->
