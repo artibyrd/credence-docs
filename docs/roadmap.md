@@ -2,7 +2,7 @@
 title: Ecosystem Roadmap & Architecture Horizons
 description: Sovereign in-tree decision matrix, operational edge cases, and future architecture horizons across the Credence ecosystem.
 since_version: v1.0.0
-verified_version: v2.32.0
+verified_version: v2.33.0
 last_verified: 2026-12-20
 tags:
   - roadmap
@@ -39,7 +39,7 @@ Our live multi-plane deployments, Golden 12 cross-profile benchmarks, and bicame
 
 1. **The 83.3% FinOps Cascading Law**:
    - *Discovery*: Approximately 70% of ingress news articles are structurally benign ($S < 25.0$). Routing 100% of feeds directly to deep reasoning escalation is economically inefficient.
-   - *Target Resolution*: Build an automated, low-latency edge gateway that dynamically routes benign content to fast local heuristics ($0.00) and escalates ambiguous or deceptive claims through the calibrated `COST_PROFILES` tier (`gemini-3.8-flash` / `gemini-4-neon` with `thinkingLevel`).
+   - *Target Resolution*: Build an automated, low-latency edge gateway that dynamically routes benign content to fast local heuristics ($0.00) and escalates ambiguous or deceptive claims through the calibrated `COST_PROFILES` tier (`gemini-4-hydrogen` / `gemini-4-neon` with `thinkingLevel`).
 
 2. **Lexical Entropy Collapse in Coordinated Astroturfing**:
    - *Discovery*: Programmatic syndication networks and PR slop farms exhibit extreme topical collapse ($H < 0.30$ and $C_{\text{top3}} > 0.45$).
@@ -50,7 +50,7 @@ Our live multi-plane deployments, Golden 12 cross-profile benchmarks, and bicame
    - *Target Resolution*: Standardize sovereign node keys into W3C `did:key` and `did:web` decentralization specifications.
 
 4. **Batch Proxy Edge Execution Limits**:
-   - *Discovery*: Uncached multi-article 4k thinking audits take ~3.8s each. A batch request of 10+ URLs over a synchronous JSON-RPC proxy approaches Cloudflare Worker 30s CPU/wall-clock execution limits.
+   - *Discovery*: Full 14-cluster multi-agent audits span multiple seconds per article on frontier models (and ~20s P50 on local reasoning models such as `ollama/deepseek-r1:14b`). A synchronous batch request of 10+ URLs over a JSON-RPC edge proxy exceeds Cloudflare Worker 30s CPU/wall-clock execution limits.
    - *Target Resolution*: Implement asynchronous FastMCP 2.0 batch job tokens with Server-Sent Events (SSE) streaming progress.
 
 ---
@@ -72,6 +72,7 @@ To enable operators and agents to balance rapid delivery against high-impact str
 | **#9** | **H1** | **Autonomous Cascaded Gateway** (`credence gateway`) | High (1–2 weeks) | Critical (83.3% FinOps Savings) | Reverse Proxy, MCP Middleware, Ingestion | Transparent HTTP/MCP reverse-proxy dynamically routing benign content to $0.00 heuristics and escalating ambiguous claims to 4k thinking. |
 | **#10** | **H2** | **WebAssembly (Wasm) Client-Side Evaluator** | High (1–2 weeks) | Medium-High (Edge Performance) | Rust/Wasm, Web Extension | Compiles SimHash-64 bit diffs, DOM whitespace collapse, and regex heuristics into a zero-build Wasm bundle for browser extensions. |
 | **#11** | **H3** | **Clustered PostgreSQL & Valkey Storage Backend** | High (2 weeks) | Low (Current SQLite CAS is performant) | Storage, Infra | Enterprise database clustering. Low priority since SQLite WAL + GCS satisfies serverless & standalone nodes cleanly. |
+| **#12** | **H2** | **Open-Weights Reasoning Volunteer Worker Calibration** | Low–Medium (2–3 days) | High (Sovereign Mesh) | Pipeline, Benchmarks, Worker | Extend the `v2.32.0` Track B breakthrough (`deepseek-r1:14b`) by benchmarking `deepseek-r1:32b`, `qwen3` reasoning models, 80 GB A100 `Q4_K_M` 70B tiers, and gated Hugging Face weights (once `HF_TOKEN` is provisioned) to publish verified volunteer-worker calibration bands. |
 
 ---
 
@@ -117,6 +118,8 @@ Based on the Decision Matrix, three strategic pathways guide upcoming developmen
   * Native broadcast of signed verification cards to Bluesky (AT Protocol `app.bsky.feed.post`) and Mastodon / ActivityPub networks.
 * **WebAssembly (Wasm) Client-Side Evaluator**:
   * Zero-build Wasm bundle compiling SimHash-64 bit-diffs, DOM whitespace collapse, and regex heuristics for instant in-browser execution in extensions and edge workers.
+* **Open-Weights Reasoning Volunteer Worker Calibration**:
+  * Run Track A + Track B Colab GPU calibration sweeps across larger open-weights reasoning models (`deepseek-r1:32b`, `qwen3` reasoning families, 80 GB A100 `Q4_K_M` 70B tiers, and gated Hugging Face weights when `HF_TOKEN` is configured) so air-gapped and volunteer worker nodes can select empirically calibrated models with low control false-positive rates.
 
 ### Horizon 3: Agentic Scale & Socratic Protocol
 
