@@ -3,8 +3,8 @@ title: Bootstrap Operator Guide
 description: Comprehensive 10-section operational runbook for multi-cloud deployment,
   P2P mesh operations, and seed governance.
 since_version: v1.0.0
-verified_version: v2.29.1
-last_verified: 2026-12-16
+verified_version: v2.30.0
+last_verified: 2026-12-19
 ---
 
 # Bootstrap Operator Guide

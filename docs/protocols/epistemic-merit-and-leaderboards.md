@@ -2,8 +2,8 @@
 title: Epistemic Merit & Sovereign Node Leaderboards
 description: Technical specification and plain-English guide for 5-level node tiers, 11 sovereign node badges, 10 volunteer worker badges, operator maintenance half-life decay, and deterministic tie-breaking.
 since_version: v1.9.0
-verified_version: v2.29.1
-last_verified: 2026-12-16
+verified_version: v2.30.0
+last_verified: 2026-12-19
 ---
 
 # Epistemic Merit & Sovereign Node Leaderboards

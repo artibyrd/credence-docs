@@ -3,8 +3,8 @@ title: Building a Zero-Build Browser Extension (Manifest V3)
 description: How to build a lightweight, zero-npm Chrome and Firefox extension to
   query Credence scores on active browser tabs.
 since_version: v1.0.0
-verified_version: v2.29.1
-last_verified: 2026-12-16
+verified_version: v2.30.0
+last_verified: 2026-12-19
 ---
 
 # Building a Zero-Build Browser Extension (Manifest V3)

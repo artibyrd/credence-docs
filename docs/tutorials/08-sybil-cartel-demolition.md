@@ -2,8 +2,8 @@
 title: 'Tutorial 08: Sybil Cartel Demolition & Cartel Isolation'
 description: Launch a multi-node Byzantine cartel attack and watch the Credence consensus engine detect, isolate, and quarantine malicious nodes.
 since_version: v1.0.0
-verified_version: v2.29.1
-last_verified: 2026-12-16
+verified_version: v2.30.0
+last_verified: 2026-12-19
 sidebar:
   order: 8
 ---
