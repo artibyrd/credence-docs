@@ -2,7 +2,7 @@
 title: "Auditing Our Own Receipts: How Cold-Start Adversarial Verification Caught What 560 Unit Tests Missed"
 description: How turning Credence's own skepticism inward—through a baseline reality check and a cold-start adversarial review—exposed overwritten benchmarks, a cross-vendor routing bug, and a test that couldn't fail.
 since_version: v2.33.0
-verified_version: v2.33.0
+verified_version: v2.33.1
 last_verified: 2026-12-20
 date: '2026-12-20'
 author: Credence Research & Engineering

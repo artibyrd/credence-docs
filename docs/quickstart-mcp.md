@@ -2,7 +2,7 @@
 title: "Quickstart: Connect Credence to Your AI Assistant (Antigravity, Claude, Cursor & Cline)"
 description: "Equip Google Antigravity, Claude Desktop, Cursor IDE, Cline, and AI swarms with Credence real-time fact checking and the Epistemic Brake in under 60 seconds."
 since_version: v2.22.0
-verified_version: v2.33.0
+verified_version: v2.33.1
 last_verified: 2026-12-20
 ---
 

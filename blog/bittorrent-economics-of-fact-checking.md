@@ -2,7 +2,7 @@
 title: 'BitTorrent for Truth: The Theoretical 92.3% Work-Sharing Ceiling of Decentralized Epistemics'
 description: How P2P gossip distribution allows peer nodes to share Ed25519 audit receipts, reaching a theoretical 92.3% aggregate network inference reduction ceiling (1 - 1/13) in a 13-node cooperative mesh.
 since_version: v1.0.0
-verified_version: v2.33.0
+verified_version: v2.33.1
 last_verified: 2026-12-20
 sidebar:
   order: 1

@@ -2,7 +2,7 @@
 title: 'Case Study: The Heuristic Ceiling and the Limits of Deterministic Fact-Checking'
 description: Why five generations of deterministic regex heuristics hit an epistemic plateau at F1=0.450 (and F1=0.1091 on raw text without byline fixtures), and how dual-tier gating with Gemini 4 solves it.
 since_version: v2.19.0
-verified_version: v2.33.0
+verified_version: v2.33.1
 last_verified: 2026-12-20
 sidebar:
   order: 4
