@@ -375,14 +375,14 @@
   },
   "docs/changelog.md": {
     "origin_url": "https://docs.credence.run#changelog",
-    "content_sha256": "sha256:d734d4dfc2abf0c6cb939e79e3df40d5d1b46ca7a566bad35f9b766038f012c3",
+    "content_sha256": "sha256:358067c66a5f2dbbf0d371919c77c127ad65a9da043e537ee2fae2a3de6cd522",
     "simhash_64": "0x1fc50dd8696766f8",
-    "audited_at": "2026-12-21T03:40:23.219378+00:00",
+    "audited_at": "2026-12-21T05:23:18.700684+00:00",
     "suspicion_score": 0.0,
     "classification": "PRISTINE",
     "node_pubkey": "9580dc91601992b33e3fd76718fcf94a69c76bf233b634221a9ae2ee59974cd0",
-    "node_signature": "c3157c358b3f93841f4f67ee0e87f8c80a93eecf2158332b12af387f130a73251b9e3cd114590fa0f365eec1f595921b77413ee013d31ea8ee394cba24a5f108",
-    "verified_version": "v2.34.1"
+    "node_signature": "60cec74d26fbdfd998e41b0fac9b0033dc5bc5b793a9bed4be16981e4384df5468c6557176f0ed00293b125fb0a5414e5c50a872ba73d295a8205720bcd5e505",
+    "verified_version": "v2.34.2"
   },
   "docs/cookbooks/agentic-epistemic-brake.md": {
     "origin_url": "https://docs.credence.run#agentic-epistemic-brake",
@@ -1310,14 +1310,14 @@
   },
   "docs/sitemap.md": {
     "origin_url": "https://docs.credence.run#sitemap",
-    "content_sha256": "sha256:559cd320ee341761ff4fd34a1f092fdb4c28d6060f806c25353d8e20510a9746",
+    "content_sha256": "sha256:70366c9f08cd3d885caaa91f13fa954e93a5fc318accf919b7f7ecdc289afd79",
     "simhash_64": "0x3a05a04b65634670",
-    "audited_at": "2026-12-21T03:40:00.836323+00:00",
+    "audited_at": "2026-12-21T05:23:18.722602+00:00",
     "suspicion_score": 0.0,
     "classification": "PRISTINE",
     "node_pubkey": "9580dc91601992b33e3fd76718fcf94a69c76bf233b634221a9ae2ee59974cd0",
-    "node_signature": "9d5f69aa04205837195ea18d3dfce36556b9dba7f2b42d95ef0f5c349a1da1698b41c8ec2268696b1357e31744625b2651609f8077b9d86fa8eb59013a609001",
-    "verified_version": "v2.34.1"
+    "node_signature": "7817fe9fee6867a43cd2dd93662a123177dece70c2838a976d8c15a022ef67637cebacc955239e89455d941c8d92103234ec9bb32dd3059ad7092a5a91f12b0f",
+    "verified_version": "v2.34.2"
   },
   "docs/topic-index.md": {
     "origin_url": "https://docs.credence.run#topic-index",

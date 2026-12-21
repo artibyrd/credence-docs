@@ -2,12 +2,29 @@
 title: Release Changelog
 description: Version history, release notes, and milestone accomplishments across the Credence network.
 since_version: v1.0.0
-verified_version: v2.34.1
+verified_version: v2.34.2
 last_verified: 2026-12-20
 last_edited: 2026-12-20
 ---
 
 # Release Changelog
+
+## [2.34.2] - 2026-12-20
+
+### Fixed
+- **Unwrapped JSON Output on `--lens forensic` (`credence/cli/commands/docs_impact.py`, `tests/unit/cli/test_docs_impact.py`)**:
+  - Replaced `console.print(json.dumps(...))` with unwrapped `print(json.dumps(...))` in `render_impact_report` and `render_staleness_report` so piped `json.loads()` never fails on Rich line wrapping; added hermetic unit test coverage.
+- **CLI / Justfile / TUI Drift Surfaced by Full-Read Sweep (`credence/cli/dispatch.py`, `credence/just/engine.just`, `credence/tui/app.py`)**:
+  - Wired `credence governor` alias into `dispatch.py` (`("quota", "cost", "profile", "governor")`) with unit test coverage.
+  - Updated `just sifter-run` and `just sifter-bootstrap` in `just/engine.just` to invoke live `credence sifter` and `credence germinate --burst 3` instead of removed `--once` / `bootstrap-presets` flags.
+  - Removed the hardcoded `(36 Canonical Rules)` count from the TUI taxonomy tree header in `credence/tui/app.py`.
+- **Docs-Portal Active-Model Parity (`credence-docs/app.js`, `modules/playgrounds/forensic-sim.js`, `docs/sitemap.md`)**:
+  - Updated retired `Gemini 3.7 Flash` UI labels and comparator pricing to live `Gemini 4 Hydrogen` (`$0.15/$0.60`).
+
+### Changed
+- **Overlay Sync & Low-Churn Proof (`credence-agent/overrides/knowledge-governance.md`)**:
+  - Updated the Credence `knowledge-governance` overlay to reflect all 7 domain skills and honest `originally_posted` / body-hash-driven `last_edited` frontmatter provenance, synced via `just sync-overlays`.
+  - Dogfooded the change-scoped `just sync-version 2.34.2` patch workflow: only `docs/changelog.md` and `docs/sitemap.md` advanced to `v2.34.2`, leaving the remaining 211 verified docs and essays untouched at `v2.34.1`.
 
 ## [2.34.1] - 2026-12-20
 
