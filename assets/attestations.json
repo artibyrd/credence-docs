@@ -375,14 +375,14 @@
   },
   "docs/changelog.md": {
     "origin_url": "https://docs.credence.run#changelog",
-    "content_sha256": "sha256:761366af4bbf249f2b84cf16b359eaa5b6a460e58e4779473d6c99536eac959d",
+    "content_sha256": "sha256:6d2698f6f74c6cde2e804a471edc1bee63b2d839207d620d57a1e1494c8d214f",
     "simhash_64": "0x1fc50dd8696766f8",
-    "audited_at": "2026-12-20T23:22:28.368750+00:00",
+    "audited_at": "2026-12-21T00:14:32.490276+00:00",
     "suspicion_score": 0.0,
     "classification": "PRISTINE",
     "node_pubkey": "9580dc91601992b33e3fd76718fcf94a69c76bf233b634221a9ae2ee59974cd0",
-    "node_signature": "eb68d2d173e03f6d22773d38501f0c28f66db1f1f5c4dbb3af6c3b2c02986175a5288d4874df2cadeec5d5eacb375e373902fc824e7971d318a1d5a5d9a0fa0e",
-    "verified_version": "v2.33.1"
+    "node_signature": "3e64b243b2e302a9f60b1d77da514b609fc8b06af67b3b23589cab251b711bd863b7a316ffc71629fa1c00b308220af8289e4897477beb564b3c9b46255ef307",
+    "verified_version": "v2.34.0"
   },
   "docs/cookbooks/agentic-epistemic-brake.md": {
     "origin_url": "https://docs.credence.run#agentic-epistemic-brake",
@@ -1552,14 +1552,14 @@
   },
   "docs/walkthroughs/06-embeddable-badges-and-docs-self-auditing.md": {
     "origin_url": "https://docs.credence.run#06-embeddable-badges-and-docs-self-auditing",
-    "content_sha256": "sha256:a79ab7920b6fe033fa34ed0012d8f15d3753d881e37a67b62101155fed753b3b",
-    "simhash_64": "0x11809019e8226ef1",
-    "audited_at": "2026-12-20T23:22:29.636973+00:00",
+    "content_sha256": "sha256:ee3d255e471407b4a2640b47cc6f1058c2e1d67796cd31e5d2a177e357fce900",
+    "simhash_64": "0x10809108797266f9",
+    "audited_at": "2026-12-21T00:14:32.506151+00:00",
     "suspicion_score": 0.0,
     "classification": "PRISTINE",
     "node_pubkey": "9580dc91601992b33e3fd76718fcf94a69c76bf233b634221a9ae2ee59974cd0",
-    "node_signature": "41a8c00aa32551b371b2856ec2b705b7d594c4ac2faf2d1c6b46e807a0c83ba56302560f7fbffa5e69f37bce3f704572bc46ca157ecdf6ced411ffa4e49c5907",
-    "verified_version": "v2.33.1"
+    "node_signature": "41d85103482bca34b1dd3be22123653122c405f746e5a6a0574de45a999f4ac3391c48af35482e323afd147a33146ce0022f40a4124d3612e38982778cb7d10a",
+    "verified_version": "v2.34.0"
   },
   "blog/architecting-sovereign-ai-with-google-antigravity.md": {
     "origin_url": "https://docs.credence.run#architecting-sovereign-ai-with-google-antigravity",

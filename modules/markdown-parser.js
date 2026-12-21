@@ -31,7 +31,8 @@ export function parseFrontmatter(md) {
       } else if (val.startsWith("'") && val.endsWith("'")) {
         data[key] = val.slice(1, -1);
       } else {
-        data[key] = val;
+        const commentIdx = val.indexOf(' #');
+        data[key] = (commentIdx !== -1 ? val.slice(0, commentIdx) : val).trim();
       }
     }
   }
@@ -437,11 +438,24 @@ export function parseMarkdown(md) {
   if (frontmatter && typeof frontmatter === 'object' && Object.keys(frontmatter).length > 0) {
     const metaBadges = [];
 
-    // Live Embeddable Epistemic Badge (<credence-badge>) with 3-Tier Lensing
-    metaBadges.push(`<credence-badge id="doc-hero-badge" url="https://docs.credence.run#${escapeHtml(frontmatter.title ? frontmatter.title.toLowerCase().replace(/[^a-z0-9]+/g, '-') : '')}" score="100.0" version="${escapeHtml(frontmatter.verified_version || CURRENT_ECOSYSTEM_VERSION)}"></credence-badge>`);
+    // Live Embeddable Epistemic Badge (<credence-badge>) with 3-Tier Lensing (displays per-doc verified_version)
+    const verAttr = frontmatter.verified_version ? String(frontmatter.verified_version).trim() : CURRENT_ECOSYSTEM_VERSION;
+    const verTitle = frontmatter.last_verified
+      ? `Verified for ${verAttr} on ${frontmatter.last_verified}`
+      : `Verified for ${verAttr}`;
+    metaBadges.push(`<credence-badge id="doc-hero-badge" url="https://docs.credence.run#${escapeHtml(frontmatter.title ? frontmatter.title.toLowerCase().replace(/[^a-z0-9]+/g, '-') : '')}" score="100.0" version="${escapeHtml(verAttr)}" title="${escapeHtml(verTitle)}"></credence-badge>`);
 
     if (frontmatter.since_version) {
       metaBadges.push(`<span class="meta-badge since-version" title="Originally introduced in ${escapeHtml(frontmatter.since_version)}">📦 Added in ${escapeHtml(frontmatter.since_version)}</span>`);
+    }
+
+    const postedDate = frontmatter.originally_posted || frontmatter.date;
+    if (postedDate) {
+      metaBadges.push(`<span class="meta-badge originally-posted" title="Originally posted on ${escapeHtml(postedDate)}">📅 Originally posted ${escapeHtml(postedDate)}</span>`);
+    }
+
+    if (frontmatter.last_edited && String(frontmatter.last_edited).trim() !== String(postedDate || '').trim()) {
+      metaBadges.push(`<span class="meta-badge last-edited" title="Body last edited on ${escapeHtml(frontmatter.last_edited)}">✏️ Last edited ${escapeHtml(frontmatter.last_edited)}</span>`);
     }
 
     if (frontmatter.difficulty) {
@@ -457,7 +471,8 @@ export function parseMarkdown(md) {
     }
     if (Array.isArray(frontmatter.invariants)) {
       frontmatter.invariants.forEach(inv => {
-        metaBadges.push(`<a href="#docs/invariants#invariant-${inv}" class="meta-badge invariant">🛡️ Invariant ${inv}</a>`);
+        const safeInv = escapeHtml(String(inv));
+        metaBadges.push(`<a href="#docs/invariants#invariant-${safeInv}" class="meta-badge invariant">🛡️ Invariant ${safeInv}</a>`);
       });
     }
 

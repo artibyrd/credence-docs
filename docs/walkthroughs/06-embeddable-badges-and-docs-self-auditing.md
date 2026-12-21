@@ -1,116 +1,220 @@
 ---
-title: 'Walkthrough 06: Embeddable Badges & Documentation Self-Auditing'
-description: Embed live trust badges, verify WebCrypto client hashing, and run the self-auditing docs integrity engine.
+title: 'Walkthrough 06: Embeddable Badges & Honest Docs Self-Auditing'
+description: Embed the fail-closed <credence-badge> Web Component and run change-scoped documentation verification, staleness advisories, and selective Full-Read sweeps.
 since_version: v1.11.0
-verified_version: v2.33.1
+verified_version: v2.34.0
 last_verified: 2026-12-20
 sidebar:
   order: 6
+last_edited: 2026-12-20
 ---
 
-# Walkthrough 06: Embeddable Badges & Documentation Self-Auditing
+# Walkthrough 06: Embeddable Badges & Honest Docs Self-Auditing
 
-In this walkthrough, you will learn how to embed the zero-dependency `<credence-badge>` Web Component and run the self-auditing documentation integrity engine (`credence audit-docs`).
+A Credence **receipt** (or **attestation**) is a signed JSON record proving a page has not changed since Credence audited it for journalism ethics, logical fallacies, and deceptive patterns. Each receipt binds a page URL, content hash, and audit verdict to an Ed25519 public-key signature, accompanied by optional verification version metadata.
+
+- **Section 1** is for webpage owners embedding the `<credence-badge>` widget.
+- **Sections 2–4** are for contributors updating and verifying Credence documentation locally.
 
 ---
 
-## 1. Embedding the `<credence-badge>` Web Component
+## 1. Embed the `<credence-badge>` Web Component
 
-Add the zero-build script to your HTML `<head>`:
+Credence separates three public hosts: `credence.run` serves the widget script, `credence.report` serves public audit receipts, and `docs.credence.run` hosts this documentation portal.
 
-<!-- Load zero-build Web Component -->
-<script type="module" src="https://credence.run/assets/credence-widget.js"></script>
-
-Place the badge on your article or documentation page:
+Load the zero-build (no npm or bundler) module script in your page `<head>`:
 
 ```html
-<credence-badge 
-  src="https://credence.report/api/v1/receipt/e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+<script type="module" src="https://credence.run/assets/credence-widget.js"></script>
+```
+
+Place the badge element on your page, pointing `src` at a signed receipt URL from `credence.report` or your own self-hosted Credence server:
+
+```html
+<credence-badge
+  src="https://credence.report/api/v1/receipt/<your-receipt-sha256>"
   theme="dark"
   layout="pill">
 </credence-badge>
 ```
 
-When loaded in the browser, the component:
-1. Normalizes the page text using the DOM Scrubber.
-2. Computes the SHA-256 hash using native `crypto.subtle.digest()`.
-3. Verifies the Ed25519 signature over canonical RFC 8785 JSON bytes.
-4. Renders the interactive verification shield.
+- **Theme and layout:** Defaults to `theme="dark"` (or `light`) and `layout="pill"` (compact pill, or `card` for an expanded summary).
+- **Local receipt hashes:** Run `poetry run credence audit <url>` or `poetry run credence report <url>` to inspect a locally audited URL's receipt hash (see the [Quickstart Guide](/docs/quickstart) for local CLI setup).
+- **Self-hosted servers:** `<credence-badge>` displays `UNTRUSTED_SIGNER` for self-hosted keys until you pin your own public key. See the [Embeddable Attestation Badges Blueprint](/docs/blueprints/embeddable-attestation-badges-and-anti-tamper) for receipt JSON schema, browser CORS setup, and key pinning.
+
+### How Client-Side Verification Works
+
+`<credence-badge>` is **fail-closed**: it starts as `UNVERIFIED` and stays `UNVERIFIED` if a browser lacks WebCrypto (`crypto.subtle`) Ed25519 support or if fetching the receipt fails. Clicking the badge opens a details panel showing the signer key, content hashes, and optional documentation version stamp.
+
+Before showing `VERIFIED`, the browser runs four checks:
+
+1. **Canonical serialization:** Formats receipt JSON into deterministic RFC 8785 bytes (sorted keys so hashes match across languages).
+2. **Ed25519 signature and key trust:** Verifies the signature with `crypto.subtle.verify`, then compares `node_pubkey` against Credence's official pinned Genesis root key (`root.pub`).
+3. **URL binding:** Compares the receipt's signed host and path against `window.location` to block cross-page replay (pasting one page's receipt onto another).
+4. **Content integrity:**
+   - **External webpages:** Strips scripts, navigation, headers, and footers from the live page DOM, hashes the remaining body text with SHA-256, and compares against `content_sha256`.
+   - **Docs portal:** Because the browser renders HTML rather than raw markdown, the docs portal loader binds receipts from `assets/attestations.json` and verifies signature, key trust, and URL binding client-side. Continuous Integration (CI) enforces the raw markdown body hash via `credence audit-docs --check` ([`inv-canonical-json-ed25519`](/docs/invariants#inv-canonical-json-ed25519)).
+
+| Badge State | Meaning |
+| :--- | :--- |
+| `VERIFIED` | Signature, Genesis key trust, URL binding, and applicable content hash passed |
+| `UNVERIFIED` | No receipt loaded, fetch failed, or browser lacks WebCrypto Ed25519 |
+| `ATTENTION` | Valid signature, but external page text changed after signing (hash mismatch) |
+| `OTHER_URL` | Valid signature, but receipt was signed for a different URL |
+| `UNTRUSTED_SIGNER` | Valid signature from a self-hosted key not pinned in `root.pub` |
+| `SIGNATURE_MISMATCH` | Cryptographic signature failed verification |
 
 ---
 
-## 2. Running `credence audit-docs` Locally & in CI/CD
+## 2. Change-Scoped Documentation Verification
 
-Credence practices **dogfooding**: every documentation file in `credence-docs/` is self-audited for frontmatter integrity, word length standards, and cryptographic attestations.
+Every markdown page in `credence-docs/` starts with YAML **frontmatter** (metadata between `---` lines):
+
+```yaml
+---
+title: Sample Guide
+description: Short summary of the page.
+since_version: v1.11.0
+verified_version: v2.34.0
+last_verified: 2026-12-20
+# last_edited: 2026-12-20       # auto-set only when body text changes
+# reader_level: junior-engineer # optional review-persona override
+---
+```
+
+`verified_version` and `last_verified` (ISO `YYYY-MM-DD`) record when a reviewer last confirmed a page against live code. `since_version` stays fixed at the release that added the page, and untouched pages keep their prior stamps across releases instead of churning on every merge.
+
+### Prerequisites
+
+Clone the `credence` and `credence-docs` repositories side by side, then run `poetry install` inside `credence/`. Run all commands below from that repository root:
+
+- **Tools:** Python 3.12+, Poetry, and `just` (a command runner similar to `make`).
+- **Local signing key:** Local runs sign receipts with a gitignored Ed25519 key at `data/node_identity.key` (auto-created on first run; inspect with `poetry run credence key show`).
+- **PR vs. release trust:** Contributors commit updated markdown and `../credence-docs/assets/attestations.json` on their `credence-docs` PR branch. `--check` validates mathematical signatures against each receipt's embedded key offline, and maintainers re-sign branch-changed receipts with the Genesis key before merging/releasing so production badges show `VERIFIED`.
+- **Path convention:** File paths passed to `--files` or `just docs-verify` are space-separated and relative to `credence-docs/` (such as `docs/protocols/fastmcp.md`).
+
+### Step 1: Discover Docs Impacted by Your Branch
+
+Before opening a pull request, check which docs relate to your code changes (ensure your local `main` branch is up to date):
 
 ```bash
-# Check mode: verifies all 196 docs match pyproject version and minimum lengths
-$ credence audit-docs --check
-
-# Update mode: re-scores all markdowns, generates SimHash-64, and signs attestations
-$ credence audit-docs --update
+just docs-impact
+# Equivalent CLI command:
+poetry run credence audit-docs --impact --base main
 ```
 
----
+`--impact` compares both sibling repositories against `--base`. It matches changed source paths against the subsystem routing map in `credence/cli/commands/docs_impact.py` and scans `docs/` and `blog/` for direct code references.
 
-## 3. Related Blueprints
-
-* 🛡️ [Embeddable Attestation Badges Blueprint](../blueprints/embeddable-attestation-badges-and-anti-tamper.md)
-* 📘 [The Invariant Bible](../invariants.md) — Living Canon & Attestation Parity
-
----
-## Embedding Badges & Self-Auditing Documentation
-
-To embed the `<credence-badge>` on any webpage or documentation article:
-
-```html
-<script type="module" src="https://credence.run/assets/credence-widget.js"></script>
-<credence-badge src="https://credence.report/api/v1/attestations/sha256:4f8a..."></credence-badge>
+```text
+Target File                                                      | Target Persona  | Match Reasons
+docs/walkthroughs/06-embeddable-badges-and-docs-self-auditing.md | junior-engineer | routing-map:credence/cli/commands/docs_audit.py
 ```
 
-| Badge Feature | Implementation Detail | Guarantee |
-| :--- | :--- | :--- |
-| **Zero Dependencies** | Pure native Web Component | 0 npm packages, 24KB download |
-| **WebCrypto Verification** | Validates Ed25519 signature in browser | 100% client-side anti-tamper |
-| **Theme Support** | Light / Dark automatic CSS variables | Seamless UI integration |
+- **Match Reasons:** Shows whether a file matched via the subsystem routing map (`routing-map:...`) or a direct code mention (`code-ref:...`).
+- **Target Persona (`reader_level`):** Sets the audience level for Credence's cold-start documentation review checklist (`fresh-reader`). Optional frontmatter values are `domain-expert`, `senior-engineer`, `junior-engineer`, or `vibe-coder` (non-programmers using AI tools). When omitted, `docs_impact.py` assigns a default by folder.
 
----
-## Embedding Badges and Self-Auditing Documentation
+### Step 2: Update, Review, and Stamp Only Relevant Files
 
-Guide to embedding `<credence-badge>` widgets and running automated documentation self-audits in CI/CD.
-
----
-## Summary Verification Checklist & Command Reference
-
-Complete the following validation steps to confirm successful execution of **06 Embeddable Badges And Docs Self Auditing**:
-
-| Verification Step | Target Output / State | Troubleshooting Action |
-| :--- | :--- | :--- |
-| **1. Identity Check** | Valid Ed25519 public key printed | Run `credence germinate` to mint identity |
-| **2. Storage Status** | SQLite WAL state store initialized | Verify directory write permissions (`chmod 0755 data/`) |
-| **3. Mesh Peering** | Connected to $\ge 3$ seed peers | Check firewall WebSocket ports (`8080/tcp`) |
-| **4. Attestation Proof**| RFC 8785 signed JSON receipt minted | Verify `assets/attestations.json` sync |
+Edit any impacted docs whose behavior changed, then re-sign and stamp them before requesting human PR review ([`inv-mk1-eyeball`](/docs/invariants#inv-mk1-eyeball)):
 
 ```bash
-# Execute end-to-end verification
-$ credence stats --json
+poetry run credence audit-docs --verify-changed --base main
+```
+
+If you review an impacted doc and confirm it is already accurate without body edits, stamp it explicitly using space-separated paths:
+
+```bash
+just docs-verify docs/protocols/fastmcp.md docs/quickstart-mcp.md
+# Equivalent CLI command:
+poetry run credence audit-docs --verify --files docs/protocols/fastmcp.md docs/quickstart-mcp.md
+```
+
+What `--verify-changed` updates on disk (check `git status` inside `../credence-docs/` before committing your docs PR):
+
+- **Included files:** Committed branch diffs against `--base`, staged or unstaged edits, untracked files, and any file with a drifted body hash, frontmatter-to-receipt version mismatch, or missing receipt in `../credence-docs/assets/attestations.json`.
+- **Written changes:** Stamps each included file's frontmatter with `v<version>` from `pyproject.toml` and merges updated receipts into `../credence-docs/assets/attestations.json`.
+- **Untouched files:** Remain byte-for-byte unchanged, even if `--impact` flagged them for review.
+- **Maintainer releases:** `just sync-version <X.Y.Z>` bumps `pyproject.toml` first and runs `--verify-changed --base main` automatically.
+
+> [!NOTE]
+> **Honest `last_edited` tracking:** `credence audit-docs` writes `last_edited` (`YYYY-MM-DD`) in frontmatter only when a file's markdown body hash differs from its prior signed receipt. Confirming an unchanged page advances `verified_version` and `last_verified` without fabricating an edit date.
+
+### Step 3: Run Read-Only CI Parity Checks
+
+Run `--check` locally or in CI to verify every doc and blog post without writing to disk:
+
+```bash
+poetry run credence audit-docs --check
+```
+
+`--check` exits with code 1 if any file fails:
+
+- **Body drift:** Markdown body hash does not match `../credence-docs/assets/attestations.json`.
+- **Version drift:** Frontmatter `verified_version` disagrees with the receipt, or exceeds `pyproject.toml`.
+- **Invalid metadata:** Malformed `last_verified` date (`YYYY-MM-DD`) or unrecognized `reader_level`.
+- **Signature or manifest error:** Invalid Ed25519 signature, missing receipt, or orphaned receipt (a manifest entry whose markdown file was deleted).
+- **Stub body:** Fewer than 150 words for `docs/` or 200 words for `blog/`.
+
+Untouched pages holding an older valid `verified_version` pass cleanly.
+
+---
+
+## 3. Staleness Reports & Selective Full-Read Sweeps
+
+A **Full-Read sweep** is an intentional audit of the entire collection of docs and blog essays run before major milestones rather than on every merge. Start with the staleness report:
+
+```bash
+just docs-staleness
+# Equivalent CLI command:
+poetry run credence audit-docs --staleness --lens surface
+```
+
+Switch `--lens` to adjust output detail:
+
+- `--lens surface` (default): Summary table of version lag and advisory counts.
+- `--lens focus`: Per-file list of stale files and readability warnings.
+- `--lens forensic`: Machine-readable JSON with `reader_level` and warning arrays for splitting sweeps across reviewers.
+
+```bash
+poetry run credence audit-docs --staleness --lens focus
+poetry run credence audit-docs --staleness --lens forensic
+```
+
+`--staleness` runs offline and always exits with code 0. It flags non-blocking advisories so readability checks never become brittle merge blockers:
+
+- Wide tables (5 or more columns) or long table cells (over 140 characters).
+- Bloated callout boxes (over 80 words) or long paragraphs (over 100 words).
+- Dense backticking (6 or more code spans or 3 or more backticked plain numbers in one paragraph).
+- Legacy pre-v2.22 CLI subcommands, retired AI model IDs cited as active defaults, or copy-pasted boilerplate footer sections.
+
+To run a Full-Read sweep, review every stale or flagged file against live code and its target `reader_level` (fixing real drift along the way). Only after every file is verified should a maintainer re-stamp the full collection at once:
+
+```bash
+poetry run credence audit-docs --verify-all --confirm-full-read
+```
+
+> [!WARNING]
+> Running `--verify-all` without `--confirm-full-read` exits with code 1 to prevent accidental mass-stamping. The deprecated `--update` flag exits with code 2 with migration guidance.
+
+---
+
+## 4. Verify Locally
+
+Run the verification suites from `credence/`:
+
+- **CLI unit tests:** Hermetic offline tests for `audit-docs` and `docs-impact`.
+- **Documentation governance suite (`just test-docs`):** Runs `tests/governance/test_docs_integrity.py` across `../credence-docs/`, enforcing signatures, content hashes, links, CLI flags, and markdown rendering.
+- **Browser badge suite (`just test-web-crypto`):** Verifies `<credence-badge>` WebCrypto behavior in headless Chromium (requires Node.js and Playwright).
+
+```bash
+poetry run pytest tests/unit/cli/test_docs_audit.py tests/unit/cli/test_docs_impact.py -v
+just test-docs
+just test-web-crypto
 ```
 
 ---
-## Diagnostic Verification & Invariant Enforcement
 
-To ensure continuous compliance with system invariants, **06 Embeddable Badges And Docs Self Auditing** is verified using shift-left integration test gates in the continuous integration pipeline:
+## Related Reading
 
-```bash
-# Execute focused test gate for this subsystem
-$ poetry run pytest tests/unit/cli/test_docs_audit.py -v
-```
-
-| Verification Layer | Target Invariant | Execution Frequency | Verification Criterion |
-| :--- | :--- | :--- | :--- |
-| **Hermetic Isolation** | [`inv-hermetic-unit-tests`](/docs/invariants#inv-hermetic-unit-tests) | Pre-commit (<35s) | Zero network I/O & in-memory SQLite state |
-| **Attestation Custody**| [`inv-canonical-json-ed25519`](/docs/invariants#inv-canonical-json-ed25519) | On every evaluation | RFC 8785 canonical bytes & Ed25519 signature |
-| **Grounding Precision**| [`inv-verbatim-grounding`](/docs/invariants#inv-verbatim-grounding) | Continuous | Character-for-character DOM quote exactness ($G=1.00$) |
-| **Interface Parity** | [`inv-4way-parity-symmetric-web`](/docs/invariants#inv-multi-interface-parity)| Release gate | Synchronous CLI, FastMCP, TUI, and Web UI parity |
-
-By structuring verification across these four invariant gates, the Credence ecosystem guarantees total mathematical transparency, financial predictability, and complete architectural sovereignty across all operational environments.
+- [Embeddable Attestation Badges Blueprint](/docs/blueprints/embeddable-attestation-badges-and-anti-tamper)
+- [The Invariant Bible](/docs/invariants) — Cryptographic Custody ([`inv-canonical-json-ed25519`](/docs/invariants#inv-canonical-json-ed25519)) and Human Review Gates ([`inv-mk1-eyeball`](/docs/invariants#inv-mk1-eyeball))

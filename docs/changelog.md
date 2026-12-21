@@ -2,11 +2,35 @@
 title: Release Changelog
 description: Version history, release notes, and milestone accomplishments across the Credence network.
 since_version: v1.0.0
-verified_version: v2.33.1
+verified_version: v2.34.0
 last_verified: 2026-12-20
+last_edited: 2026-12-20
 ---
 
 # Release Changelog
+
+## [2.34.0] - 2026-12-20
+
+### Added
+- **Honest Change-Scoped Docs Verification & 4-Tier Persona Impact Engine (`credence/cli/commands/docs_audit.py`, `credence/cli/commands/docs_impact.py`)**:
+  - Replaced blanket release-time stamping (`credence audit-docs --update`, now failing loudly with exit code 2 and migration guidance) with merge-safe differential verification: `--verify --files ...`, `--verify-changed [--base main]`, read-only `--check`, and guarded `--verify-all --confirm-full-read`.
+  - Added body-hash-driven `last_edited` tracking: `last_edited` is written only when a markdown body's `content_sha256` actually changes relative to its prior signed receipt, preserving original `date` and avoiding fabricated edit timestamps on unchanged reviews.
+  - Added `credence audit-docs --impact` (`just docs-impact`) combining a declarative subsystem routing map with a reverse code-reference scan and deterministic 4-tier `fresh-reader` persona resolution (`domain-expert`, `senior-engineer`, `junior-engineer`, `vibe-coder`, with optional `reader_level:` frontmatter overrides).
+  - Added `credence audit-docs --staleness` (`just docs-staleness`) reporting version lag, resolved `reader_level`, and non-blocking Mk.1 Eyeball & drift advisories (wide tables, long table cells, bloated callouts, dense backticking, legacy CLI references, retired active models, and zombie boilerplate tails — always exit code 0).
+  - Added `just docs-verify` in `credence/just/quality.just` and switched `just sync-version` in `credence/just/release.just` to `credence audit-docs --verify-changed --base main`.
+- **Honest Docs Freshness UI & Mk.1 Eyeball Typography (`credence-docs/modules/markdown-parser.js`, `credence-docs/styles.css`)**:
+  - Rendered honest per-file `Verified for <version>` (green `verified-latest` vs. amber `verified-older` with `last_verified` tooltip), `Originally posted <date>`, and body-hash-driven `Last edited <date>` badges with full HTML escaping.
+  - Capped prose reading measure (`p`, `ul`, `ol`, `blockquote`, `.alert-box`) at `72ch` while keeping tables, code blocks, and `.doc-illustration` full-width, and softened inline `<code>` styling to stay visually distinct from `#38bdf8` links.
+- **`docs-verification` Skill & Updated Overlays (`credence-agent/skills/docs-verification/SKILL.md`, `overrides/release-lifecycle.md`, `skills/invariant-audit/SKILL.md`)**:
+  - Codified the branch-scoped Fast Path, selective Full-Read sweep protocol, 4-tier `fresh-reader` persona matrix, and Mk.1 Eyeball advisory rubric; synced standalone overlays via `just sync-overlays`.
+
+### Changed
+- **Upgraded CI Gate 1, Gate 3 Semver Strictness & Gate 6 Anti-Stub Floor (`credence/tests/governance/test_docs_integrity.py`)**:
+  - Upgraded Gate 1 (`test_docs_attestation_and_manifest_version_parity`) from forcing blanket `verified_version == current` bumps to verifying real per-file `content_sha256` match against disk, valid semver `verified_version <= current`, frontmatter-to-receipt parity, zero missing/orphaned receipts, and valid Ed25519 signatures.
+  - Fixed Gate 3 (`test_docs_cli_commands_and_flags_validity`) to parse semver `>= (2, 22, 0)` instead of matching `v2.2[2-9]`, closing the strict-flag blind spot on `v2.30+` docs.
+  - Replaced Gate 6's inflated 450–700 word floor (`test_docs_minimum_meaningful_length`) with an honest anti-stub floor (150 words for `docs/`, 200 for `blog/`), removing the incentive for synthetic boilerplate padding.
+- **Refreshed Walkthrough 06 (`credence-docs/docs/walkthroughs/06-embeddable-badges-and-docs-self-auditing.md`)**:
+  - Rewrote [Walkthrough 06](/docs/walkthroughs/06-embeddable-badges-and-docs-self-auditing) to document the fail-closed `<credence-badge>` flow and change-scoped `credence audit-docs` commands, stripped its zombie boilerplate tail, and verified it via the upgraded `fresh-reader` cascade.
 
 ## [2.33.1] - 2026-12-20
 

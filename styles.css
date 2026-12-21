@@ -446,6 +446,11 @@ details.sidebar-group[open] > summary .sidebar-chevron {
 .markdown-body p {
   margin-bottom: 1.35rem;
   color: #cbd5e1;
+  max-width: 72ch;
+}
+
+.markdown-body p:has(> img) {
+  max-width: none;
 }
 
 .markdown-body a {
@@ -462,11 +467,11 @@ details.sidebar-group[open] > summary .sidebar-chevron {
 .markdown-body code {
   font-family: var(--font-mono, ui-monospace, monospace);
   font-size: 0.875em;
-  background: rgba(15, 23, 42, 0.85);
-  border: 1px solid rgba(56, 189, 248, 0.2);
-  padding: 0.2em 0.45em;
+  background: rgba(15, 23, 42, 0.72);
+  border: 1px solid rgba(148, 163, 184, 0.22);
+  padding: 0.15em 0.4em;
   border-radius: 5px;
-  color: #38bdf8;
+  color: #bae6fd;
 }
 
 /* Code Blocks & Wrappers */
@@ -607,6 +612,7 @@ textarea:focus-visible,
 .alert-box {
   padding: 1.1rem 1.4rem;
   margin: 1.75rem 0;
+  max-width: 72ch;
   border-radius: 10px;
   backdrop-filter: blur(10px);
   border-left: 4px solid;
@@ -710,6 +716,7 @@ textarea:focus-visible,
   background: rgba(56, 189, 248, 0.06);
   padding: 1rem 1.4rem;
   margin: 1.5rem 0;
+  max-width: 72ch;
   border-radius: 0 10px 10px 0;
   color: #e2e8f0;
   font-style: italic;
@@ -773,6 +780,7 @@ textarea:focus-visible,
   padding-left: 1.6rem;
   color: #cbd5e1;
   line-height: 1.7;
+  max-width: 72ch;
 }
 
 .markdown-body li {
@@ -1636,6 +1644,18 @@ textarea:focus-visible,
   background: rgba(148, 163, 184, 0.12);
   border-color: rgba(148, 163, 184, 0.3);
   color: #cbd5e1;
+}
+
+.meta-badge.originally-posted {
+  background: rgba(148, 163, 184, 0.1);
+  border-color: rgba(148, 163, 184, 0.28);
+  color: #cbd5e1;
+}
+
+.meta-badge.last-edited {
+  background: rgba(56, 189, 248, 0.12);
+  border-color: rgba(56, 189, 248, 0.32);
+  color: #7dd3fc;
 }
 
 .meta-badge.difficulty {
