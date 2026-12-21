@@ -2,11 +2,11 @@
 title: 'Epistemic Protocol Specification: Boredom Engine & Root Expansion (EPEP-16)'
 description: Opportunistic token consumption, idle headroom exploration, citation crawl graph expansion, and candidate seed discovery.
 since_version: v1.13.0
-verified_version: v2.34.1
-last_verified: 2026-12-20
+verified_version: v2.34.3
+last_verified: 2026-12-21
 sidebar:
   order: 9
-last_edited: 2026-12-20
+last_edited: 2026-12-21
 ---
 
 # Epistemic Protocol Specification: Boredom Engine & Root Expansion (EPEP-16)
@@ -20,7 +20,7 @@ The **Boredom Engine & Epistemic Root Expansion Protocol (EPEP-16)** defines how
 In standard fact-checking architectures, nodes remain passive: they only evaluate URLs submitted directly by human users or syndicated RSS feeds. When network traffic is low, dedicated LLM API quotas and hardware compute sit completely idle.
 
 EPEP-16 introduces the **Boredom Engine**:
-- When the Token Safety Governor reports $>40\%$ available budget headroom and no active interactive workloads, the node enters `BOREDOM_EXPLORATION` mode.
+- When the Token Safety Governor reports >40% available [Token Headroom](/docs/mathematics/formula-reference#formula-token-headroom) and no active interactive workloads, the node enters BOREDOM_EXPLORATION mode.
 - The node traverses outgoing citation graphs from verified high-integrity articles, discovering independent newsrooms, local public interest watchdogs, and academic preprint servers.
 - High-performing domains are automatically nominated as **Root Candidate Seeds** for inclusion in the decentralized mesh directory (`peers.json`).
 
@@ -32,9 +32,9 @@ The Boredom Engine transitions between three operating states based on real-time
 
 | State | Headroom Floor | Action |
 | :--- | :---: | :--- |
-| **`SLEEPING`** | $< 30\%$ | Exploration disabled. All tokens preserved for interactive queries and high-priority feed alerts. |
-| **`OPPORTUNISTIC`** | $30\% - 60\%$ | Evaluates Tier 1 citation links (direct hyperlinks found in high-grounding articles). Max 3 audits/hour. |
-| **`ACTIVE_GERMINATION`** | $> 60\%$ | Deep citation graph traversal, DNS SRV peer exploration, and automated local standard benchmarking. |
+| **`SLEEPING`** | < 30% | Exploration disabled. All tokens preserved for interactive queries and high-priority feed alerts. |
+| **`OPPORTUNISTIC`** | 30%–60% | Evaluates Tier 1 citation links (direct hyperlinks found in high-grounding articles). Max 3 audits/hour. |
+| **`ACTIVE_GERMINATION`** | > 60% | Deep citation graph traversal, DNS SRV peer exploration, and automated local standard benchmarking. |
 
 ---
 
@@ -60,11 +60,11 @@ CREATE TABLE IF NOT EXISTS root_candidates (
 
 ### 3.1 `RootCandidate` Model & Scored Promotion
 
-A candidate domain is promoted to `ROOT_SEED_CANDIDATE` when:
-1. $\ge 20$ distinct articles audited via boredom crawls.
-2. Grounding ratio $\ge 0.95$ across all extracted DOM citations.
-3. Average suspicion $\le 10.0$ with zero deceptive patterns.
-4. Topic entropy $H_{\text{topic}} \ge 0.70$ (verifying genuine editorial diversity).
+A candidate domain is promoted to ROOT_SEED_CANDIDATE when:
+1. >= 20 distinct articles audited via boredom crawls.
+2. [Verbatim Grounding Ratio](/docs/mathematics/formula-reference#formula-grounding-ratio) >= 0.95 across all extracted DOM citations.
+3. Average [Calibrated Suspicion Score](/docs/mathematics/formula-reference#formula-calibrated-suspicion) <= 10.0 with zero deceptive patterns.
+4. [Penalized Topic Entropy](/docs/mathematics/formula-reference#formula-penalized-entropy) >= 0.70 (verifying genuine editorial diversity).
 
 ---
 
@@ -104,7 +104,7 @@ When a Credence node has excess token headroom and zero active user queries, the
 
 | Curiosity State | Trigger Condition | Autonomous Action | Headroom Safeguard |
 | :--- | :--- | :--- | :--- |
-| **Active Idle** | No user queries for $>15\text{ min}$ | Checks 26 categorized RSS/Atom feeds | Suspends if headroom $<30\%$ |
+| **Active Idle** | No user queries for >15 min | Checks 26 categorized RSS/Atom feeds | Suspends if headroom <30% |
 | **Novel Article Discovery**| Unseen URL in syndicated feed | Computes SimHash and mints snapshot | 1,024 thinking token budget |
 | **Root Expansion** | Discovers novel outbound source link | Registers source domain for tracking | Updates Domain Credence Index |
 

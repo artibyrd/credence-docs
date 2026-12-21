@@ -2,11 +2,11 @@
 title: 'Tutorial 03: Pairing with Claude Desktop & Cursor via FastMCP 2.0'
 description: Connect your favorite AI coding assistants directly to your local Credence node using the Model Context Protocol.
 since_version: v1.0.0
-verified_version: v2.34.1
-last_verified: 2026-12-20
+verified_version: v2.34.3
+last_verified: 2026-12-21
 sidebar:
   order: 3
-last_edited: 2026-12-20
+last_edited: 2026-12-21
 ---
 
 # Tutorial 03: Pairing with Claude Desktop & Cursor via FastMCP 2.0
@@ -23,7 +23,7 @@ Confirm that the `credence` CLI is installed and available on your `PATH`:
 credence serve --help
 ```
 
-Local `stdio` mode exposes the full tool suite over standard input/output on your machine. If you prefer zero local install, connect remotely to the read-only hosted Streamable HTTP endpoint (`https://mcp.credence.run/mcp`, with legacy `/sse` compatibility) — see the [FastMCP Quickstart](../quickstart-mcp.md).
+Local stdio mode exposes the full tool suite over standard input/output on your machine. If you prefer zero local install, connect remotely to the read-only hosted Streamable HTTP endpoint (https://mcp.credence.run/mcp, with legacy /sse compatibility) — see the [FastMCP Quickstart](../quickstart-mcp.md).
 
 ---
 
@@ -47,7 +47,7 @@ Add the Credence MCP server entry:
 }
 ```
 
-Restart Claude Desktop to load the server tools (`credence_check_url`, `credence_evaluate_text`, `credence_verify_and_anchor`, `credence_get_quota_status`, and more).
+Restart Claude Desktop to load the server tools (URL checks, pasted-text evaluation, quote verification, quota status, and more).
 
 ---
 
@@ -69,9 +69,9 @@ In Cursor, navigate to **Settings** → **Features** → **MCP Servers** → **A
 | `credence_verify_and_anchor` | `url`, `normalized_text`, `suspicion_score`, `classification`, `violations` | Verify G = 1.00 grounding and anchor signed receipt |
 | `credence_get_quota_status` | *(none)* | Check remaining hourly and daily token headroom |
 
-Unauthenticated remote HTTP/SSE callers cannot override `force` or `profile` and receive offline heuristic evaluations for `credence_evaluate_text`.
+Unauthenticated remote HTTP/SSE callers cannot override the force or profile parameters and receive offline heuristic evaluations for text checks.
 
-Optional parameters on `credence_verify_and_anchor` include `model_name`, `worker_pubkey`, `worker_signature`, and `audited_at`.
+Optional parameters on `credence_verify_and_anchor` include model_name, worker_pubkey, worker_signature, and audited_at.
 
 > [!TIP]
 > **Self-serve affinity**: Run a local worker with `uvx --from git+https://github.com/artibyrd/credence credence worker --node https://credence.run --affinity fastmcp-ide-session` (default model `google/gemini-4-hydrogen`) to pick up your own queued IDE checks locally.

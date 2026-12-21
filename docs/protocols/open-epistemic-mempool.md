@@ -2,9 +2,9 @@
 title: "Protocol: The Open Epistemic Mempool Queue & Multi-Model Consensus"
 description: "Architectural specification of the decentralized audit job queue, atomic lease state machine, multi-model Bayesian consensus quorum, and the Galileo Rule."
 since_version: "v2.22.0"
-verified_version: v2.34.1
-last_verified: 2026-12-20
-last_edited: 2026-12-20
+verified_version: v2.34.3
+last_verified: 2026-12-21
+last_edited: 2026-12-21
 ---
 
 # Protocol: The Open Epistemic Mempool Queue & Multi-Model Consensus
@@ -28,16 +28,16 @@ Every evaluation request moves through a formal 4-state lifecycle:
 
 ### State Transitions
 
-1. **`pending`**:
-   The job is queued with target quorum $N_{\text{target}}$ and priority level. Any eligible volunteer worker from an unrepresented model family may claim it.
-2. **`claimed`**:
+1. **pending**:
+   The job is queued with target quorum N_target and priority level. Any eligible volunteer worker from an unrepresented model family may claim it.
+2. **claimed**:
    One or more workers hold active leases. Each active lease is recorded with an expiration timestamp:
-   - **Priority 1 (FastMCP / In-Chat)**: $\Delta t_{\text{lease}} = 15$ seconds.
-   - **Priority 2+ (Feeds / Daemons)**: $\Delta t_{\text{lease}} = 180$ seconds.
-3. **`completed`**:
-   Sufficient distinct model families have submitted valid reports ($|M_{\text{completed}}| \ge N_{\text{target}}$). The Bayesian consensus engine synthesizes the final attestation and notifies listeners.
-4. **`abandoned / expired`**:
-   If a worker fails to submit within its lease window, the lease expires. When all active leases for a job expire without fulfilling the quorum, the job reverts to `pending`.
+   - **Priority 1 (FastMCP / In-Chat)**: 15-second lease window.
+   - **Priority 2+ (Feeds / Daemons)**: 180-second lease window.
+3. **completed**:
+   Sufficient distinct model families have submitted valid reports (completed families >= target quorum). The Bayesian consensus engine synthesizes the final attestation and notifies listeners.
+4. **abandoned / expired**:
+   If a worker fails to submit within its lease window, the lease expires. When all active leases for a job expire without fulfilling the quorum, the job reverts to pending.
 
 ---
 
@@ -55,17 +55,17 @@ To guarantee epistemic diversity and prevent sybil attacks:
 When target quorum is fulfilled, the coordinator delegates consensus aggregation to `BayesianConsensusAggregator.compute_consensus(...)` and classifies the resulting score using canonical 5-tier verdict bands (`classify_verdict`):
 
 ### Authority-Weighted Median Baseline
-For $K$ independent evaluations with suspicion scores $S_1, S_2, \dots, S_K$ and domain-authority weights $W_1, W_2, \dots, W_K$ derived from each worker's quality score $Q_w$ (penalized for grounding failures and divergence slashes), rolling-window concordance, and subject expertise:
+For K independent evaluations with suspicion scores and domain-authority weights derived from each worker's [Volunteer Worker Quality Score](/docs/mathematics/formula-reference#formula-worker-quality) (penalized for grounding failures and divergence slashes), rolling-window concordance, and [Empirical Bayes Domain Expertise](/docs/mathematics/formula-reference#formula-empirical-bayes-expertise), Credence computes the [Domain-Authority Weighted Median](/docs/mathematics/formula-reference#formula-weighted-median):
 $$S_{\text{median}} = \operatorname{WeightedMedian}\big((S_1, W_1), \dots, (S_K, W_K)\big)$$
 
 The weighted median provides inherent Byzantine resilience against unverified outliers, low-reputation Sybils, and hallucinations.
 
-### The Hardened Galileo Rule ($G=1.00$ Authority-Gated Override)
-A fundamental tenet of epistemology is that **unanimous ungrounded consensus cannot overwrite empirical truth**: if an established specialist presents verbatim-grounded evidence ($G=1.00$) that a silent swarm missed ($S_{\text{swarm}} \le 15.0$), reality belongs to the verified evidence.
+### The Hardened Galileo Rule ([G = 1.00](/docs/mathematics/formula-reference#formula-grounding-ratio) Authority-Gated Override)
+A fundamental tenet of epistemology is that **unanimous ungrounded consensus cannot overwrite empirical truth**: if an established specialist presents verbatim-grounded evidence ([G = 1.00](/docs/mathematics/formula-reference#formula-grounding-ratio)) that a silent swarm missed (swarm score <= 15.0), reality belongs to the verified evidence.
 
-To prevent weaponization by fresh Sybils or compromised veteran nodes executing bait-and-switch / slow-drip attacks, the mempool enforces four coupled safeguards:
-1. **No Zero-Reputation Hijack**: Unconditional `max(max(scores), 45.0)` score overriding is prohibited. Only verified authorities with earned expertise and active acceleration dampening can trigger a Galileo override.
-2. **Rolling-Window Concordance & Divergence Acceleration Dampening**: Each worker tracks a rolling window of recent deviations from consensus (`recent_deviations_json`) plus a pre-window baseline. Effective concordance is bounded by $\min(C_{\text{lifetime}}, C_{\text{recent}})$, and sustained divergence drives an acceleration dampening factor toward `0.0`, scaling down the Galileo floor (`0.70 * grounding_ratio * dampening`) and triggering automated reputation slashing after 3 consecutive zero-dampening windows.
+To prevent weaponization by fresh Sybils or compromised veteran nodes executing bait-and-switch or slow-drip attacks, the mempool enforces four coupled safeguards:
+1. **No Zero-Reputation Hijack**: Unconditional score overriding is prohibited. Only verified authorities with earned expertise and active [Galileo divergence dampening](/docs/mathematics/formula-reference#formula-galileo-override) can trigger an override.
+2. **Rolling-Window Concordance & Divergence Acceleration Dampening**: Each worker tracks a rolling window of recent deviations from consensus (`recent_deviations_json`) plus a pre-window baseline. Effective concordance is bounded by the lower of lifetime and recent concordance, and sustained divergence drives an acceleration dampening factor toward 0.0, scaling down the Galileo floor (`0.70 * grounding_ratio * dampening`) and triggering automated [slashing](/docs/mathematics/formula-reference#formula-hallucination-slash) after 3 consecutive zero-dampening windows.
 3. **Single-Lineage Quorum Escalation**: When a Galileo override is triggered by a single model family lineage and the quorum cap (`4`) has not yet been reached, the coordinator marks the job `provisional_galileo` and escalates `target_quorum` by `+1` so an independent model family can corroborate or refute the finding before final ratification.
 4. **Canonical 5-Tier Verdicts**: Mempool consensus maps directly through `classify_verdict` rather than a coarse 3-band split, maintaining parity with CLI, mesh, and web surfaces.
 
@@ -78,12 +78,12 @@ To prevent weaponization by fresh Sybils or compromised veteran nodes executing 
 | **Sybil Lease Exhaustion** | Ed25519 PoP (`claim_timestamp` + `claim_signature`, 300s window); max 3 leases/pubkey (`HTTP 429`). | Vector 7 |
 | **Model Slug Injection** | Strict slug regex and server-side canonical family derivation (`resolve_model_family`). | Vector 9 & 10 |
 | **Untrusted Enqueue Poisoning** | Public `http(s)://` enqueues ignore caller prose; SSRF-safe 10 MB-capped fastpath fetch. | Vector 1 & 3 |
-| **Hallucinated Quotes** | Fail-closed $G=1.00$ verbatim check; failures return `HTTP 422` and slash worker $Q_w$. | Vector 4 & 8 |
+| **Hallucinated Quotes** | Fail-closed G = 1.00 check; failures return HTTP 422 and slash worker quality. | Vector 4 & 8 |
 | **Stored XSS Injection** | Reject HTML tags, event handlers, and unsafe URIs; sanitize aliases; render via `textContent`. | Vector 5 & 13 |
 | **Signature Forgery & Replay** | RFC 8785 Ed25519 check bound to pubkey, `job.url`, `content_sha256`, and active lease. | Vector 6 & 12 |
 | **Galileo Hijack & Slow-Drip** | `BayesianConsensusAggregator`, rolling concordance, dampening, 3-window slash, +1 quorum escalation. | Vector 15 |
 
-*(Vector 9/10 slug regex: `^(?!.*\.\.)[a-zA-Z0-9_\-\.\/]{1,64}(?::[a-zA-Z0-9_\-\.]{1,32})?$`.)*
+*(Vector 9/10 slug regex: `^(?!.*\.\.)[a-zA-Z0-9_\-\.\/]{1,64}(?::[a-zA-Z0-9_\-\.]{1,32})?$` — formulas: [Verbatim Grounding Ratio](/docs/mathematics/formula-reference#formula-grounding-ratio) and [Volunteer Worker Quality Score](/docs/mathematics/formula-reference#formula-worker-quality).)*
 
 ---
 

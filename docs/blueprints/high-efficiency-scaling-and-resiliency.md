@@ -2,11 +2,11 @@
 title: 'Technical Blueprint: High-Efficiency Scaling & Resiliency Architecture'
 description: Sub-35s test execution, in-memory SQLite WAL, theoretical 92.3% 13-node P2P work-sharing, and zero-npm edge performance.
 since_version: v1.14.0
-verified_version: v2.34.1
-last_verified: 2026-12-20
+verified_version: v2.34.3
+last_verified: 2026-12-21
 sidebar:
   order: 3
-last_edited: 2026-12-20
+last_edited: 2026-12-21
 ---
 
 # Technical Blueprint: High-Efficiency Scaling & Resiliency Architecture
@@ -23,10 +23,10 @@ Compute ($0/mo)|    13-Node Ceiling   |    Edge Plane  |    Hermetic CI
 5. WAL-Safe Sovereign Storage & BitTorrent Epistemic Economics
 
 1. **Scale-to-Zero Compute Plane**: Google Cloud Run v2 container instances scale to exactly 0 instances when idle, incurring $0.00 cloud compute charges during quiet hours.
-2. **13-Node Work-Sharing Mesh Swarm**: P2P gossip distribution allows peer nodes to adopt Ed25519-signed audit receipts, achieving a theoretical aggregate LLM token reduction of up to 92.3% in a 13-node cooperative cluster ($1 - 1/13$).
+2. **13-Node Work-Sharing Mesh Swarm**: P2P gossip distribution allows peer nodes to adopt Ed25519-signed audit receipts, achieving a theoretical aggregate LLM token reduction of up to 92.3% in a 13-node cooperative cluster ([BitTorrent Work-Sharing Compute Savings](/docs/mathematics/formula-reference#formula-bittorrent-savings)).
 3. **Zero-npm / Zero-Build Edge Plane**: Cloudflare Pages CDN serves vanilla HTML5, CSS variables, and native ES modules with zero build step, zero Node.js runtime overhead, and instant Anycast routing.
 4. **Sub-35s Hermetic CI Suite**: The entire unit, governance, and mathematical test suite executes in memory across CPU cores in under 35 seconds without launching browser daemons.
-5. **WAL-Safe Sovereign Storage**: Async SQLite with Write-Ahead Logging delivers $>10,000$ queries/second on a $4/mo Hetzner VPS or home Raspberry Pi.
+5. **WAL-Safe Sovereign Storage**: Async SQLite with Write-Ahead Logging delivers >10,000 queries/second on a $4/mo Hetzner VPS or home Raspberry Pi.
 
 ---
 
@@ -45,7 +45,7 @@ Compute ($0/mo)|    13-Node Ceiling   |    Edge Plane  |    Hermetic CI
 ## 3. Resiliency & Chaos Failure Modes
 
 - **Network Partitioning (Barbell Netsplit)**: During WAN splits, isolated mesh sub-clusters continue auditing locally and reconcile Bayesian state via vector clock merges upon reconnect.
-- **Byzantine Cartel Attack ($3f+1$)**: Malicious nodes colluding to falsify scores are isolated by The Galileo Rule whenever a grounded expert provides verified evidence.
+- **Byzantine Cartel Attack ([3f+1 Quorum](/docs/mathematics/formula-reference#formula-byzantine-quorum))**: Malicious nodes colluding to falsify scores are isolated by The Galileo Rule whenever a grounded expert provides verified evidence.
 - **Sudden Traffic Stampede**: Autonomous feed sifters employ Rendezvous (HRW) feed hashing, ensuring each news feed is evaluated by exactly one designated node without duplication.
 
 ---
@@ -75,7 +75,7 @@ The Credence compute plane is designed to scale dynamically from zero to thousan
 
 | System Layer | Normal Baseline | Peak Burst Workload | Resiliency Safeguard |
 | :--- | :--- | :--- | :--- |
-| **Edge Routing Plane** | 100% Cloudflare Workers CDN | Edge cache absorbs $98\%$ of read traffic | Zero origin load on cache hits |
+| **Edge Routing Plane** | 100% Cloudflare Workers CDN | Edge cache absorbs 98% of read traffic | Zero origin load on cache hits |
 | **Compute Plane** | 0 instances (Scale-to-Zero) | Spawns up to 50 concurrent Cloud Run instances | 2.5s cold-start boost with 4 CPU |
 | **Storage Plane** | SQLite WAL (Local) / Cloud SQL | Async transaction pooling via PgBouncer | Automatic failover to secondary replica |
 | **LLM Inference** | Gemini 4 Hydrogen (`BALANCED`) + Neon escalation | Offline regex heuristics on quota limit | `QUOTA_PRESERVED` circuit breaker |

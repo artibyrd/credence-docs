@@ -3,8 +3,8 @@ title: 'The Invariant Bible: Living Canon of System-Wide Invariants & Protocols'
 description: Canonical reference for all mathematical rules, runtime safety guardrails,
   cryptographic protocols, and presentation invariants governing Credence.
 since_version: v1.0.0
-verified_version: v2.34.1
-last_verified: 2026-12-20
+verified_version: v2.34.3
+last_verified: 2026-12-21
 tags:
 - invariants
 - architecture
@@ -20,7 +20,7 @@ interfaces:
 - Textual TUI
 difficulty: Specification
 read_time: 15 min
-last_edited: 2026-12-20
+last_edited: 2026-12-21
 ---
 
 # The Invariant Bible: Living Canon of System-Wide Invariants & Protocols
@@ -30,9 +30,11 @@ Mandatory invariants, mathematical formulas, runtime guardrails, and agentic eng
 | Pillar Domain | Scope & Focus | Primary Verification Gate | Core Engineering Guarantees |
 | :--- | :--- | :--- | :--- |
 | **1. Core Engineering & Runtime Safety** | Workspaces, async DB, token budgets, SSRF | `just test` (Hermetic in-memory SQLite) | Python 3.12 async, SSRF defense, 4k Pareto token budget |
-| **2. Epistemic Ingestion & Scoring** | Information theory, Grounding, Satire | `pytest tests/unit/pipeline/test_pipeline.py` | Topic entropy astroturfing defense, $G=1.0$ grounding, satire cloaking overrides |
-| **3. Cryptographic Mesh & Authority** | P2P gossip, Ed25519 envelopes, Consensus | `pytest tests/unit/mesh/test_mesh.py` | RFC 8785 Ed25519 envelopes, 5-factor quality $Q_i$, Galileo Rule protection |
+| **2. Epistemic Ingestion & Scoring** | Information theory, Grounding, Satire | `pytest tests/unit/pipeline/test_pipeline.py` | Topic entropy astroturfing defense, G = 1.0 grounding, satire cloaking overrides |
+| **3. Cryptographic Mesh & Authority** | P2P gossip, Ed25519 envelopes, Consensus | `pytest tests/unit/mesh/test_mesh.py` | RFC 8785 Ed25519 envelopes, 5-Factor Node Quality, Galileo Rule protection |
 | **4. Universal Presentation & Zero-Build** | Zero-npm, 4-way parity, accessible layouts | `pytest tests/governance/test_docs_rendering.py` | Zero npm / zero build, synchronous 4-way parity, framed accessible UX |
+
+*Canonical formulas: [Verbatim Grounding Ratio](/docs/mathematics/formula-reference#formula-grounding-ratio), [5-Factor Node Quality](/docs/mathematics/formula-reference#formula-node-quality), and [Galileo Rule](/docs/mathematics/formula-reference#formula-galileo-override).*
 
 > [!IMPORTANT]
 > **Continuous Verification Invariant**: Every code change must pass automated static verification (`pytest tests/governance/test_docs_integrity.py`), Playwright live rendering suites (`tests/governance/test_docs_rendering.py`), and version parity checks before presenting for human review (**"Mk1 Eyeball"**). Invariants are a living, expanding canon of verifiable constraints.
@@ -2121,14 +2123,14 @@ Mandatory invariants, mathematical formulas, runtime guardrails, and agentic eng
 | **[`inv-fastmcp-transport-security`](#inv-fastmcp-transport-security)** (Inv 12) | 🌐 Univ · β | FastMCP Reverse Proxy Transport Security | Permissive host headers behind edge proxy |
 | **[`inv-fastmcp-datetime-serialization`](#inv-fastmcp-datetime-serialization)** (Inv 16) | 🌐 Univ · γ | FastMCP Nested Datetime Serialization | ISO-8601 strings in `.to_dict()` |
 | **[`inv-content-decoupling`](#inv-content-decoupling)** (Inv 17) | 🌐 Univ · β | Content Decoupling & Hermetic CI | Pure Markdown docs; zero-secret CI |
-| **[`inv-progressive-disclosure`](#inv-progressive-disclosure)** (Inv 18) | 🌐 Univ · γ | Context Governance & Progressive Disclosure | $\text{Tokens}(\text{AGENTS.md}) < 800$ |
+| **[`inv-progressive-disclosure`](#inv-progressive-disclosure)** (Inv 18) | 🌐 Univ · γ | Context Governance & Progressive Disclosure | AGENTS.md under 800 tokens |
 | **[`inv-cart-before-horse`](#inv-cart-before-horse)** (Inv 43) | 🌐 Univ · β | Order-of-Operations Invariant | Contracts & tests precede docs/studies |
 | **[`inv-commit-before-deploy`](#inv-commit-before-deploy)** (Inv 47) | 🌐 Univ · β | Commit-Before-Deploy & CI/CD Gate | Clean tree before tags; `gh run watch` |
 | **[`inv-incremental-commits-staging`](#inv-incremental-commits-staging)** (Inv 48) | 🌐 Univ · β | Incremental Commits & Staging Topology | Feature branch → Dev preview → review |
 | **[`inv-4phase-release-learning`](#inv-4phase-release-learning)** (Inv 49) | 🌐 Univ · β | 4-Phase Release & Lean Learning Lifecycle | QA → PR/Dev → Mk1 → Prod → `/learn` |
 | **[`inv-3plane-governance`](#inv-3plane-governance)** (Inv 50) | 🌐 Univ · β | 3-Plane Deployment Governance | Decoupled Edge, Compute, Infra planes |
 | **[`inv-dual-env-least-privilege-cicd`](#inv-dual-env-least-privilege-cicd)** (Inv 51) | 🌐 Univ · β | Dual-Env Least-Privilege CI/CD | Keyless WIF & isolated Dev preview |
-| **[`inv-multi-model-sovereignty`](#inv-multi-model-sovereignty)** (Inv 7) | 🌐 Univ · γ | Multi-Model Sovereignty & Circuit Breakers | $\text{Headroom} \ge 30\%$ |
+| **[`inv-multi-model-sovereignty`](#inv-multi-model-sovereignty)** (Inv 7) | 🌐 Univ · γ | Multi-Model Sovereignty & Circuit Breakers | [Token Headroom](/docs/mathematics/formula-reference#formula-token-headroom) >= 30% |
 | **[`inv-verbatim-anti-truncation`](#inv-verbatim-anti-truncation)** (Inv 52) | 🌐 Univ · α | Universal Verbatim Anti-Truncation UI | Zero ellipsis masking on evidence/rules |
 | **[`inv-documentation-expansion`](#inv-documentation-expansion)** (Inv 53) | 🌐 Univ · γ | Session-Driven Documentation Expansion | Deepen canonical docs over stubs |
 | **[`inv-artifact-curation`](#inv-artifact-curation)** (Inv 60) | 🌐 Univ · γ | Artifact Archival ("Museum") | Append milestones; never overwrite |
@@ -2136,29 +2138,29 @@ Mandatory invariants, mathematical formulas, runtime guardrails, and agentic eng
 | **[`inv-production-telemetry-boundary`](#inv-production-telemetry-boundary)** (Inv 55) | 🌐 Univ · γ | Production Telemetry vs. Simulation | Real runtime data; sims in playgrounds |
 | **[`inv-clean-slug-routing`](#inv-clean-slug-routing)** (Inv 56) | 🌐 Univ · γ | Zero-Hash Clean URL Routing | Clean paths; `#` for anchors only |
 | **[`inv-article-h1-header`](#inv-article-h1-header)** (Inv 57) | 🌐 Univ · γ | Anti-Headless Article Invariant | Leading `# Title` matches frontmatter |
-| **[`inv-topic-entropy-defense`](#inv-topic-entropy-defense)** (Inv 19) | 🔬 Dom · γ | Topic Entropy Astroturfing Defense | $H_{\text{penalized}} = H_{\text{norm}} (1-C_{\text{top3}}) \text{MATTR}_{W}$ |
+| **[`inv-topic-entropy-defense`](#inv-topic-entropy-defense)** (Inv 19) | 🔬 Dom · γ | Topic Entropy Astroturfing Defense | [Penalized Topic Entropy](/docs/mathematics/formula-reference#formula-penalized-entropy) (< 0.30) |
 | **[`inv-poes-law-satire`](#inv-poes-law-satire)** (Inv 20) | 🔬 Dom · γ | Poe's Law & Satire Safeguards | Neutralize parody; override `SPJ-1.6` |
-| **[`inv-fixed-taxonomies`](#inv-fixed-taxonomies)** (Inv 21) | 🔬 Dom · β | Namespaced Fixed Taxonomies | $\text{domain}:\text{cluster}/\text{rule\_id}@\text{ver}$ |
-| **[`inv-verbatim-grounding`](#inv-verbatim-grounding)** (Inv 22) | 🔬 Dom · α | Whitespace-Insensitive Grounding | $G = 1.00$ exact DOM match |
-| **[`inv-heuristic-disclosure`](#inv-heuristic-disclosure)** (Inv 23) | 🔬 Dom · β | Transparent Heuristic Disclosure | $\text{Confidence} \le 0.25$ |
+| **[`inv-fixed-taxonomies`](#inv-fixed-taxonomies)** (Inv 21) | 🔬 Dom · β | Namespaced Fixed Taxonomies | domain:cluster/rule_id@ver |
+| **[`inv-verbatim-grounding`](#inv-verbatim-grounding)** (Inv 22) | 🔬 Dom · α | Whitespace-Insensitive Grounding | [G = 1.00](/docs/mathematics/formula-reference#formula-grounding-ratio) exact DOM match |
+| **[`inv-heuristic-disclosure`](#inv-heuristic-disclosure)** (Inv 23) | 🔬 Dom · β | Transparent Heuristic Disclosure | Confidence <= 0.25 |
 | **[`inv-4k-thinking-budget`](#inv-4k-thinking-budget)** (Inv 15) | 🔬 Dom · γ | Calibrated Thinking Level | `thinkingLevel` XOR `thinkingBudget` |
 | **[`inv-audit-entity-persistence`](#inv-audit-entity-persistence)** (Inv 58) | 🔬 Dom · γ | Audit Entity & Violation Persistence | Persist Snapshot, Audit, Violation rows |
-| **[`inv-canonical-json-ed25519`](#inv-canonical-json-ed25519)** (Inv 24) | 🔬 Dom · α | RFC 8785 Canonical JSON & Ed25519 | $\text{Sig} = \text{Ed25519}(\text{RFC8785}(P))$ |
-| **[`inv-5factor-node-quality`](#inv-5factor-node-quality)** (Inv 25) | 🔬 Dom · β | 5-Factor Node Quality ($Q_i$) | $0.25 U + 0.30 C + 0.25 G + 0.10 T + 0.10 K$ |
-| **[`inv-empirical-expertise`](#inv-empirical-expertise)** (Inv 26) | 🔬 Dom · β | Empirical Expertise ($E_i$) | $0.40 C + 0.35 G + 0.15 V + 0.10 L$ |
+| **[`inv-canonical-json-ed25519`](#inv-canonical-json-ed25519)** (Inv 24) | 🔬 Dom · α | RFC 8785 Canonical JSON & Ed25519 | Ed25519 over RFC 8785 canonical JSON |
+| **[`inv-5factor-node-quality`](#inv-5factor-node-quality)** (Inv 25) | 🔬 Dom · β | [5-Factor Node Quality](/docs/mathematics/formula-reference#formula-node-quality) | 0.25 U + 0.30 C + 0.25 G + 0.10 T + 0.10 K |
+| **[`inv-empirical-expertise`](#inv-empirical-expertise)** (Inv 26) | 🔬 Dom · β | [Empirical Expertise](/docs/mathematics/formula-reference#formula-empirical-bayes-expertise) | 0.40 C + 0.35 G + 0.15 V + 0.10 L |
 | **[`inv-galileo-rule`](#inv-galileo-rule)** (Inv 27) | 🔬 Dom · β | The Galileo Rule | Grounded authority never outlier |
-| **[`inv-bittorrent-worksharing`](#inv-bittorrent-worksharing)** (Inv 28) | 🔬 Dom · β | BitTorrent Work-Sharing | $\text{Savings} = 1 - 1/N = 92.3\%$ ($N=13$) |
-| **[`inv-byzantine-cartel-resistance`](#inv-byzantine-cartel-resistance)** (Inv 29) | 🔬 Dom · β | Byzantine Cartel Resistance | $N \ge 3f + 1$, $f = \lfloor (N-1)/3 \rfloor$ |
-| **[`inv-boredom-root-expansion`](#inv-boredom-root-expansion)** (Inv 39) | 🔬 Dom · β | Opportunistic Boredom Ingestion | Headroom $\ge 30\%$, Score $\le 25$, $G=1$ |
-| **[`inv-soft-blacklist-buzzfeed`](#inv-soft-blacklist-buzzfeed)** (Inv 40) | 🔬 Dom · β | Soft Blacklisting & Redemption | $T_{\text{poll}} = T_{\text{base}} \cdot 2^{\min(d, 6)}$ |
+| **[`inv-bittorrent-worksharing`](#inv-bittorrent-worksharing)** (Inv 28) | 🔬 Dom · β | BitTorrent Work-Sharing | [1 - 1/N](/docs/mathematics/formula-reference#formula-bittorrent-savings) (92.3% at N = 13) |
+| **[`inv-byzantine-cartel-resistance`](#inv-byzantine-cartel-resistance)** (Inv 29) | 🔬 Dom · β | Byzantine Cartel Resistance | [Byzantine Quorum](/docs/mathematics/formula-reference#formula-byzantine-quorum) (N >= 3f + 1) |
+| **[`inv-boredom-root-expansion`](#inv-boredom-root-expansion)** (Inv 39) | 🔬 Dom · β | Opportunistic Boredom Ingestion | Headroom >= 30%, Score <= 25, G = 1 |
+| **[`inv-soft-blacklist-buzzfeed`](#inv-soft-blacklist-buzzfeed)** (Inv 40) | 🔬 Dom · β | Soft Blacklisting & Redemption | Exponential backoff (max 64 h) |
 | **[`inv-multi-interface-parity`](#inv-multi-interface-parity)** (Inv 30) | 🌐 Univ · γ | Universal Multi-Interface Parity | CLI, FastMCP, TUI, and Web sync |
 | **[`inv-zero-build-standards`](#inv-zero-build-standards)** (Inv 31) | 🌐 Univ · γ | Zero-Build Standards (Zero-npm) | Vanilla HTML/CSS/ES modules only |
 | **[`inv-zero-build-math`](#inv-zero-build-math)** (Inv 32) | 🌐 Univ · γ | Zero-Build Math & Currency | Safe math containers & `$0.00` literal |
 | **[`inv-cloudflare-assets`](#inv-cloudflare-assets)** (Inv 13) | 🔬 Dom · β | Cloudflare Zero-Build Assets | `ASSETS` binding + `.assetsignore` |
 | **[`inv-edge-origin-header`](#inv-edge-origin-header)** (Inv 14) | 🔬 Dom · β | Edge Origin Header Translation | Rewrite `Host` to `.run.app`; keep SSE |
 | **[`inv-edge-canonicalization`](#inv-edge-canonicalization)** (Inv 33) | 🔬 Dom · β | Edge Subdirectory Canonicalization | 301 strip internal site folder prefix |
-| **[`inv-mermaid-syntax-safety`](#inv-mermaid-syntax-safety)** (Inv 34) | 🌐 Univ · β | Technical Schematic Syntax Guardrail | UTF-8 schematics, width $\le 150$ chars |
-| **[`inv-visual-density`](#inv-visual-density)** (Inv 35) | 🌐 Univ · γ | Visual Density Invariant | $\ge 2.0$ visuals per 500 words |
+| **[`inv-mermaid-syntax-safety`](#inv-mermaid-syntax-safety)** (Inv 34) | 🌐 Univ · β | Technical Schematic Syntax Guardrail | UTF-8 schematics, width <= 150 chars |
+| **[`inv-visual-density`](#inv-visual-density)** (Inv 35) | 🌐 Univ · γ | Visual Density Invariant | >= 2.0 visuals per 500 words |
 | **[`inv-playwright-rendering-tests`](#inv-playwright-rendering-tests)** (Inv 36) | 🌐 Univ · β | Live Rendering Regression Suite | Playwright non-zero SVG, zero leaks |
 | **[`inv-inline-html-math-integrity`](#inv-inline-html-math-integrity)** (Inv 37) | 🌐 Univ · γ | Inline HTML & Nested Math Integrity | Mask safe HTML; balanced-brace LaTeX |
 | **[`inv-anti-scrollbox`](#inv-anti-scrollbox)** (Inv 38) | 🌐 Univ · γ | Anti-Scrollbox Presentation | Natural flow; `<details>` accordions |
@@ -2170,8 +2172,8 @@ Mandatory invariants, mathematical formulas, runtime guardrails, and agentic eng
 | **[`inv-cloudflare-assets`](#inv-cloudflare-assets)** | Inv 13 | 🔬 Domain | Class β | Cloudflare Workers Zero-Build Static Assets | Cloudflare Worker edge deployments define ASS... |
 | **[`inv-edge-origin-header`](#inv-edge-origin-header)** | Inv 14 | 🔬 Domain | Class β | Edge Routing Origin Header Translation | Edge routers rewrite incoming Host headers to... |
 | **[`inv-edge-canonicalization`](#inv-edge-canonicalization)** | Inv 33 | 🔬 Domain | Class β | Edge Subdirectory Canonicalization | Multi-domain edge routers intercept internal ... |
-| **[`inv-mermaid-syntax-safety`](#inv-mermaid-syntax-safety)** | Inv 34 | 🌐 Universal | Class β | Universal Technical Schematic & Visual Syntax Guardrail | $\text{Width} \le 150 \text{ characters}$ |
-| **[`inv-visual-density`](#inv-visual-density)** | Inv 35 | 🌐 Universal | Class γ | Visual Density & Anti-Wall-of-Text Invariant | $\text{Density} = \frac{\text{Visual Elements}}{\text{Word Count} / 500} \ge 2.0$ |
+| **[`inv-mermaid-syntax-safety`](#inv-mermaid-syntax-safety)** | Inv 34 | 🌐 Universal | Class β | Universal Technical Schematic & Visual Syntax Guardrail | Width <= 150 characters |
+| **[`inv-visual-density`](#inv-visual-density)** | Inv 35 | 🌐 Universal | Class γ | Visual Density & Anti-Wall-of-Text Invariant | >= 2.0 visual elements per 500 words |
 | **[`inv-playwright-rendering-tests`](#inv-playwright-rendering-tests)** | Inv 36 | 🌐 Universal | Class β | Automated Live Rendering Regression Verification | UI and docs updates are verified via Playwrig... |
 | **[`inv-inline-html-math-integrity`](#inv-inline-html-math-integrity)** | Inv 37 | 🌐 Universal | Class γ | Zero-Build Inline HTML & Nested Math Integrity | Zero-build markdown parsers mask safe author-... |
 | **[`inv-anti-scrollbox`](#inv-anti-scrollbox)** | Inv 38 | 🌐 Universal | Class γ | Anti-Scrollbox & Natural Flow Presentation | Reading surfaces avoid nested vertical scroll... |

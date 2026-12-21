@@ -2,11 +2,11 @@
 title: 'Walkthrough 05: Migrating from Credence v1.x to v2.x'
 description: Step-by-step migration guide for upgrading codebase, database schemas, and CLI commands from v1.x to v2.x.
 since_version: v2.0.0
-verified_version: v2.34.1
-last_verified: 2026-12-20
+verified_version: v2.34.3
+last_verified: 2026-12-21
 sidebar:
   order: 5
-last_edited: 2026-12-20
+last_edited: 2026-12-21
 ---
 
 # Walkthrough 05: Migrating from Credence v1.x to v2.x
@@ -17,9 +17,9 @@ This walkthrough guides operators and developers through upgrading Credence depl
 
 ## 1. Key Architectural Changes in v2.x
 
-1. **Modular Subpackages ([`inv-500-loc-ceiling-law`](../invariants.md#inv-500-loc-ceiling-law))**: Subsystems split into focused packages (`credence.pipeline`, `credence.mesh`, `credence.feeds`, `credence.identity`, `credence.storage`) with a 1,000-LOC anti-god-file rail and ~500-LOC soft trigger.
-2. **Deterministic `compute_*` Naming**: Pure calculation helpers use the `compute_*` prefix across scoring, entropy, consensus, and quality modules.
-3. **FastMCP Dual Transport**: Local `stdio` alongside Streamable HTTP `/mcp` and legacy `/sse` via `credence serve`.
+1. **Modular Subpackages ([`inv-500-loc-ceiling-law`](../invariants.md#inv-500-loc-ceiling-law))**: Subsystems split into focused packages (pipeline, mesh, feeds, identity, and storage) with a 1,000-LOC anti-god-file rail and ~500-LOC soft trigger.
+2. **Deterministic compute_* Naming**: Pure calculation helpers use the `compute_*` prefix across scoring, entropy, consensus, and quality modules.
+3. **FastMCP Dual Transport**: Local stdio alongside Streamable HTTP /mcp and legacy /sse via `credence serve`.
 4. **Scale-to-Zero Cloud Run**: Stateless containers paired with cloud-backed SQLite snapshots or PostgreSQL.
 
 ---

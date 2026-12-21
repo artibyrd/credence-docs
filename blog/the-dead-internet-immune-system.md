@@ -2,8 +2,8 @@
 title: 'The Dead Internet Immune System: Surviving and Thriving in a Crawler-Dominant Web'
 description: How Credence navigates the synthetic slop collapse of the 2026 web through BitTorrent work-sharing, Shannon topic entropy filters, and cryptographic verbatim grounding.
 since_version: v2.15.0
-verified_version: v2.34.1
-last_verified: 2026-12-20
+verified_version: v2.34.3
+last_verified: 2026-12-21
 slug: the-dead-internet-immune-system
 date: '2026-08-23'
 series: 'Dead Internet & Agentic Citizenship'
@@ -11,7 +11,7 @@ category: 'Dead Internet & Agentic Citizenship'
 author: Credence Research & Architecture Team
 read_time: 9 min read
 summary: An architectural deep-dive into how Credence acts as both a polite web citizen (targeting a theoretical 92.3% 13-node crawl-reduction ceiling) and an epistemic immune system against synthetic bot astroturfing and recursive LLM hallucinations.
-last_edited: 2026-12-20
+last_edited: 2026-12-21
 ---
 
 # The Dead Internet Immune System: Surviving and Thriving in a Crawler-Dominant Web 🧟‍♂️
@@ -44,14 +44,14 @@ The most destructive behavior of modern AI agents is the **Autonomous Agent Dupl
 Credence eliminates this planetary compute and bandwidth waste via the **BitTorrent Work-Sharing Protocol** ([`inv-bittorrent-worksharing`](#docs/invariants)):
 
 - **Traditional Scraper Swarm**: 13 siloed agents perform 13 separate HTTP GETs and 13x LLM inferences, overloading publisher origins and wasting compute.
-- **Credence Watts-Strogatz Mesh ($d=4, \beta=0.20$)**: 1 partitioned node performs a single HTTP GET and 1x LLM inference, generates a signed RFC 8785 Ed25519 receipt, and propagates it via epidemic gossip in <350ms to 12 peer nodes with zero origin re-scraping.
+- **Credence Watts-Strogatz Mesh (degree 4, rewiring 0.20)**: 1 partitioned node performs a single HTTP GET and 1x LLM inference, generates a signed RFC 8785 Ed25519 receipt, and propagates it via epidemic gossip in <350 ms to 12 peer nodes with zero origin re-scraping.
 
 ### Rendezvous Feed Partitioning & Theoretical 92.3% 13-Node Compute Savings
 Rather than all nodes racing to scrape the same RSS/Atom feeds, nodes determine deterministic ownership using **Highest Random Weight (HRW) Rendezvous Hashing**:
 
 $$\text{Affinity}(N_i, u) = \text{SHA256}(\text{PubKey}_i \parallel \text{URL}_u)$$
 
-The node with the highest affinity audits the URL, signs the canonical RFC 8785 JSON envelope with its Ed25519 private key, and gossips the receipt across the peer lattice. The remaining 12 nodes in a 13-node cluster adopt the attestation in $<1\text{ms}$ at **$0.00 token cost and zero additional HTTP requests**:
+The node with the highest affinity audits the URL, signs the canonical RFC 8785 JSON envelope with its Ed25519 private key, and gossips the receipt across the peer lattice. The remaining 12 nodes in a 13-node cluster adopt the attestation in <1 ms at **$0.00 token cost and zero additional HTTP requests** (theoretical [BitTorrent Work-Sharing Compute Savings](/docs/mathematics/formula-reference#formula-bittorrent-savings) ceiling of 92.3% for 13 nodes):
 
 $$\text{Crawl \& Compute Savings} = \frac{N - 1}{N} = \frac{13 - 1}{13} = 92.3\%$$
 
@@ -63,16 +63,16 @@ When synthetic bot farms flood syndicated feeds, individual articles easily pass
 
 | Ingestion Source | Entity Distribution & Keyword Concentration | Entropy Metrics | Quarantine Status |
 | :--- | :--- | :--- | :--- |
-| **Civic Newsroom** *(Diverse Beat Reporting)* | Politics (22%), City Budget (18%), Sports (15%), Transit (20%), Obituaries (12%), Arts (13%) | $H = 0.78$, $C_{\text{top3}} = 0.18$ | `CLEARED` *(Dev Tier $0.00)* |
-| **Synthetic PR Slop Farm** *(Narrative Push)* | Target Token A (58%), Target Token B (21%), Affiliate Token (14%), Generic Filler (7%) | $H = 0.21$, $C_{\text{top3}} = 0.58$ | `QUARANTINED` *(Automatic Slash)* |
+| **Civic Newsroom** *(Diverse Beat Reporting)* | Politics (22%), City Budget (18%), Sports (15%), Transit (20%), Obituaries (12%), Arts (13%) | Entropy 0.78, top-3 share 0.18 | `CLEARED` *(Dev Tier $0.00)* |
+| **Synthetic PR Slop Farm** *(Narrative Push)* | Target Token A (58%), Target Token B (21%), Affiliate Token (14%), Generic Filler (7%) | Entropy 0.21, top-3 share 0.58 | `QUARANTINED` *(Automatic Slash)* |
 
-Credence monitors rolling 24-hour ingestion windows using penalized Shannon entropy ([`inv-topic-entropy-defense`](#docs/invariants)):
+Credence monitors rolling 24-hour ingestion windows using [Penalized Topic Entropy](/docs/mathematics/formula-reference#formula-penalized-entropy) ([`inv-topic-entropy-defense`](#docs/invariants)):
 
 $$H(X) = -\sum_{i=1}^{n} P(x_i) \log_2 P(x_i)$$
 
 $$H_{\text{penalized}} = H_{\text{norm}} \times (1.0 - C_{\text{top3}}) \times \text{MATTR}_W$$
 
-Where $C_{\text{top3}} = \sum_{k=1}^3 P(\text{token}_k)$ measures the token mass monopolized by the top 3 entity keywords and $\text{MATTR}_W$ is the length-invariant moving-average type-token ratio (`credence/pipeline/entropy.py`). Any feed collapsing below $H_{\text{penalized}} < 0.30$ triggers autonomous quarantine, preventing synthetic SEO campaigns from infiltrating the global epistemic index.
+Here top-3 token concentration measures the share monopolized by the top 3 entity keywords, and [Scaled MATTR](/docs/mathematics/formula-reference#formula-mattr) provides the length-invariant moving-average type-token ratio (`credence/pipeline/entropy.py`). Any feed whose penalized entropy collapses below 0.30 triggers autonomous quarantine, preventing synthetic SEO campaigns from infiltrating the global epistemic index.
 
 ---
 
@@ -87,7 +87,7 @@ Credence enforces **Universal Zero-Build Standards** ([`inv-zero-build-standards
 | Publishing Modality | Legacy Web Architecture | Credence Sovereign Architecture | Crawler & Environmental Impact |
 | :--- | :--- | :--- | :--- |
 | **Human Reading Pane** | 45MB Next.js / Astro Node bundle | **Vanilla HTML5 + ES Modules (0 npm)** | Sub-millisecond TTFB; raw HTML parsable without headless Chromium. |
-| **Agent Ingestion** | DOM screen-scraping via Puppeteer | **FastMCP 2.0 (`credence://` dynamic resources)** | AI agents receive structured JSON streams in $<1\text{ms}$ with zero DOM parsing. |
+| **Agent Ingestion** | DOM screen-scraping via Puppeteer | **FastMCP 2.0 (`credence://` dynamic resources)** | AI agents receive structured JSON streams in <1 ms with zero DOM parsing. |
 | **Receipt Verification** | Scraped HTML microdata tags | **RFC 8785 Canonical Ed25519 Envelopes** | Bit-for-bit cryptographic proof with zero formatting ambiguity. |
 | **Edge Compute** | Persistent monolithic backend VMs | **Scale-to-Zero Cloud Run + Cloudflare Edge** | Zero energy burn when idle; bursts smoothly under massive crawler spikes. |
 
@@ -100,7 +100,7 @@ If 90% of the public web becomes synthetic bots, what happens when a Sybil carte
 Credence resists majoritarian bot takeovers through two mathematical invariants:
 
 ### 1. The Anti-Diploma Invariant & Domain Entropy
-A node's reputation weight ($W_i = 0.20 Q_i + 0.80 E_i$) cannot be bought or manufactured through repetitive voting. Empirical expertise ($E_i$) requires verified verbatim grounding ($G=1.00$) spanning **$\ge 5$ distinct Fully Qualified Domain Names (FQDNs)**. A cartel confined to its own synthetic blog network is mathematically barred from earning consensus weight.
+A node's [effective consensus weight](/docs/mathematics/formula-reference#formula-weighted-median) (blending 20% [node quality](/docs/mathematics/formula-reference#formula-node-quality) and 80% [domain expertise](/docs/mathematics/formula-reference#formula-empirical-bayes-expertise)) cannot be bought or manufactured through repetitive voting. Empirical expertise requires verified verbatim grounding ([1.00 ratio](/docs/mathematics/formula-reference#formula-grounding-ratio)) spanning **at least 5 distinct Fully Qualified Domain Names (FQDNs)**. A cartel confined to its own synthetic blog network is mathematically barred from earning consensus weight.
 
 ### 2. The Galileo Rule (Asymmetric Grounded Truth)
 Truth is empirical, not democratic. Under **The Galileo Rule** ([`inv-galileo-rule`](#docs/invariants)), if 1,000 synthetic nodes vote that an article has zero violations, but a single verified authority submits 100% character-for-character grounded citations proving factual deception, the minority report **cannot be discarded as an outlier**:
@@ -108,7 +108,7 @@ Truth is empirical, not democratic. Under **The Galileo Rule** ([`inv-galileo-ru
 > [!IMPORTANT]
 > **The Galileo Rule Invariant Guarantee**:
 > - **1,000 Sybil Bot Nodes (Ungrounded)**: *"Article is 100% True! Suspicion = 0.0"*
-> - **1 Verified Node ($G = 1.00$ Grounded Quote)**: *"Violates SPJ-1.1: Quote contradicts court record."*
+> - **1 Verified Node (grounding ratio 1.00)**: *"Violates SPJ-1.1: Quote contradicts court record."*
 > - **Consensus Verdict**: Grounded evidence prevails; majoritarian cartel consensus is rejected and slashed.
 
 ---
@@ -117,9 +117,9 @@ Truth is empirical, not democratic. Under **The Galileo Rule** ([`inv-galileo-ru
 
 | Invariant Dimension | Credence Operational Policy in a Dead Internet World | Mathematical / Architectural Guardrail |
 | :--- | :--- | :--- |
-| **Consuming the Web** | BitTorrent work-sharing, exponential backoff on slop, citation soil discovery | 92.3% ceiling ($1 - 1/13$); $2^{\min(d, 6)}$ backoff; $G=1.00$ |
-| **Evaluating Content** | Shannon Topic Entropy filters, verbatim DOM grounding, multi-model sovereignty | $H_{\text{penalized}} \ge 0.30$; exact character matching; 5 decoupled adapters |
-| **Serving the Web** | Zero-npm static HTML, native FastMCP 2.0 & RFC 8785 canonical endpoints | Sub-millisecond TTFB; scale-to-zero compute cold boots |
-| **Mesh Defense** | $3f+1$ Byzantine cartel isolation, Anti-Diploma domain entropy, Galileo Rule | $W_i = 0.20 Q_i + 0.80 E_i$; $\ge 5$ distinct FQDNs; grounded minority override |
+| **Consuming the Web** | BitTorrent work-sharing, exponential backoff on slop, citation soil discovery | 92.3% ceiling; up to 64x backoff; grounding 1.00 |
+| **Evaluating Content** | Shannon Topic Entropy filters, verbatim DOM grounding, multi-model sovereignty | Entropy ≥ 0.30; exact matching; 5 adapters |
+| **Serving the Web** | Zero-npm static HTML, native FastMCP 2.0 & RFC 8785 canonical endpoints | Sub-millisecond TTFB; scale-to-zero cold boots |
+| **Mesh Defense** | 3f+1 Byzantine isolation, Anti-Diploma domain entropy, Galileo Rule | 20/80 quality/expertise blend; ≥ 5 FQDNs |
 
 Credence is engineered not merely to survive a crawler-dominant internet, but to serve as the **cryptographic bedrock of verified human reality**—ensuring that autonomous agents cooperate with restraint rather than drowning the digital commons in synthetic noise.

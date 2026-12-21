@@ -2,8 +2,8 @@
 title: '08. Antigravity Customizations & Repo-Specific Skill Overlays'
 description: Adopt the standalone artibyrd/antigravity-customizations plugin suite à la carte and tailor generalized agent workflows to any repository using self-contained .agents/overrides/ skill overlays with zero vendor lock-in.
 since_version: v2.23.0
-verified_version: v2.34.1
-last_verified: 2026-12-20
+verified_version: v2.34.3
+last_verified: 2026-12-21
 tags:
 - agentic
 - antigravity
@@ -24,7 +24,7 @@ invariants:
 - inv-4phase-release-learning
 difficulty: Intermediate
 read_time: 10 min
-last_edited: 2026-12-20
+last_edited: 2026-12-21
 ---
 
 # 08. Antigravity Customizations & Repo-Specific Skill Overlays
@@ -53,7 +53,7 @@ Credence avoids both traps with **Four Zero-Lock-In Guardrails** enforced across
 
 | Capability | Google Antigravity (Native Optimized) | Claude Code / Cursor / Codex / OpenHands |
 | :--- | :--- | :--- |
-| **Root Invariants** | Compact `<800`-token `AGENTS.md` | Same compact `AGENTS.md` |
+| **Root Invariants** | Compact <800-token `AGENTS.md` | Same compact `AGENTS.md` |
 | **Credence Domain Skills (7)** | Auto-discovered via `credence-agent/plugin.json` | Loaded directly from open-standard Markdown skills |
 | **Project Overlays (6)** | Layered automatically over generalized skills | Read on demand from `.agents/overrides/` |
 | **Lifecycle Guardrails** | Native pre/post tool hooks plus Git hooks | Standard Git commit hooks plus `just check` |
@@ -199,11 +199,13 @@ Only workflows unique to Credence's epistemic network remain as domain skills un
 | :--- | :--- |
 | `invariant-audit` | Enforces 7-manifest version parity, Ed25519 doc attestations, Living Canon naming, Tier 2 gates, and autonomous RFC governance. |
 | `epistemic-benchmark` | Runs the Golden 12 cross-profile evaluation suite, calibrates Gemini 4 and 3.8 thinking levels, and audits model catalog freshness. |
-| `forensic-audit` | Drives multi-pass cluster swarms (with optional parallel workflow orchestration), verbatim DOM grounding ($G=1.00$), and sourcing ratios. |
+| `forensic-audit` | Drives multi-pass cluster swarms, verbatim DOM grounding (G = 1.00), and sourcing ratios. |
 | `cloudrun-ops` | Manages the Google Cloud Run compute plane, Workload Identity Federation authentication, and scale-to-zero rollbacks. |
-| `docs-verification` | Runs branch-scoped doc impact (`just docs-impact`), 4-tier `fresh-reader` cascades, and selective Full-Read sweeps. |
-| `mesh-cluster` | Operates local 13-node Watts-Strogatz P2P mesh simulations, node quality scoring ($Q_i$), and Byzantine cartel isolation. |
+| `docs-verification` | Runs branch-scoped doc impact (`just docs-impact`), 4-tier fresh-reader cascades, and selective Full-Read sweeps. |
+| `mesh-cluster` | Operates local 13-node Watts-Strogatz P2P mesh simulations, 5-Factor Node Quality, and Byzantine cartel isolation. |
 | `white-label-ops` | Scaffolds sovereign federation organizations via `credence init-org` and validates multi-cloud Terraform templates. |
+
+*Formulas referenced above: [Verbatim Grounding Ratio](/docs/mathematics/formula-reference#formula-grounding-ratio) and [5-Factor Node Quality](/docs/mathematics/formula-reference#formula-node-quality).*
 
 ### Self-Contained Credence Project Overlays
 
@@ -220,9 +222,9 @@ Three duplicative generalized skills were retired and replaced with six self-con
 
 ### Multi-Repo Layout & Vendor IDE Hygiene
 
-* **Umbrella workspace (`credence-ecosystem/`):** Exposes `.agents/overrides` as a symlink to `credence-agent/overrides` and points `.agents/skills.json` directly at `credence-agent/skills`.
-* **Standalone `credence/` clone parity:** Carries a lightweight synced `credence/.agents/overrides/` subset updated via `just sync-overlays` and verified by a deterministic Tier 2 SHA-256 parity test—ensuring standalone clones behave identically without drift.
-* **Vendor IDE dotfolder hygiene:** Starting with Antigravity v2.17.0, per-project settings moved to `<project>/.gemini/config.json`. All three Credence repositories explicitly ignore Antigravity's `.gemini/` directory alongside other editor folders (such as VS Code, Cursor, and JetBrains) in `.gitignore`, backed by a Tier 2 gate blocking IDE config directories and machine-local home paths from ever entering Git history.
+* **Umbrella workspace (credence-ecosystem):** Exposes `.agents/overrides` as a symlink to `credence-agent/overrides` and points `.agents/skills.json` directly at `credence-agent/skills`.
+* **Standalone credence clone parity:** Carries a lightweight synced `credence/.agents/overrides/` subset updated via `just sync-overlays` and verified by a deterministic Tier 2 SHA-256 parity test—ensuring standalone clones behave identically without drift.
+* **Vendor IDE dotfolder hygiene:** Starting with Antigravity v2.17.0, per-project settings moved to `<project>/.gemini/config.json`. All three Credence repositories ignore Antigravity's .gemini/ directory alongside other editor folders (VS Code, Cursor, and JetBrains) in `.gitignore`, backed by a Tier 2 gate blocking IDE config directories and machine-local home paths from entering Git history.
 
 ---
 

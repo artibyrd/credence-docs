@@ -2,11 +2,11 @@
 title: 'The Art of Not Over-Engineering AI Trust: Why Simple Heuristics Beat Complex Moats'
 description: Why combining deterministic regex heuristics with calibrated reasoning models outperforms fragile, bloated AI architectures.
 since_version: v1.12.0
-verified_version: v2.34.1
-last_verified: 2026-12-20
+verified_version: v2.34.3
+last_verified: 2026-12-21
 sidebar:
   order: 20
-last_edited: 2026-12-20
+last_edited: 2026-12-21
 ---
 
 # The Art of Not Over-Engineering AI Trust: Why Simple Heuristics Beat Complex Moats
@@ -15,7 +15,7 @@ In the generative AI industry, there is an overwhelming temptation to over-engin
 
 When startups set out to build "AI fact-checkers", their architecture diagrams quickly turn into labyrinths of complexity: multi-agent debating swarms, recursive vector databases indexing millions of unverified web chunks, proprietary fine-tuned 70B parameter models, and heavyweight Kafka message queues.
 
-Six months and hundreds of thousands of dollars later, these systems suffer from the exact same failure modes: high inference latency ($>10\text{ seconds}$ per query), astronomical cloud bills, and subtle hallucinations when evaluating nuanced prose.
+Six months and hundreds of thousands of dollars later, these systems suffer from the exact same failure modes: high inference latency (>10 seconds per query), astronomical cloud bills, and subtle hallucinations when evaluating nuanced prose.
 
 When we designed Credence, we took the opposite approach: **The Minimalist Epistemic Funnel**.
 
@@ -32,7 +32,7 @@ Tier 1: Offline Regex Heuristics (0 tokens, <2ms)
 (Boundary Score: 15 < S < 65)
 Tier 2: Calibrated Thinking Engine (`gemini-4-hydrogen`, `low` thinking)
 - $0.1357 / 1k commercial API equivalent ($0.00 via Antigravity harness)
-- Extracts syllogistic premises & verifies DOM quotes ($G=1.0000$)
+- Extracts syllogistic premises & verifies DOM quotes ([Verbatim Grounding Ratio](/docs/mathematics/formula-reference#formula-grounding-ratio) 1.0000)
 (High-Stakes / Medical / SEC)
 Tier 3: Escalation Forensic Gauntlet (4,096 Tokens)
 - Deep source cross-examination & PubMed verification
@@ -45,10 +45,10 @@ Tier 3: Escalation Forensic Gauntlet (4,096 Tokens)
 Regex patterns and linguistic heuristics (such as the Clickbait Severity Index and Superlative Density) are 100% deterministic. They run identically on an air-gapped laptop, in a CI unit test, or inside an edge worker. They cannot hallucinate.
 
 ### 2. Extreme Cost Efficiency
-Over $60\%$ of digital news articles fall into clear categories: either pristine, standardized wire reports (e.g., Reuters, AP) or egregious clickbait listicles. Handling these with offline heuristics reduces external LLM API calls by more than half, preserving token budgets for genuinely ambiguous investigations.
+Over 60% of digital news articles fall into clear categories: either pristine, standardized wire reports (e.g., Reuters, AP) or egregious clickbait listicles. Handling these with offline heuristics reduces external LLM API calls by more than half, preserving token budgets for genuinely ambiguous investigations.
 
 ### 3. Sub-Second Latency
-Running regex evaluations takes $<2\text{ms}$. By the time a traditional multi-agent LLM pipeline initializes its first vector search query, Credence has already completed the audit, signed the Ed25519 receipt, and gossiped it across the peer-to-peer mesh.
+Running regex evaluations takes <2 ms. By the time a traditional multi-agent LLM pipeline initializes its first vector search query, Credence has already completed the audit, signed the Ed25519 receipt, and gossiped it across the peer-to-peer mesh.
 
 ---
 
@@ -63,9 +63,9 @@ Complex neural architectures often introduce unpredictable failure modes. By lay
 
 | Pipeline Layer | Computational Cost | Failure Probability | Security Role |
 | :--- | :--- | :---: | :--- |
-| **1. Fast Regex Filter** | Zero tokens ($<1\text{ms}$) | $0.0\%$ | Filters obvious clickbait & spam |
-| **2. SimHash Fingerprinting**| Zero tokens ($<5\text{ms}$) | $<0.01\%$ | Flags copycat syndicates |
-| **3. Grounded LLM Reasoning**| 1,024 thinking tokens ($1.2\text{s}$) | $<1.0\%$ | In-depth contextual evaluation |
+| **1. Fast Regex Filter** | Zero tokens (<1 ms) | 0.0% | Filters obvious clickbait & spam |
+| **2. SimHash Fingerprinting**| Zero tokens (<5 ms) | <0.01% | Flags copycat syndicates |
+| **3. Grounded LLM Reasoning**| 1,024 thinking tokens (1.2 s) | <1.0% | In-depth contextual evaluation |
 
 ---
 

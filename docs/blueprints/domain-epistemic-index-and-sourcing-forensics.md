@@ -2,11 +2,11 @@
 title: 'Technical Blueprint: Domain Epistemic Index & Sourcing Forensics'
 description: Rolling Domain Credence Index (DCI), 30-day Bayesian decay, source network graphs, and conflict-of-interest detection.
 since_version: v1.12.0
-verified_version: v2.34.1
-last_verified: 2026-12-20
+verified_version: v2.34.3
+last_verified: 2026-12-21
 sidebar:
   order: 15
-last_edited: 2026-12-20
+last_edited: 2026-12-21
 ---
 
 # Technical Blueprint: Domain Epistemic Index & Sourcing Forensics
@@ -17,14 +17,14 @@ This technical blueprint details the mathematical formulation, rolling decay win
 
 ## 1. Mathematical Formulation of the DCI
 
-The **Domain Credence Index (DCI)** is a calibrated trust metric ($0.0 - 100.0$) assigned to publisher Fully Qualified Domain Names (FQDNs):
+The **[Domain Credence Index (DCI)](/docs/mathematics/formula-reference#formula-dci)** is a calibrated trust metric (0.0–100.0) assigned to publisher Fully Qualified Domain Names (FQDNs):
 
 $$\text{DCI}(d) = 100 \times \left(1.0 - \bar{S}_d\right) \times \left(1.0 - P_{\text{astro}}\right) \times G_d$$
 
 Where:
-- $\bar{S}_d \in [0.0, 1.0]$: The rolling 30-day exponential decay mean suspicion score for domain $d$.
-- $P_{\text{astro}} \in [0.0, 1.0]$: Astroturfing penalty triggered when topic entropy $H < 0.30$ ($P_{\text{astro}} = 0.40$).
-- $G_d \in [0.0, 1.0]$: The aggregate verifiable citation grounding ratio across all audited articles from domain $d$.
+- Mean suspicion score (0.0 to 1.0): Rolling 30-day exponential decay mean suspicion score for domain d.
+- Astroturfing penalty (0.0 to 1.0): Triggered at 0.40 when [Penalized Topic Entropy](/docs/mathematics/formula-reference#formula-penalized-entropy) drops below 0.30.
+- Domain grounding ratio (0.0 to 1.0): Aggregate [Verbatim Grounding Ratio](/docs/mathematics/formula-reference#formula-grounding-ratio) across all audited articles from domain d.
 
 ---
 
@@ -45,11 +45,11 @@ Credence constructs a directed citation graph linking publisher domains to cited
 [Investigative Article (Domain A)]
 | Sourcing Attribution Layer | Forensic Citation Target | Grounding Level | Epistemic Assessment |
 | :--- | :--- | :---: | :--- |
-| **Tier 1: Primary Record** | Official court docket (PACER) | $G=1.00$ | High Integrity Standard |
-| **Tier 2: News Wire** | Direct Reuters / AP wire dispatch | $G=0.95$ | Verified Attribution |
-| **Tier 3: Commercial Link** | Undisclosed affiliate sponsor | $G=0.00$ | IEP-COMM-1 Conflict Flagged |
+| **Tier 1: Primary Record** | Official court docket (PACER) | [G = 1.00](/docs/mathematics/formula-reference#formula-grounding-ratio) | High Integrity Standard |
+| **Tier 2: News Wire** | Direct Reuters / AP wire dispatch | [G = 0.95](/docs/mathematics/formula-reference#formula-grounding-ratio) | Verified Attribution |
+| **Tier 3: Commercial Link** | Undisclosed affiliate sponsor | [G = 0.00](/docs/mathematics/formula-reference#formula-grounding-ratio) | IEP-COMM-1 Conflict Flagged |
 
-If $>40\%$ of citations on a domain resolve to commercial affiliate links or parent company subsidiaries without transparent disclosure, the system logs an automated `CONFLICT_OF_INTEREST` violation.
+If >40% of citations on a domain resolve to commercial affiliate links or parent company subsidiaries without transparent disclosure, the system logs an automated `CONFLICT_OF_INTEREST` violation.
 
 ---
 
@@ -94,20 +94,20 @@ The Domain Credence Index represents the rolling Bayesian credibility reputation
 $$\text{DCI}(\text{domain}) = \frac{\sum_{i=1}^{N} w_i \cdot (100 - S_i) \cdot \exp\left(-\frac{\Delta t_i}{\tau}\right)}{\sum_{i=1}^{N} w_i \cdot \exp\left(-\frac{\Delta t_i}{\tau}\right)}$$
 
 Where:
-- $S_i \in [0, 100]$ is the historical suspicion score of the $i$-th audited article.
-- $w_i = G_i \cdot E_i$ is the evidence weight combining verbatim grounding ratio $G_i$ and reviewer expertise $E_i$.
-- $\Delta t_i$ is the age of the audit receipt in days, decaying over half-life $\tau = 30\text{ days}$.
+- Article suspicion score (0 to 100) is the historical [Calibrated Suspicion Score](/docs/mathematics/formula-reference#formula-calibrated-suspicion) of the i-th audited article.
+- Evidence weight combines each receipt's [Verbatim Grounding Ratio](/docs/mathematics/formula-reference#formula-grounding-ratio) and reviewer [Empirical Bayes Domain Expertise](/docs/mathematics/formula-reference#formula-empirical-bayes-expertise).
+- Receipt age in days decays exponentially over a 30-day half-life.
 
 | DCI Score Tier | Reputation Classification | Editorial Characterization | Sifter Action |
 | :--- | :--- | :--- | :--- |
-| **$90.0 – 100.0$** | **Tier A: Pristine Standard** | Verifiable sourcing, primary citations ($G=1.00$), transparent corrections | Pass-through with zero delay |
-| **$80.0 – 89.9$** | **Tier B: Reliable / Certified** | High-standard reporting with occasional ungrounded assertions | Normal queue evaluation |
-| **$65.0 – 79.9$** | **Tier C: Monitored / Mixed** | Active local news with mixed commercial advertorials or single-source PR | Mandatory heuristic audit |
-| **$45.0 – 64.9$** | **Tier D: Watchlist** | Frequent clickbait headers, ungrounded opinion cloaked as news | Priority heuristic audit |
-| **$0.0 – 44.9$** | **Tier E: Quarantine** | Coordinated astroturfing, scam lures, ungrounded deception | Flagged in morning briefing & Wall of Shame |
+| **90.0 – 100.0** | **Tier A: Pristine Standard** | Verifiable sourcing, primary citations ([G = 1.00](/docs/mathematics/formula-reference#formula-grounding-ratio)), transparent corrections | Pass-through with zero delay |
+| **80.0 – 89.9** | **Tier B: Reliable / Certified** | High-standard reporting with occasional ungrounded assertions | Normal queue evaluation |
+| **65.0 – 79.9** | **Tier C: Monitored / Mixed** | Active local news with mixed commercial advertorials or single-source PR | Mandatory heuristic audit |
+| **45.0 – 64.9** | **Tier D: Watchlist** | Frequent clickbait headers, ungrounded opinion cloaked as news | Priority heuristic audit |
+| **0.0 – 44.9** | **Tier E: Quarantine** | Coordinated astroturfing, scam lures, ungrounded deception | Flagged in morning briefing & Wall of Shame |
 
-In live scoring, `compute_domain_dci()` in `credence/pipeline/scoring.py` calculates:
+In live scoring, `compute_domain_dci()` in `credence/pipeline/scoring.py` calculates the [Domain Credence Index (DCI)](/docs/mathematics/formula-reference#formula-dci):
 
 $$\text{DCI} = \text{clamp}_{[0,100]}\!\left(100 - \left(0.50 \cdot \bar{S}_{\text{recency}} + 0.30 \cdot \min(50.0, \bar{D}) + 0.20 \cdot (1 - \bar{R}_{\text{byline}}) \cdot 100\right)\right)$$
 
-where $\bar{D}$ is mean suspicion density and $\bar{R}_{\text{byline}}$ is the domain's average byline attribution ratio.
+using mean [Suspicion Density](/docs/mathematics/formula-reference#formula-suspicion-density) and the domain's average [byline attribution ratio](/docs/mathematics/formula-reference#formula-asi).

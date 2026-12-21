@@ -2,11 +2,11 @@
 title: Interface Telemetry Loopback Protocol (ITLP-v1)
 description: Privacy-preserving local usability metrics, performance telemetry, and anonymous feedback loops.
 since_version: v1.12.0
-verified_version: v2.34.1
-last_verified: 2026-12-20
+verified_version: v2.34.3
+last_verified: 2026-12-21
 sidebar:
   order: 11
-last_edited: 2026-12-20
+last_edited: 2026-12-21
 ---
 
 # Interface Telemetry Loopback Protocol (ITLP-v1)
@@ -47,7 +47,7 @@ Unlike conventional surveillance analytics, ITLP-v1 is strictly **zero-knowledge
 
 1. **Latency Distributions**: P50, P90, and P99 audit completion latency across profiles (FREE, BALANCED, ULTRA).
 2. **Headroom Utilization**: Real-time spending trajectory relative to configured hourly/daily ceilings.
-3. **P2P Work-Sharing Efficiency**: Ratio of mesh cache hits vs. raw LLM inference invocations (theoretical $92.3\%$ upper bound in 13-node cluster: $1 - 1/13$).
+3. **P2P Work-Sharing Efficiency**: Ratio of mesh cache hits vs. raw LLM inference invocations (theoretical 92.3% upper bound in a 13-node cluster per [BitTorrent Work-Sharing Compute Savings](/docs/mathematics/formula-reference#formula-bittorrent-savings)).
 4. **Interface Symmetry Concordance**: Measuring feature usage parity across CLI, FastMCP 2.0, Textual TUI, and Web.
 
 ---
@@ -80,9 +80,9 @@ Credence closes the loop between production telemetry and epistemic evaluation t
 
 | Loopback Phase | Metric Inspected | Trigger Threshold | Autonomous Self-Correction |
 | :--- | :--- | :--- | :--- |
-| **1. Grounding Drift** | Mesh average grounding ratio $\bar{G}$ | $\bar{G} < 0.950$ | Increases prompt thinking token budget |
-| **2. Astroturf Flare** | SimHash pairwise collision rate | $> 20\%$ cross-domain | Tightens Shannon entropy filter ($H < 0.35$) |
-| **3. Token Exhaustion**| Hourly quota burn rate | $> 80,000$ tokens/hr | Throttles background feed sifter interval |
+| **1. Grounding Drift** | Mesh average [grounding ratio](/docs/mathematics/formula-reference#formula-grounding-ratio) | < 0.950 | Increases prompt thinking token budget |
+| **2. Astroturf Flare** | [SimHash](/docs/mathematics/formula-reference#formula-simhash-hamming) pairwise collision rate | > 20% cross-domain | Tightens [entropy filter](/docs/mathematics/formula-reference#formula-penalized-entropy) (< 0.35) |
+| **3. Token Exhaustion**| Hourly quota burn rate | > 80,000 tokens/hr | Throttles background feed sifter interval |
 
 ```bash
 # Check telemetry loopback status and run parity test gate

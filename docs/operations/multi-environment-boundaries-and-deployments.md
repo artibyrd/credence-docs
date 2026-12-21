@@ -3,9 +3,9 @@ title: 'Operational Guide: Multi-Environment Boundaries and Deployments'
 description: Comprehensive operational runbook detailing project, account, domain,
   CI/CD secrets, and data boundary isolation between Basic Dev and Advanced Prod deployments.
 since_version: v1.18.0
-verified_version: v2.34.1
-last_verified: 2026-12-20
-last_edited: 2026-12-20
+verified_version: v2.34.3
+last_verified: 2026-12-21
+last_edited: 2026-12-21
 ---
 
 # Operational Guide: Multi-Environment Boundaries and Deployments
@@ -32,7 +32,7 @@ This guide details the operational boundaries, governance rules, and automated d
 
 ## 2. GitHub Actions Secrets Configuration Matrix
 
-To enable automated multi-environment CI/CD deployment pipelines, configure the following secrets in GitHub ([`artibyrd/credence` $\rightarrow$ Settings $\rightarrow$ Secrets and variables $\rightarrow$ Actions](https://github.com/artibyrd/credence/settings/secrets/actions)):
+To enable automated multi-environment CI/CD deployment pipelines, configure the following secrets in GitHub ([artibyrd/credence → Settings → Secrets and variables → Actions](https://github.com/artibyrd/credence/settings/secrets/actions)):
 
 | Secret Name | Required For | Example / Description |
 | :--- | :--- | :--- |
@@ -50,16 +50,16 @@ To enable automated multi-environment CI/CD deployment pipelines, configure the 
 The ecosystem provides two dedicated deployment workflows:
 
 ### 1. Development Deployment (`.github/workflows/deploy-dev.yml`)
-- Triggered on pull requests to `main`, pushes to `develop` or `main`, or manual `workflow_dispatch`.
-- Builds container tag `gcr.io/<DEV_PROJECT>/credence-dev:latest`.
-- Deploys `credence-dev` in Economy profile (512Mi RAM, `min_instances=0`, `max_instances=1`).
-- Runs live probe gate: `curl -sSL -f https://<DEV_SERVICE_URL>/health`.
+- Triggered on pull requests to main, pushes to develop or main, or manual workflow dispatch.
+- Builds container tag gcr.io/<DEV_PROJECT>/credence-dev:latest.
+- Deploys credence-dev in Economy profile (512 MiB RAM, min 0 / max 1 instance).
+- Runs live probe gate against the dev service health endpoint.
 
 ### 2. Production Release Deployment (`.github/workflows/deploy-backend.yml`)
-- Triggered on pushes to `main` touching backend paths, version tags (`v*.*.*`), or manual `workflow_dispatch`.
-- Builds container tag `gcr.io/<PROD_PROJECT>/credence-server:latest`.
-- Deploys `credence-server` in Balanced profile (`1024Mi` RAM, `min_instances=0`, `max_instances=2`).
-- Runs live probe gate: `curl -sSL -f https://<PROD_SERVICE_URL>/health`.
+- Triggered on pushes to main touching backend paths, version tags (v*.*.*), or manual workflow dispatch.
+- Builds container tag gcr.io/<PROD_PROJECT>/credence-server:latest.
+- Deploys credence-server in Balanced profile (1024 MiB RAM, min 0 / max 2 instances).
+- Runs live probe gate against the production service health endpoint.
 
 ---
 

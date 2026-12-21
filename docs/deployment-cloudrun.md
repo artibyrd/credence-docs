@@ -3,9 +3,9 @@ title: Cloud Run Deployment & Dual-Tier Monitoring Guide
 description: Deploying to Google Cloud Run with Terraform, $15/mo budget cap, scale-to-zero
   compute, Workload Identity Federation, and automated CI/CD.
 since_version: v1.8.0
-verified_version: v2.34.1
-last_verified: 2026-12-20
-last_edited: 2026-12-20
+verified_version: v2.34.3
+last_verified: 2026-12-21
+last_edited: 2026-12-21
 ---
 
 # Cloud Run Deployment & Dual-Tier Monitoring Guide
@@ -233,11 +233,11 @@ Add the remote endpoint to your `mcp_config.json`:
 
 In serverless scale-to-zero compute topologies (`min_instance_count = 0`), container instances start with an ephemeral local disk. Credence automatically preserves historical audits, snapshots, and node identity via zero-touch Google Cloud Storage synchronization:
 
-1. **Pre-Boot Restore Hook**: Before `init_db()` runs on container startup, the server checks if the local SQLite database exists. If empty or fresh, it downloads `gs://<PROJECT_ID>-seeds-nexus/backups/credence_latest.db.gz` (with fallback to the newest timestamped archive), validates SQLite PRAGMA integrity, and hydrates the database in `<200ms`.
-2. **Dual-Pointer Cloud Uploads**: Backups simultaneously push the immutable timestamped snapshot (`credence_YYYYMMDD_HHMMSS.db.gz`) and the latest pointer (`credence_latest.db.gz`) along with their Ed25519-signed RFC 8785 manifests.
+1. **Pre-Boot Restore Hook**: Before `init_db()` runs on container startup, the server checks if the local SQLite database exists. If empty or fresh, it downloads `gs://<PROJECT_ID>-seeds-nexus/backups/credence_latest.db.gz` (with fallback to the newest timestamped archive), validates SQLite PRAGMA integrity, and hydrates the database in <200 ms.
+2. **Dual-Pointer Cloud Uploads**: Backups simultaneously push the immutable timestamped snapshot (credence_YYYYMMDD_HHMMSS.db.gz) and the latest pointer (credence_latest.db.gz) along with their Ed25519-signed RFC 8785 manifests.
 3. **Heartbeat & Event-Driven Sync**: Autonomous Epistemic Boredom cycles (`/cron/boredom`), feed sifter passes, and manual audits automatically create and upload asynchronous snapshots.
 4. **Graceful Scale-to-Zero Shutdown**: During container scale-down (SIGTERM), the server flushes the SQLite WAL and awaits cloud snapshot completion before process termination.
-5. **Least-Privilege Storage IAM**: The runtime service account (`credence-cloud-run-sa`) requires `roles/storage.objectAdmin` on the seeds/backups bucket (`<PROJECT_ID>-seeds-nexus`), while maintaining read-only isolation across other cloud infrastructure.
+5. **Least-Privilege Storage IAM**: The runtime service account (credence-cloud-run-sa) requires `roles/storage.objectAdmin` on the seeds/backups bucket, while maintaining read-only isolation across other cloud infrastructure.
 
 ---
 
@@ -269,9 +269,9 @@ The repository provides a single canonical parameterized operator command family
 When operating under `min_instance_count = 0` ($0.00 idle compute ceiling), Credence implements a 5-pillar serverless cold start optimization framework:
 
 1. **Startup CPU Boost (`startup_cpu_boost = true`)**: Dynamically allocates 2–4 vCPUs during container boot to accelerate CPU-bound Python AST parsing and import graph loading.
-2. **Direct Virtualenv Binary Execution**: Bypasses Poetry's CLI wrapper by executing `/app/.venv/bin/credence serve` directly with `PATH="/app/.venv/bin:$PATH"`, saving ~950ms.
-3. **Build-Time Bytecode Precompilation (`compileall`)**: Docker images precompile `.pyc` files during build, eliminating AST compilation on cold boots.
-4. **Lazy Dependency Deferral**: Heavy modules (`trafilatura`, `dateparser`, `playwright`) are lazy-loaded inside tool handlers, dropping module import latency by >48%.
-5. **Calibrated Startup Probe Sizing**: Configured with `failure_threshold = 30`, `period_seconds = 2`, `timeout_seconds = 2`, and `initial_delay_seconds = 0`, providing a 60s grace window for initial node germination while detecting HTTP readiness within ~1.5–2.0s once Uvicorn starts listening.
+2. **Direct Virtualenv Binary Execution**: Bypasses Poetry's CLI wrapper by executing `/app/.venv/bin/credence serve` directly with `/app/.venv/bin` on PATH, saving ~950 ms.
+3. **Build-Time Bytecode Precompilation (compileall)**: Docker images precompile .pyc files during build, eliminating AST compilation on cold boots.
+4. **Lazy Dependency Deferral**: Heavy modules (trafilatura, dateparser, playwright) are lazy-loaded inside tool handlers, dropping module import latency by >48%.
+5. **Calibrated Startup Probe Sizing**: Configured with failure threshold 30, period 2 s, timeout 2 s, and initial delay 0 s—providing a 60 s grace window for initial node germination while detecting HTTP readiness within ~1.5–2.0 s once Uvicorn starts listening.
 
 *For complete benchmarks and mathematical breakdown, see the [Cloud Run Cold Start Blueprint](blueprints/cloudrun-scale-to-zero-cold-start-optimization.md) and [Engineering Blog Essay](../blog/taming-the-10-second-cold-start-scale-to-zero.md).*

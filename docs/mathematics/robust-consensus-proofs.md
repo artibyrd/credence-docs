@@ -3,9 +3,9 @@ title: The Mathematics of Robust Consensus
 description: Mathematical proofs of the Domain Authority Weighted Median, Byzantine
   3f+1 tolerance, and the Galileo Rule.
 since_version: v1.0.0
-verified_version: v2.34.1
-last_verified: 2026-12-20
-last_edited: 2026-12-20
+verified_version: v2.34.3
+last_verified: 2026-12-21
+last_edited: 2026-12-21
 ---
 
 # The Mathematics of Robust Consensus
@@ -17,7 +17,7 @@ Decentralized consensus over qualitative or factual evaluations cannot rely on s
 | Mechanism | Sybil Cartel Resistance | Vulnerability to Outliers | Factual Discovery Protection |
 | :--- | :--- | :--- | :--- |
 | **Arithmetic Mean** | ❌ Fails (1 node shifts score by $100/N$) | Extremely High | ❌ Outliers skew truth |
-| **Unweighted Median** | ⚠️ Moderate ($>50\%$ cheap node puppet attack) | Low | ❌ Ignores solitary whistleblowers |
+| **Unweighted Median** | ⚠️ Moderate (>50% cheap node puppet attack) | Low | ❌ Ignores solitary whistleblowers |
 | **Credence Weighted Median + Galileo** | ✅ **Resilient ($3f+1$ Domain Entropy)** | **Zero (Trimmed)** | ✅ **100% Protected (Asymmetric Grounding)** |
 
 ---
@@ -53,7 +53,7 @@ $$\sum_{j=1}^{k-1} W_{(j)} < \frac{W_{\text{total}}}{2} \quad \text{and} \quad \
 ### Weighted-Median Breakdown vs. Byzantine Quorum ($N \ge 3f + 1$)
 In an arithmetic mean, a single compromised node submitting $S = 100.0$ shifts the score by $\frac{100}{N}$. The weighted median achieves the optimal 50% statistical breakdown point over authority mass: an adversary must control strictly more than **50% of active weighted domain authority** to shift $S_{\text{consensus}}$.
 
-At the network quorum layer, Credence pairs this estimator with the asynchronous Byzantine fault bound $N \ge 3f + 1$ ($f = \lfloor(N - 1)/3\rfloor$, requiring $\ge 66\%$ active band agreement for `is_byzantine_resilient = True`). Up to $f = 4$ colluding nodes in a 13-node cluster can neither forge quorum finality nor shift the trimmed median.
+At the network quorum layer, Credence pairs this estimator with the asynchronous Byzantine fault bound $N \ge 3f + 1$ ($f = \lfloor(N - 1)/3\rfloor$, requiring >= 66% active band agreement for `is_byzantine_resilient = True`). Up to $f = 4$ colluding nodes in a 13-node cluster can neither forge quorum finality nor shift the trimmed median.
 
 ---
 
@@ -85,7 +85,7 @@ $$C_{\text{effective}} = \min(C_{\text{lifetime}}, C_{\text{recent, 20}})$$
 $$C_{\text{floor}} = 0.70 \times G_e \times D_e$$
 
    Furthermore, consensus authority weight scales linearly by $D_e$ for $D_e > 0.50$ and quadratically by $D_e^2$ once $D_e \le 0.50$, withdrawing outlier immunity (`galileo_escalation = True`).
-3. **Automated Slashing**: After 3 consecutive zero-dampening windows (`consecutive_zero_dampening >= 3`), `record_domain_evaluation` automatically invokes `slash_domain_expertise` (multiplying expertise by $0.5$), isolating compromised veteran nodes while preserving legitimate one-off whistleblower discoveries.
+3. **Automated Slashing**: After 3 consecutive zero-dampening windows (`consecutive_zero_dampening >= 3`), `record_domain_evaluation` automatically invokes `slash_domain_expertise` (multiplying expertise by 0.5), isolating compromised veteran nodes while preserving legitimate one-off whistleblower discoveries.
 
 ---
 

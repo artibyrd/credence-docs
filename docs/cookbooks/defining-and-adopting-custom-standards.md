@@ -2,9 +2,9 @@
 title: Defining & Adopting Custom Standards in Credence
 description: Complete operator and researcher handbook for authoring epistemic rule catalogs, executing the synthetic benchmark gauntlet, and achieving autonomous decentralized mesh adoption.
 since_version: v2.16.0
-verified_version: v2.34.1
-last_verified: 2026-12-20
-last_edited: 2026-12-20
+verified_version: v2.34.3
+last_verified: 2026-12-21
+last_edited: 2026-12-21
 ---
 
 # Defining & Adopting Custom Standards in Credence
@@ -21,18 +21,18 @@ Epistemic standards in Credence operate across three distinct tiers:
 
 | Tier | Scope & Standards | Ratification Quorum & Authority |
 | :--- | :--- | :--- |
-| **🏛️ Tier 0: Universal General** | SPJ Journalistic Ethics, IEP Logical Fallacies, Deceptive UI Dark Patterns | Global Byzantine Quorum $\ge 66.7\%$ across active anchors ($N \ge 3f + 1$) |
-| **🔬 Tier 1: Domain Specialist** | SEC 10-K Disclosures, Clinical Medicine Trials, Municipal Regulations | Domain Expertise-Weighted Median $\ge 70.0\%$ among verified authority nodes |
+| **🏛️ Tier 0: Universal General** | SPJ Journalistic Ethics, IEP Logical Fallacies, Deceptive UI Dark Patterns | Global [Byzantine Quorum](/docs/mathematics/formula-reference#formula-byzantine-quorum) >= 66.7% across active anchors |
+| **🔬 Tier 1: Domain Specialist** | SEC 10-K Disclosures, Clinical Medicine Trials, Municipal Regulations | Domain Expertise-Weighted Median >= 70.0% among verified authority nodes |
 | **🏢 Tier 2: Sovereign Niche** | Municipal Conflict Disclosures, Enterprise Custom Policies | Sponsoring Organization Sovereign Ed25519 Root Key |
 
 ### Tier 0: Universal General Standards
 - **Scope**: Universal baseline principles of empirical truth, journalistic ethics ([SPJ](https://www.spj.org/ethicscode.asp)), formal logic ([IEP](https://iep.utm.edu/fallacy/)), and consumer protection against deceptive UI dark patterns.
-- **Ratification Threshold**: Global Byzantine Quorum $\ge 66.7\%$ across all active network anchors ($N \ge 3f + 1$).
+- **Ratification Threshold**: Global [Byzantine Quorum](/docs/mathematics/formula-reference#formula-byzantine-quorum) >= 66.7% across all active network anchors.
 - **Primacy Invariant**: Specialist and niche standards cannot override or weaken Tier 0 protections.
 
 ### Tier 1: Domain Specialist Catalogs
 - **Scope**: Rigorous technical standards requiring verified subject-matter expertise (e.g. SEC non-GAAP reconciliations in finance, Phase III double-blind trial claims in clinical medicine).
-- **Ratification Threshold**: Expertise-Weighted Median Consensus $\ge 70.0\%$ among verified domain authority nodes ($E_i$).
+- **Ratification Threshold**: Expertise-Weighted Median Consensus >= 70.0% among verified domain authority nodes ([Empirical Bayes Domain Expertise](/docs/mathematics/formula-reference#formula-empirical-bayes-expertise)).
 
 ### Tier 2: Sovereign Niche & White-Label Rules
 - **Scope**: Organization-specific or municipal policies (e.g. InMaricopa municipal conflict-of-interest disclosures, enterprise internal communication standards).
@@ -46,16 +46,16 @@ Every standard advances through five automated stages:
 
 | Stage | Target Lifecycle Event | Gate & Acceptance Criteria |
 | :--- | :--- | :--- |
-| **1. DRAFT** | YAML Catalog Authoring | $\ge 2$ distinct detection signals per rule, severity 1..5 |
-| **2. PROPOSED** | AST Schema Gate (<0.3s) | Strict PyYAML AST syntax & schema validation pass |
-| **3. CANDIDATE** | Synthetic Benchmark Gauntlet | $\mathcal{F}_1 \ge 0.87$, $\text{Precision} \ge 0.90$, $\text{Recall} \ge 0.85$, $\text{FPR} = 0.00\%$ |
+| **1. DRAFT** | YAML Catalog Authoring | >= 2 distinct detection signals per rule, severity 1..5 |
+| **2. PROPOSED** | AST Schema Gate (<0.3 s) | Strict PyYAML AST syntax & schema validation pass |
+| **3. CANDIDATE** | Synthetic Benchmark Gauntlet | F1 >= 0.87, Precision >= 0.90, Recall >= 0.85, FPR = 0.00% |
 | **4. SHADOW / VOTE**| Mesh Shadow Trial & Attestation | 500-audit live mesh canary + Signed Ed25519 envelopes |
-| **5. RATIFIED** | CAS Hot-Reload Pinning | Byzantine / Domain-Weighted Quorum met $\rightarrow$ Hot-Reload into registry |
+| **5. RATIFIED** | CAS Hot-Reload Pinning | Byzantine / Domain-Weighted Quorum met → Hot-Reload into registry |
 
-1. **Stage 1 (AST Schema Gate)**: Validates required YAML fields (`domain`, `name`, `clusters`, `rules`), enforces $\ge 2$ distinct detection signals per rule, and verifies severity ratings (1–5) in $<0.3\text{s}$.
+1. **Stage 1 (AST Schema Gate)**: Validates required YAML fields (`domain`, `name`, `clusters`, `rules`), enforces >= 2 distinct detection signals per rule, and verifies severity ratings (1–5) in <0.3 s.
 2. **Stage 2 (Synthetic Benchmark Gauntlet)**: Evaluates candidate rules against positive test fixtures and the immutable **Golden Control Corpus**. Hard acceptance gates:
    $$\mathcal{F}_1 \ge 0.87, \quad \text{Precision} \ge 0.90, \quad \text{Recall} \ge 0.85, \quad \text{FPR} = 0.00\%, \quad G = 1.00$$
-3. **Stage 3 (Mesh Shadow Trials)**: Nodes run the candidate standard in the background on live RSS/Atom feeds (500 audits) with a **1-canary concurrency cap** and **$\ge 40\%$ token headroom floor** to ensure zero disruption to production audits.
+3. **Stage 3 (Mesh Shadow Trials)**: Nodes run the candidate standard in the background on live RSS/Atom feeds (500 audits) with a **1-canary concurrency cap** and **>= 40% [Token Headroom](/docs/mathematics/formula-reference#formula-token-headroom) floor** to ensure zero disruption to production audits.
 4. **Stage 4 (Deterministic Node Attestation Quorum)**: Nodes evaluate shadow scorecards and sign RFC 8785 canonical JSON vote envelopes with Ed25519 keys.
 5. **Stage 5 (Hot-Reload Pinning)**: Ratified catalogs are assigned a sequential SemVer (e.g. `v1.0.0`), pinned to content-addressed storage (CAS), and hot-reloaded across the mesh without server restart.
 
@@ -186,7 +186,7 @@ Visit [https://credence.foundation/#governance](https://credence.foundation/#gov
 
 ## 5. Temporal Trajectory DAG & Immutability
 
-When standards evolve (e.g. `v1.0.0` $\rightarrow$ `v2.0.0`):
+When standards evolve (e.g. `v1.0.0` → `v2.0.0`):
 1. **Historical Receipts Remain Bit-for-Bit Verifiable**: Past audits signed under `v1.0.0` maintain their original catalog SHA-256 hash forever.
-2. **DAG Leaf Append**: Re-auditing an existing article under `v2.0.0` appends a new snapshot leaf to the temporal SQLite DAG, tracking score velocity ($\Delta S$) and SimHash Hamming distance deltas without overwriting historical receipts.
+2. **DAG Leaf Append**: Re-auditing an existing article under `v2.0.0` appends a new snapshot leaf to the temporal SQLite DAG, tracking score velocity (change in [Calibrated Suspicion Score](/docs/mathematics/formula-reference#formula-calibrated-suspicion)) and [SimHash-64 Hamming distance](/docs/mathematics/formula-reference#formula-simhash-hamming) deltas without overwriting historical receipts.
 3. **Deprecation Highway**: Retired standards maintain an explicit `superseded_by` pointer for seamless migration.

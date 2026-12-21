@@ -3,9 +3,9 @@ title: The Economics of Decentralized Truth
 description: Economic modeling of BitTorrent-style attestation sharing, token budget
   optimization, and the theoretical 92.3% 13-node compute-savings ceiling.
 since_version: v1.0.0
-verified_version: v2.34.1
-last_verified: 2026-12-20
-last_edited: 2026-12-20
+verified_version: v2.34.3
+last_verified: 2026-12-21
+last_edited: 2026-12-21
 ---
 
 # The Economics of Decentralized Truth
@@ -33,7 +33,7 @@ For $N = 13$ and $A = 500$:
 $$\text{Cost}_{\text{standalone}} = 13 \times 500 \times \$0.012 = \$78.00/\text{day} \quad (\$2,340/\text{month})$$
 
 ### Cooperative Mesh Work-Sharing
-Articles are partitioned across the $N$ nodes via Highest Random Weight (HRW) Rendezvous Hashing. Each node audits an expected $\frac{A}{N}$ articles, signs the RFC 8785 canonical payload with Ed25519, and gossips the attestation to the remaining $N - 1$ peers (`check_mesh_effort_avoidance` for peers with $Q_i \ge 0.85$):
+Articles are partitioned across the $N$ nodes via [Highest Random Weight (HRW) Rendezvous Hashing](/docs/mathematics/formula-reference#formula-hrw-affinity). Each node audits an expected $\frac{A}{N}$ articles, signs the RFC 8785 canonical payload with Ed25519, and gossips the attestation to the remaining $N - 1$ peers (`check_mesh_effort_avoidance` for peers with [5-Factor Node Quality](/docs/mathematics/formula-reference#formula-node-quality) $Q_i \ge 0.85$):
 
 $$\text{Cost}_{\text{mesh}} = A \times C_{\text{eval}} = 500 \times \$0.012 = \$6.00/\text{day} \quad (\$180/\text{month})$$
 
@@ -41,14 +41,14 @@ $$\text{Cost per Node} = \frac{\$6.00}{13} \approx \$0.46/\text{day} \quad (\$13
 
 $$\text{Aggregate Compute Savings} = 1 - \frac{1}{N} = 1 - \frac{1}{13} \approx 92.307\%$$
 
-*(Note: $1 - \frac{1}{N}$ is the theoretical zero-overlap upper bound assuming single-auditor primary partitioning. When multi-node consensus quorums of size $M$ evaluate contested claims, effective savings follow $1 - \frac{M}{N}$, yielding $76.92\%$ at $M = 3, N = 13$.)*
+*(Note: $1 - \frac{1}{N}$ is the theoretical zero-overlap upper bound assuming single-auditor primary partitioning. When multi-node consensus quorums of size $M$ evaluate contested claims, effective savings follow $1 - \frac{M}{N}$, yielding 76.92% at $M = 3, N = 13$.)*
 
 ---
 
 ## 2. Token Headroom & Safety Governor (The Invariant Bible)
 
 To prevent runaway inference spend across autonomous background daemons (`credence/pipeline/governor.py` and `credence/feeds/worker.py`):
-- **Headroom Margin**: Background feed synchronization defers non-Sentinel novel audits whenever rolling 24-hour daily token headroom drops below 30%, and throttles concurrency above 80% utilization.
+- **Headroom Margin**: Background feed synchronization defers non-Sentinel novel audits whenever rolling 24-hour daily [Token Headroom](/docs/mathematics/formula-reference#formula-token-headroom) drops below 30%, and throttles concurrency above 80% utilization.
 - **Offline Circuit Breaker**: When hourly token, daily token, or daily USD ceilings trip, the node enters `QUOTA_PRESERVED` mode (`quota_preserved = True`), falling back to deterministic structural heuristics (`offline_structural_heuristic@v1.1.0`) with confidence strictly capped at $\le 0.25$ (`HEURISTIC_MAX_CONFIDENCE_CEILING = 0.25`).
 
 ---
@@ -61,9 +61,9 @@ $$\text{AmortizedNodeCost} = \frac{C_{\text{origin}}}{N} \approx \frac{\$0.00044
 
 | Evaluation Paradigm | Unit Cost per Claim | Scalability Horizon | Cryptographic Auditability |
 | :--- | :---: | :--- | :--- |
-| **Human Fact-Checking** | $5.00$ – $50.00$ | Low ($<100$ articles/day) | Subjective narrative |
+| **Human Fact-Checking** | $5.00$ – $50.00$ | Low (<100 articles/day) | Subjective narrative |
 | **Monolithic LLM Scraper** | $0.001$ – $0.05$ | Medium (high bill-shock risk) | Mutable cloud database |
-| **Credence P2P Mesh ($N=13$)** | **$0.000034$ – $0.00092$** | **High ($>100,000$ articles/day)** | **Ed25519 Signed Attestation** |
+| **Credence P2P Mesh ($N=13$)** | **$0.000034$ – $0.00092$** | **High (>100,000 articles/day)** | **Ed25519 Signed Attestation** |
 
 ---
 

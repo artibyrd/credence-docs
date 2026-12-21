@@ -1,77 +1,314 @@
 /**
- * Credence Documentation Navigation, Sidebar, Footer & Social Metadata
+ * Credence Documentation Navigation, Scoped Sidebar, In-Page Outline & Footer
  * Zero-npm native ES module.
  */
 
 import { DOCS_REGISTRY } from '../app.js';
-import { getCleanRelativePath, getCanonicalDocUrl, isBlogContext, getDocsBaseUrl, getBlogBaseUrl } from './router.js';
-import { scrollToAnchor } from './doc-loader.js';
+import {
+  getCleanRelativePath,
+  getCanonicalDocUrl,
+  isBlogContext,
+  getDocsBaseUrl,
+  getBlogBaseUrl,
+} from './router.js';
 import { escapeHtml } from './formatters.js';
 
-export function updateSearchPills(activeFilter = 'all') {
-  const isBlog = isBlogContext();
-  const pillsContainer = document.getElementById('search-filter-pills');
-  if (!pillsContainer) return;
+export const NAV_SECTIONS = [
+  {
+    id: 'start',
+    label: 'Start',
+    icon: '🚀',
+    desc: 'Orientation, 60-second quickstarts, 14 interactive browser playgrounds, and multi-model portability.',
+    defaultDocId: 'docs/intro',
+    categories: [
+      'Getting Started',
+      'Interactive Playgrounds',
+      'Platform Portability & Sovereignty',
+    ],
+    highlights: [
+      'docs/quickstart-mcp',
+      'docs/intro',
+      'docs/playground',
+      'docs/portability/local-llm-airgap',
+    ],
+  },
+  {
+    id: 'guides',
+    label: 'Guides',
+    icon: '🛠️',
+    desc: 'Feature walkthroughs, 15 hands-on tutorials, deployment cookbooks, agentic workflows, and integrations.',
+    defaultDocId: 'docs/walkthroughs/01-auditing-webpages-and-text',
+    categories: [
+      'Feature Walkthroughs',
+      'Hands-On Tutorials',
+      'Developer Cookbooks',
+      'Agentic Engineering & Workflows',
+      'Client Ecosystem & Integrations',
+    ],
+    highlights: [
+      'docs/walkthroughs/01-auditing-webpages-and-text',
+      'docs/tutorials/03-claude-cursor-fastmcp',
+      'docs/cookbooks/taxonomy-engineering',
+      'docs/integrations/cli-scripting-guide',
+    ],
+  },
+  {
+    id: 'specs',
+    label: 'Specs',
+    icon: '📐',
+    desc: 'The Invariant Bible, system architecture, protocols, canonical formulas, mesh theory, and security.',
+    defaultDocId: 'docs/architecture',
+    categories: [
+      'Invariants & Architecture',
+      'Protocol Specifications',
+      'Specialized Industry Blueprints',
+      'Adversarial Security & Red Team',
+      'P2P Mesh & Graph Theory',
+      'Mathematical Foundations',
+    ],
+    highlights: [
+      'docs/invariants',
+      'docs/architecture',
+      'docs/mathematics/formula-reference',
+      'docs/protocols/mesh-protocol',
+    ],
+  },
+  {
+    id: 'ops',
+    label: 'Ops',
+    icon: '⚙️',
+    desc: 'Production Cloud Run, Docker and Kubernetes self-hosting, homelab nodes, databases, and failover.',
+    defaultDocId: 'docs/operations/deployment-prerequisites',
+    categories: ['Operations & Self-Hosting'],
+    highlights: [
+      'docs/operations/deployment-prerequisites',
+      'docs/operations/docker-compose-quickstart',
+      'docs/deployment-cloudrun',
+      'docs/operations/raspberry-pi-homelab',
+    ],
+  },
+  {
+    id: 'blog',
+    label: 'Blog',
+    icon: '📰',
+    desc: 'Investigative field forensics, The Wetware Chronicles, consensus mathematics, and homelab field notes.',
+    defaultDocId: 'blog/conflict-of-pun-terest',
+    categories: [
+      'Investigative Case Studies & Field Forensics',
+      'Dead Internet & Agentic Citizenship',
+      'The Wetware Chronicles (Rule SPJ-42.0)',
+      'Consensus Mathematics & Game Theory',
+      'Agentic Architecture & Sovereign AI',
+      'Homelab Ops & Field Infrastructure',
+    ],
+    highlights: [
+      'blog/conflict-of-pun-terest',
+      'blog/the-grounding-paradox-open-weights-on-real-news',
+      'blog/the-pareto-frontier-of-truth',
+      'blog/the-mk1-eyeball-invariant',
+    ],
+  },
+];
 
-  if (isBlog) {
-    pillsContainer.innerHTML = `
-      <button type="button" class="filter-pill ${activeFilter === 'all' ? 'active' : ''}" data-filter="all">All</button>
-      <button type="button" class="filter-pill ${activeFilter === 'dead-internet' ? 'active' : ''}" data-filter="dead-internet">Dead Internet</button>
-      <button type="button" class="filter-pill ${activeFilter === 'wetware' ? 'active' : ''}" data-filter="wetware">Wetware</button>
-      <button type="button" class="filter-pill ${activeFilter === 'cases' ? 'active' : ''}" data-filter="cases">Case Studies</button>
-      <button type="button" class="filter-pill ${activeFilter === 'finops' ? 'active' : ''}" data-filter="finops">FinOps &amp; Math</button>
-    `;
-  } else {
-    pillsContainer.innerHTML = `
-      <button type="button" class="filter-pill ${activeFilter === 'all' ? 'active' : ''}" data-filter="all">All</button>
-      <button type="button" class="filter-pill ${activeFilter === 'playgrounds' ? 'active' : ''}" data-filter="playgrounds">Playgrounds</button>
-      <button type="button" class="filter-pill ${activeFilter === 'invariants' ? 'active' : ''}" data-filter="invariants">Invariants</button>
-      <button type="button" class="filter-pill ${activeFilter === 'agentic' ? 'active' : ''}" data-filter="agentic">Agentic</button>
-      <button type="button" class="filter-pill ${activeFilter === 'fastmcp' ? 'active' : ''}" data-filter="fastmcp">FastMCP</button>
-      <button type="button" class="filter-pill ${activeFilter === 'tutorials' ? 'active' : ''}" data-filter="tutorials">Tutorials</button>
-    `;
+const OPS_SUBGROUPS = [
+  {
+    category: 'Cloud & Environments',
+    ids: new Set([
+      'docs/operations/deployment-prerequisites',
+      'docs/operations/single-vs-dual-project-gcp',
+      'docs/operations/multi-environment-boundaries-and-deployments',
+      'docs/deployment-cloudrun',
+      'docs/blueprints/cloudrun-scale-to-zero-cold-start-optimization',
+      'docs/operations/zero-downtime-canary-and-blue-green',
+      'docs/operations/cost-governance-and-dashboard',
+      'docs/operations/disaster-recovery-and-cross-region-failover',
+    ]),
+  },
+  {
+    category: 'Self-Hosting & Homelab',
+    ids: new Set([
+      'docs/operations/vendor-agnostic-self-hosting-and-docker',
+      'docs/operations/docker-compose-quickstart',
+      'docs/operations/kubernetes-and-helm-deployment',
+      'docs/operations/raspberry-pi-homelab',
+      'docs/operations/tailscale-wireguard-mesh',
+      'docs/operations/dev-environment-setup-and-homelab',
+      'docs/operator-guide',
+      'docs/operations/simple-vs-advanced-modes',
+      'docs/operations/customizations-and-upstream-sovereignty',
+    ]),
+  },
+  {
+    category: 'Scaling, Data & Reliability',
+    ids: new Set([
+      'docs/operations/blob-storage-r2',
+      'docs/operations/postgresql-cloud-scaling',
+      'docs/operations/database-pruning-wal',
+      'docs/operations/zero-downtime-database-migrations',
+      'docs/operations/pipeline-and-build-optimization',
+      'docs/bootstrap-seeds',
+      'docs/operations/node-roles',
+      'docs/operations/bicameral-testing-and-experiments',
+    ]),
+  },
+];
+
+let _drawerInitialized = false;
+
+export function resolveSectionForDoc(docId) {
+  if (!docId || docId === 'docs/home') return 'home';
+  for (const group of DOCS_REGISTRY) {
+    if (group.items.some((it) => it.id === docId)) {
+      const sec = NAV_SECTIONS.find((s) => s.categories.includes(group.category));
+      if (sec) return sec.id;
+    }
   }
+  return docId.startsWith('blog/') ? 'blog' : 'start';
+}
 
-  pillsContainer.querySelectorAll('.filter-pill').forEach(pill => {
-    pill.addEventListener('click', () => {
-      pillsContainer.querySelectorAll('.filter-pill').forEach(p => p.classList.remove('active'));
-      pill.classList.add('active');
-      const filter = pill.getAttribute('data-filter') || 'all';
-      if (typeof window.__applySearchFilter === 'function') {
-        window.__applySearchFilter(filter);
+export function renderSectionBar(activeDocId) {
+  const tabsContainer = document.getElementById('section-tabs');
+  if (!tabsContainer) return;
+
+  const activeSection = resolveSectionForDoc(activeDocId);
+  const docsBase = getDocsBaseUrl();
+  const blogBase = getBlogBaseUrl();
+
+  tabsContainer.querySelectorAll('.section-tab').forEach((tab) => {
+    const secId = tab.getAttribute('data-section');
+    tab.classList.toggle('active', secId === activeSection);
+    if (secId === activeSection) {
+      tab.setAttribute('aria-current', 'page');
+    } else {
+      tab.removeAttribute('aria-current');
+    }
+
+    const targetDocId = tab.getAttribute('data-doc-id') || '';
+    if (secId === 'home') {
+      tab.setAttribute('href', docsBase ? `${docsBase}/` : '/');
+    } else if (secId === 'blog') {
+      const slug = targetDocId.replace(/^blog\//, '');
+      tab.setAttribute('href', blogBase ? `${blogBase}/${slug}` : `/${slug}`);
+    } else if (targetDocId) {
+      const slug = targetDocId.replace(/^docs\//, '');
+      tab.setAttribute('href', docsBase ? `${docsBase}/${slug}` : `/${slug}`);
+    }
+  });
+
+  const mobileBtn = document.getElementById('mobile-drawer-btn');
+  if (mobileBtn) {
+    mobileBtn.style.display = activeSection === 'home' ? 'none' : '';
+  }
+}
+
+export function openMobileDrawer() {
+  const sidebar = document.getElementById('docs-sidebar');
+  const backdrop = document.getElementById('sidebar-backdrop');
+  const btn = document.getElementById('mobile-drawer-btn');
+  if (!sidebar) return;
+  sidebar.classList.add('drawer-open');
+  if (backdrop) backdrop.hidden = false;
+  if (btn) btn.setAttribute('aria-expanded', 'true');
+  document.body.classList.add('drawer-locked');
+}
+
+export function closeMobileDrawer() {
+  const sidebar = document.getElementById('docs-sidebar');
+  const backdrop = document.getElementById('sidebar-backdrop');
+  const btn = document.getElementById('mobile-drawer-btn');
+  if (!sidebar) return;
+  sidebar.classList.remove('drawer-open');
+  if (backdrop) backdrop.hidden = true;
+  if (btn) btn.setAttribute('aria-expanded', 'false');
+  document.body.classList.remove('drawer-locked');
+}
+
+export function setupMobileDrawer() {
+  if (_drawerInitialized || typeof document === 'undefined') return;
+  _drawerInitialized = true;
+
+  const openBtn = document.getElementById('mobile-drawer-btn');
+  const closeBtn = document.getElementById('sidebar-close-btn');
+  const backdrop = document.getElementById('sidebar-backdrop');
+
+  if (openBtn) {
+    openBtn.addEventListener('click', () => {
+      const sidebar = document.getElementById('docs-sidebar');
+      if (sidebar && sidebar.classList.contains('drawer-open')) {
+        closeMobileDrawer();
+      } else {
+        openMobileDrawer();
       }
     });
+  }
+  if (closeBtn) closeBtn.addEventListener('click', closeMobileDrawer);
+  if (backdrop) backdrop.addEventListener('click', closeMobileDrawer);
+
+  window.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape') {
+      const sidebar = document.getElementById('docs-sidebar');
+      if (sidebar && sidebar.classList.contains('drawer-open')) {
+        closeMobileDrawer();
+      }
+    }
   });
+}
+
+function getScopedGroups(section) {
+  const rawGroups = section.categories
+    .map((cat) => DOCS_REGISTRY.find((g) => g.category === cat))
+    .filter(Boolean);
+
+  if (section.id !== 'ops') {
+    return rawGroups;
+  }
+
+  // Visually subdivide the 25-item Operations & Self-Hosting category into 3 balanced sub-groups
+  const allOpsItems = rawGroups.flatMap((g) => g.items);
+  const buckets = OPS_SUBGROUPS.map((sg) => ({
+    category: sg.category,
+    items: [],
+  }));
+  const fallbackBucket = buckets[buckets.length - 1];
+
+  for (const item of allOpsItems) {
+    const idx = OPS_SUBGROUPS.findIndex((sg) => sg.ids.has(item.id));
+    if (idx !== -1) {
+      buckets[idx].items.push(item);
+    } else {
+      fallbackBucket.items.push(item);
+    }
+  }
+  return buckets.filter((b) => b.items.length > 0);
 }
 
 export function renderSidebar(activeId) {
   const container = document.getElementById('sidebar-nav');
   if (!container) return;
 
-  const isBlog = isBlogContext();
-  let groups = [...DOCS_REGISTRY];
+  const sectionId = resolveSectionForDoc(activeId);
+  renderSectionBar(activeId);
 
-  let savedStates = {};
-  try {
-    const raw = localStorage.getItem('credence_sidebar_groups_state');
-    if (raw) savedStates = JSON.parse(raw);
-  } catch (e) {}
+  if (sectionId === 'home') {
+    container.innerHTML = '';
+    return;
+  }
 
-  let renderedContent = '';
+  const section = NAV_SECTIONS.find((s) => s.id === sectionId) || NAV_SECTIONS[0];
+  const isBlog = section.id === 'blog' || isBlogContext();
+  const scopedGroups = getScopedGroups(section);
 
-  if (isBlog) {
-    const blogGroups = groups.filter(g => g.items.some(it => it.id.startsWith("blog/")));
-    
-    const renderedGroups = blogGroups.map((group, groupIdx) => {
-      const hasActiveItem = group.items.some(it => it.id === activeId);
-      let isOpen = false;
-      if (hasActiveItem) {
-        isOpen = true;
-      } else if (savedStates[group.category] !== undefined) {
-        isOpen = Boolean(savedStates[group.category]);
-      } else if (groupIdx === 0) {
-        isOpen = true;
-      }
+  const drawerTitle = document.getElementById('sidebar-drawer-title');
+  if (drawerTitle) {
+    drawerTitle.textContent = `${section.icon} ${section.label}`;
+  }
+
+  const totalInSection = scopedGroups.reduce((sum, g) => sum + g.items.length, 0);
+
+  const renderedGroups = scopedGroups
+    .map((group, groupIdx) => {
+      const hasActiveItem = group.items.some((it) => it.id === activeId);
+      const isOpen = hasActiveItem || (scopedGroups.length <= 3 && groupIdx === 0);
 
       return `
         <details class="sidebar-group" data-category="${escapeHtml(group.category)}" ${isOpen ? 'open' : ''}>
@@ -83,197 +320,79 @@ export function renderSidebar(activeId) {
             <span class="sidebar-badge">${group.items.length}</span>
           </summary>
           <ul class="sidebar-list">
-            ${group.items.map(item => `
-              <li class="sidebar-item" data-keywords="${escapeHtml((item.keywords || []).join(' '))}" data-desc="${escapeHtml(item.desc || '')}" data-category="${escapeHtml(group.category)}">
-                <a href="${getCleanRelativePath(item, true)}" class="sidebar-link ${item.id === activeId ? 'active' : ''}" data-doc-id="${item.id}">
+            ${group.items
+              .map(
+                (item) => `
+              <li class="sidebar-item">
+                <a href="${escapeHtml(getCleanRelativePath(item, isBlog))}" class="sidebar-link ${item.id === activeId ? 'active' : ''}" data-doc-id="${escapeHtml(item.id)}">
                   ${escapeHtml(item.title)}
                 </a>
               </li>
-            `).join('')}
+            `
+              )
+              .join('')}
           </ul>
         </details>
       `;
-    }).join('');
+    })
+    .join('');
 
-    renderedContent = `
-      <div class="sidebar-controls">
-        <button type="button" id="sidebar-toggle-all-btn" class="sidebar-toggle-btn" title="Toggle expand/collapse all categories">
-          <span class="toggle-icon">⇅</span> <span class="toggle-label">Toggle All</span>
-        </button>
-      </div>
-      ${renderedGroups}
-      <div class="sidebar-bridge-card">
-        <a href="${getDocsBaseUrl() ? getDocsBaseUrl() + '/' : '/'}" class="sidebar-bridge-link" data-plane="docs">
-          <span class="bridge-icon">📘</span>
-          <div class="bridge-text">
-            <span class="bridge-title">Technical Documentation</span>
-            <span class="bridge-subtitle">← Return to 3-tier technical reference</span>
-          </div>
-        </a>
-      </div>
-    `;
+  container.innerHTML = `
+    <div class="sidebar-section-label">
+      <span class="sidebar-section-title">${section.icon} ${escapeHtml(section.label)}</span>
+      <span class="sidebar-section-total">${totalInSection}</span>
+    </div>
+    ${renderedGroups}
+  `;
+}
+
+export function renderPageOutline() {
+  const docContent = document.getElementById('doc-content');
+  if (!docContent) return;
+
+  // Remove any previously injected outline
+  docContent.querySelectorAll('.page-outline').forEach((el) => el.remove());
+
+  // Never inject outline on the Documentation Homepage Hub
+  if (docContent.querySelector('.docs-home')) return;
+
+  const h2Headings = Array.from(docContent.querySelectorAll('h2[id]')).filter(
+    (h) => !h.closest('footer') && (h.textContent || '').trim().length > 0
+  );
+  if (h2Headings.length < 2) return;
+
+  const outlineEl = document.createElement('details');
+  outlineEl.className = 'page-outline';
+  outlineEl.innerHTML = `
+    <summary class="page-outline-summary">
+      <span class="page-outline-title">On this page · ${h2Headings.length} sections</span>
+      <span class="page-outline-chevron" aria-hidden="true">▾</span>
+    </summary>
+    <ol class="page-outline-list">
+      ${h2Headings
+        .map(
+          (h) =>
+            `<li><a href="#${escapeHtml(h.id)}" class="page-outline-link">${escapeHtml(h.textContent.trim())}</a></li>`
+        )
+        .join('')}
+    </ol>
+  `;
+
+  const metaBar = docContent.querySelector('.doc-metadata-bar');
+  const h1 = docContent.querySelector('h1');
+  if (metaBar && metaBar.parentNode) {
+    metaBar.insertAdjacentElement('afterend', outlineEl);
+  } else if (h1 && h1.parentNode) {
+    h1.insertAdjacentElement('afterend', outlineEl);
   } else {
-    const techGroups = groups.filter(g => !g.items.some(it => it.id.startsWith("blog/")));
-
-    const tier1Cats = ["Getting Started", "Platform Portability & Sovereignty", "Interactive Playgrounds"];
-    const tier2Cats = ["Feature Walkthroughs", "Hands-On Tutorials", "Developer Cookbooks", "Agentic Engineering & Workflows", "Client Ecosystem & Integrations", "Operations & Self-Hosting"];
-    const tier3Cats = ["Protocol Specifications", "Specialized Industry Blueprints", "Adversarial Security & Red Team", "P2P Mesh & Graph Theory", "Mathematical Foundations", "Invariants & Architecture"];
-
-    function renderTierGroups(categoryNames) {
-      return techGroups
-        .filter(g => categoryNames.includes(g.category))
-        .map((group, groupIdx) => {
-          const hasActiveItem = group.items.some(it => it.id === activeId);
-          let isOpen = false;
-          if (hasActiveItem) {
-            isOpen = true;
-          } else if (savedStates[group.category] !== undefined) {
-            isOpen = Boolean(savedStates[group.category]);
-          } else if (tier1Cats.includes(group.category) && groupIdx === 0) {
-            isOpen = true;
-          }
-
-          return `
-            <details class="sidebar-group" data-category="${escapeHtml(group.category)}" ${isOpen ? 'open' : ''}>
-              <summary class="sidebar-heading">
-                <span class="sidebar-heading-left">
-                  <span class="sidebar-chevron" aria-hidden="true">▶</span>
-                  <span class="sidebar-heading-text">${escapeHtml(group.category)}</span>
-                </span>
-                <span class="sidebar-badge">${group.items.length}</span>
-              </summary>
-              <ul class="sidebar-list">
-                ${group.items.map(item => `
-                  <li class="sidebar-item" data-keywords="${escapeHtml((item.keywords || []).join(' '))}" data-desc="${escapeHtml(item.desc || '')}" data-category="${escapeHtml(group.category)}">
-                    <a href="${getCleanRelativePath(item, false)}" class="sidebar-link ${item.id === activeId ? 'active' : ''}" data-doc-id="${item.id}">
-                      ${escapeHtml(item.title)}
-                    </a>
-                  </li>
-                `).join('')}
-              </ul>
-            </details>
-          `;
-        }).join('');
-    }
-
-    renderedContent = `
-      <div class="sidebar-controls">
-        <button type="button" id="sidebar-toggle-all-btn" class="sidebar-toggle-btn" title="Toggle expand/collapse all categories">
-          <span class="toggle-icon">⇅</span> <span class="toggle-label">Toggle All</span>
-        </button>
-      </div>
-
-      <div class="sidebar-tier-header" data-tier="1">
-        <div class="tier-badge-row">
-          <span class="tier-badge">TIER 1</span>
-          <span class="tier-label">Surface Lens</span>
-        </div>
-        <span class="tier-subtext">Orientation &amp; Quickstarts</span>
-      </div>
-      ${renderTierGroups(tier1Cats)}
-
-      <div class="sidebar-tier-header" data-tier="2">
-        <div class="tier-badge-row">
-          <span class="tier-badge">TIER 2</span>
-          <span class="tier-label">Focus Lens</span>
-        </div>
-        <span class="tier-subtext">Hands-On &amp; Workstations</span>
-      </div>
-      ${renderTierGroups(tier2Cats)}
-
-      <div class="sidebar-tier-header" data-tier="3">
-        <div class="tier-badge-row">
-          <span class="tier-badge">TIER 3</span>
-          <span class="tier-label">Deep Spectrum Lens</span>
-        </div>
-        <span class="tier-subtext">Protocols, Forensics &amp; Math</span>
-      </div>
-      ${renderTierGroups(tier3Cats)}
-
-      <div class="sidebar-bridge-card">
-        <a href="${getBlogBaseUrl() ? getBlogBaseUrl() + '/conflict-of-pun-terest' : '/conflict-of-pun-terest'}" class="sidebar-bridge-link" data-plane="blog">
-          <span class="bridge-icon">⭐</span>
-          <div class="bridge-text">
-            <span class="bridge-title">Featured Case Study: InMaricopa.com</span>
-            <span class="bridge-subtitle">Read forensic newsroom monopoly audit →</span>
-          </div>
-        </a>
-      </div>
-    `;
-  }
-
-  container.innerHTML = renderedContent;
-  updateSearchPills();
-
-  const planeToggleDocs = document.getElementById('plane-btn-docs');
-  const planeToggleBlog = document.getElementById('plane-btn-blog');
-  if (planeToggleDocs && planeToggleBlog) {
-    if (isBlog) {
-      planeToggleDocs.classList.remove('active');
-      planeToggleBlog.classList.add('active');
-    } else {
-      planeToggleDocs.classList.add('active');
-      planeToggleBlog.classList.remove('active');
-    }
-  }
-
-  // Attach toggle listeners to save preference
-  container.querySelectorAll('details.sidebar-group').forEach(el => {
-    el.addEventListener('toggle', () => {
-      const cat = el.getAttribute('data-category');
-      if (cat) {
-        try {
-          let cur = {};
-          const raw = localStorage.getItem('credence_sidebar_groups_state');
-          if (raw) cur = JSON.parse(raw);
-          cur[cat] = el.open;
-          localStorage.setItem('credence_sidebar_groups_state', JSON.stringify(cur));
-        } catch (e) {}
-      }
-    });
-  });
-
-  // Attach toggle-all button listener
-  const toggleAllBtn = document.getElementById('sidebar-toggle-all-btn');
-  if (toggleAllBtn) {
-    toggleAllBtn.addEventListener('click', () => {
-      const allDetails = container.querySelectorAll('details.sidebar-group');
-      const anyOpen = Array.from(allDetails).some(d => d.open);
-      const targetState = !anyOpen;
-      allDetails.forEach(d => {
-        d.open = targetState;
-      });
-      try {
-        let cur = {};
-        allDetails.forEach(d => {
-          const cat = d.getAttribute('data-category');
-          if (cat) cur[cat] = targetState;
-        });
-        localStorage.setItem('credence_sidebar_groups_state', JSON.stringify(cur));
-      } catch (e) {}
-    });
+    docContent.prepend(outlineEl);
   }
 }
 
+// Backward-compatible alias
 export function renderTableOfContents() {
-  const tocContainer = document.getElementById('toc-list');
-  if (!tocContainer) return;
-
-  const headings = document.querySelectorAll('.markdown-body h2, .markdown-body h3');
-  if (headings.length === 0) {
-    document.querySelector('.toc-sidebar')?.style.setProperty('display', 'none');
-    return;
-  }
-
-  document.querySelector('.toc-sidebar')?.style.removeProperty('display');
-  tocContainer.innerHTML = Array.from(headings).map(h => `
-    <li class="toc-item" style="${h.tagName === 'H3' ? 'margin-left: 0.75rem;' : ''}">
-      <a href="#${h.id}" class="toc-link">${escapeHtml(h.textContent)}</a>
-    </li>
-  `).join('');
+  return renderPageOutline();
 }
-
-// Setup Interactive Playgrounds
 
 export function renderGlobalFooter() {
   return `
@@ -293,8 +412,8 @@ export function renderGlobalFooter() {
             <h4>Governance</h4>
             <ul class="footer-links">
               <li><a href="https://credence.foundation">Taxonomy Foundation</a></li>
-              <li><a href="#docs/agent-invariants">Invariant Bible</a></li>
-              <li><a href="#docs/whitepaper">Epistemic Whitepaper</a></li>
+              <li><a href="#docs/invariants">The Invariant Bible</a></li>
+              <li><a href="#docs/architecture">Decentralized Architecture</a></li>
               <li><a href="https://blog.credence.run">Research Blog &amp; Essays</a></li>
             </ul>
           </div>
@@ -303,16 +422,16 @@ export function renderGlobalFooter() {
             <ul class="footer-links">
               <li><a href="https://admin.credence.run">Operator Admin</a></li>
               <li><a href="#docs/quickstart">Developer Quickstart</a></li>
-              <li><a href="#docs/tutorials/05-fastmcp-tools-and-resources">FastMCP 2.0 Server</a></li>
-              <li><a href="#docs/tutorials/07-cloudrun-production-ops">Cloud Run &amp; WIF Ops</a></li>
+              <li><a href="#docs/protocols/fastmcp">FastMCP 2.0 Integration</a></li>
+              <li><a href="#docs/deployment-cloudrun">Cloud Run &amp; WIF Ops</a></li>
             </ul>
           </div>
           <div class="footer-col">
             <h4>Community &amp; Tools</h4>
             <ul class="footer-links">
               <li><a href="#docs/playground">Interactive Playground</a></li>
+              <li><a href="#docs/mathematics/formula-reference">Formula Reference</a></li>
               <li><a href="#docs/topic-index">Topic Index Directory</a></li>
-              <li><a href="https://github.com/artibyrd/credence" target="_blank" rel="noopener">GitHub Source</a></li>
               <li><a href="#docs/changelog">Release Changelog</a></li>
             </ul>
           </div>
@@ -328,8 +447,15 @@ export function renderGlobalFooter() {
 export function updateSocialMetadata(target, isBlog) {
   if (!target || typeof document === 'undefined') return;
   const cleanTitle = (target.title || '').replace(/^[^\w\s]+/, '').trim();
-  const fullTitle = isBlog ? `${cleanTitle} — Credence Sovereign Blog` : `${cleanTitle} — Credence Docs`;
-  const desc = target.desc || 'Decoupled documentation and sovereign editorial blog engine for the Credence network.';
+  const fullTitle =
+    target.id === 'docs/home'
+      ? 'Credence Documentation & Sovereign Blog'
+      : isBlog
+        ? `${cleanTitle} — Credence Sovereign Blog`
+        : `${cleanTitle} — Credence Docs`;
+  const desc =
+    target.desc ||
+    'Decoupled documentation and sovereign editorial blog engine for the Credence network.';
   const canonicalUrl = getCanonicalDocUrl(target, isBlog);
 
   document.title = fullTitle;
@@ -358,4 +484,3 @@ export function updateSocialMetadata(target, isBlog) {
   }
   canonical.setAttribute('href', canonicalUrl);
 }
-

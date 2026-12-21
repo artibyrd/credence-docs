@@ -2,11 +2,11 @@
 title: 'Tutorial 06: Running a 13-Node Watts-Strogatz Chaos Simulation'
 description: Simulate a 13-node peer mesh in memory, inject Byzantine Sybil cartels, and verify the Galileo Rule override.
 since_version: v1.0.0
-verified_version: v2.34.1
-last_verified: 2026-12-20
+verified_version: v2.34.3
+last_verified: 2026-12-21
 sidebar:
   order: 6
-last_edited: 2026-12-20
+last_edited: 2026-12-21
 ---
 
 # Tutorial 06: Running a 13-Node Watts-Strogatz Chaos Simulation
@@ -15,17 +15,17 @@ In this tutorial, you will run an in-memory **Watts-Strogatz small-world mesh** 
 
 ---
 
-## 1. The Watts-Strogatz Topology ($N=13, k=4, \beta=0.20$)
+## 1. The Watts-Strogatz Topology (13 nodes, degree 4, rewiring p=0.20)
 
-A Watts-Strogatz graph blends local clustering with random shortcut links, letting gossip spread across all nodes in $O(\log N)$ hops. With $N=13$ nodes, the Byzantine fault-tolerance threshold is $f = \lfloor(N-1)/3\rfloor = 4$ colluding nodes.
+A [Watts-Strogatz small-world graph](/docs/mathematics/formula-reference#formula-watts-strogatz-clustering) blends local clustering with random shortcut links, letting gossip spread across all nodes in logarithmic hops. With 13 nodes, the [Byzantine fault-tolerance threshold](/docs/mathematics/formula-reference#formula-byzantine-quorum) is 4 colluding nodes.
 
 ![Figure 1.1: 13-node Watts-Strogatz peer mesh clustering and Byzantine Sybil cartel defense](assets/illustrations/mesh-network.svg)
 
 | Parameter | Value | Architectural Impact |
 | :--- | :---: | :--- |
-| **Total nodes ($N$)** | 13 | Complete small-world cluster for $3f+1$ testing |
-| **Mean degree ($k$)** | 4 | Each node targets 4 persistent peer links |
-| **Rewiring probability ($\beta$)** | 0.20 | Balances local clusters with global shortcuts |
+| **Total nodes (N)** | 13 | Complete small-world cluster for [Byzantine Quorum](/docs/mathematics/formula-reference#formula-byzantine-quorum) testing |
+| **Mean degree (k)** | 4 | Each node targets 4 persistent peer links |
+| **Rewiring probability (p)** | 0.20 | Balances local clusters with global shortcuts |
 
 ---
 
@@ -51,13 +51,13 @@ poetry run pytest tests/integration/test_mesh_byzantine_cartel.py -v
 
 | Cluster Group | Nodes | Behavior Under Test | Outcome |
 | :--- | :--- | :--- | :--- |
-| **Honest swarm** | 0–8 | Relays grounded audits ($G=1.00$) | Anchors weighted median |
-| **Domain specialist** | 12 | High expertise ($E_i \ge 0.70$), grounded quotes | Triggers Galileo Rule protection |
-| **Colluding cartel** | 9–11 (up to $f=4$) | Broadcasts ungrounded fraudulent scores | Outlier-trimmed; quality slashed |
+| **Honest swarm** | 0–8 | Relays grounded audits ([Grounding = 1.00](/docs/mathematics/formula-reference#formula-grounding-ratio)) | Anchors weighted median |
+| **Domain specialist** | 12 | High [empirical expertise](/docs/mathematics/formula-reference#formula-empirical-bayes-expertise) (>= 0.70), grounded quotes | Triggers Galileo Rule protection |
+| **Colluding cartel** | 9–11 (up to f=4) | Broadcasts ungrounded fraudulent scores | Outlier-trimmed; quality slashed |
 
 ### How the Galileo Rule Protects Minority Evidence
 
-When the weighted consensus median falls in the `CLEAN` band ($\le 15.0$) but at least one verified authority with grounded citations ($G \ge 0.80$) flags violations, Credence does not discard that authority as an outlier. Instead, `BayesianConsensusAggregator` anchors `consensus_score` to the median of the verified evidentiary authorities and sets `galileo_override=true` (unless divergence-acceleration dampening indicates the peer suddenly pivoted).
+When the weighted consensus median falls in the `CLEAN` band (<= 15.0) but at least one verified authority with grounded citations ([Grounding >= 0.80](/docs/mathematics/formula-reference#formula-grounding-ratio)) flags violations, Credence does not discard that authority as an outlier. Instead, `BayesianConsensusAggregator` anchors `consensus_score` to the median of the verified evidentiary authorities and sets `galileo_override=true` under [The Galileo Rule](/docs/mathematics/formula-reference#formula-galileo-override) (unless divergence-acceleration dampening indicates the peer suddenly pivoted).
 
 ---
 

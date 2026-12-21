@@ -4,21 +4,21 @@ description: How we eliminated unmocked socket timeouts, slashed build context u
   bloat by 99.7%, parallelized 200+ tests across cores, and achieved sub-40s pre-commit
   verification.
 since_version: v1.14.1
-verified_version: v2.34.1
-last_verified: 2026-12-20
-last_edited: 2026-12-20
+verified_version: v2.34.3
+last_verified: 2026-12-21
+last_edited: 2026-12-21
 ---
 
 # From 860MB to 2MB: Engineering a Sub-40-Second Multi-Plane CI/CD Pipeline
 
-**Published:** August 19, 2026 | **Author:** Credence Core Team | **Tags:** `ci-cd`, `devops`, `pytest`, `docker`, `cloudrun`, `performance`
+**Published:** August 19, 2026 | **Author:** Credence Core Team | **Tags:** ci-cd, devops, pytest, docker, cloudrun, performance
 
 ---
 
 Every growing codebase eventually hits the **CI/CD Sludge Threshold**: that insidious point where running a quick pre-commit check takes long enough for a developer to switch context, browse social media, or grab a coffee.
 
 In the Credence ecosystem, our strict architectural invariants require a 5-plane pre-commit verification gate (`just check`):
-1. **Preflight**: Verify developer toolchain dependencies (`poetry`, `docker`, `gcloud`, `wrangler`, `gh`, `terraform`).
+1. **Preflight**: Verify developer toolchain dependencies (Poetry, Docker, gcloud, Wrangler, gh, and Terraform).
 2. **Lint**: Ruff linting, formatting enforcement, and Mypy strict static type checking across 100+ files.
 3. **Hermetic Test Gauntlet**: 200+ unit, cryptographic, consensus, and security tests.
 4. **Infra Validation**: Terraform syntax and provider validation.
@@ -65,7 +65,7 @@ with patch("credence.feeds.parser.fetch_and_parse_feed", new_callable=AsyncMock)
 
 Credence includes an extensive suite of P2P mesh cluster tests (`test_mesh_cluster.py`) that simulate 13-node Watts-Strogatz graphs, multi-hop epidemic gossip diffusion, and Byzantine seed tampering.
 
-Even though our workstation featured an 8-core CPU (`Intel Core i7-7700K`), `pytest` was running tests sequentially on a single thread.
+Even though our workstation featured an 8-core CPU (Intel Core i7-7700K), pytest was running tests sequentially on a single thread.
 
 ### Step 1: Multi-Core Distribution with `pytest-xdist`
 We added `pytest-xdist = "^3.5.0"` to our development dependencies and updated our `Justfile` and CI workflows:
@@ -137,7 +137,7 @@ docs/**
 ## 5. Bottleneck 4: Cloud Build & Multi-Stage Concurrency
 
 In our remote CI/CD pipeline (`cloudbuild.yaml`), steps were executing strictly in serial:
-1. `quality-gate` (Ruff & Mypy) $\to$ 2. `test-gate` (Pytest) $\to$ 3. `docker-build` $\to$ 4. `docker-push` $\to$ 5. `cloud-run-deploy` $\to$ 6. `health-check-probe`.
+1. quality-gate (Ruff & Mypy) → 2. test-gate (Pytest) → 3. docker-build → 4. docker-push → 5. cloud-run-deploy → 6. health-check-probe.
 
 Steps 1 and 2 were completely independent but waited on each other. By adding `waitFor: ['-']` to both initial steps, Cloud Build starts them concurrently on separate worker threads:
 
@@ -188,7 +188,7 @@ Under strict bash execution (`set -euo pipefail`), our preflight checks were exe
 ver=$(terraform --version 2>&1 | head -n 1)
 ```
 
-Because `terraform --version` outputs multiple lines (including provider and platform details), `head -n 1` closes standard input after reading the first line. When Terraform attempted to write subsequent lines to the closed pipe, the Linux kernel issued a `SIGPIPE` signal (exit code 141). Under `pipefail`, this caused the preflight recipe to intermittently fail with exit 141.
+Because `terraform --version` outputs multiple lines (including provider and platform details), `head -n 1` closes standard input after reading the first line. When Terraform attempted to write subsequent lines to the closed pipe, the Linux kernel issued a SIGPIPE signal (exit code 141). Under `pipefail`, this caused the preflight recipe to intermittently fail with exit 141.
 
 We replaced `head -n 1` with stream-draining `sed -n '1p'` across all preflight checks:
 ```bash

@@ -2,9 +2,9 @@
 title: "Tutorial 15: Volunteer Compute & Worker Fleet Guide"
 description: "How to contribute spare compute to the open epistemic mempool, climb the volunteer leaderboard, and earn cryptographic achievement badges."
 since_version: "v2.22.0"
-verified_version: v2.34.1
-last_verified: 2026-12-20
-last_edited: 2026-12-20
+verified_version: v2.34.3
+last_verified: 2026-12-21
+last_edited: 2026-12-21
 ---
 
 # Tutorial 15: Volunteer Compute & Worker Fleet Guide
@@ -28,14 +28,14 @@ In a traditional fact-checking workflow, a single model or authority evaluates a
 2. **Open Mempool Queue**: The coordinator applies single-flight deduplication via content-addressable SHA-256 hashes.
 3. **Atomic Multi-Model Claim**: Eligible workers from distinct canonical model families (resolved server-side from `model_slug`) present an Ed25519 proof-of-possession signature to atomically claim time-bounded leases.
 4. **Blind Evaluation**: Each worker performs isolated evaluation and signs its report with Ed25519 without viewing peer submissions.
-5. **Bayesian Consensus**: The coordinator enforces fail-closed $G=1.00$ verbatim grounding, aggregates cross-model scores via `BayesianConsensusAggregator`, and triggers Galileo Rule overrides when grounded minority findings exist.
-6. **Attestation & Rewards**: Final signed attestations are archived, and contributor quality scores ($Q_w$) and all 10 achievement badges are updated.
+5. **Bayesian Consensus**: The coordinator enforces fail-closed [Verbatim Grounding 1.00](/docs/mathematics/formula-reference#formula-grounding-ratio), aggregates cross-model scores via `BayesianConsensusAggregator`, and triggers Galileo Rule overrides when grounded minority findings exist.
+6. **Attestation & Rewards**: Final signed attestations are archived, and [Volunteer Worker Quality Scores](/docs/mathematics/formula-reference#formula-worker-quality) (Q_w) and all 10 achievement badges are updated.
 
 Every volunteer worker performs **Blind Evaluation**:
 - Workers receive only the coordinator-captured normalized source text and URL to evaluate.
 - Workers cannot see other nodes' or workers' evaluations prior to submitting.
 - Submissions are cryptographically signed with the worker's unique Ed25519 keypair.
-- Verbatim grounding ($G=1.00$) is enforced fail-closed character-for-character: any hallucinated quote triggers HTTP 422 rejection and slashes worker quality ($Q_w$).
+- Verbatim grounding (100% exact-quote match) is enforced fail-closed character-for-character: any hallucinated quote triggers HTTP 422 rejection and slashes worker quality (Q_w).
 
 ---
 
@@ -133,10 +133,10 @@ When an audit is triggered inside Cursor or Claude on a hosted coordinator, your
 ## 5. Contributor Telemetry, Leaderboards & Badges
 
 As your worker daemon clears bounties, the coordinator continuously tracks your contributions:
-- **Quality Score ($Q_w$)**: Computed in `[0.10, 1.00]` from bounty volume, grounding accuracy ratio $A_{\text{ground}} = \frac{N_{\text{completed}}}{N_{\text{completed}} + R_{\text{reject}}}$, worker longevity, grounding-rejection slashing (`-0.15` each, capped at `-0.60`), and divergence slashing (`-0.20` each, capped at `-0.50`), displayed scaled × 10 as 0.0–10.0 on `credence.nexus`:
+- **[Volunteer Worker Quality Score](/docs/mathematics/formula-reference#formula-worker-quality) (Q_w)**: Computed in 0.10–1.00 from bounty volume, grounding accuracy ratio, worker longevity, grounding-rejection slashing (−0.15 each, capped at −0.60), and divergence slashing (−0.20 each, capped at −0.50), displayed scaled × 10 as 0.0–10.0 on credence.nexus:
   $$Q_w = \text{clamp}\!\left(0.50 + 0.25 \cdot \min\!\left(1, \frac{N_{\text{bounties}}}{50}\right) + 0.15 \cdot A_{\text{ground}} + 0.10 \cdot \min\!\left(1, \frac{T_{\text{days}}}{14}\right) - \min(0.60, 0.15 R_{\text{reject}}) - \min(0.50, 0.20 D_{\text{slash}}),\ 0.10,\ 1.00\right)$$
 - **Tokens Donated**: Authentic LLM prompt, completion, and thinking tokens reported by the worker's inference provider (clamped per submission to prevent wash-farming).
-- **Estimated Value Saved ($)**: Network savings calculated using blended baseline API rates ($0.34 per 1M tokens).
+- **Estimated Value Saved (USD)**: Network savings calculated using blended baseline API rates ($0.34 per 1M tokens).
 
 ### Achievement Badges (All 10 Registered Worker Milestones)
 
@@ -150,8 +150,8 @@ As your worker daemon clears bounties, the coordinator continuously tracks your 
 | 🧪 | `model_pioneer` | **Model Pioneer** | First worker to introduce and anchor a new model family on the coordinator. |
 | 🦉 | `night_owl` | **Night Owl** | Submit 1+ verified audit during off-peak UTC hours (00:00–05:59 UTC). |
 | ⚔️ | `weekend_warrior` | **Weekend Warrior** | Contribute 10+ verified audits during UTC Saturday/Sunday hours. |
-| 🎯 | `precision_striker` | **Precision Striker** | Accumulate 50+ verbatim-grounded citations with 0 grounding rejections and $Q_w \ge 0.80$. |
-| 🛡️ | `iron_worker` | **Iron Worker** | Complete 500+ audits with 0 grounding rejections and $Q_w \ge 0.85$. |
+| 🎯 | `precision_striker` | **Precision Striker** | Accumulate 50+ verbatim-grounded citations with 0 grounding rejections and Q_w >= 0.80. |
+| 🛡️ | `iron_worker` | **Iron Worker** | Complete 500+ audits with 0 grounding rejections and Q_w >= 0.85. |
 
 ---
 

@@ -2,11 +2,11 @@
 title: 'The Compute Ontology Revolution: Why Pure Math Belongs in compute_* Functions'
 description: How standardizing on compute_* naming across Python, TypeScript, and Rust eliminates state mutation bugs.
 since_version: v1.13.0
-verified_version: v2.34.1
-last_verified: 2026-12-20
+verified_version: v2.34.3
+last_verified: 2026-12-21
 sidebar:
   order: 23
-last_edited: 2026-12-20
+last_edited: 2026-12-21
 ---
 
 # The Compute Ontology Revolution: Why Pure Math Belongs in compute_* Functions
@@ -76,7 +76,7 @@ def compute_composite_quality(
 
 ## Benefits of the Compute Ontology
 
-- **Instant Hermetic Testing**: Pure `compute_*` functions can be unit-tested across millions of generative edge cases in $<1\text{ms}$ with zero fixtures or mocks.
+- **Instant Hermetic Testing**: Pure `compute_*` functions can be unit-tested across millions of generative edge cases in <1 ms with zero fixtures or mocks.
 - **Trivial Cross-Language Portability**: Pure calculation functions translate line-for-line from Python to TypeScript (in `app.js` and extension content scripts) and Rust.
 - **Effortless Parallelization**: Because they have zero side effects, `compute_*` pipelines scale across multi-core CPU threads without locks or mutexes.
 
@@ -89,7 +89,7 @@ To eliminate side-effects and ensure deterministic scoring across all platforms,
 
 | Compute Invariant | Mathematical Rule | Prohibited Operations | Verification Test Gate |
 | :--- | :--- | :--- | :--- |
-| **1. Pure Functions** | $f(x) = y$ depends only on inputs | Zero global state mutation | AST static scanner |
+| **1. Pure Functions** | Output f(x) = y depends only on inputs | Zero global state mutation | AST static scanner |
 | **2. Zero I/O** | `compute_*` functions never perform I/O | No network, database, or disk reads | `test_compute_naming_ontology` |
 | **3. Determinism** | Identical inputs produce identical outputs | No non-deterministic timestamps | Hermetic unit assertions |
 

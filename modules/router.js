@@ -5,15 +5,32 @@
 
 import { DOCS_REGISTRY } from '../app.js';
 import { loadDocument, scrollToAnchor, currentLoadedDocId } from './doc-loader.js';
-import { renderSidebar } from './nav.js';
+import { setupMobileDrawer } from './nav.js';
 import { setupSearch } from './search.js';
+
+let _routerInitialized = false;
+
+export const DOCS_HOME_TARGET = {
+  id: 'docs/home',
+  title: 'Documentation Hub',
+  path: '',
+  isHome: true,
+  desc: 'Explore Credence documentation, quickstarts, protocols, canonical mathematical formulas, interactive playgrounds, and sovereign field essays.',
+  keywords: ['home', 'hub', 'index', 'start', 'overview'],
+};
 
 export function getDomainContext() {
   const host = typeof window !== 'undefined' ? window.location.hostname : '';
   const pathname = typeof window !== 'undefined' ? window.location.pathname : '';
   const isDev = host.startsWith('dev.') || host.startsWith('mcp.dev.');
-  const isDocsDomain = host === 'docs.credence.run' || host === 'dev.docs.credence.run' || (isDev && (pathname === '/docs' || pathname.startsWith('/docs/')));
-  const isBlogDomain = host === 'blog.credence.run' || host === 'dev.blog.credence.run' || (isDev && (pathname === '/blog' || pathname.startsWith('/blog/')));
+  const isDocsDomain =
+    host === 'docs.credence.run' ||
+    host === 'dev.docs.credence.run' ||
+    (isDev && (pathname === '/docs' || pathname.startsWith('/docs/')));
+  const isBlogDomain =
+    host === 'blog.credence.run' ||
+    host === 'dev.blog.credence.run' ||
+    (isDev && (pathname === '/blog' || pathname.startsWith('/blog/')));
   const isMultiDomain = isDocsDomain || isBlogDomain || host.endsWith('credence.run');
   return { host, pathname, isDev, isDocsDomain, isBlogDomain, isMultiDomain };
 }
@@ -35,24 +52,28 @@ export function resolveDocument(slugOrPath, isBlog = false) {
   const clean = slugOrPath.trim().replace(/^\/+|\/+$/g, '').replace(/\.md$/, '').replace(/\.html$/, '');
   if (!clean || clean === 'index') return null;
 
-  const allItems = DOCS_REGISTRY.flatMap(g => g.items);
+  if (clean === 'docs/home' || (!isBlog && clean === 'home')) {
+    return DOCS_HOME_TARGET;
+  }
+
+  const allItems = DOCS_REGISTRY.flatMap((g) => g.items);
 
   // 1. Direct exact match on id or path
-  let match = allItems.find(it => it.id === clean || (it.path && it.path.replace(/\.md$/, '') === clean));
+  let match = allItems.find((it) => it.id === clean || (it.path && it.path.replace(/\.md$/, '') === clean));
   if (match) return match;
 
   // 2. Plane-prefixed exact match
   if (isBlog) {
-    match = allItems.find(it => it.id === `blog/${clean}`);
+    match = allItems.find((it) => it.id === `blog/${clean}`);
     if (match) return match;
   } else {
-    match = allItems.find(it => it.id === `docs/${clean}`);
+    match = allItems.find((it) => it.id === `docs/${clean}`);
     if (match) return match;
   }
 
   // 3. Pure slug match
   const cleanSlug = clean.replace(/^blog\//, '').replace(/^docs\//, '');
-  const candidates = allItems.filter(it => {
+  const candidates = allItems.filter((it) => {
     const itemSlug = it.id.replace(/^blog\//, '').replace(/^docs\//, '');
     const itemPathSlug = (it.path || '').replace(/^blog\//, '').replace(/^docs\//, '').replace(/\.md$/, '');
     return itemSlug === cleanSlug || itemPathSlug === cleanSlug || it.id === cleanSlug || it.id.endsWith(`/${cleanSlug}`);
@@ -60,28 +81,28 @@ export function resolveDocument(slugOrPath, isBlog = false) {
 
   if (candidates.length > 0) {
     if (isBlog) {
-      const blogCandidate = candidates.find(it => it.id.startsWith('blog/'));
+      const blogCandidate = candidates.find((it) => it.id.startsWith('blog/'));
       if (blogCandidate) return blogCandidate;
     } else {
-      const docsCandidate = candidates.find(it => it.id.startsWith('docs/'));
+      const docsCandidate = candidates.find((it) => it.id.startsWith('docs/'));
       if (docsCandidate) return docsCandidate;
     }
     return candidates[0];
   }
 
-  // 4. Dynamic fallback: if slug matches a file structure, synthesize document metadata so direct URLs never fail
+  // 4. Dynamic fallback: synthesize metadata so direct URLs never fail
   const isTargetBlog = isBlog || clean.startsWith('blog/');
   let resolvedId = clean;
   if (!resolvedId.startsWith('blog/') && !resolvedId.startsWith('docs/')) {
     resolvedId = isTargetBlog ? `blog/${resolvedId}` : `docs/${resolvedId}`;
   }
-  const cleanTitle = resolvedId.split('/').pop().replace(/[-_]/g, ' ').replace(/\b\w/g, l => l.toUpperCase());
+  const cleanTitle = resolvedId.split('/').pop().replace(/[-_]/g, ' ').replace(/\b\w/g, (l) => l.toUpperCase());
   return {
     id: resolvedId,
     title: cleanTitle,
     path: `${resolvedId}.md`,
     desc: `Documentation article for ${cleanTitle}.`,
-    keywords: [clean]
+    keywords: [clean],
   };
 }
 
@@ -91,13 +112,14 @@ export function getCanonicalDocUrl(target, isBlog = false) {
   const slug = target.id.replace(/^blog\//, '').replace(/^docs\//, '');
   const isTargetBlog = target.id.startsWith('blog/');
 
+  if (target.id === 'docs/home') {
+    if (isDev) return 'https://dev.credence.run/docs';
+    return `${getDocsBaseUrl() || 'https://docs.credence.run'}/`;
+  }
+
   if (isDev) {
     const devBase = 'https://dev.credence.run';
-    if (isTargetBlog) {
-      return `${devBase}/blog/${slug}`;
-    } else {
-      return slug === 'intro' ? `${devBase}/docs` : `${devBase}/docs/${slug}`;
-    }
+    return isTargetBlog ? `${devBase}/blog/${slug}` : `${devBase}/docs/${slug}`;
   }
 
   if (isBlogDomain || isTargetBlog) {
@@ -107,7 +129,7 @@ export function getCanonicalDocUrl(target, isBlog = false) {
 
   if (isDocsDomain || !isTargetBlog) {
     const base = getDocsBaseUrl() || 'https://docs.credence.run';
-    return slug === 'intro' ? `${base}/` : `${base}/${slug}`;
+    return `${base}/${slug}`;
   }
 
   return `/${slug}`;
@@ -116,11 +138,14 @@ export function getCanonicalDocUrl(target, isBlog = false) {
 export function getCleanRelativePath(target, isBlog = false) {
   if (!target) return '/';
   const { isDev } = getDomainContext();
+  if (target.id === 'docs/home') {
+    return isDev ? '/docs' : '/';
+  }
   const slug = target.id.replace(/^blog\//, '').replace(/^docs\//, '');
   const isTargetBlog = target.id.startsWith('blog/');
 
   if (isDev) {
-    return isTargetBlog ? `/blog/${slug}` : (slug === 'intro' ? '/docs' : `/docs/${slug}`);
+    return isTargetBlog ? `/blog/${slug}` : `/docs/${slug}`;
   }
   return `/${slug}`;
 }
@@ -138,14 +163,15 @@ export function isBlogContext() {
   return Boolean(doc && doc.id.startsWith('blog/'));
 }
 
-
 export function initRouter() {
+  if (_routerInitialized) return;
+  _routerInitialized = true;
+
   function normalizeLinks() {
     const { isDev, isDocsDomain, isBlogDomain } = getDomainContext();
 
-    // Adjust top navbar Docs link when on blog domain
     const docsNavLinks = document.querySelectorAll('.nav-links a[href*="docs"], .nav-links a.active');
-    docsNavLinks.forEach(link => {
+    docsNavLinks.forEach((link) => {
       const text = (link.textContent || '').trim().toLowerCase();
       if (text === 'docs') {
         if (isBlogDomain) {
@@ -153,7 +179,7 @@ export function initRouter() {
           link.setAttribute('href', getDocsBaseUrl() ? `${getDocsBaseUrl()}/` : '/');
         } else if (isDocsDomain) {
           link.classList.add('active');
-          link.setAttribute('href', '/');
+          link.setAttribute('href', isDev ? '/docs' : '/');
         }
       }
     });
@@ -171,7 +197,7 @@ export function initRouter() {
       'https://mcp.credence.run': 'https://mcp.dev.credence.run',
     };
 
-    document.querySelectorAll('a[href]').forEach(a => {
+    document.querySelectorAll('a[href]').forEach((a) => {
       const href = a.getAttribute('href');
       if (!href) return;
       for (const [prod, dev] of Object.entries(prodToDev)) {
@@ -211,14 +237,12 @@ export function initRouter() {
     let docId = '';
     let anchorId = '';
 
-    // 1. Try to resolve document from pathname first (clean URL routing)
     const docFromPath = rawPath ? resolveDocument(rawPath, isBlog) : null;
 
     if (docFromPath) {
       docId = docFromPath.id;
       anchorId = rawHash;
     } else if (rawHash) {
-      // 2. If pathname did not resolve to a doc, check if hash contains a document slug/path
       let hashDocPart = rawHash;
       let hashAnchorPart = '';
       if (rawHash.includes('#')) {
@@ -236,11 +260,11 @@ export function initRouter() {
         docId = hashDoc.id;
         anchorId = hashAnchorPart;
       } else {
-        docId = isBlog ? 'blog/conflict-of-pun-terest' : 'docs/intro';
+        docId = isBlog ? 'blog/conflict-of-pun-terest' : 'docs/home';
         anchorId = rawHash;
       }
     } else {
-      docId = isBlog ? 'blog/conflict-of-pun-terest' : 'docs/intro';
+      docId = isBlog ? 'blog/conflict-of-pun-terest' : 'docs/home';
       anchorId = '';
     }
 
@@ -251,7 +275,6 @@ export function initRouter() {
     const { isDocsDomain, isBlogDomain } = getDomainContext();
     const { docId, anchorId } = parseCurrentRoute();
 
-    // Cross-domain route boundary enforcement
     if (isDocsDomain && docId.startsWith('blog/')) {
       const slug = docId.replace(/^blog\//, '');
       const targetUrl = getBlogBaseUrl() + '/' + slug + (anchorId ? '#' + anchorId : '');
@@ -259,8 +282,8 @@ export function initRouter() {
       return;
     }
     if (isBlogDomain && docId.startsWith('docs/')) {
-      const path = docId.replace(/^docs\//, '');
-      const targetUrl = getDocsBaseUrl() + '/' + path + (anchorId ? '#' + anchorId : '');
+      const path = docId === 'docs/home' ? '' : docId.replace(/^docs\//, '');
+      const targetUrl = getDocsBaseUrl() + (path ? '/' + path : '/') + (anchorId ? '#' + anchorId : '');
       window.location.replace(targetUrl);
       return;
     }
@@ -278,142 +301,143 @@ export function initRouter() {
     setTimeout(normalizeLinks, 100);
   }
 
-  // Top-level capture interceptor to guarantee clean cross-domain, dev routing, and zero-reload navigation
-  document.addEventListener('click', (e) => {
-    const anchor = e.target && e.target.closest && e.target.closest('a[href]');
-    if (!anchor) return;
-    const href = anchor.getAttribute('href');
-    if (!href || href.startsWith('javascript:')) return;
-    if (href.startsWith('file:') || href.includes('file:///')) {
-      e.preventDefault();
-      console.warn('Blocked invalid local file URI in web context:', href);
-      return;
-    }
-
-    const { isDev, isDocsDomain, isBlogDomain } = getDomainContext();
-
-    // 0. Handle legacy hash links (#docs/..., #blog/...) and local hash anchors (#some-id)
-    if (href.startsWith('#docs/') || href.startsWith('#blog/')) {
-      e.preventDefault();
-      const raw = href.substring(1);
-      const parts = raw.split('#');
-      const docSlug = parts[0];
-      const anchorPart = parts[1] || '';
-      const targetDoc = resolveDocument(docSlug, isBlogContext());
-      if (targetDoc) {
-        const isTargetBlog = targetDoc.id.startsWith('blog/');
-        if (isDocsDomain && isTargetBlog) {
-          window.location.href = getBlogBaseUrl() + '/' + targetDoc.id.replace(/^blog\//, '') + (anchorPart ? '#' + anchorPart : '');
-          return;
-        }
-        if (isBlogDomain && !isTargetBlog) {
-          window.location.href = getDocsBaseUrl() + '/' + targetDoc.id.replace(/^docs\//, '') + (anchorPart ? '#' + anchorPart : '');
-          return;
-        }
-
-        const nextUrl = getCleanRelativePath(targetDoc, isBlogDomain) + (anchorPart ? '#' + anchorPart : '');
-        if (window.location.pathname + window.location.hash !== nextUrl) {
-          window.history.pushState(null, '', nextUrl);
-        }
-        if (currentLoadedDocId && currentLoadedDocId === targetDoc.id) {
-          if (anchorPart) scrollToAnchor(anchorPart);
-          else window.scrollTo({ top: 0, behavior: 'smooth' });
-          return;
-        }
-        loadDocument(targetDoc.id, anchorPart);
-        setTimeout(normalizeLinks, 100);
-        return;
-      }
-    } else if (href.startsWith('#')) {
-      const anchorId = href.substring(1);
-      if (anchorId) {
+  document.addEventListener(
+    'click',
+    (e) => {
+      const anchor = e.target && e.target.closest && e.target.closest('a[href]');
+      if (!anchor) return;
+      const href = anchor.getAttribute('href');
+      if (!href || href.startsWith('javascript:')) return;
+      if (href.startsWith('file:') || href.includes('file:///')) {
         e.preventDefault();
-        if (window.location.hash !== href) {
-          window.history.pushState(null, '', href);
-        }
-        scrollToAnchor(anchorId);
+        console.warn('Blocked invalid local file URI in web context:', href);
         return;
       }
-    }
 
-    // 1. Doc links with data-doc-id attribute or relative internal paths
-    const docIdAttr = anchor.getAttribute('data-doc-id');
-    if (docIdAttr) {
-      const targetDoc = resolveDocument(docIdAttr, isBlogContext());
-      if (targetDoc) {
-        let anchorId = '';
-        if (href.includes('#')) {
-          anchorId = href.substring(href.indexOf('#') + 1);
-        }
-        const isTargetBlog = targetDoc.id.startsWith('blog/');
+      const { isDev, isDocsDomain, isBlogDomain } = getDomainContext();
 
-        // Cross-domain transitions: preserve anchorId!
-        if (isDocsDomain && isTargetBlog) {
-          e.preventDefault();
-          window.location.href = getBlogBaseUrl() + '/' + targetDoc.id.replace(/^blog\//, '') + (anchorId ? '#' + anchorId : '');
-          return;
-        }
-        if (isBlogDomain && !isTargetBlog) {
-          e.preventDefault();
-          window.location.href = getDocsBaseUrl() + '/' + targetDoc.id.replace(/^docs\//, '') + (anchorId ? '#' + anchorId : '');
-          return;
-        }
-
-        // Same domain: check if already loaded
+      // 0. Handle legacy hash links (#docs/..., #blog/...) and local hash anchors (#some-id)
+      if (href.startsWith('#docs/') || href.startsWith('#blog/')) {
         e.preventDefault();
-        const nextUrl = getCleanRelativePath(targetDoc, isBlogDomain) + (anchorId ? '#' + anchorId : '');
-        if (window.location.pathname + window.location.hash !== nextUrl) {
-          window.history.pushState(null, '', nextUrl);
-        }
-
-        if (currentLoadedDocId && currentLoadedDocId === targetDoc.id) {
-          if (anchorId) {
-            scrollToAnchor(anchorId);
-          } else {
-            window.scrollTo({ top: 0, behavior: 'smooth' });
+        const raw = href.substring(1);
+        const parts = raw.split('#');
+        const docSlug = parts[0];
+        const anchorPart = parts[1] || '';
+        const targetDoc = resolveDocument(docSlug, isBlogContext());
+        if (targetDoc) {
+          const isTargetBlog = targetDoc.id.startsWith('blog/');
+          if (isDocsDomain && isTargetBlog) {
+            window.location.href =
+              getBlogBaseUrl() + '/' + targetDoc.id.replace(/^blog\//, '') + (anchorPart ? '#' + anchorPart : '');
+            return;
           }
+          if (isBlogDomain && !isTargetBlog) {
+            const rel = targetDoc.id === 'docs/home' ? '' : '/' + targetDoc.id.replace(/^docs\//, '');
+            window.location.href = getDocsBaseUrl() + (rel || '/') + (anchorPart ? '#' + anchorPart : '');
+            return;
+          }
+
+          const nextUrl = getCleanRelativePath(targetDoc, isBlogDomain) + (anchorPart ? '#' + anchorPart : '');
+          if (window.location.pathname + window.location.hash !== nextUrl) {
+            window.history.pushState(null, '', nextUrl);
+          }
+          if (currentLoadedDocId && currentLoadedDocId === targetDoc.id) {
+            if (anchorPart) scrollToAnchor(anchorPart);
+            else window.scrollTo({ top: 0, behavior: 'smooth' });
+            return;
+          }
+          loadDocument(targetDoc.id, anchorPart);
+          setTimeout(normalizeLinks, 100);
           return;
         }
-
-        loadDocument(targetDoc.id, anchorId);
-        setTimeout(normalizeLinks, 100);
-        return;
-      }
-    }
-
-    // 2. Dev preview host normalization
-    if (isDev) {
-      const prodToDev = {
-        'https://admin.credence.run': 'https://dev.credence.run/admin',
-        'https://credence.run': 'https://dev.credence.run',
-        'https://credence.report': 'https://dev.credence.report',
-        'https://credence.nexus': 'https://dev.credence.nexus',
-        'https://credence.foundation': 'https://dev.credence.foundation',
-        'https://docs.credence.run': 'https://dev.credence.run/docs',
-        'https://blog.credence.run': 'https://dev.credence.run/blog',
-        'https://mcp.credence.run': 'https://mcp.dev.credence.run',
-      };
-
-      for (const [prod, dev] of Object.entries(prodToDev)) {
-        if (href === prod || href.startsWith(prod + '/') || href.startsWith(prod + '#')) {
+      } else if (href.startsWith('#')) {
+        const anchorId = href.substring(1);
+        if (anchorId) {
           e.preventDefault();
-          const sub = href.substring(prod.length);
-          if (dev.endsWith('/') && sub.startsWith('/')) {
-            window.location.href = dev.slice(0, -1) + sub;
-          } else {
-            window.location.href = dev + sub;
+          if (window.location.hash !== href) {
+            window.history.pushState(null, '', href);
           }
+          scrollToAnchor(anchorId);
           return;
         }
       }
-    }
-  }, true);
+
+      // 1. Doc links with data-doc-id attribute
+      const docIdAttr = anchor.getAttribute('data-doc-id');
+      if (docIdAttr) {
+        const targetDoc = resolveDocument(docIdAttr, isBlogContext());
+        if (targetDoc) {
+          let anchorId = '';
+          if (href.includes('#')) {
+            anchorId = href.substring(href.indexOf('#') + 1);
+          }
+          const isTargetBlog = targetDoc.id.startsWith('blog/');
+
+          if (isDocsDomain && isTargetBlog) {
+            e.preventDefault();
+            window.location.href =
+              getBlogBaseUrl() + '/' + targetDoc.id.replace(/^blog\//, '') + (anchorId ? '#' + anchorId : '');
+            return;
+          }
+          if (isBlogDomain && !isTargetBlog) {
+            e.preventDefault();
+            const rel = targetDoc.id === 'docs/home' ? '' : '/' + targetDoc.id.replace(/^docs\//, '');
+            window.location.href = getDocsBaseUrl() + (rel || '/') + (anchorId ? '#' + anchorId : '');
+            return;
+          }
+
+          e.preventDefault();
+          const nextUrl = getCleanRelativePath(targetDoc, isBlogDomain) + (anchorId ? '#' + anchorId : '');
+          if (window.location.pathname + window.location.hash !== nextUrl) {
+            window.history.pushState(null, '', nextUrl);
+          }
+
+          if (currentLoadedDocId && currentLoadedDocId === targetDoc.id) {
+            if (anchorId) scrollToAnchor(anchorId);
+            else window.scrollTo({ top: 0, behavior: 'smooth' });
+            return;
+          }
+
+          loadDocument(targetDoc.id, anchorId);
+          setTimeout(normalizeLinks, 100);
+          return;
+        }
+      }
+
+      // 2. Dev preview host normalization
+      if (isDev) {
+        const prodToDev = {
+          'https://admin.credence.run': 'https://dev.credence.run/admin',
+          'https://credence.run': 'https://dev.credence.run',
+          'https://credence.report': 'https://dev.credence.report',
+          'https://credence.nexus': 'https://dev.credence.nexus',
+          'https://credence.foundation': 'https://dev.credence.foundation',
+          'https://docs.credence.run': 'https://dev.credence.run/docs',
+          'https://blog.credence.run': 'https://dev.credence.run/blog',
+          'https://mcp.credence.run': 'https://mcp.dev.credence.run',
+        };
+
+        for (const [prod, dev] of Object.entries(prodToDev)) {
+          if (href === prod || href.startsWith(prod + '/') || href.startsWith(prod + '#')) {
+            e.preventDefault();
+            const sub = href.substring(prod.length);
+            if (dev.endsWith('/') && sub.startsWith('/')) {
+              window.location.href = dev.slice(0, -1) + sub;
+            } else {
+              window.location.href = dev + sub;
+            }
+            return;
+          }
+        }
+      }
+    },
+    true
+  );
 
   window.addEventListener('popstate', handleRoute);
   window.addEventListener('hashchange', handleRoute);
-  handleRoute();
+  setupMobileDrawer();
   setupSearch();
+  handleRoute();
   normalizeLinks();
 }
-
-

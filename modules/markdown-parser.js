@@ -4,6 +4,7 @@
  */
 
 import { escapeHtml, sanitizeHtml, formatMath, formatInline } from './formatters.js';
+import { computeReadTime } from './read-time.js';
 import { CURRENT_ECOSYSTEM_VERSION } from '../app.js';
 
 export function parseFrontmatter(md) {
@@ -40,8 +41,10 @@ export function parseFrontmatter(md) {
   return { frontmatter: data, content };
 }
 
-export function parseMarkdown(md) {
+export function parseMarkdown(md, options = {}) {
   const { frontmatter, content } = parseFrontmatter(md);
+  const docPath = options && typeof options === 'object' ? options.docPath || '' : '';
+  const isNested = Boolean(options && typeof options === 'object' && options._nested);
   let text = content;
 
   const lines = text.split('\n');
@@ -93,7 +96,7 @@ export function parseMarkdown(md) {
       }
       i = j; // Advance outer loop index
 
-      const innerRendered = parseMarkdown(directiveLines.join('\n'));
+      const innerRendered = parseMarkdown(directiveLines.join('\n'), { _nested: true });
       html.push(`
         <div class="alert-box alert-${dType}">
           <div class="alert-header">
@@ -160,7 +163,7 @@ export function parseMarkdown(md) {
         tabGroupHtml.push('<div class="tab-panels">');
         tabEntries.forEach((tab, tIdx) => {
           const isActive = tIdx === 0 ? ' active' : '';
-          const renderedInner = parseMarkdown(tab.content);
+          const renderedInner = parseMarkdown(tab.content, { _nested: true });
           tabGroupHtml.push(`<div class="tab-panel${isActive}" role="tabpanel" data-panel-index="${tIdx}" data-tab-name="${escapeHtml(tab.name)}">${renderedInner}</div>`);
         });
         tabGroupHtml.push('</div></div>');
@@ -230,7 +233,7 @@ export function parseMarkdown(md) {
       }
       i = j - 1; // Advance outer loop index
 
-      const innerAlert = parseMarkdown(alertContentLines.join('\n'));
+      const innerAlert = parseMarkdown(alertContentLines.join('\n'), { _nested: true });
       html.push(`
         <div class="alert-box alert-${aType}">
           <div class="alert-header">
@@ -263,7 +266,7 @@ export function parseMarkdown(md) {
       }
       i = j - 1; // Advance outer loop index
 
-      const innerBq = parseMarkdown(bqLines.join('\n'));
+      const innerBq = parseMarkdown(bqLines.join('\n'), { _nested: true });
       html.push(`<blockquote>${innerBq}</blockquote>`);
       continue;
     }
@@ -367,13 +370,19 @@ export function parseMarkdown(md) {
       tableHeaderParsed = false;
     }
 
-    // 7. Headings (# to ######)
+    // 7. Headings (# to ######) with optional explicit anchor syntax: ## Heading {#custom-id}
     if (/^#{1,6}\s+/.test(line)) {
       if (inList) { html.push(listType === 'ul' ? '</ul>' : '</ol>'); inList = false; }
       const level = line.match(/^#{1,6}/)[0].length;
-      const title = line.replace(/^#{1,6}\s+/, '').trim();
-      const slug = title.toLowerCase().replace(/[^\w\s-]/g, '').replace(/\s+/g, '-');
-      html.push(`<h${level} id="${slug}">${formatInline(title)}</h${level}>`);
+      let title = line.replace(/^#{1,6}\s+/, '').trim();
+      let explicitId = '';
+      const idMatch = title.match(/\s+\{#([a-zA-Z0-9_-]+)\}\s*$/);
+      if (idMatch) {
+        explicitId = idMatch[1];
+        title = title.slice(0, idMatch.index).trim();
+      }
+      const slug = explicitId || title.toLowerCase().replace(/[^\w\s-]/g, '').replace(/\s+/g, '-');
+      html.push(`<h${level} id="${escapeHtml(slug)}">${formatInline(title)}</h${level}>`);
       continue;
     }
 
@@ -461,8 +470,13 @@ export function parseMarkdown(md) {
     if (frontmatter.difficulty) {
       metaBadges.push(`<span class="meta-badge difficulty">${escapeHtml(frontmatter.difficulty)}</span>`);
     }
-    if (frontmatter.read_time) {
-      metaBadges.push(`<span class="meta-badge read-time">⏱️ ${escapeHtml(frontmatter.read_time)}</span>`);
+    if (!isNested) {
+      const rt = computeReadTime(content, docPath, frontmatter);
+      if (!rt.exempt) {
+        metaBadges.push(
+          `<span class="meta-badge read-time" title="${escapeHtml(rt.tooltip)}">⏱️ ${rt.minutes} min read</span>`
+        );
+      }
     }
     if (Array.isArray(frontmatter.interfaces)) {
       frontmatter.interfaces.forEach(i => {

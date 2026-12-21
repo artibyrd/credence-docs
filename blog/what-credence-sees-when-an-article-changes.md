@@ -4,10 +4,10 @@ description: A deep forensic analysis of how Credence evaluates content updates 
   time, contrasting honest editorial corrections with deceptive stealth edits and
   poisoned comments.
 category: Sovereign Essays
-verified_version: v2.34.1
-last_verified: 2026-12-20
+verified_version: v2.34.3
+last_verified: 2026-12-21
 since_version: v2.1.0
-last_edited: 2026-12-20
+last_edited: 2026-12-21
 ---
 
 # What Credence Sees When an Article Changes: From Stealth Edits to Honest Corrections
@@ -22,7 +22,7 @@ In **Credence v2.1.0**, we introduce the **Temporal Content & Score History Trac
 
 ---
 
-## Scenario A: The Honest Editorial Correction (Score Improves: $45.0 \to 2.1$)
+## Scenario A: The Honest Editorial Correction (Score Improves: 45.0 → 2.1)
 
 Consider a breaking news report that initially cited an unverified social media claim:
 
@@ -33,13 +33,13 @@ Consider a breaking news report that initially cited an unverified social media 
 
 ### What Credence Sees:
 1. **Editorial Notice Detection**: `extract_editorial_notices()` identifies the formal `[Correction: ...]` block.
-2. **Grounding Verification**: The new DOI link is validated against peer-reviewed academic registries ([$G=1.00$ under `inv-verbatim-grounding`](/docs/invariants#inv-verbatim-grounding)).
+2. **Grounding Verification**: The new DOI link is validated against peer-reviewed academic registries ([Verbatim Grounding Ratio](/docs/mathematics/formula-reference#formula-grounding-ratio) 1.00 under [`inv-verbatim-grounding`](/docs/invariants#inv-verbatim-grounding)).
 3. **Violation Resolution**: The initial [`SPJ-1.3`](/docs/cookbooks/taxonomy-engineering) (Uncorroborated Anonymous Sourcing) is marked resolved.
-4. **Trajectory Output**: Suspicion score plummets from **45.0** (Notable Flags) to **2.1** (Pristine), recording a **$\Delta S = -42.9$ pts** trust improvement on the public history dashboard.
+4. **Trajectory Output**: Suspicion score plummets from **45.0** (Notable Flags) to **2.1** (Pristine), recording a **−42.9 pt** trust improvement on the public history dashboard.
 
 ---
 
-## Scenario B: The Deceptive Stealth Edit (Score Degrades: $5.0 \to 72.0$)
+## Scenario B: The Deceptive Stealth Edit (Score Degrades: 5.0 → 72.0)
 
 Now consider an innocuous lifestyle article that secretly injects an unlabelled affiliate scam three months after publication:
 
@@ -61,9 +61,9 @@ Credence tracks article evolution using a multi-layered differential analysis pi
 
 | Modification Category | Linguistic & Structural Indicator | Epistemic Assessment | Mesh Notification |
 | :--- | :--- | :--- | :--- |
-| **Stealth Retraction** | Deletion of factual assertion without editor note | High Suspicion ($S \ge 65.0$) | Gossip alert to peer subscribers |
-| **Transparent Correction** | Editor notice with explicit correction date | Neutral / Positive ($S \le 20.0$) | Updated attestation linked to parent |
-| **Astroturf Spin** | Rephrasing marketing copy with identical keywords | [Entropy collapse ($H < 0.30$)](/blog/case-study-astroturfing-entropy) | Flagged in [syndicated sifter digest](/docs/tutorials/09-zero-trust-feed-sifter-digest) |
+| **Stealth Retraction** | Deletion of factual assertion without editor note | High Suspicion (score ≥ 65.0) | Gossip alert to peer subscribers |
+| **Transparent Correction** | Editor notice with explicit correction date | Neutral / Positive (score ≤ 20.0) | Updated attestation linked to parent |
+| **Astroturf Spin** | Rephrasing marketing copy with identical keywords | [Entropy collapse (< 0.30)](/docs/mathematics/formula-reference#formula-penalized-entropy) | Flagged in [syndicated sifter digest](/docs/tutorials/09-zero-trust-feed-sifter-digest) |
 
 ```python
 from credence.ingestion.hasher import compute_simhash, compute_token_drift, simhash_hamming_distance
@@ -75,7 +75,7 @@ print(f"Hamming Distance: {hamming} bits")
 print(f"Token Drift: {drift:.4f}")
 ```
 
-By continuously computing the SimHash bitwise distance ($d_H$) and syntactic drift across consecutive snapshots, Credence creates an unalterable forensic record of editorial behavior across the decentralized web.
+By continuously computing the [SimHash-64 Hamming distance](/docs/mathematics/formula-reference#formula-simhash-hamming) and syntactic drift across consecutive snapshots, Credence creates an unalterable forensic record of editorial behavior across the decentralized web.
 
 ---
 ## Content-Addressable History & Temporal Lineage
@@ -84,7 +84,7 @@ Modern web publishing treats the web as ephemeral: URLs stay the same while the 
 
 1. **[Content-Addressable Snapshots (CAS)](/docs/blueprints/sovereign-data-gravity-and-cas-portability)**: Every ingested version of an article is hashed using RFC 8785 canonical bytes and stored by its SHA-256 digest (`cas://<sha256>`). A URL is merely a temporal pointer (`url -> [sha256_v1, sha256_v2, ...]`).
 2. **Directed Acyclic Evolution Graphs (DAG)**: Subsequent edits form an append-only parent-child lineage. If an author alters three paragraphs, Credence generates a structured sentence-level delta map detailing exactly what changed, what was deleted, and what was inserted.
-3. **The Delta Score Metric ($\Delta S$)**: Credence computes both absolute scores ($S_t$) and trajectory velocity ($\Delta S = S_t - S_{t-1}$). An honest correction triggers a sharp negative delta ($\Delta S < -25$), earning an [editorial transparency badge](/docs/lab-badge-security). Conversely, stealth changes trigger a positive spike ($\Delta S > +30$).
+3. **The Delta Score Metric (ΔS)**: Credence tracks both the latest [Calibrated Suspicion Score](/docs/mathematics/formula-reference#formula-calibrated-suspicion) and the score change between consecutive snapshots. An honest correction triggers a sharp drop (better than −25 pts), earning an [editorial transparency badge](/docs/lab-badge-security). Conversely, stealth changes trigger a sharp spike (more than +30 pts).
 
 ---
 ## Conclusion: Four Golden Rules for Newsroom Editorial Hygiene

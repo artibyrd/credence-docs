@@ -2,11 +2,11 @@
 title: 'Tutorial 12: Climbing the Epistemic Tiers (From Sprout to Sovereign)'
 description: Progress through the 5 node tiers, earn empirical domain expertise, and unlock live SVG merit badges.
 since_version: v1.12.0
-verified_version: v2.34.1
-last_verified: 2026-12-20
+verified_version: v2.34.3
+last_verified: 2026-12-21
 sidebar:
   order: 12
-last_edited: 2026-12-20
+last_edited: 2026-12-21
 ---
 
 # Tutorial 12: Climbing the Epistemic Tiers (From Sprout to Root Anchor)
@@ -17,15 +17,15 @@ In this tutorial, you will learn how a Credence node earns reputation through gr
 
 ## 1. The 5 Epistemic Node Tiers
 
-Thresholds below match `determine_node_tier()` in `credence/mesh/badges.py` (where $Q_i$ is node quality score, $E_i$ is domain expertise, and grounding ratio $G$ is grounded citations divided by total citations):
+Thresholds below match `determine_node_tier()` in `credence/mesh/badges.py` (where Q_i is [5-Factor Node Quality](/docs/mathematics/formula-reference#formula-node-quality), E_i is [Empirical Bayes Domain Expertise](/docs/mathematics/formula-reference#formula-empirical-bayes-expertise), and G is [Verbatim Grounding Ratio](/docs/mathematics/formula-reference#formula-grounding-ratio)):
 
 | Tier | Milestone Requirements | Primary Role |
 | :--- | :--- | :--- |
 | **`SPROUT`** | Genesis default (no prior history) | Local audits and starter identity |
-| **`SIFTER`** | ≥ 10 evals, $Q_i \ge 0.60$, $G \ge 0.70$ | Ongoing feed sifting and cadence |
-| **`AUDITOR`** | ≥ 50 evals, $Q_i \ge 0.70$, $G \ge 0.85$ | High-grounding peer verification |
-| **`SPECIALIST`** | $E_i \ge 0.80$, $Q_i \ge 0.75$, ≥ 50 evals | Weighted domain authority |
-| **`ROOT_ANCHOR`** | $Q_i \ge 0.85$, longevity ≥ 30 days, $G \ge 0.80$ | Long-term anchor trust |
+| **`SIFTER`** | >= 10 evals, Q_i >= 0.60, G >= 0.70 | Ongoing feed sifting and cadence |
+| **`AUDITOR`** | >= 50 evals, Q_i >= 0.70, G >= 0.85 | High-grounding peer verification |
+| **`SPECIALIST`** | E_i >= 0.80, Q_i >= 0.75, >= 50 evals | Weighted domain authority |
+| **`ROOT_ANCHOR`** | Q_i >= 0.85, longevity >= 30 days, G >= 0.80 | Long-term anchor trust |
 
 ---
 

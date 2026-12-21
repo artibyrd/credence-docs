@@ -4,9 +4,9 @@ title: 'Scaling System Invariants: How We Prevented Context Bloat and Attention 
 description: Why flat AGENTS.md rulebooks fail at scale, and how a 3-tier governance
   architecture with shift-left automated tests preserves LLM reasoning precision.
 since_version: v1.15.0
-verified_version: v2.34.1
-last_verified: 2026-12-20
-last_edited: 2026-12-20
+verified_version: v2.34.3
+last_verified: 2026-12-21
+last_edited: 2026-12-21
 ---
 
 # Scaling System Invariants: How We Prevented Context Bloat and Attention Dilution in Autonomous AI Coding
@@ -54,13 +54,13 @@ To solve this, we stratified our invariant ecosystem into three clear tiers base
 ### Tier 0: Universal Non-Negotiables (`AGENTS.md` &mdash; Strict Core)
 - **Token Budget**: **< 800 tokens** (strictly enforced).
 - **Prioritized Cognitive Hierarchy**:
-  - **Class α (Alpha)**: Sovereign Safety & Custody (P0: Mk1 eyeball, $G=1.00$ grounding, Ed25519 canonical JSON, SSRF defense).
+  - **Class α (Alpha)**: Sovereign Safety & Custody (P0: Mk1 eyeball, [Verbatim Grounding Ratio](/docs/mathematics/formula-reference#formula-grounding-ratio) 1.00, Ed25519 canonical JSON, SSRF defense).
   - **Class β (Beta)**: Execution Topology & Release Lifecycle (P1: 4-phase lifecycle, cart-before-horse, CI/CD gates, hermetic tests).
   - **Class γ (Gamma)**: Interface Symmetry & Governance (P2: 4-way parity, epistemic lensing pyramid, multi-model sovereignty).
 
 ### Tier 1: Progressive Subsystem Skills (`credence-agent/skills/`)
 - **Scope**: On-demand procedural playbooks and specialized domain knowledge.
-- **Mechanism**: Only skill titles and brief descriptions ($\le 280$ chars / $\le 40$ words) live in the agent's root prompt. When the agent works on Cloud Run compute, the `cloudrun-ops` skill dynamically loads. When testing P2P consensus, `mesh-cluster` activates.
+- **Mechanism**: Only skill titles and brief descriptions (≤ 280 chars / ≤ 40 words) live in the agent's root prompt. When the agent works on Cloud Run compute, the `cloudrun-ops` skill dynamically loads. When testing P2P consensus, `mesh-cluster` activates.
 - **Enforcement**: Validated by automated linter (`credence-agent/scripts/lint_skills.py`).
 
 ### Tier 2: Shift-Left Automated Test Gates (`tests/governance/test_docs_integrity.py` & `Justfile`)
@@ -72,7 +72,7 @@ To solve this, we stratified our invariant ecosystem into three clear tiers base
 
 ## 4. Invariant Mutability: The 6-State Lifecycle
 
-Invariants are not permanent dogma; they reflect the strongest empirical findings at project epoch $t$. Credence manages invariants through a 6-state lifecycle (see [`06-the-demotion-highway-and-invariant-lifecycle.md`](/docs/agentic/06-the-demotion-highway-and-invariant-lifecycle)):
+Invariants are not permanent dogma; they reflect the strongest empirical findings at any given project milestone. Credence manages invariants through a 6-state lifecycle (see [`06-the-demotion-highway-and-invariant-lifecycle.md`](/docs/agentic/06-the-demotion-highway-and-invariant-lifecycle)):
 
 1. **`Proposed`**: Synthesized during `/learn` retrospectives or post-mortems in `learning_proposal.md`.
 2. **`Active`**: Formally adopted into `AGENTS.md` and `docs/invariants.md`.
@@ -88,15 +88,15 @@ Invariants are not permanent dogma; they reflect the strongest empirical finding
 | Metric | Flat Rulebook (v1.14.1) | 3-Tier Governance Engine (v2.3.0) | Improvement |
 | :--- | :--- | :--- | :--- |
 | **Universal Prompt Token Overhead** | ~1,850 tokens | ~710 tokens | **-61.6% Token Savings** |
-| **Cognitive Hierarchy** | Unordered Flat List | Ranked Class $\alpha / \beta / \gamma$ | **100% Focused Attention** |
-| **Formatting Failure Detection** | Probabilistic (Prompt-based) | Deterministic ($<0.3\text{s}$ Pytest) | **100% Deterministic** |
+| **Cognitive Hierarchy** | Unordered Flat List | Ranked Class α / β / γ | **100% Focused Attention** |
+| **Formatting Failure Detection** | Probabilistic (Prompt-based) | Deterministic (<0.3 s Pytest) | **100% Deterministic** |
 | **Lifecycle Pruning** | Manual Accumulation | Automated Demotion Scanner | **Zero Rule Bloat** |
 
 ---
 
 ## 6. Takeaways for AI-Native Engineering Teams
 
-1. **Rank by Cognitive Severity**: Structure your root prompt into Class $\alpha$ (fatal safety), Class $\beta$ (process topology), and Class $\gamma$ (ergonomics).
+1. **Rank by Cognitive Severity**: Structure your root prompt into Class α (fatal safety), Class β (process topology), and Class γ (ergonomics).
 2. **Build a Demotion Highway**: Continuously graduate mechanical constraints from prompt text into unit tests.
-3. **Budget Skill Descriptions**: Keep skill metadata compact ($\le 280$ chars) so agent discovery remains lean.
+3. **Budget Skill Descriptions**: Keep skill metadata compact (≤ 280 chars) so agent discovery remains lean.
 4. **Treat Invariants as Mutable Truths**: Re-evaluate invariants at every major milestone rather than treating them as unchangeable scripture.

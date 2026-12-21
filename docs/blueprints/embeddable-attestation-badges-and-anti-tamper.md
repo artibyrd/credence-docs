@@ -2,11 +2,11 @@
 title: 'Architectural Blueprint: Embeddable Badges, WebCrypto Hashing & Anti-Tamper'
 description: Client-side DOM canonicalization, inline WebCrypto Ed25519 verification, and defenses against scrubber cloaking.
 since_version: v1.11.0
-verified_version: v2.34.1
-last_verified: 2026-12-20
+verified_version: v2.34.3
+last_verified: 2026-12-21
 sidebar:
   order: 7
-last_edited: 2026-12-20
+last_edited: 2026-12-21
 ---
 
 # Architectural Blueprint: Embeddable Badges, WebCrypto Hashing & Anti-Tamper
@@ -44,20 +44,20 @@ To ensure that the content SHA-256 calculated by the browser matches the hash au
 ## 3. Four Core Anti-Tamper Attack Defenses
 
 ### 3.1 Bait-and-Switch (Post-Audit Mutation)
-- **Attack**: A publisher audits an accurate article, receives a `PRISTINE` attestation, and then silently alters the article body to insert malicious disinformation.
-- **Defense**: When the `<credence-badge>` loads in a reader's browser, it re-computes the DOM SHA-256. If the hash differs from the signed receipt, the badge instantly transitions to `TAMPERED` state (flashing red with a forensic mismatch warning).
+- **Attack**: A publisher audits an accurate article, receives a PRISTINE attestation, and then silently alters the article body to insert malicious disinformation.
+- **Defense**: When `<credence-badge>` loads in a reader's browser, it recomputes the DOM SHA-256. If the hash differs from the signed receipt, the badge instantly transitions to TAMPERED state (flashing red with a forensic mismatch warning).
 
 ### 3.2 Signature Forgery
-- **Attack**: An attacker crafts a fake receipt claiming a `PRISTINE` score with an invalid Ed25519 signature.
+- **Attack**: An attacker crafts a fake receipt claiming a PRISTINE score with an invalid Ed25519 signature.
 - **Defense**: Native `crypto.subtle.verify()` checks the mathematical signature over RFC 8785 canonical bytes. If forged, verification fails immediately.
 
 ### 3.3 Scrubber Cloaking
 - **Attack**: An attacker hides false claims inside `[data-credence-ignore="true"]` attributes.
-- **Defense**: The crawler audits and flags pages where ignored elements constitute $>30\%$ of total body prose.
+- **Defense**: The crawler audits and flags pages where ignored elements constitute >30% of total body prose.
 
 ### 3.4 Cross-URL Receipt Replay & Attribute Spoofing
-- **Attack**: A malicious site copies a genuine Genesis-signed receipt minted for a reputable article (e.g., `propublica.org`) onto an unrelated page, or injects spoofed `status="VERIFIED"` / `score="100.0"` / `url="..."` HTML attributes directly onto `<credence-badge>`.
-- **Defense**: `<credence-badge>` boots strictly fail-closed (`status: 'UNVERIFIED'`, `score: null`, `isHashMatch: false`, `isUrlMatch: false`) and ignores HTML `status`, `score`, `pubkey`, and `violations` attributes for attestation badges. After verifying the Ed25519 signature over RFC 8785 canonical JSON, it compares the signed payload's `url` (or `origin_url`) against normalized `window.location` (never the embedding page's `url` attribute). Replayed receipts from another host or path transition to `OTHER_URL` (`VERIFIED · OTHER URL`, `isUrlMatch: false`) rather than plain `VERIFIED`, and valid signatures from non-Genesis keys transition to `UNTRUSTED_SIGNER`.
+- **Attack**: A malicious site copies a genuine Genesis-signed receipt minted for a reputable article (e.g., propublica.org) onto an unrelated page, or injects spoofed status, score, or url HTML attributes directly onto `<credence-badge>`.
+- **Defense**: `<credence-badge>` boots fail-closed (status UNVERIFIED, null score, hash and URL match flags false) and ignores HTML status, score, pubkey, and violations attributes for attestation badges. After verifying the Ed25519 signature over RFC 8785 canonical JSON, it compares the signed payload's `url` (or `origin_url`) against normalized `window.location` rather than the embedding page's attribute. Replayed receipts from another host or path transition to OTHER_URL (VERIFIED · OTHER URL, URL match false), and valid signatures from non-Genesis keys transition to UNTRUSTED_SIGNER.
 
 ---
 
@@ -87,9 +87,9 @@ The `<credence-badge>` Custom Element provides a zero-npm, embeddable trust indi
 | Badge State | Visual Styling | Verification Criteria | User Action on Click |
 | :--- | :--- | :--- | :--- |
 | **UNVERIFIED** | Neutral Slate Pill (`#cbd5e1`) | Initial boot default (`score: null`, `isHashMatch: false`, `isUrlMatch: false`); ignores spoofed `status`/`score` HTML attributes | Displays unverified status awaiting signed receipt |
-| **VERIFIED** | Emerald Green Pill (`#10b981`) | Genesis Ed25519 verified over RFC 8785 JCS, `window.location` matches signed URL, suspicion $\le 20.0$, DOM match (when `<article>` present) | Opens modal with verified cryptographic custody & quotes |
-| **ATTENTION** | Amber Warning Pill (`#f59e0b`) | Genesis Ed25519 verified, URL bound, suspicion $20.0–69.9$ | Displays specific journalistic issues |
-| **FLAGGED** | Crimson Alert Pill (`#ef4444`) | Genesis Ed25519 verified, URL bound, suspicion $\ge 70.0$ | Warns reader of high-suspicion claims |
+| **VERIFIED** | Emerald Green Pill (`#10b981`) | Genesis Ed25519 verified over RFC 8785 JCS, `window.location` matches signed URL, suspicion <= 20.0, DOM match (when `<article>` present) | Opens modal with verified cryptographic custody & quotes |
+| **ATTENTION** | Amber Warning Pill (`#f59e0b`) | Genesis Ed25519 verified, URL bound, suspicion 20.0–69.9 | Displays specific journalistic issues |
+| **FLAGGED** | Crimson Alert Pill (`#ef4444`) | Genesis Ed25519 verified, URL bound, suspicion >= 70.0 | Warns reader of high-suspicion claims |
 | **OTHER_URL** | Amber Replay Warning (`#fbbf24`) | Valid Genesis Ed25519 signature, but `window.location` host/path differs from signed receipt URL (`VERIFIED · OTHER URL`) | Reveals signed receipt origin URL vs. current page |
 | **UNTRUSTED_SIGNER** | Amber Signer Warning (`#fbbf24`) | Valid Ed25519 signature, but signer public key is not pinned to the Genesis Node authority | Displays full signer Ed25519 public key fingerprint |
 | **SIGNATURE_MISMATCH** | Crimson Alert Pill (`#ef4444`) | Malformed receipt, schema/envelope mismatch, or failed Ed25519 verification (`score: null`) | Shows cryptographic verification failure reason |

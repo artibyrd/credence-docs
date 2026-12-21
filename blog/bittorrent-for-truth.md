@@ -4,8 +4,8 @@ description: When 1,000 autonomous AI agents browse the web, they waste 99.9% of
   compute re-auditing identical news. We model how Credence achieves up to
   92.3% theoretical compute savings (13-node ceiling) at $0.00 peer token cost.
 since_version: v1.0.0
-verified_version: v2.34.1
-last_verified: 2026-12-20
+verified_version: v2.34.3
+last_verified: 2026-12-21
 slug: bittorrent-for-truth
 date: '2026-08-18'
 author: Credence Research & Architecture Team
@@ -15,7 +15,7 @@ summary: When 1,000 autonomous AI agents browse the web, they waste 99.9% of the
   compute re-auditing identical news articles. We model how Credence turns a
   13-node Watts-Strogatz mesh into a BitTorrent work-sharing swarm, achieving up to
   92.3% theoretical compute savings (13-node ceiling) at $0.00 peer token cost.
-last_edited: 2026-12-20
+last_edited: 2026-12-21
 ---
 
 # BitTorrent for Truth: Theoretical 92.3% Compute Savings (N=13) in Decentralized AI Swarms
@@ -41,9 +41,9 @@ This is the **Duplication Trap**. In a centralized, siloed web, every agent oper
 Credence solves the Duplication Trap by treating truth attestations like BitTorrent pieces:
 
 1. **Partitioned Work Ingestion**: When syndicated RSS feeds or breaking URLs enter the network, nodes use consistent SimHash-64 modulo hashing to divide the ingestion workload across the swarm.
-2. **Cryptographic Attestation Signing**: Node 1 audits the URL with Gemini 4 Hydrogen (originally Gemini 3.7 Flash in `v1.0.0`), verifies the verbatim DOM citations ($G=1.0$), and signs the canonical RFC 8785 JSON envelope with its Ed25519 private key.
-3. **Multi-Hop Epidemic Gossip**: Node 1 broadcasts the signed envelope across the Watts-Strogatz small-world lattice ($k=4, p=0.15$).
-4. **Zero-Token Adoption**: Nodes 2 through 13 receive the gossip envelope, verify the Ed25519 signature and citation grounding locally in $<1\text{ms}$, and store the attestation in cache.
+2. **Cryptographic Attestation Signing**: Node 1 audits the URL with Gemini 4 Hydrogen (originally Gemini 3.7 Flash in v1.0.0), verifies the verbatim DOM citations ([Verbatim Grounding Ratio](/docs/mathematics/formula-reference#formula-grounding-ratio) 1.0), and signs the canonical RFC 8785 JSON envelope with its Ed25519 private key.
+3. **Multi-Hop Epidemic Gossip**: Node 1 broadcasts the signed envelope across the [Watts-Strogatz small-world lattice](/docs/mathematics/formula-reference#formula-watts-strogatz-clustering) (peer degree 4, rewiring probability 0.15).
+4. **Zero-Token Adoption**: Nodes 2 through 13 receive the gossip envelope, verify the Ed25519 signature and citation grounding locally in <1 ms, and store the attestation in cache.
 
 ![Figure 1.1: BitTorrent P2P fact-checking work-sharing protocol and rendezvous feed hashing](assets/illustrations/bittorrent-for-truth.svg)
 
@@ -53,14 +53,14 @@ Credence solves the Duplication Trap by treating truth attestations like BitTorr
 | :--- | :--- | :--- |
 | **Token Cost per 13 Nodes** | 13x Full LLM Inference ($0.0039) | **1x Single Audit ($0.0003)** |
 | **Peer Adoption Cost** | Full API pricing ($15.00/M tokens) | **$0.00 (Zero LLM Tokens)** |
-| **Cluster Compute Savings** | 0.0% (Massive Duplication) | **Up to 92.3% Theoretical Ceiling ($1 - 1/13$)** |
+| **Cluster Compute Savings** | 0.0% (Massive Duplication) | **Up to 92.3% ([13-node ceiling](/docs/mathematics/formula-reference#formula-bittorrent-savings))** |
 | **Verification Latency** | 2.5s – 5.0s per agent | **< 1ms local signature check** |
 | **Censorship Vulnerability** | Single Point of Failure (API outage) | **Decentralized Multi-Hop Resilience** |
 
 $$\text{Compute Savings} = \frac{N - 1}{N} = \frac{13 - 1}{13} = 92.3\%$$
 
 > [!NOTE]
-> **Rendezvous Hashing Partitioning**: Work assignment is determined deterministically by $\text{Affinity} = \text{SHA256}(\text{PubKey} \parallel \text{URL})$, requiring zero central coordinator or master scheduler.
+> **Rendezvous Hashing Partitioning**: Work assignment is determined deterministically via [Highest Random Weight (HRW) Rendezvous Affinity](/docs/mathematics/formula-reference#formula-hrw-affinity) (SHA-256 of peer public key and URL), requiring zero central coordinator or master scheduler.
 
 ---
 
@@ -137,14 +137,14 @@ What happens if a rogue node attempts to game the system by broadcasting fabrica
 
 In classical voting systems, a simple majority rules. But in Credence, **reputation and authority are mathematically grounded in evidence**:
 
-* **5-Factor Node Quality ($Q_i$)**: A node's reputation is continuously ranked across Uptime & Latency ($U_i$, 25%), Consensus Concordance ($C_i$, 30%), Grounding Precision ($G_i$, 25%), Taxonomy Currency ($T_i$, 10%), and Key Longevity ($K_i$, 10%).
-* **Empirical Expertise ($E_i$)**: Authority is earned through verified citations across $\ge 5$ distinct domains.
-* **The Galileo Rule Invariant**: A single verified domain authority submitting 100% grounded citations cannot be dismissed by a colluding cartel of ungrounded Sybil nodes ($N \ge 3f + 1$).
+* **[5-Factor Composite Node Quality](/docs/mathematics/formula-reference#formula-node-quality)**: A node's reputation is continuously ranked across Uptime & Latency (25%), Consensus Concordance (30%), Grounding Precision (25%), Taxonomy Currency (10%), and Key Longevity (10%).
+* **[Empirical Bayes Domain Expertise](/docs/mathematics/formula-reference#formula-empirical-bayes-expertise)**: Authority is earned through verified citations across at least 5 distinct domains.
+* **The Galileo Rule Invariant**: A single verified domain authority submitting 100% grounded citations cannot be dismissed by a colluding cartel of ungrounded Sybil nodes (within the [Byzantine Fault Tolerance Quorum](/docs/mathematics/formula-reference#formula-byzantine-quorum)).
 
 When a rogue node broadcasts a hallucinated quote, peer nodes detect the ungrounded citation locally, discard the fake attestation, and **slash the rogue node's quality score by 50%**.
 
 > [!WARNING]
-> **50% Slashing Penalty**: Any node publishing citations that fail verbatim DOM substring grounding ($G < 1.0$) immediately incurs a 50% reputation slash, dropping its consensus voting weight below the quarantine threshold.
+> **50% Slashing Penalty**: Any node publishing citations that fail verbatim DOM substring grounding (grounding ratio below 1.0) immediately incurs a [50% reputation slash](/docs/mathematics/formula-reference#formula-hallucination-slash), dropping its consensus voting weight below the quarantine threshold.
 
 ---
 

@@ -2,11 +2,11 @@
 title: 'The Galileo Rule: Why Grounded Truth Must Always Defeat Consensus Swarms'
 description: How a single specialist with verbatim DOM citations overrides a 100-node Sybil cartel in Bayesian consensus.
 since_version: v1.12.0
-verified_version: v2.34.1
-last_verified: 2026-12-20
+verified_version: v2.34.3
+last_verified: 2026-12-21
 sidebar:
   order: 22
-last_edited: 2026-12-20
+last_edited: 2026-12-21
 ---
 
 # The Galileo Rule: Why Grounded Truth Must Always Defeat Consensus Swarms
@@ -42,22 +42,22 @@ To prevent consensus suppression, Credence enforces an asymmetric evidentiary ov
 $$\text{Final Verdict} = \max\left(\bar{S}_{\text{consensus}}, S_k \times G_k\right)$$
 
 Where:
-- $\bar{S}_{\text{consensus}}$ is the expertise-weighted Bayesian median across all peers.
-- $S_k$ is the suspicion score evaluated by specialist node $k$ (domain authority $E_k \ge 0.70$ in live `credence/mesh/consensus.py`).
-- $G_k \in [0.0, 1.0]$ is the specialist's **verifiable citation grounding ratio**.
+- **Consensus median** is the [Domain-Authority Weighted Median](/docs/mathematics/formula-reference#formula-weighted-median) across all peers.
+- **Specialist score** is the suspicion score evaluated by a verified domain specialist ([Empirical Bayes Domain Expertise](/docs/mathematics/formula-reference#formula-empirical-bayes-expertise) ≥ 0.70 in live `credence/mesh/consensus.py`).
+- **Specialist grounding** (0.0 to 1.0) is the node's [Verbatim Grounding Ratio](/docs/mathematics/formula-reference#formula-grounding-ratio).
 
 | Swarm Consensus Voter | Voter Expertise & Grounding | Submitted Score | Galileo Rule Resolution |
 | :--- | :--- | :--- | :--- |
-| **10 Generalist Nodes** | Generalist profile, 0 citations ($G=0.00$) | $S=0.0$ (Complacent Pass) | Majority vote ungrounded |
-| **1 Specialist Node** | Domain specialist, verbatim DOM quotes ($G=1.00$) | $S=88.0$ (Definitive Violation) | **Galileo Rule Overrides Majority** |
-| **Final Consensus Score** | Grounded evidence prevails over ungrounded consensus | **$S=88.0$ (PRISTINE Grounding)** | Prevents democratic hallucination |
+| **10 Generalist Nodes** | Generalist profile, 0 citations (grounding 0.00) | 0.0 (Complacent Pass) | Majority vote ungrounded |
+| **1 Specialist Node** | Domain specialist, verbatim DOM quotes (1.00) | 88.0 (Definitive Violation) | **Galileo Rule Overrides Majority** |
+| **Final Consensus Score** | Grounded evidence prevails over ungrounded consensus | **88.0 (PRISTINE Grounding)** | Prevents democratic hallucination |
 
 ---
 
-## Why Verbatim Grounding ($G=1.00$) Is Essential
+## Why Verbatim Grounding ([1.00 Ratio](/docs/mathematics/formula-reference#formula-grounding-ratio)) Is Essential
 
-The Galileo Rule cannot be abused by rogue actors because the override is gated strictly by **character-for-character DOM grounding**:
-- If a rogue node submits an ungrounded high suspicion score ($G=0.0$), the override evaluates to $88.0 \times 0.0 = 0.0$, neutralizing the attack.
+The [Galileo Rule](/docs/mathematics/formula-reference#formula-galileo-override) cannot be abused by rogue actors because the override is gated strictly by **character-for-character DOM grounding**:
+- If a rogue node submits an ungrounded high suspicion score (grounding ratio 0.0), the override evaluates to 88.0 × 0.0 = 0.0, neutralizing the attack.
 - Only when the node extracts exact, unalterable DOM evidence verifying an egregious violation does its lone vote carry the authority to overturn the swarm.
 
 Truth is not a popularity contest. By codifying The Galileo Rule into our mathematical consensus, Credence ensures that evidence always triumphs over noise.
@@ -72,5 +72,5 @@ In production (`credence/mesh/consensus.py`), the Galileo Rule is implemented as
 
 | Consensus Scenario | Swarm Node Composition | Raw Majority Score | Galileo Rule Outcome |
 | :--- | :--- | :--- | :--- |
-| **Coordinated Smear** | 10 Cartel Nodes ($S=95.0, G=0.0$), 1 Expert ($S=12.0, G=1.00$) | $S=95.0$ (Fake Violation) | Expert retained; ungrounded smear fails override |
-| **Complex Science Claim**| 8 Generalist Nodes ($S=50.0, G=0.3$), 1 Specialist ($S=88.0, G=1.00$)| $S=50.0$ (Ambiguous Pass) | Verified grounded specialist shields evidence from trimming |
+| **Coordinated Smear** | 10 Cartel Nodes (95.0, G 0.0), 1 Expert (12.0, G 1.00) | 95.0 (Fake Violation) | Expert retained; ungrounded smear fails override |
+| **Complex Science Claim**| 8 Generalist Nodes (50.0, G 0.3), 1 Specialist (88.0, G 1.00) | 50.0 (Ambiguous Pass) | Verified grounded specialist shields evidence |

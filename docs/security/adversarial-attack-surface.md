@@ -3,9 +3,9 @@ title: The Adversarial Attack Surface of AI Fact-Checkers
 description: Analysis of indirect prompt injections, DOM cloaking, Unicode homoglyphs,
   and SSRF attacks against automated evaluation engines.
 since_version: v1.0.0
-verified_version: v2.34.1
-last_verified: 2026-12-20
-last_edited: 2026-12-20
+verified_version: v2.34.3
+last_verified: 2026-12-21
+last_edited: 2026-12-21
 ---
 
 # The Adversarial Attack Surface of AI Fact-Checkers
@@ -41,9 +41,9 @@ This document details Credence's threat model and protocol defenses against adve
 - **Credence Defense**: Credence pairs fast prose extraction (Trafilatura) with Playwright headless Chromium DOM capture and deterministic structural heuristics (`heuristic_evaluate_content`), validating both prose quotes and structural CSS/HTML selectors (`validate_grounded_quote`).
 
 ### C. Unicode Homoglyph & Zero-Width Obfuscation (NFKC Normalization)
-- **The Attack**: Attackers substitute visually identical Cyrillic characters or inject zero-width spaces (`\u200B`, `\u200C`, `\u200D`, `\uFEFF`) to evade SHA-256 caching and substring grounding.
-- **Credence Defense**: `normalize_text` (`credence/ingestion/hasher.py`) applies Unicode NFKC canonicalization, replaces invisible control characters with ASCII spaces, and collapses whitespace runs prior to computing `content_sha256`, `simhash_64`, and grounding matches.
+- **The Attack**: Attackers substitute visually identical Cyrillic characters or inject zero-width characters (`\u200B`–`\u200D`, `\uFEFF`) to evade SHA-256 caching and substring grounding.
+- **Credence Defense**: `normalize_text` (`credence/ingestion/hasher.py`) applies Unicode NFKC canonicalization, replaces invisible control characters with ASCII spaces, and collapses whitespace runs prior to computing SHA-256 content hashes, [SimHash-64 fingerprints](/docs/mathematics/formula-reference#formula-simhash-hamming), and grounding matches.
 
 ### D. Server-Side Request Forgery (SSRF), DNS Rebinding & XML Entity Attacks
-- **The Attack**: Submitting URLs pointing to cloud metadata (`http://169.254.169.254/latest/meta-data/`), hexadecimal/octal IP aliases, IPv4-mapped IPv6 / NAT64 addresses (`64:ff9b::/96`), TOCTOU DNS-rebinding domains, or recursive `<!ENTITY>` XML feeds (Billion Laughs).
-- **Credence Defense**: `create_safe_async_client` (`credence/ingestion/security.py`) routes every request and redirect hop through `_PinnedIPAsyncTransport` and `resolve_and_pin_ip`, performing a single `getaddrinfo` lookup, unwrapping IPv4-mapped/6to4/Teredo/NAT64 embeddings in `is_blocked_ip`, and pinning the socket destination to the validated global IP while preserving `Host` and TLS SNI. Ingestion payloads cap at 10 MB (`MAX_INGESTION_PAYLOAD_BYTES`), and feed XML parsers reject DTD entity declarations.
+- **The Attack**: Submitting URLs pointing to cloud metadata endpoints (`169.254.169.254`), hexadecimal/octal IP aliases, IPv4-mapped IPv6 or NAT64 addresses (`64:ff9b::/96`), TOCTOU DNS-rebinding domains, or recursive `<!ENTITY>` XML feeds (Billion Laughs).
+- **Credence Defense**: `create_safe_async_client` and `_PinnedIPAsyncTransport` (`credence/ingestion/security.py`) perform a single DNS lookup per hop, unwrap IPv4-mapped, 6to4, Teredo, and NAT64 embeddings via `is_blocked_ip`, and pin the TCP socket directly to the validated global IP while preserving HTTP Host and TLS SNI headers. Ingestion payloads cap at 10 MB, and feed XML parsers reject DTD entity declarations.

@@ -2,9 +2,9 @@
 title: 'Operational Guide: Simple vs Advanced Operating Modes'
 description: Comprehensive operational guide comparing Simple Sovereign Mode (SQLite/Local) and Advanced Planetary Cloud Mode (PostgreSQL/Cloud Run/R2).
 since_version: v1.17.0
-verified_version: v2.34.1
-last_verified: 2026-12-20
-last_edited: 2026-12-20
+verified_version: v2.34.3
+last_verified: 2026-12-21
+last_edited: 2026-12-21
 ---
 
 # Operational Guide: Simple vs Advanced Operating Modes
@@ -27,7 +27,7 @@ Credence operates in two distinct operational topologies sharing the exact same 
 - **Database**: Managed Serverless PostgreSQL (Neon / Cloud SQL).
 - **State**: Serverless Redis / Valkey (Upstash / Memorystore).
 - **Blobs**: Cloudflare R2 (`credence-snapshots`) with $0 egress fees.
-- **Edge**: Cloudflare Anycast CDN & Worker Edge Router ($<20\text{ms}$ global read latency).
+- **Edge**: Cloudflare Anycast CDN & Worker Edge Router (<20 ms global read latency).
 - **Monthly Cost**: **~$5 – $40 / month**.
 - **Ideal For**: High-throughput public nodes, browser extension backends, multi-tenant organizations.
 

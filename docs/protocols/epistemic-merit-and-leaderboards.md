@@ -2,9 +2,9 @@
 title: Epistemic Merit & Sovereign Node Leaderboards
 description: Technical specification and plain-English guide for 5-level node tiers, 11 sovereign node badges, 10 volunteer worker badges, operator maintenance half-life decay, and deterministic tie-breaking.
 since_version: v1.9.0
-verified_version: v2.34.1
-last_verified: 2026-12-20
-last_edited: 2026-12-20
+verified_version: v2.34.3
+last_verified: 2026-12-21
+last_edited: 2026-12-21
 ---
 
 # Epistemic Merit & Sovereign Node Leaderboards
@@ -16,11 +16,11 @@ The Credence Epistemic Merit engine provides decentralized, unforgeable reputati
 ## 1. 5-Tier Epistemic Hierarchy
 
 A node's **Epistemic Tier** is evaluated dynamically based on five verifiable parameters:
-1. **5-Factor Quality Score ($Q_i \in [0.0, 1.0]$)**
-2. **Total Consensus Evaluated ($N_{\text{eval}} \ge 0$)**
-3. **Verbatim Grounding Precision ($G_i \in [0.0, 1.0]$)**
-4. **Max Empirical Domain Expertise ($E_{\text{max}} \in [0.0, 1.0]$)**
-5. **Active Longevity ($L_i$ in days)**
+1. **[5-Factor Node Quality](/docs/mathematics/formula-reference#formula-node-quality) (0.0 to 1.0)**
+2. **Total Consensus Evaluated (>= 0)**
+3. **[Verbatim Grounding Ratio](/docs/mathematics/formula-reference#formula-grounding-ratio) (0.0 to 1.0)**
+4. **Max [Empirical Bayes Domain Expertise](/docs/mathematics/formula-reference#formula-empirical-bayes-expertise) (0.0 to 1.0)**
+5. **Active Longevity (in days)**
 
 ### Mathematical Tier Milestones
 
@@ -52,21 +52,21 @@ Badges are awarded automatically when observable metric records satisfy strict c
 
 | Badge (`id`) | Tier | Requirement | Network Impact |
 | :--- | :--- | :--- | :--- |
-| 🌱 Sprout Genesis (`sprout_node`) | `SPROUT` | Identity initialized; signed genesis payload | Inoculated into peer routing |
-| 🌾 First Attestation (`first_attestation`) | `SPROUT` | $\ge 5$ verified grounded audits with 0 errors | Initial consensus participation |
-| 🔍 Sifter Century (`sifter_pioneer`) | `SIFTER` | $\ge 100$ feed items partitioned/sifted via HRW | Relays feed bundles to peers |
-| ⏱️ Cadence Keeper (`cadence_keeper`) | `SIFTER` | $\ge 7\text{d}$ longevity with $\ge 98.0\%$ uptime | Steady backbone heartbeat |
-| ⚖️ Verified Auditor (`verified_auditor`) | `AUDITOR` | $Q_i \ge 0.70$, $\ge 100$ citations, $G_i \ge 0.95$ | Attestation seeding adopted by peers |
-| 🎁 Philanthropic Relay (`philanthropic_relay`) | `AUDITOR` | $\ge 1,000,000$ LLM tokens saved for swarm | $0.00 compute relay champion |
-| 🎯 Domain Specialist (`domain_specialist`) | `SPECIALIST` | $E_i \ge 0.80$ across $\ge 5$ distinct FQDNs | Galileo median consensus weight |
-| 🔭 Galileo Pioneer (`galileo_pioneer`) | `SPECIALIST` | $\ge 1$ consensus-shifting grounded discovery | Override erroneous swarm consensus |
-| 🌳 Root Seed Candidate (`root_seed_candidate`) | `ROOT_ANCHOR` | $Q_i \ge 0.85, U_i \ge 0.80, G_i \ge 0.80, >30$d | Qualified for `peers.json` |
-| 🛡️ Sybil Sentinel (`sybil_shield`) | `ROOT_ANCHOR` | $\ge 5,000$ audits, 0 collusion, 0 slashing | Root anchor candidate badge |
-| 🏛️ Century Anchor (`century_anchor`) | `ROOT_ANCHOR` | $\ge 100\text{d}$ longevity, $Q_i \ge 0.90, G_i \ge 0.98$ | Sovereign network pillar mark |
+| 🌱 Sprout Genesis (`sprout_node`) | SPROUT | Identity initialized; signed genesis payload | Inoculated into peer routing |
+| 🌾 First Attestation (`first_attestation`) | SPROUT | >= 5 verified grounded audits with 0 errors | Initial consensus participation |
+| 🔍 Sifter Century (`sifter_pioneer`) | SIFTER | >= 100 feed items partitioned/sifted via HRW | Relays feed bundles to peers |
+| ⏱️ Cadence Keeper (`cadence_keeper`) | SIFTER | >= 7 d longevity with >= 98.0% uptime | Steady backbone heartbeat |
+| ⚖️ Verified Auditor (`verified_auditor`) | AUDITOR | Quality >= 0.70, >= 100 citations, grounding >= 0.95 | Attestation seeding adopted by peers |
+| 🎁 Philanthropic Relay (`philanthropic_relay`) | AUDITOR | >= 1,000,000 LLM tokens saved for swarm | $0.00 compute relay champion |
+| 🎯 Domain Specialist (`domain_specialist`) | SPECIALIST | Expertise >= 0.80 across >= 5 distinct FQDNs | Galileo median consensus weight |
+| 🔭 Galileo Pioneer (`galileo_pioneer`) | SPECIALIST | >= 1 consensus-shifting grounded discovery | Override erroneous swarm consensus |
+| 🌳 Root Seed Candidate (`root_seed_candidate`) | ROOT_ANCHOR | Quality >= 0.85, uptime >= 0.80, grounding >= 0.80, >30 d | Qualified for `peers.json` |
+| 🛡️ Sybil Sentinel (`sybil_shield`) | ROOT_ANCHOR | >= 5,000 audits, 0 collusion, 0 slashing | Root anchor candidate badge |
+| 🏛️ Century Anchor (`century_anchor`) | ROOT_ANCHOR | >= 100 d longevity, quality >= 0.90, grounding >= 0.98 | Sovereign network pillar mark |
 
 ### Plain-English Guide: What Each Sovereign Node Badge Means
 
-The table above uses shorthand for five automated telemetry measurements: **$Q_i$** is your node's overall 0–1 quality score, **$G_i$** is how accurately your cited quotes match the source text word-for-word, **$U_i$** is operational uptime, **$E_i$** is accuracy within a specific subject domain, and **HRW** is Credence's deterministic way of dividing RSS feed monitoring across peers without duplicate work. Here is what each node badge means in everyday terms:
+The table above uses shorthand for five automated telemetry measurements: **[5-Factor Node Quality](/docs/mathematics/formula-reference#formula-node-quality)** (Q_i) is your node's overall 0–1 quality score, **grounding** (G_i) is how accurately your cited quotes match the source text word-for-word, **uptime** (U_i) is operational uptime, **expertise** (E_i) is accuracy within a specific subject domain, and **HRW** is Credence's deterministic [rendezvous hashing](/docs/mathematics/formula-reference#formula-hrw-affinity) way of dividing RSS feed monitoring across peers without duplicate work. Here is what each node badge means in everyday terms:
 
 * **🌱 Sprout Genesis (`sprout_node`)**: You started a node, generated its cryptographic Ed25519 identity, and signed your initial network handshake. It proves your node is online and reachable.
 * **🌾 First Attestation (`first_attestation`)**: Your node completed its first 5 article audits where every cited quote matched the source text exactly and had zero formatting or validation errors.
@@ -76,9 +76,9 @@ The table above uses shorthand for five automated telemetry measurements: **$Q_i
 * **🎁 Philanthropic Relay (`philanthropic_relay`)**: Your cached audit results saved the rest of the network at least 1,000,000 LLM tokens by answering repeat lookups so other nodes did not have to pay to re-evaluate the same articles.
 * **🎯 Domain Specialist (`domain_specialist`)**: Your node demonstrated strong calibration (80%+ domain accuracy) across at least 5 distinct publisher websites within a subject area.
 * **🔭 Galileo Pioneer (`galileo_pioneer`)**: Your node uncovered a verbatim, verifiable violation in an article that earlier consensus passes missed—and the exact quote proved your finding right, shifting the final verdict.
-* **🌳 Root Seed Candidate (`root_seed_candidate`)**: Your node has been online for over 30 days with high overall quality ($\ge 0.85$), high uptime ($\ge 0.80$), and strong quote accuracy ($\ge 0.80$), making it eligible to serve as a trusted bootstrap seed in `peers.json`.
+* **🌳 Root Seed Candidate (`root_seed_candidate`)**: Your node has been online for over 30 days with high overall quality (>= 0.85), high uptime (>= 0.80), and strong quote accuracy (>= 0.80), making it eligible to serve as a trusted bootstrap seed in `peers.json`.
 * **🛡️ Sybil Sentinel (`sybil_shield`)**: Your node has completed at least 5,000 verified audits with a spotless record—zero collusion flags and zero reputation penalties.
-* **🏛️ Century Anchor (`century_anchor`)**: Long-term pillar status for nodes running continuously for 100+ days while holding top-tier quality ($\ge 0.90$) and near-perfect quote accuracy ($\ge 0.98$).
+* **🏛️ Century Anchor (`century_anchor`)**: Long-term pillar status for nodes running continuously for 100+ days while holding top-tier quality (>= 0.90) and near-perfect quote accuracy (>= 0.98).
 
 ---
 
@@ -86,18 +86,18 @@ The table above uses shorthand for five automated telemetry measurements: **$Q_i
 
 In distributed peer networks, node operators occasionally need to restart servers for kernel upgrades, docker re-deployments, or hardware migrations. A naive uptime formula would immediately plummet a node's reputation during a 15-minute reboot.
 
-Credence implements an **Operator Half-Life Decay Grace Period ($\tau=24\text{h}$)**:
+Credence implements an **Operator Half-Life Decay Grace Period (24 h half-life)**:
 
 $$U_i(t) = \begin{cases} 
 U_{\text{raw}} & \text{if } \Delta t \le 2\text{ hours} \\
 U_{\text{raw}} \cdot \exp\left( - \frac{\ln(2) \cdot (\Delta t - 2)}{24} \right) & \text{if } \Delta t > 2\text{ hours}
 \end{cases}$$
 
-| Offline Duration ($\Delta t$) | Uptime Calculation Formula | Governance & Leaderboard Impact |
+| Offline Duration (Δt) | Uptime Calculation Formula | Governance & Leaderboard Impact |
 | :--- | :--- | :--- |
-| **$\Delta t \le 2\text{ hours}$ (Grace Period)** | $U_i = U_{\text{raw}}$ | Zero penalty; seamless reboot |
-| **$2\text{h} < \Delta t \le 26\text{ hours}$** | $U_i = U_{\text{raw}} \cdot \exp(-\ln(2)(\Delta t-2)/24)$ | Smooth exponential 50% decay |
-| **$\Delta t > 7\text{ days}$ (Stale Node)** | $U_i \to 0.00$ | Demoted to CHOKED status |
+| **<= 2 hours (Grace Period)** | Equal to raw uptime | Zero penalty; seamless reboot |
+| **2–26 hours** | Exponential decay (24 h half-life) | Smooth exponential 50% decay |
+| **> 7 days (Stale Node)** | Decays toward 0.00 | Demoted to CHOKED status |
 
 This prevents transient network glitches from wrecking leaderboards while ensuring permanently dead nodes gracefully decay out of top ranks.
 
@@ -119,14 +119,14 @@ def leaderboard_sort_key(entry: LeaderboardEntry) -> tuple:
 
 ---
 
-## 5. Solitary Genesis Node Mathematical Priors ($N=1$)
+## 5. Solitary Genesis Node Mathematical Priors (N = 1)
 
-When a solitary node runs in isolation (e.g. initial setup before connecting to bootstrap peers), it has 0 recorded heartbeats and 0 peer interactions. 
+When a solitary node runs in isolation (e.g., initial setup before connecting to bootstrap peers), it has 0 recorded heartbeats and 0 peer interactions.
 
-To prevent division-by-zero crashes or spurious $0.0$ scores, mathematical routines assign **healthy neutral priors**:
-- **Uptime Factor ($U_i$)**: Defaulted to $1.00$
-- **Concordance Factor ($C_i$)**: Defaulted to $0.85$
-- **Quality Score ($Q_i$)**: Defaulted to $0.50$
+To prevent division-by-zero crashes or spurious 0.0 scores, mathematical routines assign **healthy neutral priors**:
+- **Uptime Factor**: Defaulted to 1.00
+- **Concordance Factor**: Defaulted to 0.85
+- **Quality Score**: Defaulted to 0.50
 - **P2P Traffic Class**: Assigned `PeerTrafficClass.STANDARD` (50 msgs/s, never choked)
 
 ---
@@ -150,10 +150,10 @@ GET /api/badge/publisher/reuters.com?style=shield&theme=dark
 ### Visual Style Variants & Color Schemes
 - **Cyber Glass Pill (`style="pill"`)**: Sleek rounded badge (`rx="14"`) matching the `<credence-badge>` Web Component geometry with glowing metric sub-pill.
 - **Modern Shield (`style="shield"`)**: Crisp 2-segment badge with 6px rounded corners (`rx="6"`) and clean dividing border.
-- **Emerald Glow (`#34d399` → `#059669`)**: Root Seed Candidates, Sybil Shields, and Pristine Publications ($\ge 85\%$).
-- **Cyber Cyan (`#38bdf8` → `#0284c7`)**: Verified Auditors, Sifter Pioneers, and Clean Publications ($\ge 70\%$).
-- **Violet Beam (`#c084fc` → `#7c3aed`)**: Galileo Pioneers and Domain Specialists.
-- **Amber Alert (`#fbbf24` → `#d97706`)**: Philanthropic Relays and Moderate Publications ($\ge 50\%$).
+- **Emerald Glow (#34d399 → #059669)**: Root Seed Candidates, Sybil Shields, and Pristine Publications (>= 85%).
+- **Cyber Cyan (#38bdf8 → #0284c7)**: Verified Auditors, Sifter Pioneers, and Clean Publications (>= 70%).
+- **Violet Beam (#c084fc → #7c3aed)**: Galileo Pioneers and Domain Specialists.
+- **Amber Alert (#fbbf24 → #d97706)**: Philanthropic Relays and Moderate Publications (>= 50%).
 *For complete vector geometry specifications and threat isolation proofs, see the [Unified Merit & Attestation Badge System Blueprint](../blueprints/unified-merit-and-attestation-badge-system.md).*
 
 ---
@@ -163,7 +163,7 @@ GET /api/badge/publisher/reuters.com?style=shield&theme=dark
 The mempool worker subsystem tracks volunteer compute donations, computing contributor rankings and awarding verifiable merit badges:
 
 ### API Endpoints
-- `GET /api/workers/leaderboard`: Returns the active worker leaderboard sorted by quality score ($Q_w$), bounties cleared, or tokens donated.
+- `GET /api/workers/leaderboard`: Returns the active worker leaderboard sorted by [Volunteer Worker Quality Score](/docs/mathematics/formula-reference#formula-worker-quality), bounties cleared, or tokens donated.
 - `GET /api/worker/{pubkey}`: Returns an individual worker's telemetry dossier, recent verified audits, unlocked badges, and embed code.
 - `GET /api/badge/worker/{pubkey}`: Dynamically renders an Ed25519-anchored vector SVG badge suitable for GitHub READMEs or personal portfolios.
 
@@ -171,16 +171,16 @@ The mempool worker subsystem tracks volunteer compute donations, computing contr
 
 | Badge (`id`) | Tier | Automated Unlock Criterion |
 | :--- | :--- | :--- |
-| 🎯 First Bounty (`first_bounty`) | `SPROUT` | Complete first verified mempool audit (`total_completed >= 1` or `bounties_cleared >= 1`) |
-| ⚡ Speed Demon (`speed_demon`) | `SIFTER` | Claim, evaluate, and submit a verified audit in under 15 seconds |
-| 🏹 Bounty Hunter (`bounty_hunter`) | `SIFTER` | Clear 25+ open mempool bounties (`bounties_cleared >= 25`) |
-| 👑 Bounty Legend (`bounty_legend`) | `AUDITOR` | Clear 100+ open mempool bounties (`bounties_cleared >= 100`) |
-| 🌈 Diversity Champion (`diversity_champion`) | `AUDITOR` | Submit verified audits across 3+ distinct canonical model families |
-| 🧪 Model Pioneer (`model_pioneer`) | `AUDITOR` | First worker to anchor a newly seen model family on the coordinator |
-| 🦉 Night Owl (`night_owl`) | `SPROUT` | Complete 1+ verified audit during 00:00–06:00 UTC |
-| ⚔️ Weekend Warrior (`weekend_warrior`) | `SPROUT` | Complete 10+ verified audits on UTC Saturday or Sunday |
-| 🎯 Precision Striker (`precision_striker`) | `SPECIALIST` | Anchor 50+ verbatim citations, 0 rejections, $Q_w \ge 0.80$ |
-| 🛡️ Iron Worker (`iron_worker`) | `ROOT_ANCHOR` | Complete 500+ verified audits, 0 grounding rejections, $Q_w \ge 0.85$ |
+| 🎯 First Bounty (`first_bounty`) | SPROUT | Complete first verified mempool audit (`total_completed >= 1` or `bounties_cleared >= 1`) |
+| ⚡ Speed Demon (`speed_demon`) | SIFTER | Claim, evaluate, and submit a verified audit in under 15 seconds |
+| 🏹 Bounty Hunter (`bounty_hunter`) | SIFTER | Clear 25+ open mempool bounties (`bounties_cleared >= 25`) |
+| 👑 Bounty Legend (`bounty_legend`) | AUDITOR | Clear 100+ open mempool bounties (`bounties_cleared >= 100`) |
+| 🌈 Diversity Champion (`diversity_champion`) | AUDITOR | Submit verified audits across 3+ distinct canonical model families |
+| 🧪 Model Pioneer (`model_pioneer`) | AUDITOR | First worker to anchor a newly seen model family on the coordinator |
+| 🦉 Night Owl (`night_owl`) | SPROUT | Complete 1+ verified audit during 00:00–06:00 UTC |
+| ⚔️ Weekend Warrior (`weekend_warrior`) | SPROUT | Complete 10+ verified audits on UTC Saturday or Sunday |
+| 🎯 Precision Striker (`precision_striker`) | SPECIALIST | Anchor 50+ verbatim citations, 0 rejections, worker quality >= 0.80 |
+| 🛡️ Iron Worker (`iron_worker`) | ROOT_ANCHOR | Complete 500+ verified audits, 0 grounding rejections, worker quality >= 0.85 |
 
 ### Plain-English Guide: What Each Worker Badge Means
 

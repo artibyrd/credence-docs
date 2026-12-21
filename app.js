@@ -4,7 +4,7 @@
  */
 
 // Canonical ecosystem version
-export const CURRENT_ECOSYSTEM_VERSION = 'v2.34.2';
+export const CURRENT_ECOSYSTEM_VERSION = 'v2.34.3';
 
 // Navigation structure and complete catalog
 export const DOCS_REGISTRY = [
@@ -212,6 +212,7 @@ export const DOCS_REGISTRY = [
   {
     category: "Mathematical Foundations",
     items: [
+      { id: "docs/mathematics/formula-reference", title: "Canonical Formula Reference", path: "docs/mathematics/formula-reference.md", desc: "Authoritative catalog of every live Credence scoring, entropy, consensus, quality, hashing, and governance formula with source pointers.", keywords: ["math", "formula", "reference", "equations", "scoring", "entropy", "dci", "asi", "qi", "galileo", "simhash", "hrw", "quorum"] },
       { id: "docs/mathematics/robust-consensus-proofs", title: "Mathematics of Robust Consensus", path: "docs/mathematics/robust-consensus-proofs.md", desc: "Domain Authority Weighted Medians and formal Galileo Rule proof.", keywords: ["math", "consensus", "proofs", "galileo", "weighted median", "statistics"] },
       { id: "docs/mathematics/simhash-mirror-detection", title: "SimHash-64 & Mirror Detection", path: "docs/mathematics/simhash-mirror-detection.md", desc: "64-bit Hamming distance and SimHash deduplication algorithm.", keywords: ["simhash", "hamming", "hash", "mirror", "deduplication", "algorithms"] },
       { id: "docs/mathematics/economics-of-truth", title: "Economics of Decentralized Truth", path: "docs/mathematics/economics-of-truth.md", desc: "BitTorrent work-sharing mathematical model and 92.3% compute savings.", keywords: ["economics", "bittorrent", "work sharing", "cost model", "savings", "math"] }
@@ -347,8 +348,12 @@ export * from './modules/taxonomy-rules.js';
 // Re-export formatting, math & hashing
 export * from './modules/formatters.js';
 
-// Re-export markdown parser
+// Re-export markdown parser & read-time engine
 export * from './modules/markdown-parser.js';
+export * from './modules/read-time.js';
+
+// Re-export homepage hub
+export * from './modules/homepage.js';
 
 // Re-export router & domain context
 export * from './modules/router.js';

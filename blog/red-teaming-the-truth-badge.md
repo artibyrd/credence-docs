@@ -2,11 +2,11 @@
 title: 'Red-Teaming the Truth Badge: 4 Ways We Tried to Break Our Own Web Component'
 description: An adversarial engineering postmortem on attacking the <credence-badge> WebCrypto verification pipeline.
 since_version: v1.11.0
-verified_version: v2.34.1
-last_verified: 2026-12-20
+verified_version: v2.34.3
+last_verified: 2026-12-21
 sidebar:
   order: 19
-last_edited: 2026-12-20
+last_edited: 2026-12-21
 ---
 
 # Red-Teaming the Truth Badge: 4 Ways We Tried to Break Our Own Web Component
@@ -22,7 +22,7 @@ Here are the 4 primary attack vectors we attempted, how the system reacted, and 
 ## Attack 1: The Post-Audit "Bait-and-Switch" Mutation
 
 ### The Attack Vector
-An adversarial publisher submits a clean, high-integrity news article to Credence. The node audits the content, confirms character-for-character citation grounding ($G=1.00$), and signs an Ed25519 attestation containing the article's SHA-256 hash. The publisher embeds the badge. Five minutes later, the publisher silently edits the CMS database to replace the article text with a fraudulent cryptocurrency scam, hoping the badge will continue displaying `PRISTINE`.
+An adversarial publisher submits a clean, high-integrity news article to Credence. The node audits the content, confirms character-for-character citation grounding ([Verbatim Grounding Ratio](/docs/mathematics/formula-reference#formula-grounding-ratio) 1.00), and signs an Ed25519 attestation containing the article's SHA-256 hash. The publisher embeds the badge. Five minutes later, the publisher silently edits the CMS database to replace the article text with a fraudulent cryptocurrency scam, hoping the badge will continue displaying `PRISTINE`.
 
 ![Figure 1.1: Red-teaming the truth badge and detecting bait-and-switch DOM mutations with WebCrypto](assets/illustrations/red-teaming-the-truth-badge.svg)
 
@@ -45,7 +45,7 @@ When the computed hash `0xf9e8...` fails to match the signed receipt hash `0xa1b
 An attacker downloads a valid `PRISTINE` receipt from a Reuters article, changes the `origin_url` field to point to their own fake news blog, and attempts to pass off the forged receipt as valid.
 
 ### The Defense
-All Credence receipts are signed over **RFC 8785 Canonical JSON bytes**. The client component executes `crypto.subtle.verify()` using the node's Ed25519 public key. Because the URL, timestamp, and content hash are deeply bound in the canonical byte array, altering even a single character in the payload invalidates the digital signature. The badge rejects the receipt in $<1\text{ms}$.
+All Credence receipts are signed over **RFC 8785 Canonical JSON bytes**. The client component executes `crypto.subtle.verify()` using the node's Ed25519 public key. Because the URL, timestamp, and content hash are deeply bound in the canonical byte array, altering even a single character in the payload invalidates the digital signature. The badge rejects the receipt in <1 ms.
 
 ---
 

@@ -2,26 +2,26 @@
 title: 'Case Study: The Heuristic Ceiling and the Limits of Deterministic Fact-Checking'
 description: Why five generations of deterministic regex heuristics hit an epistemic plateau at F1=0.450 (and F1=0.1091 on raw text without byline fixtures), and how dual-tier gating with Gemini 4 solves it.
 since_version: v2.19.0
-verified_version: v2.34.1
-last_verified: 2026-12-20
+verified_version: v2.34.3
+last_verified: 2026-12-21
 sidebar:
   order: 4
-last_edited: 2026-12-20
+last_edited: 2026-12-21
 ---
 
 # Case Study: The Heuristic Ceiling and the Limits of Deterministic Fact-Checking
 
 > [!NOTE]
 > ### 🔬 Internal Empirical Calibration Benchmark (Synthetic LLM-Labeled Corpus)
-> This study documents an **internal empirical benchmark experiment** conducted across Credence's **synthetic, LLM-labeled `N=104` (~27-word, mean `27.1`, fictitious-domain) calibration corpus** (`calibration_corpus_v1.json`). It measures the mathematical limits of deterministic heuristics across five generational tuning cycles ($C_0 \to C_5$), verified live in continuous integration via `-k "case_study_heuristic_ceiling"`. It is an internal algorithmic evaluation rather than an external customer study.
+> This study documents an **internal empirical benchmark experiment** conducted across Credence's **synthetic, LLM-labeled N=104 (~27-word, mean 27.1, fictitious-domain) calibration corpus** (`calibration_corpus_v1.json`). It measures the mathematical limits of deterministic heuristics across five generational tuning cycles (C0 → C5), verified live in continuous integration via `-k "case_study_heuristic_ceiling"`. It is an internal algorithmic evaluation rather than an external customer study.
 
 When engineering high-throughput, low-cost verification pipelines, the instinct of every software engineer is simple: *push deterministic code as far as humanly possible before paying for probabilistic AI models.*
 
 After all, regex keyword matching and DOM structural selectors execute in sub-millisecond latencies (<1,000µs) at strictly **$0.00 token cost**. If we can write rules to catch deceptive formatting, why can't we just keep writing rules until we fact-check the entire web for free?
 
-To find the exact boundary where deterministic code fails, Credence subjected its heuristic engine to a 5-generation iterative tuning gauntlet across the **synthetic, LLM-labeled `N=104` calibration corpus** (`calibration_corpus_v1.json`).
+To find the exact boundary where deterministic code fails, Credence subjected its heuristic engine to a 5-generation iterative tuning gauntlet across the **synthetic, LLM-labeled N=104 calibration corpus** (`calibration_corpus_v1.json`).
 
-The results revealed an unyielding epistemic barrier: **The Heuristic Ceiling**. Past generational cycle $C_3$, deterministic rules hit an asymptotic plateau at **F1 = 0.450** (with 1.000 precision and 0.290 recall when structured byline metadata is supplied—and only **F1 = 0.1091** / 0.0577 recall on raw text without synthetic byline fixtures in `data/benchmarks/tournament_v2_26_results.json`), unable to increase recall without introducing false-positive accusations against honest journalists.
+The results revealed an unyielding epistemic barrier: **The Heuristic Ceiling**. Past generational cycle C3, deterministic rules hit an asymptotic plateau at **F1 = 0.450** (with 1.000 precision and 0.290 recall when structured byline metadata is supplied—and only **F1 = 0.1091** / 0.0577 recall on raw text without synthetic byline fixtures in `data/benchmarks/tournament_v2_26_results.json`), unable to increase recall without introducing false-positive accusations against honest journalists.
 
 Here is the empirical breakdown of the 5-cycle experiment, the overfitting proof in Cycle 6, and the architectural handover contract that resolves it.
 
@@ -42,7 +42,7 @@ We evaluated 104 synthetic, LLM-labeled (~27-word, mean 27.1, fictitious-domain)
 
 > [!NOTE]
 > **Raw Text vs. Structured Byline Fixture (0.1091 vs. 0.4500)**:
-> `evaluate_cycle` pairs each synthetic blurb with a byline fixture, lifting recall from 0.0484 ($C_2$) to 0.2903 ($C_3$–$C_5$, F1 = 0.4500). On raw text without synthetic bylines (`tournament_v2_26_results.json`), `offline-heuristic` drops to **0.0577 recall** (**F1 = 0.1091**, RuleMicroF1 = 0.0741, Precision = 1.0000, 0.15ms P50).
+> `evaluate_cycle` pairs each synthetic blurb with a byline fixture, lifting recall from 0.0484 (C2) to 0.2903 (C3–C5, F1 = 0.4500). On raw text without synthetic bylines (`tournament_v2_26_results.json`), `offline-heuristic` drops to **0.0577 recall** (**F1 = 0.1091**, RuleMicroF1 = 0.0741, Precision = 1.0000, 0.15ms P50).
 
 ---
 
@@ -50,14 +50,14 @@ We evaluated 104 synthetic, LLM-labeled (~27-word, mean 27.1, fictitious-domain)
 
 To understand why the heuristic engine hits a hard wall, we must look at what Precision and Recall mean in forensic journalism:
 
-1. **Precision (`1.000` = Zero False Accusations)**:
+1. **Precision (1.000 = Zero False Accusations)**:
    - When the heuristic engine flags an article as suspicious, how often is it correct?
-   - Across cycles $C_2$ through $C_5$ (and in `tournament_v2_26_results.json`), Precision is a perfect **1.000**: not a single clean synthetic news story was falsely flagged (`FP = 0/42`). In trust networks, this is non-negotiable—falsely labeling legitimate reporting as deceptive destroys reader confidence.
-2. **Recall (`0.290` with byline fixtures / `0.058` raw text)**:
-   - Out of all deceptive, conflicted, or advertorial articles in the synthetic calibration corpus, deterministic code catches at most **29.0% (`18/62`)** with structured byline cues—and only **5.8%** on raw text alone.
+   - Across cycles C2 through C5 (and in `tournament_v2_26_results.json`), Precision is a perfect **1.000**: not a single clean synthetic news story was falsely flagged (FP = 0/42). In trust networks, this is non-negotiable—falsely labeling legitimate reporting as deceptive destroys reader confidence.
+2. **Recall (0.290 with byline fixtures / 0.058 raw text)**:
+   - Out of all deceptive, conflicted, or advertorial articles in the synthetic calibration corpus, deterministic code catches at most **29.0% (18/62)** with structured byline cues—and only **5.8%** on raw text alone.
    - Institutional PR pass-throughs (`INSTITUTIONAL_PR_PASS_THROUGH`) register **0%** heuristic detection because they use polished, grammatically clean prose with no regex giveaways.
-3. **F1 Score (`0.450` Ceiling)**:
-   - The harmonic mean of Precision and Recall. Because Recall cannot pass `0.290` without compromising Precision, deterministic F1 plateaus at `0.450`.
+3. **F1 Score (0.450 Ceiling)**:
+   - The harmonic mean of Precision and Recall. Because Recall cannot pass 0.290 without compromising Precision, deterministic F1 plateaus at 0.450.
 
 ---
 
@@ -65,14 +65,14 @@ To understand why the heuristic engine hits a hard wall, we must look at what Pr
 
 Could we force heuristic recall higher by expanding our regex dictionary with broader attribution catchalls (`"according to"`, `"officials say"`, `"investigation"`, `"report published"`)?
 
-`test_overfitting_regression_proof` executes this exact experimental **Cycle 6 ($C_6$)** live against the `N=104` synthetic corpus:
+`test_overfitting_regression_proof` executes this exact experimental **Cycle 6 (C6)** live against the N=104 synthetic corpus:
 
 | Metric | Cycle 5 (Calibrated Baseline) | Cycle 6 (Forced Keyword Recall) | Net Impact |
 | :--- | :---: | :---: | :--- |
-| **True Positives / False Positives** | `TP = 18`, `FP = 0` | `TP = 26`, `FP = 3` | +8 catches, +3 false accusations |
-| **Recall** | 29.0% (`0.2903`) | 41.9% (`0.4194`) | +12.9% recall gain |
-| **Precision** | **100.0%** (`1.0000`) | **89.7%** (`0.8966`) | 🔻 **-10.3% precision drop** |
-| **False Positive Rate (Clean News)** | **0.0%** (`0/42`) | **7.1%** (`3/42`) | ⚠️ **Clean reporting falsely flagged** |
+| **True Positives / False Positives** | TP = 18, FP = 0 | TP = 26, FP = 3 | +8 catches, +3 false accusations |
+| **Recall** | 29.0% (0.2903) | 41.9% (0.4194) | +12.9% recall gain |
+| **Precision** | **100.0%** (1.0000) | **89.7%** (0.8966) | 🔻 **-10.3% precision drop** |
+| **False Positive Rate (Clean News)** | **0.0%** (0/42) | **7.1%** (3/42) | ⚠️ **Clean reporting falsely flagged** |
 
 **Why did this happen?** Because deterministic code is syntactically sensitive but semantically blind. A regex rule cannot distinguish between an unsourced smear and legitimate investigative attribution (*"according to public court records"* or *"an investigation revealed"*). Forcing deterministic rules to approximate semantic judgment immediately breaches Credence's zero-false-positive standard on clean reporting.
 
@@ -82,13 +82,13 @@ Could we force heuristic recall higher by expanding our regex dictionary with br
 
 The mathematical reality of the Heuristic Ceiling proves that deterministic code and AI reasoning models must not compete; they must operate in a strictly ordered **handover contract**:
 
-1. **Tier 0: Deterministic AST Pre-Filter (`0.15ms` P50, `$0.00` Cost)**:
-   - Evaluates incoming articles in sub-millisecond memory (`0.15ms` single-article P50, `0.31ms` P95 in `tournament_v2_26_results.json`).
-   - Catches obvious structural violations (missing/generic bylines, lead-gen phone traps, single-source police blotters) at `1.0000` precision and `confidence_score <= 0.25`.
-   - Provides a guaranteed `$0.00` fallback (`OFFLINE` profile) when API keys are absent or daily spend caps pause background loops.
-2. **Tier 1: Calibrated Fast Reasoning (`gemini-4-hydrogen` / `BALANCED` Profile)**:
-   - Dispatches calibrated `thinkingLevel` reasoning (`gemini-4-hydrogen`, `$0.1357 / 1k` commercial API equivalent in `v2.26.0`, `$0.00` via Antigravity harness; `971.8ms` batch-amortized P50) to perform deep semantic claim extraction, conflict-of-interest detection, and Poe's Law satire neutralization with **`1.0000` Precision**, **`0.7000` synthetic Detection F1**, and **`1.0000` Verbatim Grounding ($G=1.0000$)** (see [The Pareto Frontier of Truth](/blog/the-pareto-frontier-of-truth) and [Dual-Tier FinOps](/blog/case-study-dual-tier-finops)).
-   - For self-hosted local volunteer workers (`$0.00` API spend), reasoning-distilled **`ollama/deepseek-r1:14b`** (`v2.32.0` Colab GPU sweep) provides the strongest open-weights discrimination on real full-length articles (`InMaricopaMean = 57.72` vs. `ControlsMean = 34.23`, Spearman $\rho = 0.5552$), whereas non-reasoning local models over-flag clean investigative controls (`6/6` `FP > LOW`).
+1. **Tier 0: Deterministic AST Pre-Filter (0.15ms P50, $0.00 Cost)**:
+   - Evaluates incoming articles in sub-millisecond memory (0.15ms single-article P50, 0.31ms P95 in `tournament_v2_26_results.json`).
+   - Catches obvious structural violations (missing/generic bylines, lead-gen phone traps, single-source police blotters) at 1.0000 precision and `confidence_score <= 0.25`.
+   - Provides a guaranteed $0.00 fallback (OFFLINE profile) when API keys are absent or daily spend caps pause background loops.
+2. **Tier 1: Calibrated Fast Reasoning (gemini-4-hydrogen / BALANCED Profile)**:
+   - Dispatches calibrated `thinkingLevel` reasoning (gemini-4-hydrogen, USD 0.1357 / 1k commercial API equivalent in v2.26.0, USD 0.00 via Antigravity harness; 971.8ms batch-amortized P50) to perform deep semantic claim extraction, conflict-of-interest detection, and Poe's Law satire neutralization with **1.0000 Precision**, **0.7000 synthetic Detection F1**, and **[Verbatim Grounding Ratio](/docs/mathematics/formula-reference#formula-grounding-ratio) 1.0000** (see [The Pareto Frontier of Truth](/blog/the-pareto-frontier-of-truth) and [Dual-Tier FinOps](/blog/case-study-dual-tier-finops)).
+   - For self-hosted local volunteer workers ($0.00 API spend), reasoning-distilled **`ollama/deepseek-r1:14b`** (v2.32.0 Colab GPU sweep) provides the strongest open-weights discrimination on real full-length articles (InMaricopa mean 57.72 vs. Controls mean 34.23, Spearman ρ = 0.5552), whereas non-reasoning local models over-flag clean investigative controls (6/6 FP > LOW).
 
 ---
 

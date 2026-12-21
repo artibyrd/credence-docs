@@ -2,11 +2,11 @@
 title: 'The BuzzFeed News Doctrine: Why Soft Quarantine Beats Permanent Blacklists'
 description: How history taught us that low-quality clickbait outlets can break world-class investigative journalism, and how Credence handles redemption.
 since_version: v1.13.0
-verified_version: v2.34.1
-last_verified: 2026-12-20
+verified_version: v2.34.3
+last_verified: 2026-12-21
 sidebar:
   order: 35
-last_edited: 2026-12-20
+last_edited: 2026-12-21
 ---
 
 # The BuzzFeed News Doctrine: Why Soft Quarantine Beats Permanent Blacklists
@@ -30,16 +30,16 @@ This historical lesson is codified in Credence as **The BuzzFeed News Doctrine (
 | **Granularity** | Coarse-grained binary flag (`BLOCKED: true`) | Fine-grained sliding metric (0.00 – 1.00) |
 | **Historical Nuance** | Punishes serious reporting based on past listicles | Evaluates article-level prose with temporal decay weighting |
 | **Redemption Pathway** | Permanent opaque blacklist with zero recourse | Transparent mathematical probationary recovery window |
-| **Investigative Grounding**| Ignores primary evidence if domain is blacklisted | Awards $G=1.00$ grounding regardless of apex domain reputation |
+| **Investigative Grounding**| Ignores primary evidence if domain is blacklisted | Awards full grounding (1.00) regardless of domain reputation |
 
 ---
 
 ## The Mechanics of EPEP-17 Soft Quarantine & Redemption
 
 Under **EPEP-17**, Credence never permanently deletes or blacklists a domain (`credence/feeds/reputation.py`):
-1. **Soft Quarantine (`QUARANTINED_PROBATION`)**: Low-integrity domains are isolated with exponential polling backoff ($2^{\min(d, 6)}$, up to 64x the base 900s interval).
-2. **Asymmetric Bayesian Scoring**: Deceptive audits (suspicion $\ge 50.0$ or max severity $\ge 3$) slash reputation by $-15.0 \cdot (\text{max\_severity}/2) \cdot \text{conf}$, while clean audits ($\le 20.0$, `CLEAN` or `SATIRE_PARODY`) recover gradually by $+5.0 \cdot (1 - \text{suspicion}/100)$.
-3. **Evidentiary Redemption Windows**: Five consecutive clean audits spanning $\ge 2$ distinct subject namespaces graduate a domain from `QUARANTINED_PROBATION` to `PROBATIONARY_RECOVERY` (quartering its backoff multiplier). Reaching reputation $\ge 50.0$ restores `NEUTRAL`; relapsing during probation resets backoff to 64x immediately.
+1. **Soft Quarantine (`QUARANTINED_PROBATION`)**: Low-integrity domains are isolated with exponential polling backoff (doubling per deception event up to 64x the base 900 s interval).
+2. **Asymmetric Bayesian Scoring**: Deceptive audits ([Calibrated Suspicion Score](/docs/mathematics/formula-reference#formula-calibrated-suspicion) ≥ 50.0 or max severity ≥ 3) slash reputation proportionally (`-15.0 * (max_severity / 2) * conf`), while clean audits (≤ 20.0, CLEAN or SATIRE_PARODY) recover gradually (`+5.0 * (1 - suspicion / 100)`).
+3. **Evidentiary Redemption Windows**: Five consecutive clean audits spanning at least 2 distinct subject namespaces graduate a domain from `QUARANTINED_PROBATION` to `PROBATIONARY_RECOVERY` (quartering its backoff multiplier). Reaching reputation ≥ 50.0 restores `NEUTRAL`; relapsing during probation resets backoff to 64x immediately.
 
 ---
 
@@ -54,10 +54,10 @@ Under the BuzzFeed News Doctrine ([`inv-soft-quarantine`](/docs/invariants#inv-s
 
 | Quarantine Stage | Entry Trigger | Algorithmic Consequence | Redemption Path |
 | :--- | :--- | :--- | :--- |
-| **`TRUSTED`** | Reputation $\ge 75.0$ and 3 consecutive clean | Normal 1x polling | Continuous auditing |
-| **`NEUTRAL` / `SUSPICIOUS`** | Default 50.0 / drops $\le 40.0$ | Monitored closely | Clean audits raise score |
-| **`QUARANTINED_PROBATION`** | Score $\le 20.0$ or 3 deceptive in a row | Exponential backoff up to 64x | 5 clean across $\ge 2$ subjects |
-| **`PROBATIONARY_RECOVERY`** | Passed 5 clean / $\ge 2$ subjects gate | Backoff divided by 4x | Score $\ge 50.0$ restores `NEUTRAL` |
+| **`TRUSTED`** | Reputation ≥ 75.0 and 3 consecutive clean | Normal 1x polling | Continuous auditing |
+| **`NEUTRAL` / `SUSPICIOUS`** | Default 50.0 / drops ≤ 40.0 | Monitored closely | Clean audits raise score |
+| **`QUARANTINED_PROBATION`** | Score ≤ 20.0 or 3 deceptive in a row | Exponential backoff up to 64x | 5 clean across ≥ 2 subjects |
+| **`PROBATIONARY_RECOVERY`** | Passed 5 clean / ≥ 2 subjects gate | Backoff divided by 4x | Score ≥ 50.0 restores `NEUTRAL` |
 
 ```python
 from credence.feeds.reputation import update_domain_reputation
@@ -79,9 +79,9 @@ Rather than enacting outright bans on sensationalist publishers, Credence applie
 
 | Friction Tier | Sifter Ranking Impact | Badge Warning Display |
 | :--- | :--- | :--- |
-| **Baseline ($S < 20$)** | Unrestricted priority distribution | Emerald PRISTINE badge |
-| **Flagged ($20 \le S < 60$)**| Positioned below verified sources | Amber NOTABLE_FLAGS warning |
-| **Quarantine ($S \ge 60$)**| Excluded from automated digests | Crimson UNRELIABLE alert |
+| **Baseline (Score < 20)** | Unrestricted priority distribution | Emerald PRISTINE badge |
+| **Flagged (Score 20 to < 60)** | Positioned below verified sources | Amber NOTABLE_FLAGS warning |
+| **Quarantine (Score ≥ 60)** | Excluded from automated digests | Crimson UNRELIABLE alert |
 
 ---
 

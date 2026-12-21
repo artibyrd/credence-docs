@@ -2,11 +2,11 @@
 title: 'The Anti-Diploma Invariant: Why Credentials Cannot Substitute for Verifiable Grounding'
 description: Why institutional pedigrees and domain authority must be continuously proven through character-offset evidence.
 since_version: v1.12.0
-verified_version: v2.34.1
-last_verified: 2026-12-20
+verified_version: v2.34.3
+last_verified: 2026-12-21
 sidebar:
   order: 29
-last_edited: 2026-12-20
+last_edited: 2026-12-21
 ---
 
 # The Anti-Diploma Invariant: Why Credentials Cannot Substitute for Verifiable Grounding
@@ -27,8 +27,8 @@ Credence was built on a radical philosophical principle: **The Anti-Diploma Inva
 
 | Epistemic Paradigm | Verification Basis | Vulnerability & Failure Mode | Mathematical Guarantee |
 | :--- | :--- | :--- | :--- |
-| **The Diploma Bias** | Author authority, credentials, byline | Appeal to false authority & sponsored PR | None ($0.00\%$ verifiable evidence) |
-| **Verbatim Grounding** | Character-for-character DOM quote | Rejects hallucinations & fabricated claims | Strict $G=1.00$ with Ed25519 signature |
+| **The Diploma Bias** | Author authority, credentials, byline | Appeal to false authority & sponsored PR | None (0.00% verifiable evidence) |
+| **Verbatim Grounding** | Character-for-character DOM quote | Rejects hallucinations & fabricated claims | Strict [grounding ratio 1.00](/docs/mathematics/formula-reference#formula-grounding-ratio) with Ed25519 |
 
 
 ---
@@ -37,8 +37,8 @@ Credence was built on a radical philosophical principle: **The Anti-Diploma Inva
 
 Under the Anti-Diploma Invariant, Credence treats all incoming prose with identical epistemic skepticism:
 1. **Zero Domain Whitelisting**: A story on *The New York Times* or *The Wall Street Journal* is audited using the exact same 42 canonical taxonomy rules and grounding requirements as a local municipal watchdog blog.
-2. **The 50% Hallucination Slash**: If a high-pedigree newsroom asserts a factual finding that cannot be grounded in source evidence ($G < 0.50$), its suspicion score is penalized without fear or favor.
-3. **Empirical Domain Authority ($E_i$)**: A node or publisher earns domain expertise strictly through continuous, verified grounding across $\ge 5$ distinct FQDNs over time.
+2. **The 50% Hallucination Slash**: If a high-pedigree newsroom asserts a factual finding that cannot be grounded in source evidence (grounding ratio below 0.50), its suspicion score is penalized without fear or favor.
+3. **[Empirical Bayes Domain Expertise](/docs/mathematics/formula-reference#formula-empirical-bayes-expertise)**: A node or publisher earns domain expertise strictly through continuous, verified grounding across at least 5 distinct FQDNs over time.
 
 ---
 
@@ -56,7 +56,7 @@ Credence enforces the **Anti-Diploma Invariant ([`inv-epistemic-merit`](/docs/in
 | Epistemic Verification Model | Trust Anchor Source | Sybil / Forgery Vulnerability | Dynamic Accuracy Score |
 | :--- | :--- | :--- | :--- |
 | **Centralized Credentialing** | Institutional seal / Domain whitelist | High (Domain hijacking, purchased badges) | Static (Never decays after issue) |
-| **Empirical Epistemic Merit**| Verified verbatim citations ($G=1.00$) | Zero (Math & cryptographic proofs only) | Dynamic (Decays on ungrounded audits) |
+| **Empirical Epistemic Merit**| Verified verbatim citations (grounding 1.00) | Zero (Math & cryptographic proofs only) | Dynamic (Decays on ungrounded audits) |
 
 ```python
 def compute_node_merit(grounding_ratio: float, concordance_score: float, audit_count: int) -> float:

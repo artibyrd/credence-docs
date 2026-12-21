@@ -5,11 +5,11 @@ description: Why static domain whitelists create dangerous single points of epis
   failure, and how Shannon Topic Entropy and dynamic quality scoring autonomously
   protect decentralized swarms.
 since_version: v1.0.0
-verified_version: v2.34.1
-last_verified: 2026-12-20
+verified_version: v2.34.3
+last_verified: 2026-12-21
 date: '2026-08-18'
 author: The Credence Network Engineering Group
-last_edited: 2026-12-20
+last_edited: 2026-12-21
 ---
 
 # The Pizza Hut Problem: Why Whitelists Fail and How Entropy Detects Covert Media Takeovers
@@ -42,27 +42,27 @@ If an epistemic network relies on hardcoded seeds, the network is trivially vuln
 
 ---
 
-## 🔬 Mathematical Defense: Shannon Topic Entropy (\(H_{\text{topic}}\))
+## 🔬 Mathematical Defense: [Penalized Topic Entropy](/docs/mathematics/formula-reference#formula-penalized-entropy)
 
 To detect covert commercial takeovers without manual human intervention, Credence measures **Semantic Topic Dispersion**:
 
 $$H_{\text{topic}} = -\sum_{i=1}^V p_i \log_2(p_i)$$
 
 Where:
-- $V$ is the active content vocabulary extracted from recent articles (excluding common stop words).
-- $p_i = \frac{\text{count}(w_i)}{N_{\text{total}}}$ is the empirical frequency of word $w_i$.
+- **Vocabulary (V)** is the active content vocabulary extracted from recent articles (excluding common stop words).
+- **Token probability** is the empirical frequency of each content word across total filtered tokens.
 
-In a healthy newsroom covering world events, economics, science, and culture, token frequency is widely distributed across thousands of distinct concepts. **Topic entropy is high ($H \ge 0.70$)**.
+In a healthy newsroom covering world events, economics, science, and culture, token frequency is widely distributed across thousands of distinct concepts. **Topic entropy is high (≥ 0.70)**.
 
-When an outlet pivots to commercial promotion, sponsored native ads, or astroturfing, specific branded keywords (e.g., *"pizza"*, *"order"*, *"coupon"*, *"discount"*) consume 30% to 50% of the total token distribution. **Topic entropy collapses ($H < 0.30$)**. *(In live `credence/pipeline/entropy.py`, Credence further multiplies normalized entropy by $(1 - C_{\text{top3}})$ and a length-invariant MATTR factor.)*
+When an outlet pivots to commercial promotion, sponsored native ads, or astroturfing, specific branded keywords (e.g., *"pizza"*, *"order"*, *"coupon"*, *"discount"*) consume 30% to 50% of the total token distribution. **Topic entropy collapses (< 0.30)**. *(In live `credence/pipeline/entropy.py`, Credence further scales normalized entropy by one minus top-3 token concentration and [Scaled MATTR](/docs/mathematics/formula-reference#formula-mattr).)*
 
-### Topic Entropy ($H$) & Concentration ($C_{\text{top3}}$) Thresholds
+### Topic Entropy & Top-3 Concentration Thresholds
 
-| Journalistic State | Shannon Entropy ($H$) | Top-3 Token Concentration ($C_{\text{top3}}$) | Sifter Ingestion Action |
+| Journalistic State | Shannon Entropy | Top-3 Token Concentration | Sifter Ingestion Action |
 | :--- | :--- | :--- | :--- |
-| **Diverse Journalism** | $H \ge 0.70$ | $C_{\text{top3}} \le 12.0\%$ | ✅ **Active Ingestion & Swarm Seeding** |
-| **Focused Editorial** | $0.40 \le H < 0.70$ | $12.0\% < C_{\text{top3}} \le 25.0\%$ | ⚠️ **Probation (Conditional Polling)** |
-| **Astroturfing Takeover** | $H < 0.30$ | $C_{\text{top3}} > 35.0\%$ | 🚨 **Autonomous Eviction & Quarantine Alert** |
+| **Diverse Journalism** | ≥ 0.70 | ≤ 12.0% | ✅ **Active Ingestion & Swarm Seeding** |
+| **Focused Editorial** | 0.40 to < 0.70 | 12.0% to 25.0% | ⚠️ **Probation (Conditional Polling)** |
+| **Astroturfing Takeover** | < 0.30 | > 35.0% | 🚨 **Autonomous Eviction & Quarantine Alert** |
 
 ---
 
@@ -116,7 +116,7 @@ The diagram below illustrates the mathematical phase transition between diverse 
 
 ---
 
-## 📊 The 4-Factor Dynamic Feed Quality Score (\(F_j\))
+## 📊 The 4-Factor Dynamic Feed Quality Score
 
 In Credence, feed subscriptions are never static. Every feed is continuously re-evaluated across 4 objective parameters:
 
@@ -124,15 +124,15 @@ $$F_j = 0.35 (1.0 - \bar{S}_j/100) + 0.25 G_j + 0.20 H_{\text{topic}} + 0.20 T_{
 
 | Component | Weight | Metric Measured | Defense Provided |
 | :--- | :---: | :--- | :--- |
-| **$(1.0 - \bar{S}_j/100)$** | $35\%$ | **Average Suspicion Inversion** | Punishes clickbait, fallacies, and deceptive patterns. |
-| **$G_j$** | $25\%$ | **Verbatim Grounding Precision** | Demands exact source citations ($G = 1.0$) for all claims. |
-| **$H_{\text{topic}}$** | $20\%$ | **Shannon Topic Entropy** | **Neutralizes the Pizza Hut Problem & corporate takeovers.** |
-| **$T_{\text{freshness}}$** | $20\%$ | **Ingestion Cadence** | Ensures responsive, timely feed updates. |
+| **Suspicion Inversion** | 35% | 1 − mean [Calibrated Suspicion](/docs/mathematics/formula-reference#formula-calibrated-suspicion) ÷ 100 | Punishes clickbait, fallacies, and deceptive patterns. |
+| **Grounding Precision** | 25% | [Verbatim Grounding Ratio](/docs/mathematics/formula-reference#formula-grounding-ratio) (1.00) | Demands exact source citations for all claims. |
+| **Topic Entropy** | 20% | [Penalized Topic Entropy](/docs/mathematics/formula-reference#formula-penalized-entropy) | **Neutralizes the Pizza Hut Problem & takeovers.** |
+| **Freshness** | 20% | Ingestion Cadence | Ensures responsive, timely feed updates. |
 
 ### Dynamic Action Thresholds
-- **$F_j \ge 0.70$**: **`ACTIVE`** &mdash; Feed is actively polled and attestations are seeded to the mesh.
-- **$0.40 \le F_j < 0.70$**: **`PROBATION`** &mdash; Polled only when token budget headroom exceeds 50%.
-- **$F_j < 0.40$**: **`QUARANTINE`** &mdash; Autonomously evicted from automated scraping; peer nodes are alerted via gossip.
+- **≥ 0.70**: **`ACTIVE`** &mdash; Feed is actively polled and attestations are seeded to the mesh.
+- **0.40 to < 0.70**: **`PROBATION`** &mdash; Polled only when token budget headroom exceeds 50%.
+- **< 0.40**: **`QUARANTINE`** &mdash; Autonomously evicted from automated scraping; peer nodes are alerted via gossip.
 
 ---
 
@@ -140,7 +140,7 @@ $$F_j = 0.35 (1.0 - \bar{S}_j/100) + 0.25 G_j + 0.20 H_{\text{topic}} + 0.20 T_{
 
 What happens when a compromised feed is encountered by a 13-node P2P mesh cluster?
 
-1. **Node 1** polls the feed, runs Gemini 4 Hydrogen, and detects collapsed entropy ($H=0.22$) and high suspicion ($\bar{S} = 78.5$).
+1. **Node 1** polls the feed, runs Gemini 4 Hydrogen, and detects collapsed entropy (0.22) and high suspicion (78.5).
 2. **Node 1 signs a RFC 8785 `FEED_HEALTH_RECORD`** and gossips it across the small-world lattice.
 3. **Nodes 2..13 verify the grounded quotes in 0 LLM tokens ($0.00 cost)**.
 4. **Bayesian consensus triggers an automatic eviction across the entire mesh in seconds**.

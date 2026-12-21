@@ -4,8 +4,8 @@ description: Architecture of the FastMCP 2.0 dual stdio/SSE server, Cloudflare e
   proxying, and maintaining synchronous feature parity across CLI, FastMCP, TUI, and
   Web.
 since_version: v1.0.0
-verified_version: v2.34.1
-last_verified: 2026-12-20
+verified_version: v2.34.3
+last_verified: 2026-12-21
 tags:
 - fastmcp
 - sse
@@ -26,7 +26,7 @@ invariants:
 - inv-4way-feature-parity
 difficulty: Advanced
 read_time: 8 min
-last_edited: 2026-12-20
+last_edited: 2026-12-21
 ---
 
 # FastMCP 2.0 Substrate: Dual Transports & 4-Way Synchronous Parity
@@ -54,10 +54,10 @@ Credence implements dual FastMCP transports to support both local IDE pair-progr
 
 `credence/server/mcp/server.py` enforces transport-aware gating inside `create_mcp_server(transport_mode="http" | "stdio")`:
 
-- **Public HTTP / SSE (`transport_mode="http"`):** Exposes strictly the 23 tools in `PUBLIC_HTTP_MCP_TOOLS` (URL/text audits, verification, consensus, merit/rankings, RFC reads, quota status, badge export). Blocks local/private SSRF targets (`allow_local=False`) and ignores `force=True` cache-busting from unauthenticated callers. Fails fast on startup if any non-allowlisted tool is registered.
-- **Local `stdio` (`transport_mode="stdio"`):** Additionally registers privileged operator modules (`mesh_tools`, `feed_tools`, `admin_tools`) plus privileged cost, governance, and benchmark tools.
+- **Public HTTP / SSE (http mode):** Exposes strictly the 23 tools in `PUBLIC_HTTP_MCP_TOOLS` (URL/text audits, verification, consensus, merit/rankings, RFC reads, quota status, badge export). Blocks local/private SSRF targets (`allow_local=False`) and ignores `force=True` cache-busting from unauthenticated callers. Fails fast on startup if any non-allowlisted tool is registered.
+- **Local stdio (stdio mode):** Additionally registers privileged operator modules (mesh, feed, and admin tools) plus privileged cost, governance, and benchmark tools.
 
-See [`FastMCP 2.0 Integration Specification`](../protocols/fastmcp.md) for tool schemas and resource URIs.
+See [FastMCP 2.0 Integration Specification](../protocols/fastmcp.md) for tool schemas and resource URIs.
 
 ---
 

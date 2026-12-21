@@ -2,11 +2,11 @@
 title: 'Technical Blueprint: Operator Telemetry & Mesh Dashboard'
 description: Real-time operator metrics, WebSocket ring buffer aggregation, D3/SVG vector telemetry, and zero-mock production boundary.
 since_version: v1.12.0
-verified_version: v2.34.1
-last_verified: 2026-12-20
+verified_version: v2.34.3
+last_verified: 2026-12-21
 sidebar:
   order: 11
-last_edited: 2026-12-20
+last_edited: 2026-12-21
 ---
 
 # Technical Blueprint: Operator Telemetry & Mesh Dashboard
@@ -18,12 +18,12 @@ This technical blueprint specifies the architecture of the **Operator Telemetry 
 ## 1. Zero-Mock Production Boundary Invariant
 
 A critical invariant in Credence is the strict physical boundary between **Production Telemetry** and **Simulated Environments**:
-- **Operator Dashboard (`credence.nexus` / `admin.credence.run`)**: Must report 100% genuine node reality. If the node is running in isolation ($N=1$), it must display `STANDALONE (0 Peers Connected)` with active local SQLite metrics. Zero synthetic or hardcoded peer graphs are permitted in production surfaces.
+- **Operator Dashboard (`credence.nexus` / `admin.credence.run`)**: Must report 100% genuine node reality. If the node is running in isolation (N = 1), it must display STANDALONE (0 Peers Connected) with active local SQLite metrics. Zero synthetic or hardcoded peer graphs are permitted in production surfaces.
 - **Interactive Playground (`docs.credence.run/#playground`)**: Sandboxed educational simulators belong exclusively inside documentation playground routes, clearly marked with simulation badges.
 
 | Observability Plane | Target Environment | Telemetry Source | Simulation Allowed |
 | :--- | :--- | :--- | :--- |
-| **Production Dashboards** | `credence.nexus` / `admin.credence.run` | 100% Genuine Node State ($N \ge 1$) | **NO** (Zero mock data) |
+| **Production Dashboards** | `credence.nexus` / `admin.credence.run` | 100% Genuine Node State (N >= 1) | **NO** (Zero mock data) |
 | **Documentation Lab** | `docs.credence.run/#docs/playground` | Educational Chaos & Simulators | **YES** (Interactive playground) |
 
 ---
@@ -47,13 +47,13 @@ Zero-Build Web Dashboard (`credence.nexus`)
 
 ## 3. Core Telemetry Dimensions & Formulas
 
-1. **P2P Work-Sharing Efficiency ($\eta_{\text{mesh}}$)**:
+1. **[BitTorrent Work-Sharing Compute Savings](/docs/mathematics/formula-reference#formula-bittorrent-savings)**:
    $$\eta_{\text{mesh}} = \frac{N_{\text{attestation\_hits}}}{N_{\text{total\_audits}}} \times 100\%$$
    Measures the percentage of incoming queries resolved via cached Ed25519 peer receipts rather than raw LLM inference.
-2. **Token Headroom Velocity ($V_{\text{headroom}}$)**:
-   Calculates the rolling rate of token expenditure relative to the 70% safety ceiling, predicting whether the node will trip into `QUOTA_PRESERVED` mode within the current hour.
-3. **Consensus Concordance Median ($C_{\text{global}}$)**:
-   Tracks network-wide agreement across peer score outputs, identifying emerging network partitions or rogue Sybil cartels ($3f+1$).
+2. **[Token Headroom](/docs/mathematics/formula-reference#formula-token-headroom) Velocity**:
+   Calculates the rolling rate of token expenditure relative to the 70% safety ceiling, predicting whether the node will trip into QUOTA_PRESERVED mode within the current hour.
+3. **Consensus Concordance Median**:
+   Tracks network-wide agreement across peer score outputs, identifying emerging network partitions or rogue Sybil cartels ([Byzantine Quorum 3f + 1](/docs/mathematics/formula-reference#formula-byzantine-quorum)).
 
 ---
 
@@ -125,7 +125,7 @@ The Credence operator telemetry dashboard (`credence.nexus`) provides real-time 
 | :--- | :--- | :--- | :--- |
 | **Query Latency (P50/P95)**| Starlette FastMCP Engine | `0.5ms – 5.0ms` | `> 250ms` (Throttled) |
 | **Token Headroom Safety** | Token Governor Subsystem | `85.0% – 100.0%` | `< 30.0%` (Preserved Mode) |
-| **Peer Gossip Concordance**| Watts-Strogatz Mesh Relay | $C_i \ge 0.850$ | $C_i < 0.600$ (Probation) |
+| **Peer Gossip Concordance**| Watts-Strogatz Mesh Relay | Concordance >= 0.850 | Concordance < 0.600 (Probation) |
 | **SQLite WAL Lock Time** | Async Storage Engine | `< 0.05ms` | `> 5.0ms` (Checkpoint needed) |
 
 ```bash
@@ -140,5 +140,5 @@ $ credence stats --mesh
 In addition to node vitals, `credence.nexus` provides real-time observability into the distributed volunteer worker fleet:
 
 1. **Live Mempool Odometer**: Active queue depth, estimated wait time, completed audits throughput, and cumulative community tokens donated.
-2. **Volunteer Worker Leaderboard**: Sortable rankings by tokens donated, bounties cleared, and quality score ($Q_w$). Filterable by model family.
+2. **Volunteer Worker Leaderboard**: Sortable rankings by tokens donated, bounties cleared, and [Volunteer Worker Quality Score](/docs/mathematics/formula-reference#formula-worker-quality). Filterable by model family.
 3. **Interactive Contributor Dossiers (`#worker/{pubkey}`)**: Modal inspection of an individual worker's cryptographic identity, model family, turnaround latency, verbatim grounding history, unlocked badges, and 1-click embed codes.

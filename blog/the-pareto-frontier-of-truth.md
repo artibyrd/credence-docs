@@ -2,15 +2,15 @@
 title: 'The Pareto Frontier of Truth: Why Calibrated Models Beat Unconstrained Flagships at Fact-Checking'
 description: Live-measured evaluation of 15 frontier, open-weights, and deterministic engines across the synthetic N=104 calibration corpus and a real N=12 archived news DOM cohort. Proves calibrated low/medium thinking and reasoning-distilled models beat unconstrained flagships and uncalibrated open-weights scales.
 since_version: v1.0.0
-verified_version: v2.34.1
-last_verified: 2026-12-20
+verified_version: v2.34.3
+last_verified: 2026-12-21
 slug: the-pareto-frontier-of-truth
 date: '2026-08-18'
 author: Credence Research & Architecture Team
 category: Empirical Benchmarks & Economics
 read_time: 12 min read
 summary: Authentic live-measured results from the v2.26.0 Antigravity frontier sweep (N=104 synthetic corpus) and the v2.32.0 Colab GPU open-weights Ollama sweep (Track A synthetic N=104 + Track B real archived DOM N=12). Retracts the v2.19.0 unit-test projection and establishes the evidence-grounded deployment matrix.
-last_edited: 2026-12-20
+last_edited: 2026-12-21
 ---
 
 # The Pareto Frontier of Truth: Why Calibrated Models Beat Unconstrained Flagships at Fact-Checking
@@ -34,7 +34,7 @@ To test both assumptions honestly, Credence evaluates engines across **two disti
    * Contains 104 short (~27-word, mean 27.1, median 25) fictitious-domain items (`verified-news.org` and synthetic archetypes) labeled `gemini-3.7-ultra-human-verified`, including 10 disclosed satire/parody articles.
    * Useful as a fast, deterministic regression screen for satire immunity, verbatim grounding, and high-thinking timeout traps—but **never** a substitute for full-length real newsrooms.
 2. **Track B — Real Archived DOM Replay Cohort (N=12 full-length articles, v2.32.0)**:
-   * Runs the full 15-call multi-agent `evaluate_snapshot` pipeline (180 LLM calls per model) on real archived HTML from `inmaricopa.com` (6 articles, 150–1,200 words, spanning governance COI op-eds, native advertorials, and clean reporting) plus 6 reputable investigative control articles (3 `themarkup.org`, 2 `www.npr.org`, 1 `www.propublica.org`, 675–1,737 words).
+   * Runs the full 15-call multi-agent `evaluate_snapshot` pipeline (180 LLM calls per model) on real archived HTML from inmaricopa.com (6 articles, 150–1,200 words, spanning governance COI op-eds, native advertorials, and clean reporting) plus 6 reputable investigative control articles (3 themarkup.org, 2 www.npr.org, 1 www.propublica.org, 675–1,737 words).
    * Measures whether a model can actually separate deceptive local advertorials from legitimate investigative reporting without drowning clean journalism in false positives.
 
 ---
@@ -48,11 +48,11 @@ Before comparing rows across v2.26.0 and v2.32.0, note four critical measurement
 * **Recall** measures what fraction of violation-bearing synthetic items were caught. A naive model that flags *every* article gets Recall 1.0000, Precision 0.5000, and F1 0.6667—which is why Precision and Satire Neutralization must always be read alongside F1.
 * **Rule Micro-F1** scores exact taxonomy rule-ID agreement (`SPJ-3.1`, `DEC-1.4`, etc.), penalizing models that guess the wrong rule even when they flag the right article.
 
-### 2. Verbatim Grounding ($G$: 0.0000 to 1.0000)
-Under [`inv-verbatim-grounding`](/docs/invariants#inv-verbatim-grounding), every violation citation must match a verbatim substring of the source text ($G=1.0000$). On Track A, raw model grounding is measured before filtering; on Track B, Credence's production `evaluate_snapshot` pipeline drops any ungrounded citation before emitting the final report, yielding `emitted_grounding_fidelity = 1.0000` across all emitted findings.
+### 2. [Verbatim Grounding Ratio](/docs/mathematics/formula-reference#formula-grounding-ratio) (0.0000 to 1.0000)
+Under [`inv-verbatim-grounding`](/docs/invariants#inv-verbatim-grounding), every violation citation must match a verbatim substring of the source text (grounding ratio 1.0000). On Track A, raw model grounding is measured before filtering; on Track B, Credence's production `evaluate_snapshot` pipeline drops any ungrounded citation before emitting the final report, yielding `emitted_grounding_fidelity = 1.0000` across all emitted findings.
 
 ### 3. Batch-Amortized vs. Single-Article Latency (Apples-to-Oranges Guard)
-* **v2.26.0 Antigravity Sweep (`amortized_batch_ms`)**: Evaluated in batches (batch size 8 for most models; batch size 4 for `gemini-4-carbon` to mitigate 180s timeouts). Reported per-article P50 is **batch-amortized** (`batch_latency_p50_ms ÷ batch_size`), while `offline-heuristic` runs single-article in-memory (batch size 1, `single_article_ms`).
+* **v2.26.0 Antigravity Sweep (`amortized_batch_ms`)**: Evaluated in batches (batch size 8 for most models; batch size 4 for gemini-4-carbon to mitigate 180s timeouts). Reported per-article P50 is **batch-amortized** (batch P50 ÷ batch size), while offline-heuristic runs single-article in-memory (batch size 1, `single_article_ms`).
 * **v2.32.0 Colab GPU Open-Weights Sweep (`single_article_ms` + batch-4 probe)**: Track A ran at **batch size 1** (true single-article latency) alongside a separate 24-article batch-4 probe (`amortized_batch_ms`). Track B reports full end-to-end 15-call multi-agent `evaluate_snapshot` latency per full-length article.
 
 ### 4. Commercial API Equivalent Cost per 1,000 Audits
@@ -97,8 +97,8 @@ Executed against the synthetic, LLM-labeled N=104 calibration corpus (`data/benc
 - **\*Anthropic Token Reporting**: The Antigravity CLI reports Claude 5.5 reasoning tokens inside completion output totals rather than a separate `thinking_tokens` counter.
 - **‡Latency Metric Distinction**: `offline-heuristic` P50 (0.15ms, P95 0.31ms) is `single_article_ms` (batch size 1); all 8 LLM rows above report `amortized_batch_ms`.
 - **†Live Proof of Cognitive Satiation on `high` Thinking**: Even after dropping to batch size 4, `gemini-4-carbon` (`high`) burned **75,234 thinking tokens** across 72 short synthetic blurbs (82x more thinking tokens than `gemini-4-argon` medium), driving amortized P95 latency to **33,107.5ms** and hitting the 180s CLI timeout on 8 of 26 batches (32 articles).
-- **85x Commercial-Equivalent Advantage**: Calibrated **`gemini-4-hydrogen` (`low`)** achieved **0.7000 Detection F1**, **1.0000 Precision**, and $G=1.0000$ at **$0.1357 / 1k** commercial API equivalent—**85x cheaper** than Claude Opus 5.5 ($11.5817 / 1k) while tying or beating it on Detection F1 (0.7000 vs. 0.6667).
-- **Hallucination Boundary**: `gpt-oss-120b` was the only v2.26.0 engine to violate verbatim grounding ($G=0.8889$) and trigger false positives on clean synthetic journalism (Precision 0.6032). Uncredentialed external models (`deepseek-r1`, `meta/llama-3.3-70b-instruct-maas`) were recorded in `skipped_models` and subsequently evaluated live via Colab GPU Ollama in v2.32.0 below.
+- **85x Commercial-Equivalent Advantage**: Calibrated **gemini-4-hydrogen (low)** achieved **0.7000 Detection F1**, **1.0000 Precision**, and [Verbatim Grounding Ratio](/docs/mathematics/formula-reference#formula-grounding-ratio) 1.0000 at **$0.1357 / 1k** commercial API equivalent—**85x cheaper** than Claude Opus 5.5 ($11.5817 / 1k) while tying or beating it on Detection F1 (0.7000 vs. 0.6667).
+- **Hallucination Boundary**: gpt-oss-120b was the only v2.26.0 engine to violate verbatim grounding (0.8889) and trigger false positives on clean synthetic journalism (Precision 0.6032). Uncredentialed external models (deepseek-r1, meta/llama-3.3-70b-instruct-maas) were recorded in `skipped_models` and subsequently evaluated live via Colab GPU Ollama in v2.32.0 below.
 
 ---
 
@@ -106,8 +106,8 @@ Executed against the synthetic, LLM-labeled N=104 calibration corpus (`data/benc
 
 To fill the retracted v2.19.0 open-weights gap with authentic hardware measurements, we ran 6 open-weights models under Ollama 0.40.25 across two Google Colab GPU tiers (`data/benchmarks/tournament_v2_32_open_weights.json`, `run_mode: "live_empirical"`, harness commit `bce88af`, $0.00 API spend):
 
-* **NVIDIA L4 (23,034 MiB VRAM, `ollama_context_length=12288`, `kv_cache_type=q8_0`)**: `ollama/llama3.1:8b` (8.0B, Q4_K_M), `ollama/gemma3:12b` (11.8B, Q4_K_M), `ollama/qwen2.5:14b` (14.8B, Q4_K_M), `ollama/deepseek-r1:14b` (14.8B, Q4_K_M).
-* **NVIDIA A100-SXM4-40GB (40,960 MiB VRAM, `ollama_context_length=8192`, `kv_cache_type=q8_0`)**: `ollama/gemma3:27b` (27.0B, Q4_K_M), `ollama/llama3.3:70b-instruct-q3_K_M` (70.6B, Q3_K_M, ~34.2 GB to stay 100% resident in 40 GB HBM2e VRAM with zero CPU offload, since Q4_K_M at ~42.5 GB exceeds 40,960 MiB).
+* **NVIDIA L4 (23,034 MiB VRAM, `ollama_context_length=12288`, `kv_cache_type=q8_0`)**: ollama/llama3.1:8b (8.0B, Q4_K_M), ollama/gemma3:12b (11.8B, Q4_K_M), ollama/qwen2.5:14b (14.8B, Q4_K_M), ollama/deepseek-r1:14b (14.8B, Q4_K_M).
+* **NVIDIA A100-SXM4-40GB (40,960 MiB VRAM, `ollama_context_length=8192`, `kv_cache_type=q8_0`)**: ollama/gemma3:27b (27.0B, Q4_K_M), ollama/llama3.3:70b-instruct-q3_K_M (70.6B, Q3_K_M, ~34.2 GB to stay 100% resident in 40 GB HBM2e VRAM with zero CPU offload, since Q4_K_M at ~42.5 GB exceeds 40,960 MiB).
 
 ### Track A: Synthetic LLM-Labeled Calibration Corpus (N=104, batch=1 + batch=4 Probe)
 
@@ -150,7 +150,7 @@ When the exact same 6 models move from ~27-word synthetic blurbs to real full-le
 
 #### Table 4D: Track B Alignment, Violations & Full-Article Latency
 
-| Open-Weights Model | Spearman $\rho$ vs. v2.27 | Violations / Emitted G | Full-Article P50 |
+| Open-Weights Model | Spearman ρ vs. v2.27 | Violations / Emitted G | Full-Article P50 |
 | :--- | :---: | :---: | :---: |
 | **`ollama/deepseek-r1:14b`** | **0.5552** | 38 / **1.0000** | 193.7s |
 | **`ollama/qwen2.5:14b`** | 0.5045 | 65 / **1.0000** | **63.3s** |
@@ -160,19 +160,19 @@ When the exact same 6 models move from ~27-word synthetic blurbs to real full-le
 | **`ollama/llama3.1:8b`** | 0.3924 | 316 / **1.0000** | 79.3s |
 
 ### The Dual-Track Scientific Finding
-1. **The `llama3.1:8b` F1 Illusion**: On Track A, `ollama/llama3.1:8b` scores F1 0.6667 solely by flagging **100% of articles** (Precision 0.5000, Recall 1.0000, Satire 0.0000). On Track B real news, it emits 316 violations across 12 articles and scores both `inmaricopa.com` (99.72) and NPR/ProPublica/The Markup controls (99.18) near 100.0 `DECEPTIVE` (6/6 false positives above `LOW_SUSPICION`).
-2. **Large Non-Reasoning Models Over-Flag Real Long-Form Prose**: Despite topping Track A synthetic F1, both **`ollama/gemma3:27b`** (F1 0.7544) and **`ollama/llama3.3:70b-instruct-q3_K_M`** (F1 0.7091) collapse on real investigative reporting, flagging **6/6 controls above `LOW_SUSPICION`** (controls mean 99.10 and 93.97 respectively, scoring clean journalism *higher* in suspicion than `inmaricopa.com`).
-3. **Reasoning-Distilled `ollama/deepseek-r1:14b` Wins Real-World Separation**: On a single 24 GB L4 GPU, `deepseek-r1:14b` achieved the highest open-weights **Rule Micro-F1 (0.3784)** and the only clear real-world separation on Track B (**InMaricopa mean 57.72 vs. Controls mean 34.23**, **FP > LOW = 2/6**, **Spearman $\rho = 0.5552$**), cleanly scoring NPR's Maryland Privacy report (0.0 `CLEAN`), InMaricopa's heat-related deaths report (0.0 `CLEAN`), and The Markup's California Colleges investigation (11.0 `CLEAN`).
-4. **\*Transparent Schema Guardrail Edge Case (`gemma3:27b`)**: On 1/12 Track B articles (`track_b_01`, Picofy tattoo removal), `ollama/gemma3:27b` emitted `quote_or_element=null`, triggering Credence's Pydantic schema validation guard and failing safely to `offline_structural_heuristic@v1.1.0` (score 48.3, 2 structural violations, `used_llm = false`).
+1. **The llama3.1:8b F1 Illusion**: On Track A, ollama/llama3.1:8b scores F1 0.6667 solely by flagging **100% of articles** (Precision 0.5000, Recall 1.0000, Satire 0.0000). On Track B real news, it emits 316 violations across 12 articles and scores both inmaricopa.com (99.72) and NPR/ProPublica/The Markup controls (99.18) near 100.0 DECEPTIVE (6/6 false positives above LOW_SUSPICION).
+2. **Large Non-Reasoning Models Over-Flag Real Long-Form Prose**: Despite topping Track A synthetic F1, both **ollama/gemma3:27b** (F1 0.7544) and **ollama/llama3.3:70b-instruct-q3_K_M** (F1 0.7091) collapse on real investigative reporting, flagging **6/6 controls above LOW_SUSPICION** (controls mean 99.10 and 93.97 respectively, scoring clean journalism *higher* in suspicion than inmaricopa.com).
+3. **Reasoning-Distilled ollama/deepseek-r1:14b Wins Real-World Separation**: On a single 24 GB L4 GPU, deepseek-r1:14b achieved the highest open-weights **Rule Micro-F1 (0.3784)** and the only clear real-world separation on Track B (**InMaricopa mean 57.72 vs. Controls mean 34.23**, **FP > LOW = 2/6**, **Spearman ρ = 0.5552**), cleanly scoring NPR's Maryland Privacy report (0.0 CLEAN), InMaricopa's heat-related deaths report (0.0 CLEAN), and The Markup's California Colleges investigation (11.0 CLEAN).
+4. **\*Transparent Schema Guardrail Edge Case (gemma3:27b)**: On 1/12 Track B articles (`track_b_01`, Picofy tattoo removal), ollama/gemma3:27b emitted `quote_or_element=null`, triggering Credence's Pydantic schema validation guard and failing safely to `offline_structural_heuristic@v1.1.0` (score 48.3, 2 structural violations, `used_llm = false`).
 
 ---
 
 ## 5. Reading the Live Leaderboards
 
 ### The Accuracy Leaderboard
-1. 🥇 **Track A Frontier Tie (Zero False Positives)**: **`gemini-4-argon` (`medium`)** and **`gemini-4-hydrogen` (`low`)** — both F1 0.7000, Precision 1.0000, G=1.0000, Satire 1.0000 on the synthetic N=104 corpus, with `gemini-4-argon` leading all tested engines in **Rule Micro-F1 (0.4848)**.
-2. 🥈 **Track A Open-Weights Synthetic Ceiling**: **`ollama/gemma3:27b`** (F1 0.7544, G=1.0000) and **`ollama/llama3.3:70b-instruct-q3_K_M`** (F1 0.7091, G=1.0000) — strong on short synthetic blurbs, but severely miscalibrated (6/6 control false positives) on full-length investigative journalism.
-3. 🥉 **Track B Open-Weights Real-Journalism Leader**: **`ollama/deepseek-r1:14b`** — highest open-weights Rule Micro-F1 (0.3784) and strongest real-DOM discrimination (InMaricopa mean 57.72 vs. Controls mean 34.23, FP > LOW = 2/6, $\rho = 0.5552$).
+1. 🥇 **Track A Frontier Tie (Zero False Positives)**: **gemini-4-argon (medium)** and **gemini-4-hydrogen (low)** — both F1 0.7000, Precision 1.0000, G=1.0000, Satire 1.0000 on the synthetic N=104 corpus, with gemini-4-argon leading all tested engines in **Rule Micro-F1 (0.4848)**.
+2. 🥈 **Track A Open-Weights Synthetic Ceiling**: **ollama/gemma3:27b** (F1 0.7544, G=1.0000) and **ollama/llama3.3:70b-instruct-q3_K_M** (F1 0.7091, G=1.0000) — strong on short synthetic blurbs, but severely miscalibrated (6/6 control false positives) on full-length investigative journalism.
+3. 🥉 **Track B Open-Weights Real-Journalism Leader**: **ollama/deepseek-r1:14b** — highest open-weights Rule Micro-F1 (0.3784) and strongest real-DOM discrimination (InMaricopa mean 57.72 vs. Controls mean 34.23, FP > LOW = 2/6, ρ = 0.5552).
 
 ### The Speed & Cost-Efficiency Leaderboard
 1. ⚡ **Tier 0 Local Pre-Filter**: **`offline-heuristic`** — 0.15ms P50 (`single_article_ms`), 1.0000 Precision, $0.0000 / 1k.
@@ -205,7 +205,7 @@ $$\text{1,000,000 Audits with Local Deterministic Heuristics} = 0.00 \text{ USD}
 Routing obvious structural violations through Tier 0 deterministic rules ([The Heuristic Ceiling](/blog/case-study-the-heuristic-ceiling)) and handling standard semantic screening with `gemini-4-hydrogen` ($0.1357 / 1k commercial equivalent, $0.00 via Antigravity harness) while reserving `gemini-4-neon` / `gemini-4-carbon` strictly for ambiguity escalation in `BALANCED`/`ULTRA` keeps verification affordable at scale (modeled in [Dual-Tier FinOps](/blog/case-study-dual-tier-finops)).
 
 ### Conclusion 3: Local Open-Weights Workers Need Reasoning Models—and Calibration Guards
-The v2.32.0 Colab GPU sweep refutes blind optimism about dropping any 8B–70B local model into a volunteer worker node: non-reasoning open-weights models (llama3.1:8b, gemma3:12b, gemma3:27b, llama3.3:70b) systematically over-flag legitimate investigative journalism (6/6 controls above `LOW_SUSPICION`) even when they look competitive on short synthetic blurbs. Volunteer operators running local Ollama should prefer reasoning-distilled models like **`ollama/deepseek-r1:14b`** (the only open-weights model achieving clean control scores and $\rho = 0.5552$ on Track B) and always pair local workers with Credence's multi-family consensus quorum ([P2P Mesh Protocol](/docs/protocols/mesh-protocol)).
+The v2.32.0 Colab GPU sweep refutes blind optimism about dropping any 8B–70B local model into a volunteer worker node: non-reasoning open-weights models (llama3.1:8b, gemma3:12b, gemma3:27b, llama3.3:70b) systematically over-flag legitimate investigative journalism (6/6 controls above LOW_SUSPICION) even when they look competitive on short synthetic blurbs. Volunteer operators running local Ollama should prefer reasoning-distilled models like **ollama/deepseek-r1:14b** (the only open-weights model achieving clean control scores and Spearman ρ = 0.5552 on Track B) and always pair local workers with Credence's multi-family consensus quorum ([P2P Mesh Protocol](/docs/protocols/mesh-protocol)).
 
 ### Conclusion 4: Always Pair Synthetic Screens with Real Archived DOM Replay
 Because `calibration_corpus_v1.json` consists of short (~27-word, mean 27.1) synthetic blurbs, any model evaluation must pair Track A with `credence replay` against real archived HTML snapshots (Track B) before promoting a model into `COST_PROFILES` or public consensus catalogs.
@@ -220,7 +220,7 @@ Because `calibration_corpus_v1.json` consists of short (~27-word, mean 27.1) syn
 | **Default (`FREE`/`ECONOMY`/`BALANCED`)**: `gemini-4-hydrogen` | 0.7000 F1, G=1.0000, 971.8ms P50 | $0.1357/1k equiv | Top F1, 85x cheaper than Opus 5.5; active default. |
 | **Escalation (`BALANCED`/`ULTRA`)**: `gemini-4-neon` / `carbon` | 0.6667 F1, 0.4370 μF1 (neon) | $1.1134/1k (neon) | Ambiguity escalation; avoid `carbon-high` batches. |
 | **Cross-Family Partner**: `claude-sonnet-5-5` / `opus-5-5` | 823.7–1,018.9ms P50, G=1.0000 | $1.56–$11.58/1k | Independent family quorum with 1.0000 precision. |
-| **Local GPU Worker**: `ollama/deepseek-r1:14b` (Q4_K_M, 24 GB) | Track B 57.72 vs. 34.23, $\rho$=0.5552 | $0.00 API | Only open-weights winner (FP>LOW 2/6, μF1 0.3784). |
+| **Local GPU Worker**: `ollama/deepseek-r1:14b` (Q4_K_M, 24 GB) | Track B 57.72 vs. 34.23, ρ=0.5552 | $0.00 API | Only open-weights winner (FP>LOW 2/6, μF1 0.3784). |
 
 ---
 

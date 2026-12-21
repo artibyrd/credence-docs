@@ -3,8 +3,8 @@ title: 'Continuous Learning with /learn: Codifying Edge Cases into Machine Invar
 description: How post-mortems and edge-case discoveries during Credence development
   are codified via /learn into permanent, machine-verifiable rules in AGENTS.md.
 since_version: v1.0.0
-verified_version: v2.34.1
-last_verified: 2026-12-20
+verified_version: v2.34.3
+last_verified: 2026-12-21
 tags:
 - antigravity
 - learn
@@ -22,7 +22,7 @@ invariants:
 - inv-playwright-rendering-tests
 difficulty: Intermediate
 read_time: 6 min
-last_edited: 2026-12-20
+last_edited: 2026-12-21
 ---
 
 # Continuous Learning with /learn: Codifying Edge Cases into Machine Invariants
@@ -38,10 +38,10 @@ Discover how Credence uses the `/learn` slash command to transform transient cor
 
 When delivering features and capturing edge cases during pair-programming, Credence follows a disciplined 4-phase progression:
 
-1. **Phase 1: Code, Local QA & Mk1 Eyeball Review**: Implement capabilities, verify via `just check` (parallel `lint`, `test-unit`, `test-docs`, `test-web-crypto`, `tf-validate`, and `agent-check` gates), and present the working-tree diff and explicit target version for human inspection ("Mk1 Eyeball").
-2. **Phase 2: Feature Version Release**: Commit with a clean working tree (`git diff --quiet`), synchronize manifests, tag, push to origin, and verify live cloud deployments (e.g. `v2.3.0`).
-3. **Phase 3: `/learn` Retrospective & Upstream Portability Triage**: Analyze session discoveries, user feedback, and workflow friction across all four candidate targets—the Credence PR triad (`credence`, `credence-docs`, `credence-agent`) plus the optional upstream companion suite (`artibyrd/antigravity-customizations`)—to draft `learning_proposal.md`.
-4. **Phase 4: Split Upstream PR & Lean Patch Release**: Ship any 100% repo-agnostic workflow or skill improvements upstream to `antigravity-customizations` first (under its own `just check` and conventional PR flow), then apply Credence-specific rules, pruned overlays (`just sync-overlays`), and shift-left tests as a focused triad patch release (e.g. `v2.27.2`), skipping a no-op triad release when all learnings ship upstream.
+1. **Phase 1: Code, Local QA & Mk1 Eyeball Review**: Implement capabilities, verify via `just check` (parallel lint, unit test, docs, web-crypto, Terraform validation, and agent-check gates), and present the working-tree diff and explicit target version for human inspection ("Mk1 Eyeball").
+2. **Phase 2: Feature Version Release**: Commit with a clean working tree (`git diff --quiet`), synchronize manifests, tag, push to origin, and verify live cloud deployments (e.g., v2.3.0).
+3. **Phase 3: `/learn` Retrospective & Upstream Portability Triage**: Analyze session discoveries, user feedback, and workflow friction across all four candidate targets—the Credence PR triad (credence, credence-docs, credence-agent) plus the optional upstream companion suite (artibyrd/antigravity-customizations)—to draft `learning_proposal.md`.
+4. **Phase 4: Split Upstream PR & Lean Patch Release**: Ship any 100% repo-agnostic workflow or skill improvements upstream to antigravity-customizations first (under its own `just check` and conventional PR flow), then apply Credence-specific rules, pruned overlays (`just sync-overlays`), and shift-left tests as a focused triad patch release (e.g., v2.27.2), skipping a no-op triad release when all learnings ship upstream.
 
 ---
 
@@ -64,7 +64,7 @@ Every `/learn` candidate passes **Gate 0 (Upstream Portability)** before choosin
 | Incident / Edge Case | Immediate Fix | Codified Invariant Added via `/learn` | Automated Guardrail |
 | :--- | :--- | :--- | :--- |
 | **Mermaid Syntax Fragility** | Migrated to UTF-8 schematics | **[The Invariant Bible: Universal Technical Schematic Guardrail](../invariants.md#invariant-34)** | `test_zero_legacy_mermaid_diagrams_invariant` / `test_zero_ascii_box_art_invariant` |
-| **Wall-of-Text Fatigue** | Added flowcharts & tables | **[The Invariant Bible: Visual Density Invariant ($\ge 2.0$/500w)](../invariants.md#invariant-35)** | `docs-staleness` Mk.1 Eyeball advisories |
+| **Wall-of-Text Fatigue** | Added flowcharts & tables | **[The Invariant Bible: Visual Density Invariant (>= 2.0/500w)](../invariants.md#invariant-35)** | `docs-staleness` Mk.1 Eyeball advisories |
 | **Multi-Repo Version Drift** | Updated `credence.run` | **[The Invariant Bible: Version Parity Governance](../invariants.md#invariant-3)** | `test_ecosystem_version_parity` |
 | **Unlinked Invariant Mentions** | Cross-linked markdown | **[The Invariant Bible: Invariant Linking Guardrail](../invariants.md#invariant-30)** | `test_all_invariant_link_anchors_exist` |
 

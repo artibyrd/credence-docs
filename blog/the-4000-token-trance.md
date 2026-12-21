@@ -2,11 +2,11 @@
 title: 'The 4,000 Token Trance: Why Unbounded LLM Deliberation Produces Diminishing Returns'
 description: Live v2.26.0 evidence of high-thinking cognitive satiation on Gemini 4 Carbon alongside the conceptual thinking-budget diminishing-returns model and token headroom circuit breakers.
 since_version: v1.13.0
-verified_version: v2.34.1
-last_verified: 2026-12-20
+verified_version: v2.34.3
+last_verified: 2026-12-21
 sidebar:
   order: 26
-last_edited: 2026-12-20
+last_edited: 2026-12-21
 ---
 
 # The 4,000 Token Trance: Why Unbounded LLM Deliberation Produces Diminishing Returns
@@ -27,13 +27,13 @@ In Credence's live v2.26.0 Antigravity sweep across the **synthetic, LLM-labeled
 
 | Model (`thinkingLevel`) | Completed | Precision / Recall | F1 (Det / Micro) |
 | :--- | :---: | :---: | :---: |
-| **`gemini-4-hydrogen` (`low`)** | 104/104 | 1.0000 / 0.5385 | 0.7000 / 0.3509 |
-| **`gemini-4-argon` (`medium`)** | 104/104 | 1.0000 / 0.5385 | 0.7000 / 0.4848 |
-| **`gemini-4-neon` (`medium`)** | 104/104 | 1.0000 / 0.5000 | 0.6667 / 0.4370 |
-| **`gemini-3.8-flash` (`medium`)** | 104/104 | 1.0000 / 0.5000 | 0.6667 / 0.4727 |
-| **`gemini-4-carbon` (`high`)** | 72/104 (32 timeouts) | 1.0000 / 0.2000 | 0.3333 / 0.2500 |
+| **`gemini-4-hydrogen` (low)** | 104/104 | 1.0000 / 0.5385 | 0.7000 / 0.3509 |
+| **`gemini-4-argon` (medium)** | 104/104 | 1.0000 / 0.5385 | 0.7000 / 0.4848 |
+| **`gemini-4-neon` (medium)** | 104/104 | 1.0000 / 0.5000 | 0.6667 / 0.4370 |
+| **`gemini-3.8-flash` (medium)** | 104/104 | 1.0000 / 0.5000 | 0.6667 / 0.4727 |
+| **`gemini-4-carbon` (high)** | 72/104 (32 timeouts) | 1.0000 / 0.2000 | 0.3333 / 0.2500 |
 
-All five models recorded Grounding $G = 1.0000$ with batch size 8 (batch size 4 for `gemini-4-carbon` `high`).
+All five models recorded [Verbatim Grounding Ratio](/docs/mathematics/formula-reference#formula-grounding-ratio) 1.0000 with batch size 8 (batch size 4 for gemini-4-carbon high).
 
 ### 1B. Latency, Thinking Tokens & Commercial-Equivalent Cost
 
@@ -89,8 +89,8 @@ When token consumption reaches 70% of the active daily cap, autonomous backgroun
 
 ## 4. Concrete Architectural Rules for AI Engineers
 
-1. **Default to Bounded `low`/`medium` `thinkingLevel`**: Use `gemini-4-hydrogen` (`minimal`, `low`, or `medium` across `FREE`, `ECONOMY`, and `BALANCED`) for routine screening, reserving `high` reasoning strictly for targeted `ULTRA` escalation.
-2. **Never Mix `thinkingLevel` and `thinkingBudget`**: On Gemini 4 and 3.8 (`thinking_mode="level"`), `compute_thinking_config` emits `thinkingLevel` exclusively (`thinkingBudget` is retained strictly for legacy replay models).
+1. **Default to Bounded low/medium `thinkingLevel`**: Use gemini-4-hydrogen (minimal, low, or medium across FREE, ECONOMY, and BALANCED profiles) for routine screening, reserving high reasoning strictly for targeted ULTRA escalation.
+2. **Never Mix `thinkingLevel` and `thinkingBudget`**: On Gemini 4 and 3.8 (`thinking_mode="level"`), `compute_thinking_config` emits the level parameter exclusively (the legacy budget parameter is retained strictly for replay models).
 3. **Escalate Architecture, Not Unbounded Thinking**: When a fast pass produces an ambiguous score, escalate to a stronger or independent model family (`gemini-4-neon`, `claude-sonnet-5-5`, or reasoning-distilled local `ollama/deepseek-r1:14b` — see the live [Pareto Frontier Leaderboards](/blog/the-pareto-frontier-of-truth#the-accuracy-leaderboard)) rather than running unbounded `high`-thinking batch sweeps.
 4. **Preserve Interactive Headroom**: Maintain the 30% quota buffer so background sifters and curiosity loops never starve operator audits.
 

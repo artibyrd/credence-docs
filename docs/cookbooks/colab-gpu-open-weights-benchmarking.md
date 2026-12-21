@@ -2,21 +2,21 @@
 title: "Cookbook: Zero-API-Spend Open-Weights Benchmarking on Google Colab GPUs"
 description: Step-by-step guide to running Credence's dual-track open-weights benchmark (synthetic Track A + real-news Track B) on Google Colab GPUs with Ollama and colab-mcp at $0.00 external API spend.
 since_version: v2.33.0
-verified_version: v2.34.1
-last_verified: 2026-12-20
-last_edited: 2026-12-20
+verified_version: v2.34.3
+last_verified: 2026-12-21
+last_edited: 2026-12-21
 ---
 
 # Cookbook: Zero-API-Spend Open-Weights Benchmarking on Google Colab GPUs
 
-Credence is an open-source epistemic auditing engine that evaluates news articles against a 42-rule journalism ethics, logical fallacy, and deceptive-pattern taxonomy, scoring each article on a 0.0–100.0 suspicion scale (up to 15.0 `CLEAN`, 40.0 `LOW_SUSPICION`, 70.0 `SUSPICIOUS`, above 70.0 `DECEPTIVE`).
+Credence is an open-source epistemic auditing engine that evaluates news articles against a 42-rule journalism ethics, logical fallacy, and deceptive-pattern taxonomy, scoring each article on a 0.0–100.0 suspicion scale (up to 15.0 Clean, 40.0 Low Suspicion, 70.0 Suspicious, above 70.0 Deceptive).
 
-New open-weights models drop every few weeks—`deepseek-r1`, `gemma3`, `qwen`, `llama`—and before trusting a new model to power a private newsroom node or a [volunteer worker](/docs/quickstart-worker) claiming audit jobs from Credence's decentralized job queue (P2P mempool), evaluate it across Credence's **two-track benchmark**:
+New open-weights models drop every few weeks—deepseek-r1, gemma3, qwen, llama—and before trusting a new model to power a private newsroom node or a [volunteer worker](/docs/quickstart-worker) claiming audit jobs from Credence's decentralized job queue (P2P mempool), evaluate it across Credence's **two-track benchmark**:
 
 - **Track A (Single-Pass Synthetic Coverage):** 104 short ground-truth test articles (`calibration_corpus_v1.json`) evaluated in 1 LLM call per article—measuring binary Detection F1, exact multi-label rule match (Rule μF1), satire neutralization (Satire, N=10), pre-filter verbatim quote rate (RawG), and latency.
 - **Track B (15-Call Real-News Sanity Check):** Full-length real articles—combining a high-red-flag target domain (inmaricopa.com, from our [InMaricopa case study](/blog/conflict-of-pun-terest)) with reputable investigative controls (npr.org, propublica.org, themarkup.org)—run through Credence's full production pipeline (**14 thematic rule clusters + 1 satire pass = 15 calls per article**) to catch models that ace short synthetic snippets but falsely flag real journalism (score above 40.0, counted as FP>40).
 
-**Prerequisites:** A Google Colab **Pro / Pay-As-You-Go** or **Google AI Pro/Ultra** plan with **Colab Compute Units (CCUs)** for L4 and A100 GPUs *(Colab's free T4 tier is enough for the 5-article smoke test only)*. You can execute this cookbook manually in a Colab notebook or drive it from an AI coding agent via [`colab-mcp`](https://github.com/googlecolab/colab-mcp) (see our [`colab-gpu` plugin setup guide](https://github.com/artibyrd/antigravity-customizations/tree/main/plugins/colab-gpu) for the 60-second browser pairing flow)—at **$0.00 external API spend** *(expect ~15–45 minutes of Colab GPU time per model depending on reasoning token volume)*.
+**Prerequisites:** A Google Colab **Pro / Pay-As-You-Go** or **Google AI Pro/Ultra** plan with **Colab Compute Units (CCUs)** for L4 and A100 GPUs *(Colab's free T4 tier is enough for the 5-article smoke test only)*. You can execute this cookbook manually in a Colab notebook or drive it from an AI coding agent via [colab-mcp](https://github.com/googlecolab/colab-mcp) (see our [colab-gpu plugin setup guide](https://github.com/artibyrd/antigravity-customizations/tree/main/plugins/colab-gpu) for the 60-second browser pairing flow)—at **$0.00 external API spend** *(expect ~15–45 minutes of Colab GPU time per model depending on reasoning token volume)*.
 
 ---
 
@@ -162,7 +162,7 @@ smoke = await run_track_a(MODEL_TAG, articles[:5])
 print("Smoke F1:", smoke["f1_score"], "Errors:", smoke["errors_count"], flush=True)
 ```
 
-### Cell 7: Verify `100% GPU` Residency (Zero CPU Layer Spill)
+### Cell 7: Verify 100% GPU Residency (Zero CPU Layer Spill)
 Run this immediately after Cell 6 (within Ollama's 5-minute default `keep_alive` window, before the model auto-unloads):
 
 ```bash
@@ -170,7 +170,7 @@ Run this immediately after Cell 6 (within Ollama's 5-minute default `keep_alive`
 ollama ps
 ```
 
-Confirm the `PROCESSOR` column reports **`100% GPU`**. If you see partial CPU offload, lower `OLLAMA_CONTEXT_LENGTH` to `8192` in Cell 4, re-run Cell 4, and re-check before running the full sweep.
+Confirm the PROCESSOR column reports **100% GPU**. If you see partial CPU offload, lower `OLLAMA_CONTEXT_LENGTH` to 8192 in Cell 4, re-run Cell 4, and re-check before running the full sweep.
 
 ### Cell 8: Full 104-Article Track A Sweep & Checkpoint
 *(Note: `_evaluate_model_on_corpus` evaluates all 104 articles and returns the aggregated summary dict at completion; for slow reasoning models, expect ~30–40 minutes on an L4 before the checkpoint prints.)*
@@ -282,13 +282,13 @@ print(f"Unloaded {MODEL_TAG} from VRAM.", flush=True)
 
 ## 5. Interpreting Your Results & Verified Export
 
-Compare your exported summary against our `v2.32.0` calibrated open-weights floor (`ollama/deepseek-r1:14b`):
+Compare your exported summary against our v2.32.0 calibrated open-weights floor (`ollama/deepseek-r1:14b`):
 - **Track A Minimum Bar:** `errors_count == 0`, Satire at 100%, Rule μF1 at least 0.35, and RawG at least 0.90.
 - **Track B Minimum Bar:** Clear separation between `target_mean_score` (closer to the 55.65 reference) and `controls_mean_score` (lower is better; under 35.0), with FP>40 at most 2/6 (ideally 0/6 for unsupervised production deployment).
 
 ### Operational Survival Tips
-- **3-minute `colab-mcp` RPC timeout is normal:** When an agent calls `run_code_cell` on a 10-minute sweep, the RPC times out at 3 minutes even though Colab keeps executing the cell. Never re-run on timeout—monitor non-destructively via `get_cells` and look for `flush=True` progress lines.
-- **If an `async` cell refuses to stop:** Cells waiting inside `httpx` sometimes ignore the Colab UI Stop (■) button. Use **Runtime → Interrupt execution** (never *Disconnect and delete runtime*, which wipes `/content`), then **re-run Cell 4 only** to restart `ollama serve` because `SIGINT` terminates background child processes.
+- **3-minute colab-mcp RPC timeout is normal:** When an agent calls `run_code_cell` on a 10-minute sweep, the RPC times out at 3 minutes even though Colab keeps executing the cell. Never re-run on timeout—monitor non-destructively via `get_cells` and look for `flush=True` progress lines.
+- **If an async cell refuses to stop:** Cells waiting inside httpx sometimes ignore the Colab UI Stop (■) button. Use **Runtime → Interrupt execution** (never *Disconnect and delete runtime*, which wipes `/content`), then **re-run Cell 4 only** to restart `ollama serve` because SIGINT terminates background child processes.
 - **Keep secrets out of cells:** Never paste API keys or `HF_TOKEN` into cells. Read tokens via Colab Secrets (`from google.colab import userdata; userdata.get("KEY_NAME")`), or stick to ungated Ollama public tags.
 
 ### Cell 11: Export All Checkpoints BEFORE Switching GPU Tiers
@@ -338,6 +338,6 @@ If your browser tab disconnected mid-run, open **Runtime → Manage sessions** i
 
 ## Related Guides
 
-- **Why Track B matters:** Read [The Grounding Paradox](/blog/the-grounding-paradox-open-weights-on-real-news) for the full 6-model `v2.32.0` findings.
+- **Why Track B matters:** Read [The Grounding Paradox](/blog/the-grounding-paradox-open-weights-on-real-news) for the full 6-model v2.32.0 findings.
 - **Running calibrated local models in production:** See [Zero-Cloud Sovereign Operations: Local LLMs](/docs/portability/local-llm-airgap).
 - **Comparing results against committed baselines:** Compare metrics from your exported `benchmark_result.json` against `data/benchmarks/tournament_v2_32_open_weights.json`, and review [Cross-Model Pareto Benchmark](/docs/protocols/cross-model-pareto-benchmark).

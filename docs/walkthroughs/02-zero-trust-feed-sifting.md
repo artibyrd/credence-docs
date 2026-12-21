@@ -3,11 +3,11 @@ title: 'Feature Walkthrough: Zero-Trust Feed Autodiscovery & Sifting'
 description: End-to-end multi-interface walkthrough for dynamic RSS/Atom autodiscovery,
   pre-flight forensic audits, and real-time sifting daemons.
 since_version: v1.0.0
-verified_version: v2.34.1
-last_verified: 2026-12-20
+verified_version: v2.34.3
+last_verified: 2026-12-21
 sidebar:
   order: 2
-last_edited: 2026-12-20
+last_edited: 2026-12-21
 ---
 
 # Feature Walkthrough: Zero-Trust Feed Autodiscovery & Sifting
@@ -65,7 +65,7 @@ for f in feeds:
 
 ## 2. Pre-Flight Forensic Audit & Topic Entropy Inspection
 
-Audit a candidate feed's semantic topic entropy ($H_{\text{topic}}$) and SPJ ethics before committing compute or subscribing.
+Audit a candidate feed's [Penalized Topic Entropy](/docs/mathematics/formula-reference#formula-penalized-entropy) and SPJ ethics before committing compute or subscribing.
 
 :::tabs
 === CLI
@@ -104,7 +104,7 @@ async with get_async_session() as session:
 
 === 📟 Textual TUI Workstation
 1. In `credence tui`, press `4` to view the active feed subscriptions table.
-2. Review priority tiers (`T1`–`T4`), dynamic composite quality scores ($F_j$), classified subject namespaces, and active statuses.
+2. Review priority tiers (`T1`–`T4`), dynamic composite quality scores (F_j), classified subject namespaces, and active statuses.
 3. Press `3` to cross-reference hierarchical domain subjects in the taxonomy browser.
 
 ![Credence TUI Feeds Stream](../../assets/tui/07-feeds-stream.svg)
@@ -222,12 +222,12 @@ services:
 
 ## 5. Feed Health & Rotation Policy Reference
 
-| Quality Score ($F_j$) | Topic Entropy ($H$) | Rotation Status | Swarm Action |
+| Quality Score (F_j) | [Topic Entropy](/docs/mathematics/formula-reference#formula-penalized-entropy) (H) | Rotation Status | Swarm Action |
 | :--- | :--- | :--- | :--- |
-| **$F_j \ge 0.70$** | $H \ge 0.30$ | **ACTIVE** | Continuously polled and seeded across swarm |
-| **$0.40 \le F_j < 0.70$** | $H \ge 0.30$ | **PROBATION** | Polled conditionally during off-peak token headroom |
-| **$F_j < 0.40$** | $H < 0.30$ | **QUARANTINED** | **Autonomous eviction**; gossip alert sent to peers |
+| **F_j >= 0.70** | H >= 0.30 | **ACTIVE** | Continuously polled and seeded across swarm |
+| **0.40 <= F_j < 0.70** | H >= 0.30 | **PROBATION** | Polled conditionally during off-peak token headroom |
+| **F_j < 0.40** | H < 0.30 | **QUARANTINED** | **Autonomous eviction**; gossip alert sent to peers |
 
 > [!IMPORTANT]
-> **The Pizza Hut Invariant & Organic Floor**: Outlets whose token entropy collapses ($H < 0.30$) due to promotional astroturfing are autonomously demoted. In addition, the scheduler enforces a **Guaranteed Organic Soil Floor ($C_{\text{organic}} \ge 50\%$)**, ensuring Sentinel feeds cannot starve organic germination or citation-based root discovery.
+> **The Pizza Hut Invariant & Organic Floor**: Outlets whose [topic entropy](/docs/mathematics/formula-reference#formula-penalized-entropy) collapses (< 0.30) due to promotional astroturfing are autonomously demoted. In addition, the scheduler enforces a **Guaranteed Organic Soil Floor (organic capacity >= 50%)**, ensuring Sentinel feeds cannot starve organic germination or citation-based root discovery.
 
