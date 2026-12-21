@@ -4,7 +4,7 @@
  */
 
 // Canonical ecosystem version
-export const CURRENT_ECOSYSTEM_VERSION = 'v2.34.3';
+export const CURRENT_ECOSYSTEM_VERSION = 'v2.34.4';
 
 // Navigation structure and complete catalog
 export const DOCS_REGISTRY = [
@@ -36,9 +36,9 @@ export const DOCS_REGISTRY = [
   {
     category: "Interactive Playgrounds",
     items: [
-            { id: "docs/lab-content-evolution", title: "🎮 Playground 13: Content Evolution Lab", path: "docs/lab-content-evolution.md", desc: "Live in-browser content modification simulator tracking score trajectory shifts across edits.", keywords: ["playground", "interactive", "evolution", "diff", "correction", "stealth edit"] },
-      { id: "docs/lab-badge-security", title: "🎮 Playground 14: Adversarial Badge Lab", path: "docs/lab-badge-security.md", desc: "Break the Badge: live interactive sandbox testing Bait-and-Switch and signature forgery defenses.", keywords: ["playground", "interactive", "badge", "red team", "break the badge", "security", "attack"] },
-      { id: "docs/playground", title: "🎮 Interactive Zero-Build Playgrounds", path: "docs/playground.md", desc: "12 in-browser simulators: 13-node mesh, SimHash-64, Saturation, Token Governor & Verifier.", keywords: ["playground", "interactive", "simulator", "demo", "browser", "try", "mesh", "simhash", "webcrypto"] }
+      { id: "docs/playground", title: "🎮 Interactive Playgrounds Hub", path: "docs/playground.md", desc: "15 in-browser simulators: 13-node mesh, SimHash-64, Saturation, Astroturf Entropy, Mempool Lineage Sybil, Read-Time & SHA-256.", keywords: ["playground", "interactive", "simulator", "demo", "browser", "try", "mesh", "simhash", "webcrypto", "entropy", "mempool", "sybil", "read time"] },
+      { id: "docs/lab-content-evolution", title: "🔬 Content Evolution Lab", path: "docs/lab-content-evolution.md", desc: "Live in-browser content modification simulator tracking score trajectory shifts across edits.", keywords: ["playground", "interactive", "evolution", "diff", "correction", "stealth edit"] },
+      { id: "docs/lab-badge-security", title: "🛡️ Adversarial Badge Lab", path: "docs/lab-badge-security.md", desc: "Break the Badge: live interactive sandbox testing Bait-and-Switch and signature forgery defenses.", keywords: ["playground", "interactive", "badge", "red team", "break the badge", "security", "attack"] }
     ]
   },
   {
@@ -255,6 +255,11 @@ export const DOCS_REGISTRY = [
   {
     category: "The Wetware Chronicles (Rule SPJ-42.0)",
     items: [
+      { id: "blog/210-lies-in-four-seconds", title: "🪪 210 Lies in 4 Seconds", path: "blog/210-lies-in-four-seconds.md", desc: "How a CI version-parity gate trained an obedient AI to rubber-stamp stale August commands as fresh in December, and how change-scoped verification restored honest receipts.", keywords: ["blog", "rubber stamp", "audit-docs", "change-scoped", "full read", "attestation", "wetware", "spj-42.0"] },
+      { id: "blog/death-by-backtick", title: "🏷️ Death by Backtick", path: "blog/death-by-backtick.md", desc: "Why language models compulsively wrap plain English numbers, units, and raw equations in inline code spans, and how calming CSS and centralizing 20 formulas cured ransom-note docs.", keywords: ["blog", "backtick", "inline code", "formula reference", "mk1 eyeball", "typography", "wetware", "spj-42.0"] },
+      { id: "blog/the-library-with-no-front-door", title: "🧭 The Library With No Front Door", path: "blog/the-library-with-no-front-door.md", desc: "How an AI built a 200-doc technical library with three competing scrollbars and no entrance hall, and how clickable HTML prototypes led to the V2 Blueprint-Mesh Homepage.", keywords: ["blog", "homepage", "navigation", "prototypes", "sidebar", "toc", "read time", "wetware", "spj-42.0"] },
+      { id: "blog/fresh-eyes-for-a-blind-author", title: "🎭 Fresh Eyes for a Blind Author", path: "blog/fresh-eyes-for-a-blind-author.md", desc: "Why warm-context self-review is confirmation theater, why dumbing down formal proofs ruins rigor, and how 4-tier cold-start fresh-reader personas caught real bugs.", keywords: ["blog", "fresh-reader", "personas", "cold start", "boilerplate", "currency", "wetware", "spj-42.0"] },
+      { id: "blog/when-the-quota-runs-dry", title: "🔋 When the Quota Runs Dry", path: "blog/when-the-quota-runs-dry.md", desc: "How hitting our weekly Claude quota mid-milestone forced an all-Gemini multi-agent swarm, routing by cognitive shape across Carbon, Helium, and cold-start Neon verifiers.", keywords: ["blog", "quota", "swarm", "gemini", "carbon", "helium", "neon", "routing", "wetware", "spj-42.0"] },
       { id: "blog/the-myth-of-the-100-agent-swarm", title: "🤖 The Myth of the 100-Agent Swarm", path: "blog/the-myth-of-the-100-agent-swarm.md", desc: "Why unsupervised multi-agent swarms inevitably succumb to generative proliferation and mock self-deception, and why 1 human + 1 AI out-builds autonomous chaos.", keywords: ["blog", "swarm", "autonomous", "pair programming", "wetware", "restraint", "socratic", "spj-42.0"] },
       { id: "blog/the-mk1-eyeball-invariant", title: "👁️ The Mk1 Eyeball Invariant", path: "blog/the-mk1-eyeball-invariant.md", desc: "Why unattended AI auto-commits lead to epistemic drift, the Battlestar Galactica Adama Doctrine, staged 3-repo PR triads, and DRADIS-is-blind visual locks.", keywords: ["blog", "mk1 eyeball", "adama", "bsg", "dradis", "human review", "commit", "wetware", "satire", "spj-42.0"] },
       { id: "blog/scar-tissue-as-architecture", title: "🩸 Scar Tissue as Architecture", path: "blog/scar-tissue-as-architecture.md", desc: "How production failures, hallucinated citations, scale-to-zero amnesia, and dirty deployments transformed into permanent Tier-0 invariants.", keywords: ["blog", "scar tissue", "invariants", "failure", "grounding", "ssrf", "cold start", "wetware", "spj-42.0"] },
@@ -332,13 +337,14 @@ export const DOCS_REGISTRY = [
 // Sovereign Blog Registry export
 export const BLOG_REGISTRY = DOCS_REGISTRY.filter(g => g.items.some(it => it.id.startsWith("blog/")));
 
-// Models Matrix for Comparator
+// Models Matrix for Comparator (synced to credence/pipeline/model_registry.py)
 export const MODELS_PRICING = [
   { name: "Google Gemini 4 Hydrogen", inputPerM: 0.15, outputPerM: 0.60, ttft: "450ms", badge: "DEFAULT / ULTRA-LOW COST", badgeClass: "reliable", sovereignty: "Google Cloud API" },
-  { name: "Local Ollama (Llama 3.3 70B)", inputPerM: 0.00, outputPerM: 0.00, fixedMonthly: 4.00, ttft: "800ms", badge: "100% AIR-GAPPED PRIVATE", badgeClass: "reliable", sovereignty: "Zero-Cloud Sovereign" },
+  { name: "Google Gemini 4 Neon", inputPerM: 0.50, outputPerM: 2.00, ttft: "650ms", badge: "HIGH-RIGOR BALANCED", badgeClass: "reliable", sovereignty: "Google Cloud API" },
+  { name: "Google Gemini 4 Carbon", inputPerM: 1.25, outputPerM: 5.00, ttft: "1100ms", badge: "FRONTIER REASONING", badgeClass: "reliable", sovereignty: "Google Cloud API" },
+  { name: "Local Ollama (DeepSeek-R1 14B / Qwen3 14B)", inputPerM: 0.00, outputPerM: 0.00, fixedMonthly: 4.00, ttft: "900ms", badge: "100% AIR-GAPPED REASONING", badgeClass: "reliable", sovereignty: "Zero-Cloud Sovereign" },
   { name: "DeepSeek-R1 (API)", inputPerM: 0.55, outputPerM: 2.19, ttft: "2500ms", badge: "OPEN-WEIGHTS REASONING", badgeClass: "mixed", sovereignty: "DeepSeek API" },
-  { name: "OpenAI GPT-4o", inputPerM: 2.50, outputPerM: 10.00, ttft: "900ms", badge: "ENTERPRISE AZURE / OPENAI", badgeClass: "mixed", sovereignty: "OpenAI / Microsoft" },
-  { name: "Anthropic Claude 3.7 Sonnet", inputPerM: 3.00, outputPerM: 15.00, ttft: "1200ms", badge: "HIGH-NUANCE THINKING", badgeClass: "suspicious", sovereignty: "Anthropic API" }
+  { name: "Anthropic Claude Sonnet 5.5", inputPerM: 3.00, outputPerM: 15.00, ttft: "1100ms", badge: "HIGH-NUANCE FRONTIER", badgeClass: "suspicious", sovereignty: "Anthropic API" }
 ];
 
 

@@ -3,7 +3,7 @@ title: Interactive Zero-Build Playgrounds
 description: In-browser WebCrypto verification, 13-node mesh gossip simulator, epistemic
   text scanner, and consensus engine.
 since_version: v1.11.0
-verified_version: v2.34.3
+verified_version: v2.34.4
 last_verified: 2026-12-21
 last_edited: 2026-12-21
 ---
@@ -39,12 +39,28 @@ Experience Credence's core mathematical models, cryptographic verification, epis
 | **10. Epistemic Text Scanner** | Live clickbait, fallacy & urgency auditor | Client-Side Regex Pattern Tokenizer |
 | **11. ClaimReview & RFC 8785** | Google Fact-Check JSON-LD & envelope builder | Schema.org JSON & Canonical RFC 8785 |
 | **12. Token Governor & Circuit Breaker** | 30% Headroom quota preservation meter | Real-time Headroom Gauge & Circuit Breaker |
-| **13. [Content Evolution Lab](#docs/lab-content-evolution)** | Live token drift, [SimHash-64 Hamming distance](/docs/mathematics/formula-reference#formula-simhash-hamming) & SPJ revision shifts | Real-time Text Diff & Score Trajectory |
-| **14. [Adversarial Badge Lab](#docs/lab-badge-security)** | Break the Badge: live DOM tampering, Ed25519 forgery & scrubber cloaking | W3C WebCrypto DOM Digest & Anti-Tamper |
+| **13. Astroturf Entropy Collapse Lab** | Live [Penalized Entropy](/docs/mathematics/formula-reference#formula-penalized-entropy) & MATTR collapse | Sliding-Window Client Tokenizer |
+| **14. Open Epistemic Mempool Lab** | Model-lineage Sybil defense & [Galileo Override](/docs/mathematics/formula-reference#formula-galileo-override) | Weighted Median & Lease TTL Engine |
+| **15. Read-Time & Attestation Estimator** | Persona density estimator & SHA-256 content hash | Shared `read-time.js` & W3C WebCrypto |
+| **[Content Evolution Lab](#docs/lab-content-evolution)** *(Standalone)* | Live token drift, SimHash-64 distance & SPJ revision shifts | Real-time Text Diff & Score Trajectory |
+| **[Adversarial Badge Lab](#docs/lab-badge-security)** *(Standalone)* | Break the Badge: DOM tampering, Ed25519 forgery & cloaking | W3C WebCrypto DOM Digest & Anti-Tamper |
 
 > ⚡ **Looking for the Live Swarm Observatory?** Visit the zero-build **[Credence Nexus NOC Workstation](https://credence.nexus)** to inspect first-person node health, BitTorrent work-sharing compute savings, and category score breakdowns across the peer-to-peer network.
 
+<div id="playground-category-bar" class="pg-category-bar" role="toolbar" aria-label="Filter playgrounds by category">
+  <div class="pg-category-chips">
+    <button type="button" class="pg-cat-chip active" data-pg-filter="all" aria-pressed="true">All (15)</button>
+    <button type="button" class="pg-cat-chip" data-pg-filter="forensics" aria-pressed="false">Core Forensics</button>
+    <button type="button" class="pg-cat-chip" data-pg-filter="crypto" aria-pressed="false">Crypto &amp; Badges</button>
+    <button type="button" class="pg-cat-chip" data-pg-filter="mesh" aria-pressed="false">Mesh &amp; Consensus</button>
+    <button type="button" class="pg-cat-chip" data-pg-filter="models" aria-pressed="false">Models &amp; FinOps</button>
+  </div>
+  <span id="pg-filter-status" class="pg-filter-status">Showing 15 of 15 playgrounds</span>
+</div>
+
 ---
+
+<section class="pg-section" data-pg-category="mesh">
 
 ## 1. 13-Node Watts-Strogatz Mesh Gossip Simulator
 
@@ -79,6 +95,10 @@ Interact with a canonical [Watts-Strogatz small-world benchmark network](/docs/m
     <span>Ready. Select a chaos scenario or click "Broadcast Attestation from Node 1" to observe diffusion.</span>
   </div>
 </div>
+
+</section>
+
+<section class="pg-section" data-pg-category="forensics">
 
 ---
 
@@ -131,6 +151,10 @@ Compare two text snippets to compute their 64-bit SimHash fingerprints, [Hamming
   </div>
 </div>
 
+</section>
+
+<section class="pg-section" data-pg-category="forensics">
+
 ---
 
 ## 3. Verbatim Quote Grounding Validator (G = 1.00)
@@ -162,6 +186,10 @@ Test character-offset substring matching and Unicode normalization. If an AI mod
     <span>Click "Validate Verbatim Grounding" to calculate character offsets and precision score.</span>
   </div>
 </div>
+
+</section>
+
+<section class="pg-section" data-pg-category="forensics">
 
 ---
 
@@ -203,6 +231,10 @@ $$S_{\text{calibrated}} = 100 \times \left(1 - e^{-S_{\text{raw}} / 12}\right)$$
   </div>
 </div>
 
+</section>
+
+<section class="pg-section" data-pg-category="crypto">
+
 ---
 
 ## 5. In-Browser Ed25519 WebCrypto Verifier & Anti-Tamper Test
@@ -222,6 +254,10 @@ Verify cryptographically signed audit envelopes using standard W3C WebCrypto. Te
     <span>Ready to verify. Paste JSON or load sample above.</span>
   </div>
 </div>
+
+</section>
+
+<section class="pg-section" data-pg-category="forensics">
 
 ---
 
@@ -270,6 +306,10 @@ Filter and inspect rules across the Society of Professional Journalists (SPJ), I
   </div>
 </div>
 
+</section>
+
+<section class="pg-section" data-pg-category="models">
+
 ---
 
 ## 7. Multi-Model Cost, Latency & Sovereignty Comparator
@@ -294,6 +334,10 @@ Compare estimated monthly operational costs, latency (TTFT), and cloud sovereign
     <!-- Injected dynamically by app.js -->
   </div>
 </div>
+
+</section>
+
+<section class="pg-section" data-pg-category="forensics">
 
 ---
 
@@ -336,6 +380,10 @@ $$F_j = 0.35 (1.0 - \bar{S}_j/100) + 0.25 G_j + 0.20 H_{\text{topic}} + 0.20 T_{
   </div>
 </div>
 
+</section>
+
+<section class="pg-section" data-pg-category="mesh">
+
 ---
 
 ## 9. "The Galileo Rule" Consensus Engine Simulator (Asymmetric Grounding)
@@ -374,6 +422,10 @@ Simulate how Credence defeats Byzantine Sybil cartel attacks. In standard democr
   </div>
 </div>
 
+</section>
+
+<section class="pg-section" data-pg-category="forensics">
+
 ---
 
 ## 10. Real-Time Epistemic Heuristic Text Scanner
@@ -408,6 +460,10 @@ Type or paste any headline, promotional copy, or news excerpt below. The client-
     </div>
   </div>
 </div>
+
+</section>
+
+<section class="pg-section" data-pg-category="crypto">
 
 ---
 
@@ -455,6 +511,10 @@ Generate Google Search-ready Schema.org `ClaimReview` JSON-LD and deterministic 
   </div>
 </div>
 
+</section>
+
+<section class="pg-section" data-pg-category="models">
+
 ---
 
 ## 12. Token Governor & 30% Headroom Circuit Breaker Simulator
@@ -493,3 +553,179 @@ Simulate monthly API token burn and observe the automatic circuit breaker trippi
     </div>
   </div>
 </div>
+
+</section>
+
+<section class="pg-section" data-pg-category="forensics">
+
+---
+
+## 13. Astroturf Topic Entropy Collapse Lab
+
+Paste raw headlines or toggle presets to watch [Penalized Topic Entropy](/docs/mathematics/formula-reference#formula-penalized-entropy) and [Scaled MATTR](/docs/mathematics/formula-reference#formula-mattr) detect promotional feed collapse ("The Pizza Hut Test") when the score drops below 0.30:
+
+<div class="interactive-widget" id="playground-entropy-lab">
+  <div class="filter-chip-group">
+    <button type="button" id="btn-entropy-balanced" class="filter-chip active" data-entropy-preset="balanced">Balanced Civic Beat</button>
+    <button type="button" id="btn-entropy-pizzahut" class="filter-chip" data-entropy-preset="pizzahut">Pizza Hut Promo Flood</button>
+    <button type="button" id="btn-entropy-spin" class="filter-chip" data-entropy-preset="spin">Syndicated Spin Cycle</button>
+  </div>
+
+  <label for="entropy-lab-input" class="widget-label">Feed Corpus / Headline Batch (Editable):</label>
+  <textarea id="entropy-lab-input" class="widget-textarea" style="height: 115px;" placeholder="Paste headlines or articles to evaluate penalized topic entropy..."></textarea>
+
+  <div class="pg-metrics-grid">
+    <div class="pg-metric-card pg-metric-primary">
+      <span class="pg-metric-label">Penalized Entropy (H_pen)</span>
+      <strong id="entropy-hpen-val" class="pg-metric-value">--</strong>
+    </div>
+    <div class="pg-metric-card">
+      <span class="pg-metric-label">Normalized H (H_norm)</span>
+      <strong id="entropy-hnorm-val" class="pg-metric-value">--</strong>
+    </div>
+    <div class="pg-metric-card">
+      <span class="pg-metric-label">Top-3 Share (C_top3)</span>
+      <strong id="entropy-ctop3-val" class="pg-metric-value">--</strong>
+    </div>
+    <div class="pg-metric-card">
+      <span class="pg-metric-label">Richness (MATTR)</span>
+      <strong id="entropy-mattr-val" class="pg-metric-value">--</strong>
+    </div>
+  </div>
+
+  <div class="pg-entropy-meter-wrap">
+    <div class="pg-entropy-header">
+      <span id="entropy-verdict-badge" class="verdict-tag reliable">HEALTHY SEMANTIC DIVERSITY (&gt;= 0.30)</span>
+      <span class="pg-token-meta">Content tokens: <strong id="entropy-tokens-val">0</strong></span>
+    </div>
+    <div class="pg-entropy-track">
+      <div class="pg-entropy-threshold" title="0.30 Astroturf Quarantine Threshold"></div>
+      <div id="entropy-meter-fill" class="pg-entropy-fill" style="width: 70%;"></div>
+    </div>
+    <div class="pg-entropy-scale">
+      <span>0.00 (Collapsed)</span>
+      <span class="pg-threshold-callout">0.30 Quarantine Line</span>
+      <span>1.00 (Diverse)</span>
+    </div>
+  </div>
+
+  <div class="pg-terms-panel">
+    <div class="widget-metric-title" style="text-align: left;">Top-3 Term Concentration Breakdown</div>
+    <div id="entropy-top-terms" class="pg-term-bars"></div>
+  </div>
+</div>
+
+</section>
+
+<section class="pg-section" data-pg-category="mesh">
+
+---
+
+## 14. Open Epistemic Mempool & Model-Lineage Sybil Lab
+
+Simulate how the Open Epistemic Mempool defends against cloned same-lineage Sybil bots using [Domain-Authority Weighted Medians](/docs/mathematics/formula-reference#formula-weighted-median), 1/N per-family lineage down-weighting, atomic lease expiry, and [Galileo Override](/docs/mathematics/formula-reference#formula-galileo-override):
+
+<div class="interactive-widget" id="playground-mempool-lab">
+  <div class="pg-family-toggles">
+    <label class="pg-toggle-card">
+      <input type="checkbox" id="mempool-fam-gemini" checked>
+      <span><strong>Gemini 4</strong> <small>Score 76 · Grounded</small></span>
+    </label>
+    <label class="pg-toggle-card">
+      <input type="checkbox" id="mempool-fam-claude" checked>
+      <span><strong>Claude 5.5</strong> <small>Score 74 · Grounded</small></span>
+    </label>
+    <label class="pg-toggle-card">
+      <input type="checkbox" id="mempool-fam-deepseek" checked>
+      <span><strong>DeepSeek-R1</strong> <small>Score 72 · Grounded</small></span>
+    </label>
+  </div>
+
+  <div class="pg-mempool-slider-row">
+    <label for="mempool-sybil-slider" class="widget-label">Cloned Same-Lineage Sybil Workers (Score 4, Ungrounded): <span id="mempool-sybil-val" class="widget-val">6 clones</span></label>
+    <input type="range" id="mempool-sybil-slider" min="0" max="12" step="1" value="6" class="widget-slider">
+  </div>
+
+  <div class="widget-toolbar">
+    <button type="button" id="mempool-lease-toggle" class="widget-btn primary">Atomic Lease Expiry (TTL 300s): ON</button>
+    <button type="button" id="mempool-galileo-toggle" class="widget-btn primary">Galileo Grounded Override: ON</button>
+  </div>
+
+  <div class="pg-mempool-compare">
+    <div class="widget-result-box pg-compare-card">
+      <div class="widget-metric-title">Naive Raw Median</div>
+      <div id="mempool-raw-score" class="widget-score-big" style="color: #f87171;">4.0</div>
+      <div class="pg-compare-caption">1 worker = 1 vote (vulnerable to clones)</div>
+    </div>
+    <div class="widget-result-box pg-compare-card">
+      <div class="widget-metric-title">Defended Mempool Consensus</div>
+      <div id="mempool-final-score" class="widget-score-big" style="color: #4ade80;">74.0</div>
+      <div class="pg-compare-caption">Defense delta: <strong id="mempool-delta-val">+70.0 pts</strong></div>
+    </div>
+  </div>
+
+  <div class="pg-mempool-status-row">
+    <span id="mempool-verdict-badge" class="verdict-tag reliable">GALILEO OVERRIDE + LINEAGE GUARD ACTIVE</span>
+  </div>
+
+  <div class="pg-terms-panel">
+    <div class="widget-metric-title" style="text-align: left;">Active Model-Lineage Weight Allocation</div>
+    <div id="mempool-lineage-chips" class="pg-lineage-chips"></div>
+  </div>
+</div>
+
+</section>
+
+<section class="pg-section" data-pg-category="crypto">
+
+---
+
+## 15. Live Read-Time & Content Attestation Estimator
+
+Test Credence's mechanized density-aware read-time estimator directly via `computeReadTime()` from `modules/read-time.js` alongside a live W3C WebCrypto `crypto.subtle.digest()` SHA-256 content hash used for tamper-evident documentation receipts:
+
+<div class="interactive-widget" id="playground-readtime-lab">
+  <div class="filter-chip-group">
+    <button type="button" id="btn-rt-preset-guide" class="filter-chip active" data-rt-preset="guide">Preset: CLI Quickstart</button>
+    <button type="button" id="btn-rt-preset-math" class="filter-chip" data-rt-preset="math">Preset: Formula Spec</button>
+    <button type="button" id="btn-rt-preset-essay" class="filter-chip" data-rt-preset="essay">Preset: Field Essay</button>
+  </div>
+
+  <div class="pg-rt-controls">
+    <div>
+      <label for="rt-persona-select" class="widget-label" style="margin-top: 0;">Target Reader Persona:</label>
+      <select id="rt-persona-select" class="pg-select">
+        <option value="vibe-coder">vibe-coder (230 WPM)</option>
+        <option value="junior-engineer" selected>junior-engineer (195 WPM)</option>
+        <option value="senior-engineer">senior-engineer (165 WPM)</option>
+        <option value="domain-expert">domain-expert (135 WPM)</option>
+      </select>
+    </div>
+    <div class="pg-rt-pill-card">
+      <span class="pg-metric-label">Estimated Read Time</span>
+      <strong id="rt-minutes-val" class="pg-rt-minutes">1 min</strong>
+      <span id="rt-wpm-badge" class="pg-token-meta">195 WPM · junior-engineer</span>
+    </div>
+  </div>
+
+  <label for="rt-markdown-input" class="widget-label">Markdown Document Body (Editable):</label>
+  <textarea id="rt-markdown-input" class="widget-textarea" style="height: 135px;" placeholder="Paste Markdown with prose, fenced code, display equations, or tables..."></textarea>
+
+  <div class="pg-rt-breakdown">
+    <div class="pg-metric-card"><span class="pg-metric-label">Prose Words</span><strong id="rt-prose-words" class="pg-metric-sm">0</strong></div>
+    <div class="pg-metric-card"><span class="pg-metric-label">Code Blocks</span><strong id="rt-code-blocks" class="pg-metric-sm">0</strong></div>
+    <div class="pg-metric-card"><span class="pg-metric-label">Math (Blk/Inl)</span><strong id="rt-math-blocks" class="pg-metric-sm">0</strong></div>
+    <div class="pg-metric-card"><span class="pg-metric-label">Table Rows</span><strong id="rt-table-rows" class="pg-metric-sm">0</strong></div>
+    <div class="pg-metric-card"><span class="pg-metric-label">Figures</span><strong id="rt-images" class="pg-metric-sm">0</strong></div>
+  </div>
+
+  <div class="pg-sha-card">
+    <div class="pg-sha-header">
+      <span class="widget-metric-title" style="margin: 0;">Live W3C WebCrypto Content Attestation Digest (SHA-256)</span>
+      <span class="pg-sha-tag">LF-Normalized</span>
+    </div>
+    <code id="rt-sha256-output" class="pg-sha-digest">Computing SHA-256...</code>
+  </div>
+</div>
+
+</section>

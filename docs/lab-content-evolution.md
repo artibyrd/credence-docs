@@ -1,14 +1,14 @@
 ---
-title: 'Playground 13: Content Evolution & Stealth Edit Forensic Lab'
+title: 'Content Evolution & Stealth Edit Forensic Lab'
 description: Interactive in-browser simulator demonstrating how Credence tracks text modifications over time, computing diffs and score trajectories in real time.
 category: Interactive Playgrounds
 since_version: v2.1.0
-verified_version: v2.34.3
+verified_version: v2.34.4
 last_verified: 2026-12-21
 last_edited: 2026-12-21
 ---
 
-# Playground 13: Content Evolution & Stealth Edit Forensic Lab 📝
+# Content Evolution & Stealth Edit Forensic Lab 📝
 
 When online publishers alter published articles after initial ingestion, whether to issue a formal correction or quietly inject commercial affiliate links, Credence evaluates the **temporal trajectory shift** of the text. Rather than treating each snapshot as an isolated event, Credence computes the differential velocity between revisions to reward journalistic accountability and penalize stealth tampering.
 

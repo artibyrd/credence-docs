@@ -1,14 +1,14 @@
 ---
-title: 'Playground 14: Adversarial Badge Security Lab (Break the Badge)'
+title: 'Adversarial Badge Security Lab (Break the Badge)'
 description: Interactive zero-build sandbox testing the anti-tamper defenses of <credence-badge> against Bait-and-Switch, signature forgery, and domain spoofing.
 category: Interactive Playgrounds
 since_version: v2.1.0
-verified_version: v2.34.3
+verified_version: v2.34.4
 last_verified: 2026-12-21
 last_edited: 2026-12-21
 ---
 
-# Playground 14: Adversarial Badge Security Lab (Break the Badge) 🛡️
+# Adversarial Badge Security Lab (Break the Badge) 🛡️
 
 The `<credence-badge>` Web Component is engineered to operate in hostile third-party DOM environments. Unlike legacy trust badges that rely on unverifiable image tags, Credence badges execute client-side cryptographic verification directly inside the reader's browser using W3C WebCrypto APIs.
 
