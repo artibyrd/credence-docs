@@ -438,18 +438,12 @@ export function parseMarkdown(md) {
   if (frontmatter && typeof frontmatter === 'object' && Object.keys(frontmatter).length > 0) {
     const metaBadges = [];
 
-    // Live Embeddable Epistemic Badge (<credence-badge>) with 3-Tier Lensing
-    metaBadges.push(`<credence-badge id="doc-hero-badge" url="https://docs.credence.run#${escapeHtml(frontmatter.title ? frontmatter.title.toLowerCase().replace(/[^a-z0-9]+/g, '-') : '')}" score="100.0" version="${escapeHtml(frontmatter.verified_version || CURRENT_ECOSYSTEM_VERSION)}"></credence-badge>`);
-
-    if (frontmatter.verified_version) {
-      const ver = String(frontmatter.verified_version).trim();
-      const isCurrent = ver === CURRENT_ECOSYSTEM_VERSION;
-      const lastVerStr = frontmatter.last_verified ? ` on ${frontmatter.last_verified}` : '';
-      const tooltip = isCurrent
-        ? `Verified accurate for ${ver}${lastVerStr}`
-        : `Last verified for ${ver}${lastVerStr} (current ecosystem: ${CURRENT_ECOSYSTEM_VERSION})`;
-      metaBadges.push(`<span class="meta-badge ${isCurrent ? 'verified-latest' : 'verified-older'}" title="${escapeHtml(tooltip)}">${isCurrent ? '✓' : '🕒'} Verified for ${escapeHtml(ver)}</span>`);
-    }
+    // Live Embeddable Epistemic Badge (<credence-badge>) with 3-Tier Lensing (displays per-doc verified_version)
+    const verAttr = frontmatter.verified_version ? String(frontmatter.verified_version).trim() : CURRENT_ECOSYSTEM_VERSION;
+    const verTitle = frontmatter.last_verified
+      ? `Verified for ${verAttr} on ${frontmatter.last_verified}`
+      : `Verified for ${verAttr}`;
+    metaBadges.push(`<credence-badge id="doc-hero-badge" url="https://docs.credence.run#${escapeHtml(frontmatter.title ? frontmatter.title.toLowerCase().replace(/[^a-z0-9]+/g, '-') : '')}" score="100.0" version="${escapeHtml(verAttr)}" title="${escapeHtml(verTitle)}"></credence-badge>`);
 
     if (frontmatter.since_version) {
       metaBadges.push(`<span class="meta-badge since-version" title="Originally introduced in ${escapeHtml(frontmatter.since_version)}">📦 Added in ${escapeHtml(frontmatter.since_version)}</span>`);
