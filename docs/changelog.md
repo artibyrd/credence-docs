@@ -2,12 +2,28 @@
 title: Release Changelog
 description: Version history, release notes, and milestone accomplishments across the Credence network.
 since_version: v1.0.0
-verified_version: v2.34.3
+verified_version: v2.34.4
 last_verified: 2026-12-21
 last_edited: 2026-12-21
 ---
 
 # Release Changelog
+
+## [2.34.4] - 2026-12-21
+
+### Added
+- **Three New Zero-Build Interactive Playgrounds (`credence-docs/modules/playgrounds/modern-sim.js`, `docs/playground.md`)**:
+  - **Astroturf Topic Entropy Collapse Lab (`#playground-entropy-lab`)**: Client-side [Penalized Topic Entropy](/docs/mathematics/formula-reference#formula-penalized-entropy) engine with bit-for-bit parity against `credence/pipeline/entropy.py`, 3 live presets (*Balanced Civic Beat*, *"Pizza Hut" Promo Flood*, *Syndicated Spin Cycle*), `< 0.30` quarantine gauge, and top-3 term concentration bars.
+  - **Open Epistemic Mempool & Model-Lineage Sybil Lab (`#playground-mempool-lab`)**: Multi-model consensus sandbox comparing independent families against cloned same-lineage Sybil workers (`1/count_family` down-weighting), atomic lease expiry, and [Galileo Override](/docs/mathematics/formula-reference#formula-galileo-override).
+  - **Live Read-Time & Content Attestation Estimator (`#playground-readtime-lab`)**: Directly reuses `computeReadTime()` from `modules/read-time.js` across all 4 reader personas alongside live W3C WebCrypto `SHA-256` content hashing.
+- **Five New *The Wetware Chronicles (Rule SPJ-42.0)* Essays (`credence-docs/blog/`)**:
+  - [`210-lies-in-four-seconds.md`](/blog/210-lies-in-four-seconds), [`death-by-backtick.md`](/blog/death-by-backtick), [`the-library-with-no-front-door.md`](/blog/the-library-with-no-front-door), [`fresh-eyes-for-a-blind-author.md`](/blog/fresh-eyes-for-a-blind-author), and [`when-the-quota-runs-dry.md`](/blog/when-the-quota-runs-dry) — chronicling the `v2.34.x` honest verification, Mk.1 Eyeball typography, V2 homepage prototyping, cold-start `fresh-reader`, and all-Gemini swarm milestones with zero staleness advisories.
+
+### Changed
+- **Playgrounds Sidebar Ordering, Category Filter & Live Model Comparator (`app.js`, `modules/playgrounds/index.js`, `docs/lab-*.md`)**:
+  - Reordered `Interactive Playgrounds` to put *Interactive Playgrounds Hub* first and removed stale `Playground 13:` / `Playground 14:` prefixes from *Content Evolution Lab* and *Adversarial Badge Lab*.
+  - Added interactive category filter chips (`All`, `Core Forensics`, `Crypto & Badges`, `Mesh & Consensus`, `Models & FinOps`) on `docs/playground.md` with automatic filter reset on ToC click, `hashchange`, and `popstate`.
+  - Synced Playground #7 (`MODELS_PRICING`) directly to live `credence/pipeline/model_registry.py` (Gemini 4 Hydrogen/Neon/Carbon, local Ollama DeepSeek-R1/Qwen3 14B reasoning models, DeepSeek-R1 API, and Claude Sonnet 5.5).
 
 ## [2.34.3] - 2026-12-21
 
