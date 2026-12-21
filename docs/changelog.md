@@ -23,7 +23,7 @@ last_edited: 2026-12-21
 
 ### Changed
 - **5-Section Top Navigation, Scoped Sidebar & 2-Column Balanced Layout (`index.html`, `404.html`, `modules/nav.js`, `styles.css`)**:
-  - Replaced the overloaded 15-category, 3-Tier `340px` sidebar and competing right-hand `.toc-sidebar` (3 simultaneous scrollbars) with a compact top section switcher (`Home`, `Start`, `Guides`, `Specs`, `Ops`, `Blog`), a streamlined `260px` active-section sidebar (off-canvas drawer at `<=960px`), and a collapsed-by-default in-page `h2` outline (`<details class="page-outline">`).
+  - Replaced the overloaded 15-category, 3-Tier `340px` sidebar and competing right-hand `.toc-sidebar` (3 simultaneous scrollbars) with a compact top section switcher (`Home`, `Start`, `Guides`, `Specs`, `Ops`, `Blog`), a streamlined `310px` active-section sidebar (freely collapsible and drag-resizable on desktop; off-canvas drawer at `<=960px`), and an expanded-by-default collapsible in-page `h2` outline (`<details class="page-outline" open>`) placed after the opening intro paragraph.
   - Unified `.markdown-body` into a balanced `820px` column edge-to-edge (removing mismatched `72ch` inner prose caps), softened inline `<code>` to a borderless surface, switched `.math-inline` to a serif/math font stack, and repaired 4 dead legacy footer routes.
 - **Upgraded Mk.1 Eyeball Heuristics & Targeted Cleanup Sweep (`docs_impact.py`, `docs-verification/SKILL.md`, `credence-docs`)**:
   - Expanded non-blocking `backtick-heavy` advisories to cover bullet lists and whole-doc inline-code density (`>= 12%`) and added `inline-formula-clutter` advisories.

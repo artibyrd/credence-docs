@@ -14,7 +14,7 @@ const ROLE_PATHS = [
     icon: '⚡',
     title: 'No-Code / AI Assistant',
     level: 'Beginner · Vibe Coder',
-    desc: 'Add a real-time epistemic brake to Claude Desktop, Cursor, or Antigravity in under a minute, or explore the browser simulators.',
+    desc: 'Give Claude Desktop, Cursor, or Antigravity a built-in fact-checking brake in under a minute, or try the interactive browser demos.',
     links: [
       { id: 'docs/quickstart-mcp', label: '60-Second FastMCP Quickstart' },
       { id: 'docs/intro', label: 'Introduction & Overview' },
@@ -25,7 +25,7 @@ const ROLE_PATHS = [
     icon: '💻',
     title: 'Developer & Builder',
     level: 'Junior–Mid Engineer',
-    desc: 'Audit pages from the CLI, donate spare compute as a volunteer worker, automate CI gates, and author custom YAML taxonomies.',
+    desc: 'Audit pages from the terminal, contribute spare compute as a volunteer worker, automate CI checks, and author custom rulebooks.',
     links: [
       { id: 'docs/walkthroughs/01-auditing-webpages-and-text', label: 'Auditing Webpages & Text' },
       { id: 'docs/quickstart-worker', label: 'Volunteer Worker Quickstart' },
@@ -37,7 +37,7 @@ const ROLE_PATHS = [
     icon: '🏗️',
     title: 'Operator & Self-Hoster',
     level: 'Senior Engineer · SRE',
-    desc: 'Run a sovereign coordinator node on Docker, Kubernetes, Raspberry Pi, or scale-to-zero Cloud Run with full key custody.',
+    desc: 'Deploy your own independent Credence node on Docker, Kubernetes, Raspberry Pi, or scale-to-zero Cloud Run with full key control.',
     links: [
       { id: 'docs/quickstart-node', label: 'Sovereign Node Quickstart' },
       { id: 'docs/operations/deployment-prerequisites', label: 'Deployment Prerequisites' },
@@ -49,7 +49,7 @@ const ROLE_PATHS = [
     icon: '🔬',
     title: 'Researcher & Cryptographer',
     level: 'Domain Expert',
-    desc: 'Inspect live-verified scoring equations, Bayesian consensus proofs, adversarial threat matrices, and The Invariant Bible.',
+    desc: 'Inspect live scoring equations, multi-node consensus proofs, adversarial threat models, and The Invariant Bible.',
     links: [
       { id: 'docs/mathematics/formula-reference', label: 'Canonical Formula Reference' },
       { id: 'docs/protocols/scoring', label: 'Scoring & Saturation Math' },
@@ -138,10 +138,13 @@ export function renderDocsHomepage() {
       .filter(Boolean)
       .map(
         (item) => `
-          <li>
-            <a href="${escapeHtml(getHrefForDoc(item))}" data-doc-id="${escapeHtml(item.id)}" class="home-card-link">
-              <span>${escapeHtml(item.title)}</span>
-              <span class="home-link-arrow" aria-hidden="true">→</span>
+          <li class="home-section-doc-item">
+            <a href="${escapeHtml(getHrefForDoc(item))}" data-doc-id="${escapeHtml(item.id)}" class="home-section-doc-link">
+              <span class="home-section-doc-top">
+                <span class="home-section-doc-title">${escapeHtml(item.title)}</span>
+                <span class="home-link-arrow" aria-hidden="true">→</span>
+              </span>
+              ${item.desc ? `<span class="home-section-doc-desc">${escapeHtml(item.desc)}</span>` : ''}
             </a>
           </li>
         `
@@ -149,18 +152,20 @@ export function renderDocsHomepage() {
       .join('');
 
     return `
-      <div class="home-section-card" data-section="${escapeHtml(section.id)}">
-        <div class="home-section-card-head">
-          <span class="home-section-title">
-            <span aria-hidden="true">${section.icon}</span> ${escapeHtml(section.label)}
-          </span>
-          <span class="home-section-count">${count} ${section.id === 'blog' ? 'essays' : 'docs'}</span>
+      <div class="home-section-row" data-section="${escapeHtml(section.id)}">
+        <div class="home-section-row-head">
+          <div class="home-section-row-meta">
+            <span class="home-section-title">
+              <span aria-hidden="true">${section.icon}</span> ${escapeHtml(section.label)}
+            </span>
+            <span class="home-section-count">${count} ${section.id === 'blog' ? 'essays' : 'docs'}</span>
+          </div>
+          <a href="${escapeHtml(browseHref)}" data-doc-id="${escapeHtml(section.defaultDocId)}" class="home-browse-inline">
+            Browse all ${count} ${escapeHtml(section.label)} →
+          </a>
         </div>
-        <p class="home-card-desc">${escapeHtml(section.desc)}</p>
-        <ul class="home-card-links">${highlightHtml}</ul>
-        <a href="${escapeHtml(browseHref)}" data-doc-id="${escapeHtml(section.defaultDocId)}" class="home-browse-link">
-          Browse all ${count} ${escapeHtml(section.label)} →
-        </a>
+        <p class="home-section-row-desc">${escapeHtml(section.desc)}</p>
+        <ul class="home-section-doc-list">${highlightHtml}</ul>
       </div>
     `;
   }).join('');
@@ -179,16 +184,16 @@ export function renderDocsHomepage() {
   return `
     <div class="docs-home">
       <section class="home-hero">
-        <div class="home-eyebrow">CREDENCE DOCUMENTATION &amp; FIELD REFERENCE</div>
-        <h1 class="home-headline">Decentralized Epistemic Verification, Clearly Mapped</h1>
+        <div class="home-eyebrow">CREDENCE DOCUMENTATION</div>
+        <h1 class="home-headline">Check Claims, Audit Sources, and Verify What You Read</h1>
         <p class="home-subhead">
-          Verify claims with verbatim DOM grounding, deploy sovereign audit nodes, or inspect every live scoring and consensus formula—without digging through a wall of sidebars.
+          Credence checks news articles, RSS feeds, and AI outputs for missing sources, bias, and manipulation—backing every flag with exact quotes from the text. Pick a starting track below or search all ${totalCount} guides, specs, and field studies.
         </p>
 
         <button type="button" class="home-search-btn" data-open-search="true" aria-label="Search all documentation and essays">
           <span class="home-search-left">
             <span aria-hidden="true">🔍</span>
-            <span>Search ${totalCount} docs, tutorials, protocols, formulas &amp; essays...</span>
+            <span>Search ${totalCount} docs, tutorials, specs, formulas &amp; essays...</span>
           </span>
           <kbd class="search-kbd-inline">⌘K /</kbd>
         </button>
@@ -206,7 +211,7 @@ export function renderDocsHomepage() {
       <section class="home-band" aria-labelledby="home-paths-heading">
         <div class="home-band-header">
           <h2 id="home-paths-heading">Choose Your Path</h2>
-          <p>Start with the track calibrated to your workflow and technical depth.</p>
+          <p>Start with the track matched to your goal and experience level.</p>
         </div>
         <div class="home-role-grid">
           ${roleCardsHtml}
@@ -216,9 +221,9 @@ export function renderDocsHomepage() {
       <section class="home-band" aria-labelledby="home-sections-heading">
         <div class="home-band-header">
           <h2 id="home-sections-heading">Explore by Section</h2>
-          <p>Switch between the five top-level sections anytime from the bar above.</p>
+          <p>Browse each area in full width below, or jump straight to a section from the bar above.</p>
         </div>
-        <div class="home-section-grid">
+        <div class="home-section-stack">
           ${sectionCardsHtml}
         </div>
       </section>

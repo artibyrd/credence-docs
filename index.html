@@ -62,8 +62,8 @@
   <!-- Compact 5-Section Documentation Switcher & Search Trigger -->
   <nav class="docs-section-bar" aria-label="Documentation sections">
     <div class="section-bar-inner">
-      <button type="button" id="mobile-drawer-btn" class="mobile-drawer-btn" aria-label="Open section menu" aria-expanded="false" aria-controls="docs-sidebar">
-        <span aria-hidden="true">☰</span><span>Menu</span>
+      <button type="button" id="mobile-drawer-btn" class="mobile-drawer-btn" aria-label="Toggle section sidebar" aria-expanded="true" aria-controls="docs-sidebar" title="Toggle sidebar navigation">
+        <span aria-hidden="true">☰</span><span class="drawer-btn-label">Sidebar</span>
       </button>
       <div class="section-tabs" id="section-tabs">
         <a href="/" class="section-tab" data-section="home" data-doc-id="docs/home">Home</a>
@@ -85,7 +85,7 @@
   <div class="docs-layout" id="docs-layout">
     <div id="sidebar-backdrop" class="sidebar-backdrop" hidden></div>
 
-    <!-- Scoped Active-Section Sidebar Navigation (Off-Canvas Drawer on <=960px) -->
+    <!-- Scoped Active-Section Sidebar Navigation (Collapsible & Resizable on Desktop; Off-Canvas Drawer on <=960px) -->
     <aside class="docs-sidebar" id="docs-sidebar" aria-label="Section navigation">
       <div class="sidebar-drawer-header">
         <span class="sidebar-drawer-title" id="sidebar-drawer-title">Navigation</span>
@@ -94,6 +94,7 @@
       <div id="sidebar-nav">
         <!-- Injected dynamically by nav.js -->
       </div>
+      <div id="sidebar-resizer" class="sidebar-resizer" role="separator" aria-orientation="vertical" aria-label="Resize sidebar width" title="Drag to resize sidebar (double-click to reset)"></div>
     </aside>
 
     <!-- Content Reading Area -->

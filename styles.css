@@ -1,6 +1,10 @@
 /* Credence Zero-Build Documentation & Blog Master Stylesheet */
 @import url('assets/credence-ui.css');
 
+:root {
+  --sidebar-width: 310px;
+}
+
 html {
   scroll-behavior: smooth;
   scroll-padding-top: 148px;
@@ -12,6 +16,11 @@ html {
 
 body.drawer-locked {
   overflow: hidden;
+}
+
+body.sidebar-resizing {
+  user-select: none;
+  cursor: col-resize;
 }
 
 /* Compact 5-Section Documentation Switcher Bar */
@@ -38,7 +47,7 @@ body.drawer-locked {
 }
 
 .mobile-drawer-btn {
-  display: none;
+  display: inline-flex;
   align-items: center;
   gap: 0.4rem;
   padding: 0.3rem 0.65rem;
@@ -51,11 +60,13 @@ body.drawer-locked {
   font-weight: 600;
   cursor: pointer;
   flex-shrink: 0;
+  transition: border-color 0.15s ease, color 0.15s ease, background 0.15s ease;
 }
 
 .mobile-drawer-btn:hover {
   border-color: var(--accent-cyan, #38bdf8);
   color: var(--accent-cyan, #38bdf8);
+  background: rgba(56, 189, 248, 0.08);
 }
 
 .section-tabs {
@@ -132,7 +143,8 @@ body.drawer-locked {
   min-height: calc(100vh - 114px);
 }
 
-.docs-layout.is-home .docs-sidebar {
+.docs-layout.is-home .docs-sidebar,
+.docs-layout.sidebar-collapsed .docs-sidebar {
   display: none;
 }
 
@@ -140,12 +152,14 @@ body.drawer-locked {
   display: none;
 }
 
-/* Scoped Left Sidebar Navigation (260px, hover-revealed scrollbar) */
+/* Scoped Left Sidebar Navigation (Default 310px, freely collapsible & drag-resizable) */
 .docs-sidebar {
-  width: 260px;
+  width: var(--sidebar-width, 310px);
+  min-width: 240px;
+  max-width: 460px;
   background: rgba(10, 15, 29, 0.96);
   border-right: 1px solid rgba(56, 189, 248, 0.14);
-  padding: 1.15rem 0.9rem 2.5rem 1rem;
+  padding: 1.15rem 1.05rem 2.5rem 1rem;
   overflow-y: auto;
   overscroll-behavior: contain;
   scrollbar-gutter: stable;
@@ -156,6 +170,45 @@ body.drawer-locked {
   scrollbar-width: thin;
   scrollbar-color: transparent transparent;
   transition: scrollbar-color 0.2s ease;
+}
+
+.sidebar-resizer {
+  position: absolute;
+  top: 0;
+  right: 0;
+  width: 6px;
+  height: 100%;
+  cursor: col-resize;
+  background: transparent;
+  transition: background 0.15s ease;
+  z-index: 5;
+}
+
+.sidebar-resizer:hover,
+.sidebar-resizer.dragging {
+  background: rgba(56, 189, 248, 0.45);
+}
+
+.sidebar-collapse-btn {
+  background: rgba(15, 23, 42, 0.8);
+  border: 1px solid rgba(56, 189, 248, 0.22);
+  color: var(--text-muted, #94a3b8);
+  width: 24px;
+  height: 24px;
+  border-radius: 5px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 0.85rem;
+  line-height: 1;
+  cursor: pointer;
+  transition: border-color 0.15s ease, color 0.15s ease, background 0.15s ease;
+}
+
+.sidebar-collapse-btn:hover {
+  border-color: var(--accent-cyan, #38bdf8);
+  color: var(--accent-cyan, #38bdf8);
+  background: rgba(56, 189, 248, 0.1);
 }
 
 .docs-sidebar:hover {
@@ -318,12 +371,12 @@ details.sidebar-group[open] > summary .sidebar-chevron {
   padding: 2.25rem clamp(1.25rem, 4vw, 3.5rem) 4.5rem;
 }
 
-/* Collapsible In-Page Outline (h2 only, replaces right-rail TOC) */
+/* Collapsible In-Page Outline (h2 only, open by default, placed after opening intro prose) */
 .page-outline {
-  margin: 0 0 1.75rem 0;
-  border: 1px solid rgba(56, 189, 248, 0.16);
+  margin: 1.5rem 0 2rem 0;
+  border: 1px solid rgba(56, 189, 248, 0.18);
   border-radius: 10px;
-  background: rgba(15, 23, 42, 0.5);
+  background: rgba(15, 23, 42, 0.55);
   overflow: hidden;
 }
 
@@ -1488,18 +1541,29 @@ textarea:focus-visible,
     display: none;
   }
 
+  .docs-layout.sidebar-collapsed .docs-sidebar {
+    display: block;
+  }
+
   .docs-sidebar {
     position: fixed;
     top: 0;
     left: 0;
     bottom: 0;
     height: 100vh;
-    width: min(300px, 85vw);
+    width: min(320px, 86vw);
+    min-width: 0;
+    max-width: none;
     z-index: 200;
     transform: translateX(-105%);
     transition: transform 0.22s ease;
     box-shadow: 12px 0 36px rgba(0, 0, 0, 0.65);
     padding-top: 0.75rem;
+  }
+
+  .sidebar-resizer,
+  .sidebar-collapse-btn {
+    display: none;
   }
 
   .docs-sidebar.drawer-open {
@@ -2232,32 +2296,139 @@ textarea:focus-visible,
 
 .home-role-grid {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(235px, 1fr));
-  gap: 1.1rem;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1.25rem;
 }
 
-.home-section-grid {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
-  gap: 1.1rem;
-}
-
-.home-role-card,
-.home-section-card {
+.home-role-card {
   display: flex;
   flex-direction: column;
-  padding: 1.2rem 1.25rem;
+  padding: 1.4rem 1.5rem;
   border-radius: 12px;
   background: rgba(15, 23, 42, 0.65);
   border: 1px solid rgba(56, 189, 248, 0.16);
   transition: border-color 0.18s ease, transform 0.18s ease, background 0.18s ease;
 }
 
-.home-role-card:hover,
-.home-section-card:hover {
+.home-role-card:hover {
   border-color: rgba(56, 189, 248, 0.42);
   background: rgba(15, 23, 42, 0.85);
   transform: translateY(-2px);
+}
+
+/* Full-Width Stacked Section Directory with Per-Document Summaries */
+.home-section-stack {
+  display: flex;
+  flex-direction: column;
+  gap: 1.25rem;
+}
+
+.home-section-row {
+  padding: 1.4rem 1.5rem;
+  border-radius: 12px;
+  background: rgba(15, 23, 42, 0.62);
+  border: 1px solid rgba(56, 189, 248, 0.16);
+  transition: border-color 0.18s ease, background 0.18s ease;
+}
+
+.home-section-row:hover {
+  border-color: rgba(56, 189, 248, 0.36);
+  background: rgba(15, 23, 42, 0.8);
+}
+
+.home-section-row-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  margin-bottom: 0.45rem;
+}
+
+.home-section-row-meta {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.65rem;
+}
+
+.home-section-row-desc {
+  font-size: 0.9rem;
+  line-height: 1.55;
+  color: #94a3b8 !important;
+  margin: 0 0 1rem 0 !important;
+}
+
+.home-browse-inline {
+  font-size: 0.84rem;
+  font-weight: 700;
+  color: var(--accent-cyan, #38bdf8) !important;
+  text-decoration: none !important;
+  white-space: nowrap;
+}
+
+.home-browse-inline:hover {
+  color: #7dd3fc !important;
+}
+
+.docs-home .home-section-doc-list {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.75rem;
+}
+
+.docs-home .home-section-doc-item {
+  margin: 0;
+}
+
+.home-section-doc-link {
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+  height: 100%;
+  padding: 0.75rem 0.9rem;
+  border-radius: 8px;
+  background: rgba(9, 13, 22, 0.55);
+  border: 1px solid rgba(56, 189, 248, 0.12);
+  text-decoration: none !important;
+  transition: border-color 0.15s ease, background 0.15s ease;
+}
+
+.home-section-doc-link:hover {
+  border-color: rgba(56, 189, 248, 0.38);
+  background: rgba(56, 189, 248, 0.08);
+}
+
+.home-section-doc-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+}
+
+.home-section-doc-title {
+  font-size: 0.88rem;
+  font-weight: 700;
+  color: #f1f5f9;
+}
+
+.home-section-doc-link:hover .home-section-doc-title {
+  color: var(--accent-cyan, #38bdf8);
+}
+
+.home-section-doc-desc {
+  font-size: 0.8rem;
+  line-height: 1.45;
+  color: #94a3b8;
+}
+
+@media (max-width: 720px) {
+  .home-role-grid,
+  .docs-home .home-section-doc-list {
+    grid-template-columns: 1fr;
+  }
 }
 
 .home-role-header {

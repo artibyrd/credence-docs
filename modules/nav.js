@@ -153,7 +153,46 @@ const OPS_SUBGROUPS = [
   },
 ];
 
+const SIDEBAR_WIDTH_STORAGE_KEY = 'credence_sidebar_width_px';
+const SIDEBAR_COLLAPSED_STORAGE_KEY = 'credence_sidebar_collapsed';
+const DEFAULT_SIDEBAR_WIDTH = 310;
+const MIN_SIDEBAR_WIDTH = 240;
+const MAX_SIDEBAR_WIDTH = 460;
+
 let _drawerInitialized = false;
+
+function isMobileViewport() {
+  return typeof window !== 'undefined' && window.innerWidth <= 960;
+}
+
+function applySavedSidebarState() {
+  if (typeof document === 'undefined') return;
+  const layout = document.getElementById('docs-layout') || document.querySelector('.docs-layout');
+  const toggleBtn = document.getElementById('mobile-drawer-btn');
+  try {
+    const savedWidth = parseInt(localStorage.getItem(SIDEBAR_WIDTH_STORAGE_KEY) || '', 10);
+    if (!Number.isNaN(savedWidth) && savedWidth >= MIN_SIDEBAR_WIDTH && savedWidth <= MAX_SIDEBAR_WIDTH) {
+      document.documentElement.style.setProperty('--sidebar-width', `${savedWidth}px`);
+    }
+    const collapsed = localStorage.getItem(SIDEBAR_COLLAPSED_STORAGE_KEY) === 'true';
+    if (layout && !isMobileViewport()) {
+      layout.classList.toggle('sidebar-collapsed', collapsed);
+      if (toggleBtn) toggleBtn.setAttribute('aria-expanded', collapsed ? 'false' : 'true');
+    }
+  } catch (e) {}
+}
+
+export function toggleDesktopSidebar() {
+  const layout = document.getElementById('docs-layout') || document.querySelector('.docs-layout');
+  const toggleBtn = document.getElementById('mobile-drawer-btn');
+  if (!layout) return;
+  const nextCollapsed = !layout.classList.contains('sidebar-collapsed');
+  layout.classList.toggle('sidebar-collapsed', nextCollapsed);
+  if (toggleBtn) toggleBtn.setAttribute('aria-expanded', nextCollapsed ? 'false' : 'true');
+  try {
+    localStorage.setItem(SIDEBAR_COLLAPSED_STORAGE_KEY, String(nextCollapsed));
+  } catch (e) {}
+}
 
 export function resolveSectionForDoc(docId) {
   if (!docId || docId === 'docs/home') return 'home';
@@ -198,6 +237,11 @@ export function renderSectionBar(activeDocId) {
   const mobileBtn = document.getElementById('mobile-drawer-btn');
   if (mobileBtn) {
     mobileBtn.style.display = activeSection === 'home' ? 'none' : '';
+    if (activeSection !== 'home' && !isMobileViewport()) {
+      const layout = document.getElementById('docs-layout') || document.querySelector('.docs-layout');
+      const collapsed = Boolean(layout && layout.classList.contains('sidebar-collapsed'));
+      mobileBtn.setAttribute('aria-expanded', collapsed ? 'false' : 'true');
+    }
   }
 }
 
@@ -227,22 +271,71 @@ export function setupMobileDrawer() {
   if (_drawerInitialized || typeof document === 'undefined') return;
   _drawerInitialized = true;
 
+  applySavedSidebarState();
+
   const openBtn = document.getElementById('mobile-drawer-btn');
   const closeBtn = document.getElementById('sidebar-close-btn');
   const backdrop = document.getElementById('sidebar-backdrop');
+  const resizer = document.getElementById('sidebar-resizer');
 
   if (openBtn) {
     openBtn.addEventListener('click', () => {
-      const sidebar = document.getElementById('docs-sidebar');
-      if (sidebar && sidebar.classList.contains('drawer-open')) {
-        closeMobileDrawer();
+      if (isMobileViewport()) {
+        const sidebar = document.getElementById('docs-sidebar');
+        if (sidebar && sidebar.classList.contains('drawer-open')) {
+          closeMobileDrawer();
+        } else {
+          openMobileDrawer();
+        }
       } else {
-        openMobileDrawer();
+        toggleDesktopSidebar();
       }
     });
   }
   if (closeBtn) closeBtn.addEventListener('click', closeMobileDrawer);
   if (backdrop) backdrop.addEventListener('click', closeMobileDrawer);
+
+  // Desktop sidebar drag-to-resize handle
+  if (resizer) {
+    let dragging = false;
+
+    resizer.addEventListener('pointerdown', (e) => {
+      if (isMobileViewport()) return;
+      dragging = true;
+      resizer.classList.add('dragging');
+      document.body.classList.add('sidebar-resizing');
+      if (typeof resizer.setPointerCapture === 'function') {
+        resizer.setPointerCapture(e.pointerId);
+      }
+      e.preventDefault();
+    });
+
+    resizer.addEventListener('pointermove', (e) => {
+      if (!dragging) return;
+      const nextWidth = Math.min(MAX_SIDEBAR_WIDTH, Math.max(MIN_SIDEBAR_WIDTH, Math.round(e.clientX)));
+      document.documentElement.style.setProperty('--sidebar-width', `${nextWidth}px`);
+    });
+
+    const endDrag = (e) => {
+      if (!dragging) return;
+      dragging = false;
+      resizer.classList.remove('dragging');
+      document.body.classList.remove('sidebar-resizing');
+      const finalWidth = Math.min(MAX_SIDEBAR_WIDTH, Math.max(MIN_SIDEBAR_WIDTH, Math.round(e.clientX)));
+      try {
+        localStorage.setItem(SIDEBAR_WIDTH_STORAGE_KEY, String(finalWidth));
+      } catch (err) {}
+    };
+    resizer.addEventListener('pointerup', endDrag);
+    resizer.addEventListener('pointercancel', endDrag);
+
+    resizer.addEventListener('dblclick', () => {
+      document.documentElement.style.setProperty('--sidebar-width', `${DEFAULT_SIDEBAR_WIDTH}px`);
+      try {
+        localStorage.setItem(SIDEBAR_WIDTH_STORAGE_KEY, String(DEFAULT_SIDEBAR_WIDTH));
+      } catch (err) {}
+    });
+  }
 
   window.addEventListener('keydown', (e) => {
     if (e.key === 'Escape') {
@@ -339,11 +432,19 @@ export function renderSidebar(activeId) {
 
   container.innerHTML = `
     <div class="sidebar-section-label">
-      <span class="sidebar-section-title">${section.icon} ${escapeHtml(section.label)}</span>
-      <span class="sidebar-section-total">${totalInSection}</span>
+      <span class="sidebar-section-title">${section.icon} ${escapeHtml(section.label)} <span class="sidebar-section-total">(${totalInSection})</span></span>
+      <button type="button" class="sidebar-collapse-btn" id="sidebar-collapse-desktop-btn" title="Collapse sidebar" aria-label="Collapse sidebar">«</button>
     </div>
     ${renderedGroups}
   `;
+
+  const collapseDesktopBtn = document.getElementById('sidebar-collapse-desktop-btn');
+  if (collapseDesktopBtn) {
+    collapseDesktopBtn.addEventListener('click', () => {
+      if (isMobileViewport()) closeMobileDrawer();
+      else toggleDesktopSidebar();
+    });
+  }
 }
 
 export function renderPageOutline() {
@@ -363,6 +464,7 @@ export function renderPageOutline() {
 
   const outlineEl = document.createElement('details');
   outlineEl.className = 'page-outline';
+  outlineEl.open = true;
   outlineEl.innerHTML = `
     <summary class="page-outline-summary">
       <span class="page-outline-title">On this page · ${h2Headings.length} sections</span>
@@ -378,14 +480,25 @@ export function renderPageOutline() {
     </ol>
   `;
 
-  const metaBar = docContent.querySelector('.doc-metadata-bar');
-  const h1 = docContent.querySelector('h1');
-  if (metaBar && metaBar.parentNode) {
-    metaBar.insertAdjacentElement('afterend', outlineEl);
-  } else if (h1 && h1.parentNode) {
-    h1.insertAdjacentElement('afterend', outlineEl);
+  // Place "On this page" AFTER the document's opening intro paragraph(s) and immediately before the first H2 section
+  const firstH2 = h2Headings[0];
+  let insertAnchor = firstH2;
+  if (firstH2 && firstH2.previousElementSibling && firstH2.previousElementSibling.tagName === 'HR') {
+    insertAnchor = firstH2.previousElementSibling;
+  }
+
+  if (insertAnchor && insertAnchor.parentNode === docContent) {
+    docContent.insertBefore(outlineEl, insertAnchor);
   } else {
-    docContent.prepend(outlineEl);
+    const metaBar = docContent.querySelector('.doc-metadata-bar');
+    const h1 = docContent.querySelector('h1');
+    if (metaBar && metaBar.parentNode) {
+      metaBar.insertAdjacentElement('afterend', outlineEl);
+    } else if (h1 && h1.parentNode) {
+      h1.insertAdjacentElement('afterend', outlineEl);
+    } else {
+      docContent.prepend(outlineEl);
+    }
   }
 }
 
