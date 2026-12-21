@@ -2,7 +2,7 @@
 title: '08. Antigravity Customizations & Repo-Specific Skill Overlays'
 description: Adopt the standalone artibyrd/antigravity-customizations plugin suite à la carte and tailor generalized agent workflows to any repository using self-contained .agents/overrides/ skill overlays with zero vendor lock-in.
 since_version: v2.23.0
-verified_version: v2.33.1
+verified_version: v2.34.1
 last_verified: 2026-12-20
 tags:
 - agentic
@@ -24,6 +24,7 @@ invariants:
 - inv-4phase-release-learning
 difficulty: Intermediate
 read_time: 10 min
+last_edited: 2026-12-20
 ---
 
 # 08. Antigravity Customizations & Repo-Specific Skill Overlays
@@ -33,7 +34,7 @@ read_time: 10 min
 Credence follows a clear portability doctrine: **Optimized for Antigravity, compatible with other harnesses.** Contributors working in **Google Antigravity** get first-class plugin discovery, native lifecycle guardrails, and an optional companion workflow suite ([`artibyrd/antigravity-customizations`](https://github.com/artibyrd/antigravity-customizations)). Contributors using **Claude Code, Cursor, Codex, or OpenHands** receive the exact same Credence invariants, domain skills, and automated verification gates—with zero vendor lock-in.
 
 > [!TIP]
-> **Looking to reuse these workflows on your own projects?** [`artibyrd/antigravity-customizations`](https://github.com/artibyrd/antigravity-customizations) is a standalone, MIT-licensed, repository-agnostic plugin collection (**20 plugins: 18 skills and 2 native hooks**) that works out of the box on any codebase with no Credence dependencies.
+> **Looking to reuse these workflows on your own projects?** [`artibyrd/antigravity-customizations`](https://github.com/artibyrd/antigravity-customizations) is a standalone, MIT-licensed, repository-agnostic plugin collection (**21 plugins: 19 skills and 2 native hooks**) that works out of the box on any codebase with no Credence dependencies.
 
 ---
 
@@ -46,23 +47,23 @@ Credence avoids both traps with **Four Zero-Lock-In Guardrails** enforced across
 1. **Zero Hard Harness Dependency:** Every core Credence invariant is enforced by harness-agnostic verification—our parallel `just check` suite (pytest, Ruff, Mypy, Terraform validation, and standard Git commit-message hooks) alongside the open `AGENTS.md` contract. The `antigravity-customizations` suite is strictly optional, and local QA passes 100% on machines where Antigravity is not installed (strict plugin schema validation runs automatically only when the `agy` CLI is present).
 2. **Self-Contained Overlays:** Every project overlay in `.agents/overrides/` is written as complete, declarative Markdown policy—never placed inside vendor-specific IDE folders. In Antigravity, generalized skills layer the overlay automatically; in Claude Code, Cursor, Codex, or OpenHands, `AGENTS.md` points straight to the same Markdown files as on-demand subsystem rulebooks.
 3. **Harness-Neutral Invariants:** Neither `AGENTS.md` nor [The Invariant Bible](/docs/invariants) mandates Antigravity-only filesystem paths or proprietary slash commands. Under [`inv-clean-scratch-scripts`](/docs/invariants#inv-clean-scratch-scripts), ad-hoc scripts live in *any* off-repo scratch directory—such as Antigravity's session scratch folder or `/tmp/`—keeping tracked repositories clean on every tool.
-4. **Open Agent Skills Standard:** Credence's six domain skills use pure Markdown with minimal standard frontmatter (`name` and `description`), conforming to the open Agent Skills specification across harnesses. The `plugin.json` manifest is only a thin optional wrapper enabling native Antigravity plugin discovery.
+4. **Open Agent Skills Standard:** Credence's seven domain skills use pure Markdown with minimal standard frontmatter (`name` and `description`), conforming to the open Agent Skills specification across harnesses. The `plugin.json` manifest is only a thin optional wrapper enabling native Antigravity plugin discovery.
 
 ### How the Experience Compares Across Harnesses
 
 | Capability | Google Antigravity (Native Optimized) | Claude Code / Cursor / Codex / OpenHands |
 | :--- | :--- | :--- |
 | **Root Invariants** | Compact `<800`-token `AGENTS.md` | Same compact `AGENTS.md` |
-| **Credence Domain Skills (6)** | Auto-discovered via `credence-agent/plugin.json` | Loaded directly from open-standard Markdown skills |
+| **Credence Domain Skills (7)** | Auto-discovered via `credence-agent/plugin.json` | Loaded directly from open-standard Markdown skills |
 | **Project Overlays (6)** | Layered automatically over generalized skills | Read on demand from `.agents/overrides/` |
 | **Lifecycle Guardrails** | Native pre/post tool hooks plus Git hooks | Standard Git commit hooks plus `just check` |
 | **Deterministic Verification** | `just check` plus optional strict plugin check | `just check` (100% pass without `agy` installed) |
 
 ---
 
-## 2. Meet `artibyrd/antigravity-customizations`: 20 Standalone À La Carte Plugins
+## 2. Meet `artibyrd/antigravity-customizations`: 21 Standalone À La Carte Plugins
 
-General-purpose engineering workflows—like vertical-slice TDD, multi-axis code review, structured bug diagnosis, and visual PR briefs—do not belong coupled to Credence's epistemic auditing engine. Instead, they live in [`artibyrd/antigravity-customizations`](https://github.com/artibyrd/antigravity-customizations), a modular library of **20 standalone Antigravity plugins** built for **any** repository.
+General-purpose engineering workflows—like vertical-slice TDD, multi-axis code review, structured bug diagnosis, and visual PR briefs—do not belong coupled to Credence's epistemic auditing engine. Instead, they live in [`artibyrd/antigravity-customizations`](https://github.com/artibyrd/antigravity-customizations), a modular library of **21 standalone Antigravity plugins** built for **any** repository.
 
 Each plugin lives in its own folder under `plugins/` and owns one coherent workflow, so you can adopt a lean 4-plugin starter pack or load the full catalog à la carte.
 
@@ -86,7 +87,7 @@ Each plugin lives in its own folder under `plugins/` and owns one coherent workf
 | `git-guardrails` | Intercepts destructive Git commands before execution and prompts for confirmation prior to pushes. |
 | `workspace-hygiene-hooks` | Auto-formats edited files with the repo's native formatter (Ruff, Prettier, gofmt, or rustfmt) and flags stray root files on turn end. |
 
-### Diagnostics, Design & Repository Operations (10 Skills)
+### Diagnostics, Design & Repository Operations (11 Skills)
 
 | Plugin | What It Does |
 | :--- | :--- |
@@ -100,6 +101,7 @@ Each plugin lives in its own folder under `plugins/` and owns one coherent workf
 | `repo-bootstrap` | Interactively scaffolds a lean `AGENTS.md`, modular `Justfile`, and governance starter layout for new repositories. |
 | `prototype` | Builds throwaway interactive HTML demos to test state models or compare UI variations before committing to production code. |
 | `wizard` | Generates step-by-step interactive bash wizards for manual tasks only a human can perform, such as provisioning secrets. |
+| `colab-gpu` | Offloads GPU-bound training, embeddings, and batch open-weights evals to Google Colab via `colab-mcp` with fit checks and teardown. |
 
 ### Quick Start: Install À La Carte on Any Machine
 
@@ -110,7 +112,7 @@ Each plugin lives in its own folder under `plugins/` and owns one coherent workf
 git clone https://github.com/artibyrd/antigravity-customizations.git ~/Projects/antigravity-customizations
 ```
 
-Add an absolute path entry to `~/.gemini/config/plugins.json`. Use `include_only` to start with a lean 4-plugin Starter Pack, or omit `include_only` to load all 20 plugins:
+Add an absolute path entry to `~/.gemini/config/plugins.json`. Use `include_only` to start with a lean 4-plugin Starter Pack, or omit `include_only` to load all 21 plugins:
 
 ```json
 {
@@ -185,7 +187,7 @@ Overlays are a **two-way bridge**, not a one-way dumping ground. During every `/
 
 ---
 
-## 4. Credence Ecosystem Topology: 6 Domain Skills + 6 Self-Contained Overlays
+## 4. Credence Ecosystem Topology: 7 Domain Skills + 6 Self-Contained Overlays
 
 To eliminate four-way skill drift across repositories and align with native Antigravity plugin discovery, Credence consolidated its agent instructions into a single canonical source of truth inside `credence-agent`.
 
@@ -199,6 +201,7 @@ Only workflows unique to Credence's epistemic network remain as domain skills un
 | `epistemic-benchmark` | Runs the Golden 12 cross-profile evaluation suite, calibrates Gemini 4 and 3.8 thinking levels, and audits model catalog freshness. |
 | `forensic-audit` | Drives multi-pass cluster swarms (with optional parallel workflow orchestration), verbatim DOM grounding ($G=1.00$), and sourcing ratios. |
 | `cloudrun-ops` | Manages the Google Cloud Run compute plane, Workload Identity Federation authentication, and scale-to-zero rollbacks. |
+| `docs-verification` | Runs branch-scoped doc impact (`just docs-impact`), 4-tier `fresh-reader` cascades, and selective Full-Read sweeps. |
 | `mesh-cluster` | Operates local 13-node Watts-Strogatz P2P mesh simulations, node quality scoring ($Q_i$), and Byzantine cartel isolation. |
 | `white-label-ops` | Scaffolds sovereign federation organizations via `credence init-org` and validates multi-cloud Terraform templates. |
 
@@ -206,14 +209,12 @@ Only workflows unique to Credence's epistemic network remain as domain skills un
 
 Three duplicative generalized skills were retired and replaced with six self-contained overlays under `credence-agent/overrides/` (each named after the base skill it tailors):
 
-| Overlay File | Credence-Specific Policy Preserved |
-| :--- | :--- |
-| `architecture-review.md` | Pure calculation naming ontology, subpackage layout, Epistemic Lensing UX, embeddable badge anti-spoofing, dark-theme SVG design tokens, edge URL rewriting, and the Deep Modules 500-LOC soft trigger with a 1,000-LOC safety rail. |
-| `knowledge-governance.md` | Five-level documentation disclosure hierarchy, frontmatter version provenance fields, demotion audits, invariant challenge workflows, and Tier 2 demotion test gates. |
-| `release-lifecycle.md` | Seven-manifest version sync, Ed25519 attestation signing, changelog and roadmap symmetry, live Dev Cloud Run probes, and strict topological multi-repo merge ordering. |
-| `pr-brief.md` | Release-tagged conventional PR titles (`[vX.Y.Z] <type>(<scope>): <summary>`) and Credence's six strict subsystem scopes. |
-| `bootstrap-approvals.md` | Safe read-only core versus hosted `Justfile` recipe groupings with zero mutating prefixes. |
-| `domain-modeling.md` | Direct pointer to Credence's canonical [Terminology & Ontology Lexicon](/docs/blueprints/terminology-and-ontology-lexicon) alongside lazy adoption of architectural decision records. |
+- **`architecture-review.md`**: Pure calculation naming ontology, Epistemic Lensing UX, badge anti-spoofing, dark SVG tokens, edge URL rewriting, and 500-LOC soft / 1,000-LOC hard module rails.
+- **`knowledge-governance.md`**: Five-level disclosure hierarchy, frontmatter version provenance, demotion audits, invariant challenges, and Tier 2 demotion gates.
+- **`release-lifecycle.md`**: Seven-manifest version sync, Ed25519 doc attestations, changelog/roadmap symmetry, live Dev probes, and topological triad merge order.
+- **`pr-brief.md`**: Release-tagged conventional PR titles (`[vX.Y.Z] <type>(<scope>): <summary>`) and six strict subsystem scopes.
+- **`bootstrap-approvals.md`**: Safe read-only core vs. hosted `Justfile` recipe groupings with zero mutating prefixes.
+- **`domain-modeling.md`**: Pointer to the [Terminology & Ontology Lexicon](/docs/blueprints/terminology-and-ontology-lexicon) and lazy ADR adoption.
 
 *(Because Credence adopts harness-neutral off-repo scratch scripts under [`inv-clean-scratch-scripts`](/docs/invariants#inv-clean-scratch-scripts), the `artifact-governance` skill works out of the box with no Credence overlay.)*
 

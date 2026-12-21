@@ -3,7 +3,7 @@ title: 'Multi-Model Pareto Optimization: Token Safety Governors & Prompt Isolati
 description: Cross-model benchmarking, Pareto-optimal 4k thinking budgets, 30% offline
   circuit breakers, and defensive prompt injection isolation.
 since_version: v1.0.0
-verified_version: v2.33.1
+verified_version: v2.34.1
 last_verified: 2026-12-20
 tags:
 - multi-model
@@ -23,28 +23,29 @@ invariants:
 - inv-heuristic-disclosure
 difficulty: Advanced
 read_time: 9 min
+last_edited: 2026-12-20
 ---
 
 # Multi-Model Pareto Optimization: Token Safety Governors & Prompt Isolation
 
-Discover how Credence achieves calibrated epistemic auditing at `$0.1357 / 1k` commercial API equivalent (`$0.00` via local Antigravity CLI) using discrete `thinkingLevel` calibration (`inv-4k-thinking-budget`) and multi-tier adversarial prompt boundaries.
+Discover how Credence achieves calibrated epistemic auditing at $0.1357 / 1k commercial API equivalent ($0.00 via local Antigravity CLI) using discrete `thinkingLevel` calibration ([`inv-4k-thinking-budget`](../invariants.md#inv-4k-thinking-budget)) and multi-tier adversarial prompt boundaries.
 
 > [!NOTE]
-> **[The Invariant Bible: Thinking Calibration Invariant (`inv-4k-thinking-budget`)](../invariants.md#inv-4k-thinking-budget)**: In Credence's live `v2.26.0` Antigravity sweep (`data/benchmarks/tournament_v2_26_results.json`, synthetic LLM-labeled `N=104` corpus), `gemini-4-hydrogen` (`low`) and `gemini-4-argon` (`medium`) achieved `0.7000` Detection F1, `1.0000` Precision, `1.0000` verbatim grounding ($G=1.0000$), and `1.0000` satire neutralization at `$0.1357`–`$0.1490 / 1k` commercial API equivalent (`971.8ms`–`1,395.8ms` batch-amortized P50) — avoiding the 85x commercial-equivalent cost of `claude-opus-5-5` (`$11.5817/1k`) and the `32`-article timeout collapse of `gemini-4-carbon` (`high`).
+> **[`inv-4k-thinking-budget`](../invariants.md#inv-4k-thinking-budget):** In the v2.26.0 sweep (synthetic N=104), Gemini 4 Hydrogen (`low`) and Argon (`medium`) reached 0.7000 Detection F1 and 1.0000 grounding at $0.1357–$0.1490/1k API equivalent—avoiding Opus 5.5's 85x cost. See [Cross-Model Pareto Benchmark](../protocols/cross-model-pareto-benchmark.md).
 
 ---
 
-## 1. The Cross-Model Pareto Frontier (`v2.26.0` & `v2.32.0` Live Measurements)
+## 1. The Cross-Model Pareto Frontier (v2.26.0 & v2.32.0 Live Measurements)
 
-Live measurements from `tournament_v2_26_results.json` (synthetic LLM-labeled `N=104` corpus, batch-amortized P50) and `tournament_v2_32_open_weights.json` (Colab GPU Ollama Track A `N=104` `batch_size=1` + Track B real archived DOM `N=12`) show that calibrated reasoning beats raw model size:
+Live measurements from `tournament_v2_26_results.json` (synthetic LLM-labeled N=104 corpus, batch-amortized P50) and `tournament_v2_32_open_weights.json` (Colab GPU Ollama Track A N=104, batch size 1; Track B real archived DOM N=12) show that calibrated reasoning beats raw model size:
 
-| Tier | Model Architecture | Thinking / Quant | Grounding (G) | Commercial API Equiv / 1k | P50 Latency |
-| :--- | :--- | :--- | :---: | :---: | :---: |
-| **Default Workhorse** | **`gemini-4-hydrogen`** | `thinkingLevel="low"` | **1.0000** | **$0.1357** (`$0.00` agy) | **971.8ms** (amort. `b=8`) |
-| **Rule-F1 Leader** | **`gemini-4-argon`** | `thinkingLevel="medium"` | **1.0000** | **$0.1490** (`$0.00` agy) | 1,395.8ms (amort. `b=8`) |
-| **Escalation Tier** | **`gemini-4-neon`** | `thinkingLevel="medium"` | **1.0000** | $1.1134 (`$0.00` agy) | 1,929.5ms (amort. `b=8`) |
-| **Flagship Overhead** | **`claude-opus-5-5`** | `thinkingLevel="high"` | **1.0000** | $11.5817 (85x) | 1,018.9ms (amort. `b=8`) |
-| **Sovereign Local GPU** | **`ollama/deepseek-r1:14b`** | `Q4_K_M` (NVIDIA L4) | **1.0000** (Track B emitted; `0.9241` Track A raw) | **$0.00** (local GPU) | 19,960.4ms (`b=1`) / 4,564.7ms (`b=4`) |
+| Tier & Model | Thinking / Quant | Grounding (G) | API Equiv / 1k & P50 |
+| :--- | :--- | :---: | :--- |
+| **Default Workhorse:** `gemini-4-hydrogen` | `thinkingLevel="low"` | **1.0000** | **$0.1357** ($0.00 agy), 971.8ms (b=8) |
+| **Rule-F1 Leader:** `gemini-4-argon` | `thinkingLevel="medium"` | **1.0000** | **$0.1490** ($0.00 agy), 1,395.8ms (b=8) |
+| **Escalation Tier:** `gemini-4-neon` | `thinkingLevel="medium"` | **1.0000** | $1.1134 ($0.00 agy), 1,929.5ms (b=8) |
+| **Flagship Overhead:** `claude-opus-5-5` | `thinkingLevel="high"` | **1.0000** | $11.5817 (85x), 1,018.9ms (b=8) |
+| **Local GPU:** `ollama/deepseek-r1:14b` | Q4_K_M (NVIDIA L4) | **1.0000** (Track B) / 0.9241 (Track A) | **$0.00**, 19,960.4ms (b=1) / 4,564.7ms (b=4) |
 
 ---
 
@@ -53,7 +54,7 @@ Live measurements from `tournament_v2_26_results.json` (synthetic LLM-labeled `N
 To protect API budgets during swarm syndication, Credence enforces an autonomous circuit breaker:
 
 ```python
-# Autonomous circuit breaker logic in credence/governor.py
+# Autonomous circuit breaker logic in credence/pipeline/governor.py
 if remaining_quota_percentage < 0.30:
     logger.warning("Token headroom below 30%; activating offline circuit breaker.")
     return evaluate_via_offline_structural_heuristic(
@@ -98,5 +99,5 @@ Autonomous agents require strict token governance to balance reasoning quality a
 
 ```bash
 # Check current token governor allocation and active rate limiters
-$ credence quota status --detailed
+$ credence quota status
 ```

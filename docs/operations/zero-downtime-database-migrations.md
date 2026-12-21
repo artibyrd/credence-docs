@@ -2,10 +2,11 @@
 title: 'Operational Guide: Zero-Downtime Database Migrations'
 description: SQLite WAL online migrations, PostgreSQL Alembic phased schema evolution, and backwards-compatible table cutover.
 since_version: v1.14.0
-verified_version: v2.33.1
+verified_version: v2.34.1
 last_verified: 2026-12-20
 sidebar:
   order: 14
+last_edited: 2026-12-20
 ---
 
 # Operational Guide: Zero-Downtime Database Migrations
@@ -31,15 +32,19 @@ To ensure continuous availability across active nodes during deployment rollouts
 For self-hosted sovereign nodes running embedded SQLite, Write-Ahead Logging allows concurrent readers to proceed uninterrupted while Alembic or SQLModel applies schema updates in a discrete transaction:
 
 ```bash
-# Step 1: Pre-flight check database lock status and WAL size
-$ credence db status
+# Step 1: Check backup status and storage backend
+credence db status
 
-# Step 2: Create automated online snapshot backup before migration
-$ credence db backup --output /var/backups/credence/pre-migrate.db
+# Step 2: Create an atomic compressed backup archive before migrating
+credence db backup --output /var/backups/credence/pre-migrate.db.gz
 
-# Step 3: Apply pending Alembic migrations with WAL busy timeout
-$ credence db upgrade head
+# Step 3: Initialize tables and run built-in v1 -> v2 schema migrations
+credence db init
+credence db migrate
 ```
+
+> [!NOTE]
+> Credence uses SQLModel/SQLAlchemy with built-in `credence db init` and `credence db migrate` helpers rather than an Alembic CLI wrapper.
 
 ---
 
@@ -53,63 +58,26 @@ For large-scale newsroom federations running distributed PostgreSQL:
 
 ## 4. Rollback & Disaster Recovery Procedures
 
-If a migration fails mid-execution:
+If a migration fails mid-execution, restore from the pre-migration archive and check database state:
+
 ```bash
-# Check current migration revision
-$ credence db current
+# Restore from the pre-migration compressed backup archive
+credence db restore --source /var/backups/credence/pre-migrate.db.gz --force
 
-# Rollback one migration step safely
-$ credence db downgrade -1
-
-# Verify integrity and foreign key constraints
-$ credence db check-integrity
+# Confirm backup status and node telemetry
+credence db status
+credence stats
 ```
 
 ---
 
-## 5. Related Guides & Blueprints
+## 5. Verification & Related Guides
+
+```bash
+# Run schema and model integration tests
+poetry run pytest tests/integration/test_models.py -v
+```
 
 * 🗄️ [PostgreSQL Cloud Scaling & Connection Pooling](postgresql-cloud-scaling.md)
 * 🧹 [Database Pruning & WAL Maintenance](database-pruning-wal.md)
 * 📘 [The Invariant Bible](../invariants.md) — Async SQLite / aiosqlite Invariants
-
----
-## Three-Phase Expand/Contract Database Migrations
-
-The expand-backfill-contract pattern ensures zero downtime when adding or modifying database schema columns.
-
----
-## Production Operational Runbook & Maintenance Protocols
-
-When managing **Zero Downtime Database Migrations** in production, operators should adhere to the following maintenance procedures:
-
-| Operational Phase | Frequency | Standard Command / Tool | Verification Target |
-| :--- | :--- | :--- | :--- |
-| **Pre-Flight Health Check** | Prior to deploy | `just preflight` | Toolchain, Python 3.12, Docker status |
-| **Diagnostic Scan** | Hourly (Automated) | `credence stats --json` | Latency, memory usage, token headroom |
-| **State Pruning** | Weekly | `credence db prune --retention-days 30` | SQLite WAL cleanup & disk optimization |
-| **Failover Drill** | Monthly | `credence db backup --verify-replica` | Cross-region replica readiness verification |
-
-```bash
-# Verify operational readiness
-$ credence stats --detailed
-```
-
----
-## Diagnostic Verification & Invariant Enforcement
-
-To ensure continuous compliance with system invariants, **Zero Downtime Database Migrations** is verified using shift-left integration test gates in the continuous integration pipeline:
-
-```bash
-# Execute focused test gate for this subsystem
-$ poetry run pytest tests/integration/test_models.py -v
-```
-
-| Verification Layer | Target Invariant | Execution Frequency | Verification Criterion |
-| :--- | :--- | :--- | :--- |
-| **Hermetic Isolation** | [`inv-hermetic-unit-tests`](/docs/invariants#inv-hermetic-unit-tests) | Pre-commit (<35s) | Zero network I/O & in-memory SQLite state |
-| **Attestation Custody**| [`inv-canonical-json-ed25519`](/docs/invariants#inv-canonical-json-ed25519) | On every evaluation | RFC 8785 canonical bytes & Ed25519 signature |
-| **Grounding Precision**| [`inv-verbatim-grounding`](/docs/invariants#inv-verbatim-grounding) | Continuous | Character-for-character DOM quote exactness ($G=1.00$) |
-| **Interface Parity** | [`inv-4way-parity-symmetric-web`](/docs/invariants#inv-multi-interface-parity)| Release gate | Synchronous CLI, FastMCP, TUI, and Web UI parity |
-
-By structuring verification across these four invariant gates, the Credence ecosystem guarantees total mathematical transparency, financial predictability, and complete architectural sovereignty across all operational environments.

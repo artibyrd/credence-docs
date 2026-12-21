@@ -2,8 +2,9 @@
 title: 'Technical Blueprint: Autonomous Standards Ratification & Evolution Protocol'
 description: Decentralized, empirical, and machine-driven governance architecture for adopting, calibrating, and evolving epistemic standard catalogs without human committee bottlenecks.
 since_version: v2.16.0
-verified_version: v2.33.1
+verified_version: v2.34.1
 last_verified: 2026-12-20
+last_edited: 2026-12-20
 ---
 
 # Technical Blueprint: Autonomous Standards Ratification & Evolution Protocol
@@ -104,11 +105,11 @@ Credence implements an **Autonomous Standards Ratification Protocol**:
 
 The standards ratification protocol is exposed symmetrically across all four Credence surfaces:
 
-| Operation | CLI Command | FastMCP 2.0 Tool | Textual TUI Tab | Web Workstation (`credence.foundation`) |
-| :--- | :--- | :--- | :--- | :--- |
-| **List RFCs** | `credence rfc list` | `credence_list_rfcs` | Tab 2: 3-Tier Tree | `#tab-governance` Table |
-| **Show Spec** | `credence rfc show <id>` | `credence_get_rfc` | Rule Details View | Modal Inspector |
-| **Validate AST**| `credence rfc validate <p>` | `credence_validate_standard`| Built-in Linter | Interactive YAML Sandbox |
-| **Benchmark** | `credence rfc benchmark` | `credence_benchmark_standard`| Gauntlet Runner | In-Browser Gauntlet Simulator |
-| **Vote** | `credence rfc vote <id>` | Node Daemon Auto | Operator Key Sign | WebCrypto Attestation |
-| **Hot-Reload**| CAS SHA-256 Pin | RFC Registry CAS | Live Tree Reload | Content-Addressed Edge |
+| Operation | CLI / FastMCP Tool | Textual TUI Tab | Web Workstation (`credence.foundation`) |
+| :--- | :--- | :--- | :--- |
+| **List RFCs** | `credence rfc list` / `credence_list_rfcs` | Tab 2: 3-Tier Tree | `#tab-governance` Table |
+| **Show Spec** | `credence rfc show <id>` / `credence_get_rfc` | Rule Details View | Modal Inspector |
+| **Validate AST** | `credence rfc validate <p>` / `credence_validate_standard` | Built-in Linter | Interactive YAML Sandbox |
+| **Benchmark** | `credence rfc benchmark` / `credence_benchmark_standard` | Gauntlet Runner | In-Browser Gauntlet Simulator |
+| **Vote** | `credence rfc vote <id>` (Node daemon auto) | Operator Key Sign | WebCrypto Attestation |
+| **Hot-Reload** | CAS SHA-256 Pin / RFC Registry CAS | Live Tree Reload | Content-Addressed Edge |

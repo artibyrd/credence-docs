@@ -3,8 +3,9 @@ title: Bootstrap Seed Governance & Node Quality
 description: 5-factor node quality equation (Q_i), signed seed directory distribution,
   and 4-tier discovery fallback.
 since_version: v1.0.0
-verified_version: v2.33.1
+verified_version: v2.34.1
 last_verified: 2026-12-20
+last_edited: 2026-12-20
 ---
 
 # Bootstrap Seed Governance & Node Quality
@@ -40,45 +41,23 @@ When bootstrapping a fresh Credence node, connecting to canonical seed nodes pro
 | `seed-charlie` | `wss://seed-charlie.credence.nexus/ws` | Asia East (`asia-east1`) | `ed25519:3b4c5d6e7f8a9b0c...` |
 
 ```bash
-# Connect to canonical bootstrap mesh network
-$ credence mesh connect --seeds wss://seed-alpha.credence.nexus/ws,wss://seed-bravo.credence.nexus/ws
+# Start mesh node connected to canonical bootstrap peers
+$ credence mesh start --peer wss://seed-alpha.credence.nexus/ws wss://seed-bravo.credence.nexus/ws
+
+# Or discover live peers via DNS-SRV
+$ credence mesh discover --tier dns-srv
 ```
 
 ---
-## Seed Peering Protocols and Mesh Genesis
 
-Bootstrap seeds provide the initial DNS-SRV and WebSocket endpoints for newly germinated nodes joining the global truth lattice.
+## 3. Seed Directory Verification
 
----
-## Technical Reference & Deployment Matrix
-
-| Parameter / Dimension | Configuration Value | Architectural Purpose |
-| :--- | :--- | :--- |
-| **Runtime Environment** | Python 3.12+ (Linux / macOS) | Core epistemic execution kernel |
-| **Transport Protocols** | stdio (Local) & SSE (Remote) | FastMCP 2.0 dual-transport substrate |
-| **State Storage Engine** | SQLAlchemy 2.0 Async (SQLite / Postgres) | Verifiable attestation and snapshot persistence |
-| **Frontend Standard** | Vanilla HTML5 / Native ES Modules | Zero-npm, zero-build client presentation |
+Bootstrap seeds supply initial signed WebSocket endpoints for newly germinated nodes. Validate local seed logic and inspect live node telemetry with:
 
 ```bash
-# Verify system configuration
-$ credence stats
-```
+# Inspect local node and peer telemetry
+$ credence stats --mesh
 
----
-## Diagnostic Verification & Invariant Enforcement
-
-To ensure continuous compliance with system invariants, **Bootstrap Seeds** is verified using shift-left integration test gates in the continuous integration pipeline:
-
-```bash
-# Execute focused test gate for this subsystem
+# Run unit tests for bootstrap seed governance
 $ poetry run pytest tests/unit/feeds/test_seed.py -v
 ```
-
-| Verification Layer | Target Invariant | Execution Frequency | Verification Criterion |
-| :--- | :--- | :--- | :--- |
-| **Hermetic Isolation** | [`inv-hermetic-unit-tests`](/docs/invariants#inv-hermetic-unit-tests) | Pre-commit (<35s) | Zero network I/O & in-memory SQLite state |
-| **Attestation Custody**| [`inv-canonical-json-ed25519`](/docs/invariants#inv-canonical-json-ed25519) | On every evaluation | RFC 8785 canonical bytes & Ed25519 signature |
-| **Grounding Precision**| [`inv-verbatim-grounding`](/docs/invariants#inv-verbatim-grounding) | Continuous | Character-for-character DOM quote exactness ($G=1.00$) |
-| **Interface Parity** | [`inv-4way-parity-symmetric-web`](/docs/invariants#inv-multi-interface-parity)| Release gate | Synchronous CLI, FastMCP, TUI, and Web UI parity |
-
-By structuring verification across these four invariant gates, the Credence ecosystem guarantees total mathematical transparency, financial predictability, and complete architectural sovereignty across all operational environments.

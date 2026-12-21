@@ -2,10 +2,11 @@
 title: 'The UUID Awakening: Why Content-Addressable SHA-256 Hashes Beat Random Primary Keys'
 description: Why deterministic content-addressable storage (CAS) is the foundation of decentralized epistemic verification.
 since_version: v1.13.0
-verified_version: v2.33.1
+verified_version: v2.34.1
 last_verified: 2026-12-20
 sidebar:
   order: 32
+last_edited: 2026-12-20
 ---
 
 # The UUID Awakening: Why Content-Addressable SHA-256 Hashes Beat Random Primary Keys
@@ -69,14 +70,13 @@ Credence resolves this vulnerability by treating content as its own immutable cr
 $$\text{ContentID} = \text{SHA-256}(\text{NormalizedDOM}(\text{URL}))$$
 
 ```python
-import hashlib
-from credence.ingestion.scrubber import normalize_dom
+from credence.ingestion.extractor import extract_clean_content
+from credence.ingestion.hasher import compute_content_sha256
 
 def compute_content_digest(raw_html: str) -> str:
     """Compute deterministic SHA-256 content address over normalized DOM text."""
-    clean_text = normalize_dom(raw_html)
-    digest = hashlib.sha256(clean_text.encode("utf-8")).hexdigest()
-    return f"sha256:{digest}"
+    clean_text = extract_clean_content(raw_html)
+    return compute_content_sha256(clean_text)
 ```
 
 | Epistemic Storage Model | Identification Primitive | Resilience Against Stealth Edits | Cryptographic Portability |

@@ -3,62 +3,56 @@ title: 'Feature Walkthrough: P2P Mesh Gossip & Bayesian Consensus'
 description: End-to-end multi-interface walkthrough for node identity generation,
   Watts-Strogatz peering, and Bayesian consensus aggregation.
 since_version: v1.0.0
-verified_version: v2.33.1
+verified_version: v2.34.1
 last_verified: 2026-12-20
 sidebar:
   order: 3
+last_edited: 2026-12-20
 ---
 
 # Feature Walkthrough: P2P Mesh Gossip & Bayesian Consensus
 
-Learn how Credence nodes establish cryptographic identity, exchange attestations over Watts-Strogatz small-world lattices, and aggregate Byzantine-resistant consensus using Domain Authority Weighted Medians.
+Learn how Credence nodes create cryptographic identities, exchange signed receipts across Watts-Strogatz small-world meshes, and compute Byzantine-resistant consensus using domain-authority-weighted medians.
 
 > [!NOTE]
-> **Persistent Interface Preference**: Selecting your preferred interface below automatically applies across all feature walkthroughs and tutorials in the portal.
+> Selecting a tab below saves your interface preference across walkthroughs in this portal.
 
 ---
 
 ## 1. Generating Node Identity & Ed25519 Keys
 
-Establish a sovereign cryptographic node identity.
+Establish a sovereign cryptographic identity for signing and verifying audit receipts.
 
 :::tabs
 === CLI Keygen
 ```bash
-# Generate a new Ed25519 node keypair
+# Generate or inspect the default node keypair
 credence identity generate
-
-# View local node identity, public key, and reputation stats
 credence identity show
+
+# Or generate a standalone keypair at a custom path
+credence key generate --key-file data/custom_node.key
 ```
 
 === Python SDK
 ```python
-from credence.identity import generate_node_keypair, serialize_public_key
+from credence.identity import load_or_create_node_identity
 
-private_key = generate_node_keypair()
-public_key = private_key.public_key()
-
-pub_hex = serialize_public_key(public_key)
-print(f"Node Public Key: {pub_hex}")
+identity = load_or_create_node_identity()
+print(f"Node Public Key: {identity.public_key_hex}")
 ```
 
 === Air-Gapped Ceremony
 ```bash
-# On an offline, air-gapped machine:
-poetry run python -c "
-from credence.identity import generate_node_keypair
-from cryptography.hazmat.primitives import serialization
-
-priv = generate_node_keypair()
-print('Air-gapped seed key generated.')
-"
+# Generate an offline Ed25519 keypair with restricted file permissions
+credence key generate --key-file ./offline-node.key
+credence key show --key-file ./offline-node.key
 ```
 
-=== 📟 Textual TUI Workstation
+=== Textual TUI Workstation
 1. Launch `credence tui`.
-2. Press `6` to switch to the **🔑 Node Identity** tab.
-3. Review your node's local Ed25519 Public Key (Hex), private keyfile path, and cryptographic attestation readiness.
+2. Press `7` to switch to the **Node Identity** tab.
+3. Review your node's local Ed25519 public key (hex) and keyfile path.
 
 ![Credence Node Identity](../../assets/tui/10-node-identity.svg)
 :::
@@ -67,16 +61,17 @@ print('Air-gapped seed key generated.')
 
 ## 2. Querying Bayesian Multi-Node Consensus
 
-Aggregate evaluations across peer nodes to compute a Domain Authority Weighted Median with Galileo Rule protection.
+Aggregate evaluations across peer nodes using a domain-authority-weighted median protected by the Galileo Rule.
 
 :::tabs
 === CLI
 ```bash
-# Query consensus by content SHA-256 hash
-credence consensus query "8f4e2b8c9d1a3e5f7b2c4d6e8a0b1c3d5e7f9a1b3c5d7e9f1a3b5c7d9e1f3a5b"
+# Retrieve cached local audit receipt by SHA-256 hash or URL
+credence report "8f4e2b8c9d1a3e5f7b2c4d6e8a0b1c3d5e7f9a1b3c5d7e9f1a3b5c7d9e1f3a5b" --format json
 
-# Query consensus with domain authority weighting
-credence consensus query "8f4e2b8c..." --subject "journalism.investigative"
+# Inspect live mesh quorum capacity and merit rankings
+credence merit --mesh
+credence stats --mesh
 ```
 
 === FastMCP 2.0 (Claude / Cursor)
@@ -96,22 +91,23 @@ credence consensus query "8f4e2b8c..." --subject "journalism.investigative"
 
 === Python SDK
 ```python
-from credence.consensus import compute_weighted_consensus
+from credence.mesh.consensus import BayesianConsensusAggregator
 
-consensus_result = await compute_weighted_consensus(
-    content_sha256="8f4e2b8c9d1a3e5f7b2c4d6e8a0b1c3d5e7f9a1b3c5d7e9f1a3b5c7d9e1f3a5b",
-    subject_id="journalism.investigative"
+aggregator = BayesianConsensusAggregator()
+verdict = aggregator.compute_consensus(
+    attestations=signed_reports,
+    subject_id="journalism.investigative",
+    subject_expertise_map=exp_map,
 )
-
-print(f"Consensus Score: {consensus_result.score}")
-print(f"Participating Peers: {consensus_result.node_count}")
-print(f"Galileo Rule Triggered: {consensus_result.galileo_override}")
+print(f"Consensus Score: {verdict.consensus_score}")
+print(f"Participating Peers: {verdict.node_count}")
+print(f"Galileo Override: {verdict.galileo_override}")
 ```
 
-=== 📟 Textual TUI Workstation
-1. In `credence tui`, press `1` to open the active **🛡️ Inspector**.
-2. Select any recent audit to observe whether peer attestation consensus was reached or if the Galileo Rule override was invoked.
-3. Press `v` to view the canonical multi-node signatures in the raw RFC 8785 envelope.
+=== Textual TUI Workstation
+1. In `credence tui`, press `1` to open the **Inspector**.
+2. Select any recent audit to inspect grounded violations and consensus metadata.
+3. Press `v` to switch between view lenses.
 
 ![Credence TUI Inspector](../../assets/tui/01-inspector-rich.svg)
 :::
@@ -120,24 +116,24 @@ print(f"Galileo Rule Triggered: {consensus_result.galileo_override}")
 
 ## 3. Live Mesh Monitoring & Gossip Visualizer
 
-Inspect the 13-node Watts-Strogatz topology and real-time gossip propagation.
+Inspect mesh topology and real-time gossip propagation.
 
 :::tabs
-=== 📟 Textual TUI Workstation
+=== Textual TUI Workstation
 1. Launch `credence tui`.
-2. Press `4` to switch to **📡 Feeds & Dedup** to view live peer adoptions and effort avoidance.
-3. Observe real-time sync indicators reporting zero-token peer attestation exchanges.
+2. Press `9` (or `m`) to open the **Mesh** tab, or `4` for **Feeds**.
+3. Review live peer telemetry and zero-token adoptions.
 
 ![Credence TUI Feeds Stream](../../assets/tui/07-feeds-stream.svg)
 
 === Interactive Web Visualizer
 1. Open the [Interactive 13-Node Mesh Simulator](../playground.md#1-13-node-watts-strogatz-mesh-gossip-simulator) in your browser.
-2. Click **Broadcast Attestation from Node 1** to observe 3-hop epidemic gossip diffusion.
-3. Click **Simulate Barbell Network Split** to test netsplit self-healing.
+2. Click **Broadcast Attestation from Node 1** to observe epidemic gossip diffusion.
+3. Click **Simulate Barbell Network Split** to test netsplit recovery.
 
 === CLI Health
 ```bash
-# Inspect mesh connection health and active peer count
+# Inspect mesh peer connectivity and health
 credence mesh peers
 credence mesh health
 ```
@@ -147,12 +143,12 @@ credence mesh health
 
 ## 4. Consensus Properties & Mathematical Invariants
 
-| Consensus Property | Formula / Metric | Invariant Reference |
+| Consensus Property | Formula / Mechanic | Invariant Reference |
 | :--- | :--- | :--- |
-| **Composite Weight ($W_i$)** | $W_i = 0.20 Q_i + 0.80 E_{i, \text{domain}}$ | [The Invariant Bible](../invariants.md#invariant-17) (Anti-Diploma) |
-| **Galileo Override** | $G=1.00 \land W_i \ge 0.70 \implies \text{is\_outlier} = \text{False}$ | [The Invariant Bible](../invariants.md#invariant-27) (Galileo Rule) |
-| **Sybil Resistance** | Requires domain entropy across $\ge 5$ distinct FQDNs | [The Invariant Bible](../invariants.md#invariant-28) ($3f+1$ Cartel Defense) |
-| **Slashing Penalty** | $W_i \leftarrow 0.50 W_i$ on ungrounded findings | [The Invariant Bible](../invariants.md#invariant-22) (Hallucination Slash) |
+| **Composite weight ($W_i$)** | $W_i = 0.20 Q_i + 0.80 E_{i,\text{domain}}$ | [Empirical Expertise](../invariants.md#inv-empirical-expertise) |
+| **Galileo protection** | $G \ge 0.80$ & verified authority anchors `CLEAN` median | [The Galileo Rule](../invariants.md#inv-galileo-rule) |
+| **Sybil resistance** | Diverse domains & $3f+1$ cartel defense | [Byzantine Cartel Resistance](../invariants.md#inv-byzantine-cartel-resistance) |
+| **Slashing penalty** | Expertise scaled by $0.5^{\min(5, \text{slashes})}$ | [Verbatim Grounding](../invariants.md#inv-verbatim-grounding) |
 
 > [!IMPORTANT]
-> **The Galileo Rule Invariant**: Absence of evidence is not evidence of absence. Verified domain authorities submitting 100% grounded citations cannot be silenced by uninformed swarms.
+> Verified domain authorities submitting grounded citations ($G \ge 0.80$) cannot be silenced as outliers by low-expertise swarms scoring in the `CLEAN` band ($\le 15.0$), unless divergence acceleration indicates a sudden pivot.

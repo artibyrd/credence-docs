@@ -2,10 +2,11 @@
 title: 'The Great Dependency Cull: How We Cut 40 Dependencies and Accelerated CI by 90%'
 description: How eliminating third-party npm libraries, bloated ORMs, and heavy frameworks resulted in a sub-35s hermetic architecture.
 since_version: v1.13.0
-verified_version: v2.33.1
+verified_version: v2.34.1
 last_verified: 2026-12-20
 sidebar:
   order: 27
+last_edited: 2026-12-20
 ---
 
 # The Great Dependency Cull: How We Cut 40 Dependencies and Accelerated CI by 90%
@@ -20,7 +21,7 @@ In Credence v2.0, we executed **The Great Dependency Cull**.
 
 ---
 
-## The Zero-npm Invariant ([`inv-4way-parity-symmetric-web`](/docs/invariants#inv-multi-interface-parity))
+## The Zero-npm Invariant ([`inv-zero-build-standards`](/docs/invariants#inv-zero-build-standards))
 
 We started with the frontend. We deleted `package.json`, `node_modules`, Webpack, and Babel from `credence-docs/` and `web/`:
 
@@ -36,7 +37,7 @@ We started with the frontend. We deleted `package.json`, `node_modules`, Webpack
 ## The Python Subsystem Cull
 
 In the Python core, we audited every dependency against our **Hermetic Execution Standard**:
-- Replaced heavyweight scraping frameworks with a lightweight, synchronous regex scrubber (`credence.pipeline.scrubber`).
+- Replaced heavyweight scraping frameworks with lightweight HTML extraction and sanitization (`credence.ingestion.extractor` and `credence.ingestion.security`).
 - Replaced bloated cryptographic wrappers with standard library `hashlib` and lightweight `cryptography` bindings.
 - Replaced slow distributed task queues with in-process `asyncio.Queue` and SQLite WAL ring buffers.
 

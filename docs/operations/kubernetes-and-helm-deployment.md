@@ -3,8 +3,9 @@ title: 'Operational Guide: Kubernetes and Container Orchestration'
 description: Comprehensive operational guide for deploying Credence to vanilla Kubernetes,
   k3s, MicroK8s, AWS EKS, or GKE using standard declarative manifests.
 since_version: v1.18.0
-verified_version: v2.33.1
+verified_version: v2.34.1
 last_verified: 2026-12-20
+last_edited: 2026-12-20
 ---
 
 # Operational Guide: Kubernetes and Container Orchestration
@@ -36,13 +37,14 @@ kubectl create configmap credence-config \
   --from-literal=SNAPSHOT_DIR="/app/data/snapshots"
 ```
 
-### Step 2: Create Secrets
+### Step 2: Create Secrets (Matches `k8s/deployment.yaml`)
 ```bash
 kubectl create secret generic credence-secrets \
   --namespace=credence \
-  --from-literal=GEMINI_API_KEY="your_gemini_api_key_here" \
-  --from-literal=CREDENCE_ADMIN_API_KEY="your_admin_api_key_here"
+  --from-literal=gemini-api-key="your_gemini_api_key_here"
 ```
+
+Optional secret keys read by `k8s/deployment.yaml`: `database-url` and `redis-url` (`optional: true`).
 
 ### Step 3: Apply Deployment & Service Manifest
 ```bash
@@ -127,41 +129,19 @@ spec:
 ```
 
 ---
-## Kubernetes & Helm Deployment Architecture
 
-For enterprise Kubernetes clusters running across GKE, EKS, or Bare-Metal k8s:
+## 5. Production Reference & Maintenance
 
-| Kubernetes Resource | Specification | Scalability Parameter |
+| Resource | Specification | Scaling Note |
 | :--- | :--- | :--- |
-| **Deployment** | `credence-compute` | Scaled via HPA (`min: 2, max: 20`) based on CPU $>70\%$ |
-| **StatefulSet** | `credence-mesh-node` | Fixed pod identity for P2P gossip peer discovery |
-| **ConfigMap / Secret** | `credence-config` | Injected via Secret Manager / HashiCorp Vault |
-| **Ingress** | NGINX / Cloudflare Tunnel | TLS termination and WebSocket protocol upgrade |
+| **Deployment** | `credence-server` (in `k8s/deployment.yaml`) | Defaults to 2 replicas; scale via HPA |
+| **Service** | `credence-service` (`ClusterIP`, port 80→8000) | Exposes REST and FastMCP SSE |
+| **Secrets** | `credence-secrets` | Injects `gemini-api-key`, optional DB/Redis URLs |
+| **Probes** | `/health` (startup/liveness), `/api/health` (readiness) | Built into `k8s/deployment.yaml` |
 
-```bash
-# Deploy Credence via official Helm chart
-$ helm repo add credence https://charts.credence.run
-$ helm install credence-node credence/credence --values production-values.yaml
-```
+> [!NOTE]
+> No official hosted Helm chart repository is published yet. Use the declarative manifest at `k8s/deployment.yaml` directly (or wrap it in an internal chart).
 
----
-## Enterprise Kubernetes Manifests and Helm Charts
-
-Scalable Kubernetes deployments utilize Horizontal Pod Autoscalers and Secret Manager integration for enterprise deployments.
-
----
-## Production Operational Runbook & Maintenance Protocols
-
-When managing **Kubernetes And Helm Deployment** in production, operators should adhere to the following maintenance procedures:
-
-| Operational Phase | Frequency | Standard Command / Tool | Verification Target |
-| :--- | :--- | :--- | :--- |
-| **Pre-Flight Health Check** | Prior to deploy | `just preflight` | Toolchain, Python 3.12, Docker status |
-| **Diagnostic Scan** | Hourly (Automated) | `credence stats --json` | Latency, memory usage, token headroom |
-| **State Pruning** | Weekly | `credence db prune --retention-days 30` | SQLite WAL cleanup & disk optimization |
-| **Failover Drill** | Monthly | `credence db backup --verify-replica` | Cross-region replica readiness verification |
-
-```bash
-# Verify operational readiness
-$ credence stats --detailed
-```
+### Routine Checks
+- **Rollout & logs:** `kubectl rollout status deployment/credence-server -n credence`
+- **Backup & telemetry:** Exec into a pod or hit `credence db status` and `credence stats` (JSON by default).

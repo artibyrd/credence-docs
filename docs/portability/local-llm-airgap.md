@@ -2,8 +2,9 @@
 title: 'Zero-Cloud Sovereign Operations: Local LLMs'
 description: Running a 100% private, air-gapped Credence node using calibrated local open-weights reasoning models with Ollama.
 since_version: v1.0.0
-verified_version: v2.33.1
+verified_version: v2.34.1
 last_verified: 2026-12-20
+last_edited: 2026-12-20
 ---
 
 # Zero-Cloud Sovereign Operations: Local LLMs
@@ -13,17 +14,27 @@ Investigative journalists, corporate internal audit teams, and legal researchers
 Credence supports **100% Zero-Cloud, Air-Gapped Local Inference** using open-weights models executed locally through **Ollama**.
 
 > [!IMPORTANT]
-> **Empirical `v2.32.0` Calibration Finding — Use Reasoning Models (and Know Their Current Limits):** Credence scores articles on a `0.0–100.0` suspicion scale (`<= 15.0` `CLEAN`, `<= 40.0` `LOW_SUSPICION`, `<= 70.0` `SUSPICIOUS`, `> 70.0` `DECEPTIVE`). In our 6-model Colab GPU benchmark ([`tournament_v2_32_open_weights.json`](https://github.com/artibyrd/credence/blob/main/data/benchmarks/tournament_v2_32_open_weights.json)), every non-reasoning open-weights model from `8B` to `70B` (`llama3.1:8b`, `gemma3:12b`, `qwen2.5:14b`, `gemma3:27b`, and `llama3.3:70b-instruct-q3_K_M`) passed verbatim quote grounding yet falsely flagged `5/6` to `6/6` legitimate investigative control articles above `40.0` by cherry-picking real sentences out of context. Reasoning-distilled **`ollama/deepseek-r1:14b`** performed dramatically better (scoring NPR `0.0 CLEAN` and The Markup `11.0 CLEAN`, Spearman $\rho = 0.5552$ against our calibrated cloud frontier baseline, `gemini-4-hydrogen`), **though it still falsely flagged `2/6` investigative controls** (ProPublica `75.1` and one Markup piece `71.9`, versus `0/6` for `gemini-4-hydrogen`). Treat `deepseek-r1:14b` as a human-reviewed sovereign baseline—not an unsupervised replacement for frontier reasoning. See [The Grounding Paradox](/blog/the-grounding-paradox-open-weights-on-real-news) for the full breakdown.
+> **Use Reasoning Models (and Keep Human Review):** In our v2.32.0 6-model benchmark, every non-reasoning model (8B–70B) falsely flagged 5/6 to 6/6 investigative controls above 40.0. Reasoning-distilled `deepseek-r1:14b` dropped false flags to 2/6 (versus 0/6 for `gemini-4-hydrogen`). Treat it as a human-reviewed baseline, not an unsupervised replacement.
+
+Credence scores articles on a 0.0–100.0 suspicion scale (up to 15.0 `CLEAN`, 40.0 `LOW_SUSPICION`, 70.0 `SUSPICIOUS`, above 70.0 `DECEPTIVE`).
+
+In [tournament_v2_32_open_weights.json](https://github.com/artibyrd/credence/blob/main/data/benchmarks/tournament_v2_32_open_weights.json), `deepseek-r1:14b` scored NPR 0.0 CLEAN and The Markup 11.0 CLEAN (Spearman $\rho = 0.5552$ vs. `gemini-4-hydrogen`), though it flagged ProPublica (75.1) and one Markup article (71.9). See [The Grounding Paradox](/blog/the-grounding-paradox-open-weights-on-real-news) for the full breakdown.
 
 ---
 
 ## 1. Empirically Verified Hardware & Model Tiers
 
-| Hardware Configuration | Recommended Model Target | Verified Performance & Role |
+| Hardware Tier | Model Target | Verified Role |
 | :--- | :--- | :--- |
-| **16–24 GB VRAM GPU (RTX 4080/4090, L4) or 32 GB Apple Silicon** | **`deepseek-r1:14b`** (`Q4_K_M`, ~9.0 GB) | **Verified Minimum Baseline:** Separated target advertorials (mean `57.72`, higher = more red flags) from reputable investigative controls (mean `34.23`, `2/6` false flags `> 40.0`). Timed on NVIDIA L4 (`24 GB`): `20.0s` P50 single-pass synthetic; **`~3.2 min` (`193.7s`) P50** for a full 15-call multi-cluster audit *(32 GB Apple Silicon unified memory fits the same weights comfortably with similar multi-minute real-article wall time; on 16 GB GPUs, drop `OLLAMA_CONTEXT_LENGTH` to `8192` to stay 100% GPU resident)*. |
-| **32–48 GB VRAM GPU (A100-40GB, 2× RTX 3090/4090) or 64 GB+ Mac Studio** | **`deepseek-r1:14b`** *(calibrated today)* or `deepseek-r1:32b` *(upcoming real-news calibration)* | Use `deepseek-r1:14b` for immediate calibrated operation; avoid unsupervised non-reasoning `gemma3:27b` or `llama3.3:70b`, as both falsely flagged `6/6` investigative controls. |
-| **Air-Gapped CPU-Only Workstation** | `credence evaluate "$(cat draft.txt)" --profile offline` | Deterministic `$0.00` structural regex heuristics with zero LLM calls, capped at a `25%` report confidence ceiling (separate from the `0–100` suspicion score) so regex scans never masquerade as full semantic reasoning. *(CPU-only users can skip Section 2 completely.)* |
+| **16–24 GB VRAM or 32 GB Apple Silicon** | `deepseek-r1:14b` (Q4_K_M, ~9.0 GB) | Verified minimum baseline (~3.2 min P50 on L4) |
+| **32–48 GB VRAM or 64 GB+ Mac Studio** | `deepseek-r1:14b` (calibrated) | Use today; avoid unsupervised non-reasoning 27B–70B |
+| **Air-Gapped CPU-Only** | `--profile offline` | $0.00 deterministic regex heuristics (25% conf. cap) |
+
+Key benchmark notes from NVIDIA L4 (24 GB) runs:
+- **`deepseek-r1:14b` separation:** Mean 57.72 on target advertorials vs. 34.23 on investigative controls (2/6 false flags > 40.0); 20.0s P50 single-pass synthetic, 193.7s P50 full 15-call audit.
+- **16 GB VRAM tuning:** Lower `OLLAMA_CONTEXT_LENGTH` to 8192 so weights remain 100% GPU resident; 32 GB Apple Silicon unified memory fits the same weights.
+- **Non-reasoning models:** `gemma3:27b` and `llama3.3:70b` both over-flagged 6/6 investigative controls.
+- **CPU-only offline mode:** Run `credence evaluate "$(cat draft.txt)" --profile offline` (zero LLM calls; confidence capped at 25%, separate from the 0–100 suspicion score) and skip Section 2.
 
 ---
 
@@ -31,7 +42,9 @@ Credence supports **100% Zero-Cloud, Air-Gapped Local Inference** using open-wei
 
 First, install Credence following the [Quickstart Guide](/docs/quickstart). For strictly air-gapped machines with zero internet access, pre-build a binary wheelhouse on a connected staging host matching the target OS, CPU architecture, and Python 3.12 minor version (`pip wheel . -w ./wheelhouse` inside the Credence repo), transfer `./wheelhouse`, and install offline with `pip install --no-index --find-links=./wheelhouse credence` (avoiding PEP 517 online build-isolation lookups).
 
-A full Credence evaluation dispatches 14 thematic taxonomy clusters plus 1 satire pass (**15 calls per article**). Because `OllamaProvider` enforces a 60-second HTTP read timeout per call and the CLI dispatches clusters concurrently, running Ollama with its default `OLLAMA_NUM_PARALLEL=1` queues calls behind a single slot and triggers timeouts on longer articles. Always keep **`OLLAMA_NUM_PARALLEL=2`** (or `4` on `24 GB+` VRAM) and **`100% GPU`** residency; for very long multi-thousand-word articles on slower local reasoning models, programmatic batch runs using `_MeteredReplayProvider(OllamaProvider(...), concurrency=2)` (see the [Colab GPU Benchmarking Cookbook](/docs/cookbooks/colab-gpu-open-weights-benchmarking)) cap client-side concurrency cleanly to prevent tail-call timeouts.
+A full Credence evaluation dispatches 14 thematic taxonomy clusters plus 1 satire pass (15 calls per article). Because `OllamaProvider` enforces a 60-second HTTP read timeout per call, Ollama's default `OLLAMA_NUM_PARALLEL=1` queues calls and causes timeouts on longer articles.
+
+Keep `OLLAMA_NUM_PARALLEL=2` (or 4 on 24 GB+ VRAM) with 100% GPU residency. For long articles on slower local reasoning models, batch runs with `_MeteredReplayProvider(OllamaProvider(...), concurrency=2)` (see the [Colab GPU Benchmarking Cookbook](/docs/cookbooks/colab-gpu-open-weights-benchmarking)) cap client-side concurrency cleanly.
 
 ### Step 2a: Install Ollama
 
@@ -52,7 +65,7 @@ brew install ollama
 
 ### Step 2b: Configure Parallelism, Flash Attention & Quantized KV Cache
 
-**Linux (`systemd` via `install.sh`):** The Linux installer auto-starts `ollama.service` on port `11434`. Run `sudo systemctl edit ollama`, add a `[Service]` override block, and run `sudo systemctl restart ollama`:
+**Linux (`systemd` via `install.sh`):** The Linux installer auto-starts `ollama.service` on port 11434. Run `sudo systemctl edit ollama`, add a `[Service]` override block, and run `sudo systemctl restart ollama`:
 
 ```ini
 [Service]
@@ -63,7 +76,7 @@ Environment="OLLAMA_KV_CACHE_TYPE=q8_0"
 Environment="OLLAMA_CONTEXT_LENGTH=12288"
 ```
 
-**macOS / Air-Gapped `.tgz` / Containers (manual foreground server):** Quit any running Ollama app or daemon first so port `11434` is free, then run `ollama serve` in **Terminal 1** (keep it running and run Step 2c and Section 3 in **Terminal 2**):
+**macOS / Air-Gapped `.tgz` / Containers (manual foreground server):** Quit any running Ollama app or daemon so port 11434 is free, then run `ollama serve` in Terminal 1 (run Step 2c and Section 3 in Terminal 2):
 
 ```bash
 OLLAMA_HOST=127.0.0.1:11434 \
@@ -74,7 +87,7 @@ OLLAMA_CONTEXT_LENGTH=12288 \
 ollama serve
 ```
 
-*(Use `OLLAMA_CONTEXT_LENGTH=12288` for `<=14B` models on 24 GB+ GPUs; drop `OLLAMA_CONTEXT_LENGTH` to `8192`—keeping `OLLAMA_NUM_PARALLEL=2`—on 16 GB GPUs or for `27B`–`70B` models on 40 GB GPUs.)*
+*(Use context length 12288 for up to 14B models on 24 GB+ GPUs. Drop `OLLAMA_CONTEXT_LENGTH` to 8192 while keeping `OLLAMA_NUM_PARALLEL=2` on 16 GB GPUs or for 27B–70B models on 40 GB GPUs.)*
 
 ### Step 2c: Pull the Calibrated Baseline Model
 
@@ -86,7 +99,11 @@ ollama pull deepseek-r1:14b
 
 ## 3. Configure Credence, Verify Local Wiring & Run Air-Gapped Audits
 
-Export `CREDENCE_LLM_PROVIDER`, `OLLAMA_BASE_URL` (using `OLLAMA_BASE_URL` with `http://127.0.0.1:11434` avoids colliding with Ollama server's own bare `OLLAMA_HOST=127.0.0.1:11434` variable and eliminates IPv4/IPv6 `localhost` mismatches), and `OLLAMA_MODEL`—or place the same three lines in a local `.env` file in your working directory to persist them across shells. *(If running from a Poetry source checkout instead of a global install, prefix `credence` commands with `poetry run`.)*
+Export `CREDENCE_LLM_PROVIDER`, `OLLAMA_BASE_URL`, and `OLLAMA_MODEL`, or place them in `.env`.
+
+Using `http://127.0.0.1:11434` avoids colliding with Ollama's bare `OLLAMA_HOST` and prevents IPv4/IPv6 mismatches.
+
+If running from a Poetry source checkout instead of a global install, prefix commands with `poetry run`.
 
 ```bash
 export CREDENCE_LLM_PROVIDER=ollama
@@ -103,7 +120,7 @@ credence profile list
 credence key show
 ```
 
-*(Note: `credence profile list` displays your active profile's token-governor ceilings and headroom; when `CREDENCE_LLM_PROVIDER=ollama` and `OLLAMA_MODEL` are set, Credence's `resolve_compatible_model_id` guard isolates Ollama from cloud defaults so Gemini model IDs never leak to your local server.)*
+*(Note: `credence profile list` currently displays the active profile's quota headroom panel. When `CREDENCE_LLM_PROVIDER=ollama` and `OLLAMA_MODEL` are set, `resolve_compatible_model_id` prevents Gemini model IDs from leaking to Ollama.)*
 
 Choose the subcommand that matches your source:
 - Use **`credence evaluate`** for **100% air-gapped local text**—passing a raw text string or `"$(cat sensitive-draft.txt)"` as the positional argument (zero outbound network calls).
@@ -128,7 +145,7 @@ credence audit https://example.com/article --profile balanced
 ollama ps
 ```
 
-Verify the `PROCESSOR` column reports `100% GPU`. If it shows partial CPU offload (for example, `70%/30% CPU/GPU`), lower `OLLAMA_CONTEXT_LENGTH` to `8192` and restart Ollama rather than reducing `OLLAMA_NUM_PARALLEL` below `2`.
+Verify the `PROCESSOR` column reports 100% GPU. If it shows partial CPU offload (for example, 70%/30% CPU/GPU), lower `OLLAMA_CONTEXT_LENGTH` to 8192 and restart Ollama rather than reducing `OLLAMA_NUM_PARALLEL` below 2.
 
 > [!TIP]
 > **What `--profile` controls locally:** With Ollama pinned via `OLLAMA_MODEL`, `--profile balanced` vs. `--profile ultra` controls token-governor ceilings and whether deep verification triggers a second escalation pass (`enable_deep_verification=True` on `ultra`). Prefer `--profile balanced` on local GPUs to avoid doubling per-article inference time (or use `--profile offline` to bypass Ollama entirely).

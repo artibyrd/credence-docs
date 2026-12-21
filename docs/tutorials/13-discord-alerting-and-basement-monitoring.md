@@ -2,122 +2,91 @@
 title: 'Tutorial 13: Discord Alerting & Basement Homelab Monitoring'
 description: Configure real-time Discord webhook notifications, systemd service daemons, and low-power basement monitoring.
 since_version: v1.12.0
-verified_version: v2.33.1
+verified_version: v2.34.1
 last_verified: 2026-12-20
 sidebar:
   order: 13
+last_edited: 2026-12-20
 ---
 
 # Tutorial 13: Discord Alerting & Basement Homelab Monitoring
 
-In this tutorial, you will configure your self-hosted Credence node or homelab server to broadcast real-time **Discord Webhook alerts** whenever high-severity disinformation, astroturfing campaigns, or mesh health anomalies are detected.
+In this tutorial, you will configure webhook environment variables for Discord or Slack alerts, run a persistent `systemd` node daemon on a Linux homelab host, and schedule daily briefing checks.
 
 ---
 
 ## 1. Why Basement Monitoring Matters
 
-A sovereign node running in your basement on a Raspberry Pi or mini-PC acts as your personal, 24/7 information watchdog. When breaking news hits syndicated RSS feeds, the background sifter evaluates incoming claims automatically. Setting up Discord webhooks gives you instant mobile alerts when a tracked domain commits egregious ethics violations.
+A self-hosted Credence node on a Raspberry Pi or mini-PC runs 24/7 as a personal watchdog. Pointing it at webhook alerts lets you catch severe disinformation findings or astroturfing anomalies without checking dashboards manually.
 
 ---
 
-## 2. Choosing Your Monitoring Alert Tiers
+## 2. Alert Severity Tiers
 
-Credence provides three configurable alerting tiers:
-
-| Alert Tier | Trigger Condition | Discord Embed Color | Example Notification |
-| :--- | :--- | :---: | :--- |
-| **P0: Critical Disinformation** | Suspicion Score $\ge 70.0$ or Medical Miracle Cure | 🔴 Red (`#ef4444`) | Critical ungrounded health claim detected on syndicated feed. |
-| **P1: Astroturfing Swarm** | Topic Entropy $H < 0.30$ ($d_H \le 3$) | 🟠 Orange (`#f59e0b`) | Syndicate mirror farm republishing identical AI slop. |
-| **P2: Daily Digest Summary** | Scheduled Morning Briefing (08:00 AM) | 🟢 Green (`#10b981`) | 24-hour summary of clean vs. suspicious audited articles. |
+| Severity | Trigger Condition | Typical Action |
+| :--- | :--- | :--- |
+| **CRITICAL** | Suspicion score > 70.0 (`DECEPTIVE`) | Immediate webhook alert for review |
+| **WARNING** | Topic entropy H < 0.30 or repeated ethics flags | Flag domain for Sentinel inspection |
+| **INFO** | Daily 24-hour briefing window | Summarize clean vs. flagged items |
 
 ---
 
-## 3. Step-by-Step Configuration
+## 3. Configure Webhook Environment Variables
 
-Follow these steps to configure real-time Discord webhook dispatching on your self-hosted node:
+1. In Discord, open **Server Settings** → **Integrations** → **Webhooks**, create a webhook, and copy its URL.
+2. Add the live webhook URL variable from `credence/config.py` to your `.env` file (Slack is supported via `SLACK_ALERT_WEBHOOK_URL`):
 
-### Step 1: Create a Discord Webhook
-1. In Discord, open your server **Server Settings** $\rightarrow$ **Integrations** $\rightarrow$ **Webhooks**.
-2. Click **New Webhook**, name it `Credence Watchdog`, and select your alert channel (e.g., `#epistemic-alerts`).
-3. Click **Copy Webhook URL**.
-
-### Step 2: Configure Environment Variables (`.env`)
 ```ini
-# Discord Webhook Notification URL
-DISCORD_WEBHOOK_URL=https://discord.com/api/webhooks/1234567890/abcdefghijklmnopqrstuvwxyz
-
-# Minimum suspicion threshold to trigger immediate alert
-DISCORD_ALERT_THRESHOLD=65.0
-
-# Enable automated 08:00 AM daily briefing digest
-DISCORD_DAILY_DIGEST=true
+# Discord alert webhook URL (optional Slack equivalent below)
+DISCORD_ALERT_WEBHOOK_URL=https://discord.com/api/webhooks/<id>/<token>
+# SLACK_ALERT_WEBHOOK_URL=https://hooks.slack.com/services/...
 ```
 
-### Step 3: Test Webhook Dispatch
-```bash
-# Send a test alert to verify Discord webhook connectivity
-$ credence notify test --channel discord
+Confirm your node configuration loads cleanly and check token budget headroom:
 
-# Run a live test audit and trigger notification
-$ credence audit https://example.com/test-article --notify
+```bash
+credence quota status
+credence stats
 ```
 
 ---
 
-## 4. Running as a Persistent systemd Daemon
+## 4. Run a Persistent `systemd` Service
 
-To ensure your node runs continuously on your basement server across reboots:
+Create a unit file at `/etc/systemd/system/credence-node.service` (adjust paths and user for your host):
+
+```ini
+[Unit]
+Description=Credence Epistemic Node & FastMCP Server
+After=network.target
+
+[Service]
+Type=simple
+User=credence
+WorkingDirectory=/opt/credence
+EnvironmentFile=/opt/credence/.env
+ExecStart=/opt/credence/.venv/bin/credence serve --transport sse --port 8000
+Restart=always
+RestartSec=10
+
+[Install]
+WantedBy=multi-user.target
+```
+
+Enable, start, and follow logs with standard `systemd` commands:
 
 ```bash
-# Generate production systemd service definition
-$ credence service install --user
-
-# Enable and start the background watchdog service
-$ sudo systemctl enable --now credence-watchdog.service
-
-# View live service logs
-$ journalctl -u credence-watchdog.service -f
+sudo systemctl daemon-reload
+sudo systemctl enable --now credence-node.service
+journalctl -u credence-node.service -f
 ```
+
+To inspect your daily summary on demand or from cron, run `credence digest --hours 24` (and `credence sifter` for manual ingestion passes).
 
 ---
 
 ## 5. Next Steps
 
-* 🛡️ [Tutorial 14: Operator Security & Admin Workstation](14-operator-security-and-admin-workstation.md)
-* 🍓 [Raspberry Pi & Homelab Setup Guide](../operations/raspberry-pi-homelab.md)
-
----
-## Real-Time Discord Alerts & Basement Ops
-
-```bash
-# Test Discord webhook integration
-$ credence notify --test --channel discord
-```
-
-| Alert Severity | Discord Embed Color | Trigger Condition |
-| :--- | :--- | :--- |
-| **CRITICAL** | Crimson (`#ef4444`) | Major breaking news with Suspicion $>80.0$ |
-| **WARNING** | Amber (`#f59e0b`) | Uncorrected high-severity journalistic violation |
-| **INFO** | Emerald (`#10b981`) | Daily morning briefing summary report |
-
----
-## Configuring Discord Alerts and Real-Time Webhooks
-
-Setting up automated Discord notifications for breaking news stories and suspicious disinformation campaigns.
-
----
-## Summary Verification Checklist & Command Reference
-
-Complete the following validation steps to confirm successful execution of **13 Discord Alerting And Basement Monitoring**:
-
-| Verification Step | Target Output / State | Troubleshooting Action |
-| :--- | :--- | :--- |
-| **1. Identity Check** | Valid Ed25519 public key printed | Run `credence germinate` to mint identity |
-| **2. Storage Status** | SQLite WAL state store initialized | Verify directory write permissions (`chmod 0755 data/`) |
-| **3. Mesh Peering** | Connected to $\ge 3$ seed peers | Check firewall WebSocket ports (`8080/tcp`) |
-| **4. Attestation Proof**| RFC 8785 signed JSON receipt minted | Verify `assets/attestations.json` sync |
-
-```bash
-# Execute end-to-end verification
-$ credence stats --json
-```
+- [Tutorial 14: Operator Security & Admin Workstation](14-operator-security-and-admin-workstation.md)
+- [Raspberry Pi & Homelab Setup Guide](../operations/raspberry-pi-homelab.md)
+- [Hetzner VPS & systemd Cookbook](../cookbooks/hetzner-vps-and-systemd-setup.md)

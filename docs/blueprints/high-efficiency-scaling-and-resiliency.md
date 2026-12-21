@@ -2,10 +2,11 @@
 title: 'Technical Blueprint: High-Efficiency Scaling & Resiliency Architecture'
 description: Sub-35s test execution, in-memory SQLite WAL, theoretical 92.3% 13-node P2P work-sharing, and zero-npm edge performance.
 since_version: v1.14.0
-verified_version: v2.33.1
+verified_version: v2.34.1
 last_verified: 2026-12-20
 sidebar:
   order: 3
+last_edited: 2026-12-20
 ---
 
 # Technical Blueprint: High-Efficiency Scaling & Resiliency Architecture
@@ -77,37 +78,9 @@ The Credence compute plane is designed to scale dynamically from zero to thousan
 | **Edge Routing Plane** | 100% Cloudflare Workers CDN | Edge cache absorbs $98\%$ of read traffic | Zero origin load on cache hits |
 | **Compute Plane** | 0 instances (Scale-to-Zero) | Spawns up to 50 concurrent Cloud Run instances | 2.5s cold-start boost with 4 CPU |
 | **Storage Plane** | SQLite WAL (Local) / Cloud SQL | Async transaction pooling via PgBouncer | Automatic failover to secondary replica |
-| **LLM Inference** | Gemini 3.7 Flash Balanced | Offline regex heuristics on quota limit | `QUOTA_PRESERVED` circuit breaker |
+| **LLM Inference** | Gemini 4 Hydrogen (`BALANCED`) + Neon escalation | Offline regex heuristics on quota limit | `QUOTA_PRESERVED` circuit breaker |
 
 ```bash
 # Benchmark local evaluation throughput under synthetic load
 $ poetry run pytest tests/unit/pipeline/test_pipeline.py -v
-```
-
----
-## Multi-Plane Autoscaling & Disaster Recovery
-
-The edge plane absorbs static traffic spikes, while stateless compute instances autoscale horizontally based on queue depth.
-
----
-## Formal Subsystem Specification & Verification Matrix
-
-The technical architecture for **High Efficiency Scaling And Resiliency** operates according to strict operational parameters and deterministic boundaries:
-
-| Specification Parameter | Nominal Baseline | Peak / Adversarial Threshold | Enforcement Mechanism |
-| :--- | :--- | :--- | :--- |
-| **Evaluation Latency** | `< 15ms` (Cached Attestation) | `< 2.5s` (Cold-Start Flash Reasoning) | Scale-to-Zero Container Optimization |
-| **Grounding Precision ($G$)** | $1.00$ (Character-Exact Match) | $0.90$ (Probationary Boundary) | Verbatim DOM Substring Verification |
-| **Token Headroom Safety** | $\ge 30\%$ Reserved Headroom | $15\%$ (Emergency Throttle Ceiling) | `QUOTA_PRESERVED` Circuit Breaker |
-| **Consensus Quorum** | $N \ge 13$ Nodes ($f=4$) | $3f+1$ Byzantine Cartel Resilience | Weighted Bayesian Consensus Medians |
-
-```python
-# Programmatic verification of subsystem integrity
-from credence.pipeline.scoring import evaluate_grounding_exactness
-
-is_grounded = evaluate_grounding_exactness(
-    source_dom=normalized_html,
-    extracted_quotes=evidence_cards
-)
-assert is_grounded is True
 ```

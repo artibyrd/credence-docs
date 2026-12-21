@@ -2,8 +2,9 @@
 title: Unified Epistemic Merit & Attestation Badge System
 description: Comprehensive architectural blueprint for high-DPI vector SVG badges and interactive Web Components across the Credence network.
 since_version: v2.1.5
-verified_version: v2.33.1
+verified_version: v2.34.1
 last_verified: 2026-12-20
+last_edited: 2026-12-20
 ---
 
 # Unified Epistemic Merit & Attestation Badge System 🛡️
@@ -16,12 +17,12 @@ Whether displayed on static **GitHub READMEs**, dynamically rendered in **newsro
 
 ## 1. The Four Badge Modalities
 
-| Modality | Target Entity | Core Metric | Primary Embed Format | Endpoint / Interface |
-| :--- | :--- | :--- | :--- | :--- |
-| **Node Epistemic Merit** | P2P Validator Nodes | 11 Milestones & 5 Tiers ($Q_i, U_i, L_i, G_i$) | Dynamic Vector SVG (`.svg`) | `/api/badge/{badge_id}` / `credence badge export --modality node` |
-| **Publisher Trust** | Newsrooms & Outlets | Domain Credence Index (DCI %) | Dynamic Vector SVG (`.svg`) | `/api/badge/publisher/{domain}` / `credence badge export --modality publisher` |
-| **Article Attestation** | Individual Articles | Verbatim DOM Grounding ($G$) | Web Component / Dynamic SVG | `/api/badge/attestation/{identifier}` / `credence badge export --modality attestation` |
-| **Worker Contributor Merit** | Volunteer Edge Workers | Donated Tokens, Bounties & Quality ($Q_w$) | Dynamic Vector SVG (`.svg`) | `/api/badge/worker/{pubkey}` / `credence badge export worker <pubkey>` |
+| Modality | Target & Core Metric | Primary Embed Format | Endpoint / CLI Interface |
+| :--- | :--- | :--- | :--- |
+| **Node Epistemic Merit** | P2P nodes; 11 milestones & 5 tiers ($Q_i, U_i, L_i, G_i$) | Dynamic Vector SVG (`.svg`) | `/api/badge/{badge_id}` / `credence badge export --modality node` |
+| **Publisher Trust** | Newsrooms; Domain Credence Index (DCI %) | Dynamic Vector SVG (`.svg`) | `/api/badge/publisher/{domain}` / `credence badge export --modality publisher` |
+| **Article Attestation** | Articles; verbatim DOM grounding ($G$) | Web Component / SVG | `/api/badge/attestation/{id}` / `credence badge export --modality attestation` |
+| **Worker Contributor Merit** | Edge workers; tokens, bounties & $Q_w$ | Dynamic Vector SVG (`.svg`) | `/api/badge/worker/{pubkey}` (HTTP API) |
 
 ---
 
@@ -92,23 +93,23 @@ version="v2.7.0">
 credence badge export verified_auditor --node my-node-01 --style shield --output ./badge.svg
 
 # Export publisher trust badge
-credence badge export reuters.com --style shield --output ./reuters_badge.svg
+credence badge export reuters.com --modality publisher --style shield --output ./reuters_badge.svg
 
-# Export worker contributor merit badge
-credence badge export worker 9580dc91c01992b33e3fd76718fcf94a... --style shield --output ./worker_badge.svg
+# Fetch worker contributor merit badge SVG from a running node
+curl -sSL https://credence.run/api/badge/worker/9580dc91c01992b33e3fd76718fcf94a... -o ./worker_badge.svg
 ```
 
 ---
 
 ## 5. Ecosystem Parity Matrix
 
-| Surface | Node Merit Badges | Publisher DCI Badges | Article Attestations | Interactive Lensing |
-| :--- | :---: | :---: | :---: | :---: |
-| **CLI (`credence badge`)** | ✅ | ✅ | ✅ | 🔍 Terminal View |
-| **Server API (`/api/badge/*`)** | ✅ | ✅ | ✅ | 🔗 Redirect Link |
-| **Nexus Studio (`credence.nexus`)** | ✅ | ✅ | ✅ | 🔬 Live Dual Preview |
-| **Reports Lab (`credence.report`)** | ✅ | ✅ | ✅ | 🌌 3-Tier Lensing |
-| **Web Component (`<credence-badge>`)**| ✅ | ✅ | ✅ | 🌌 Full Popover Lensing |
-| **FastMCP 2.0 (`mcp.credence.run`)** | ✅ | ✅ | ✅ | 📋 Resource Descriptors |
+| Surface | Node Merit & Publisher DCI | Article Attestations | Interactive Lensing |
+| :--- | :---: | :---: | :---: |
+| **CLI (`credence badge`)** | ✅ (`node`, `publisher`) | ✅ (`attestation`) | 🔍 Terminal View |
+| **Server API (`/api/badge/*`)** | ✅ (incl. `/worker/{pubkey}`) | ✅ | 🔗 Redirect Link |
+| **Nexus Studio (`credence.nexus`)** | ✅ | ✅ | 🔬 Live Dual Preview |
+| **Reports Lab (`credence.report`)** | ✅ | ✅ | 🌌 3-Tier Lensing |
+| **Web Component (`<credence-badge>`)** | ✅ | ✅ | 🌌 Full Popover Lensing |
+| **FastMCP (`mcp.credence.run`)** | ✅ | ✅ | 📋 Resource Descriptors |
 
 *See also: [Epistemic Merit Protocol](../protocols/epistemic-merit-and-leaderboards.md) and [Embeddable Anti-Tamper Badges](embeddable-attestation-badges-and-anti-tamper.md).*

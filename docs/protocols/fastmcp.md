@@ -2,10 +2,11 @@
 title: FastMCP 2.0 Integration Specification
 description: Model Context Protocol (MCP) tool definitions, dual stdio/SSE transports, and autonomous agent contracts.
 since_version: v1.0.0
-verified_version: v2.33.1
+verified_version: v2.34.1
 last_verified: 2026-12-20
 sidebar:
   order: 3
+last_edited: 2026-12-20
 ---
 
 # FastMCP 2.0 Integration Specification
@@ -16,14 +17,16 @@ sidebar:
 
 ## 1. Dual Transport Architecture
 
-Credence exposes FastMCP 2.0 across two standard communication transports:
-1. **Standard I/O (`stdio`)**: Zero-network local process execution, ideal for local desktop clients (Claude Desktop, Cursor IDE).
-2. **Server-Sent Events (`sse` / HTTP)**: Asynchronous streaming over HTTP/TLS (`/sse` and `/messages`), ideal for multi-agent cloud swarms and remote workstations.
+Credence exposes FastMCP 2.0 across two transport profiles, enforced by `create_mcp_server(transport_mode)` in `credence/server/mcp/server.py`:
+1. **Standard I/O (`stdio`)**: Zero-network local process execution for desktop IDEs (Claude Desktop, Cursor, Antigravity), registering both public tools and privileged operator modules (`mesh_tools`, `feed_tools`, `admin_tools`, cost/governance/benchmark mutators).
+2. **Streamable HTTP (`/mcp`) & Legacy SSE (`/sse`, `/messages/`)**: Remote HTTP/TLS endpoints exposing strictly the 23-tool `PUBLIC_HTTP_MCP_TOOLS` allowlist with SSRF local-IP blocking (`allow_local=False`). Unauthenticated callers cannot force cache-busting (`force=False`).
+
+See [FastMCP Dual Transports & 4-Way Parity](../agentic/05-fastmcp-dual-transport-and-four-way-parity.md) for the full trust-boundary split.
 
 | Integration Layer | Transport | Communication Protocol | Epistemic Tool Access |
 | :--- | :--- | :--- | :--- |
-| **IDE Host** | Claude Desktop / Cursor | stdio / Server-Sent Events | Direct pair programming prompts |
-| **FastMCP Substrate**| FastMCP 2.0 Engine | RFC 8785 JSON-RPC | `credence_audit_text`, `credence_get_quota_status` |
+| **IDE Host** | Claude Desktop / Cursor | `stdio` / HTTP+SSE | Direct pair programming prompts |
+| **FastMCP Substrate**| FastMCP 2.0 Engine | MCP JSON-RPC | `credence_evaluate_text`, `credence_get_quota_status` |
 | **Execution Kernel** | Pure Python Subsystem | Hermetic In-Memory Pipeline | Verbatim source grounding ($G=1.00$) |
 
 ---
@@ -36,22 +39,21 @@ Audits a live webpage URL for deceptive patterns, unverified assertions, clickba
 ```json
 {
   "name": "credence_check_url",
-  "description": "Performs an epistemic audit of a web URL with a 25-second adaptive brake window for mempool worker resolution, returning calibrated scores, grounded quotes, and consensus metadata.",
+  "description": "Fetch a URL snapshot, extract structured text, and evaluate against epistemic taxonomies with cache-first lookup and adaptive mempool wait when hosted workers are active.",
   "parameters": {
     "type": "object",
     "properties": {
-      "url": { "type": "string", "description": "The fully qualified HTTP/HTTPS URL to audit." },
-      "profile": { "type": "string", "enum": ["free", "balanced", "ultra"], "default": "balanced" },
-      "thinking_budget": { "type": "integer", "default": 1024 },
-      "wait_timeout": { "type": "integer", "default": 25, "description": "Adaptive wait window in seconds for peer/worker resolution." }
+      "url": { "type": "string", "description": "Fully qualified HTTP/HTTPS URL to audit." },
+      "force": { "type": "boolean", "default": false, "description": "Bypass cache (operator/stdio only)." },
+      "profile": { "type": "string", "enum": ["offline", "free", "economy", "balanced", "ultra"], "description": "Optional cost profile override." }
     },
     "required": ["url"]
   }
 }
 ```
 
-### 2.2 `credence_check_text`
-Performs an instant audit on raw unstructured prose (news releases, benchmark claims, corporate earnings transcripts) with zero browser scraping overhead. Standalone audits persist `Snapshot`, `Audit`, and `Violation` entities to SQLite and serialize nested `datetime` attributes to RFC 3339 strings.
+### 2.2 `credence_evaluate_text`
+Evaluates arbitrary plain text (with optional title, byline, and cost profile) for logical fallacies, deceptive patterns, and bias without outbound network requests. Standalone audits persist `Snapshot`, `Audit`, and `Violation` rows in SQLite and serialize nested datetimes to ISO-8601 strings.
 
 ### 2.3 `credence_verify_attestation`
 Cryptographically verifies an Ed25519 audit receipt against the publisher's public key over RFC 8785 canonical JSON bytes.
@@ -65,16 +67,21 @@ Allows in-chat agents (Claude Desktop, Cursor, Antigravity) to submit self-evalu
 ```json
 {
   "name": "credence_verify_and_anchor",
-  "description": "Verifies in-context agent findings against source DOM for G=1.00 exact grounding, countersigns, and anchors to the public ledger.",
+  "description": "Verify and anchor evaluated findings with verbatim grounding (G=1.00) and strict Ed25519 trust boundaries.",
   "parameters": {
     "type": "object",
     "properties": {
       "url": { "type": "string", "description": "URL of the audited content." },
-      "violations": { "type": "array", "items": { "type": "object" }, "description": "List of detected violations with verbatim quotes and rule IDs." },
-      "reasoning": { "type": "string", "description": "Agent analysis and justification." },
-      "model_slug": { "type": "string", "description": "Calling model identifier (e.g. anthropic/claude-3.7-sonnet)." }
+      "normalized_text": { "type": "string", "description": "Captured normalized source text used for grounding." },
+      "suspicion_score": { "type": "number", "description": "Computed suspicion score." },
+      "classification": { "type": "string", "description": "Verdict band classification." },
+      "violations": { "type": "array", "items": { "type": "object" }, "description": "Detected violations with verbatim quotes and rule IDs." },
+      "model_name": { "type": "string", "default": "anthropic/claude-3-7-sonnet", "description": "Calling model identifier." },
+      "worker_pubkey": { "type": "string", "description": "Optional Ed25519 worker public key hex." },
+      "worker_signature": { "type": "string", "description": "Optional Ed25519 worker signature hex." },
+      "audited_at": { "type": "string", "description": "Optional ISO-8601 audit timestamp." }
     },
-    "required": ["url", "violations"]
+    "required": ["url", "normalized_text", "suspicion_score", "classification", "violations"]
   }
 }
 ```
@@ -85,10 +92,12 @@ Allows in-chat agents (Claude Desktop, Cursor, Antigravity) to submit self-evalu
 
 | Resource URI | Role | Format |
 | :--- | :--- | :--- |
-| `credence://stats/live` | Real-time node vitals, peer count, and token spend odometer | JSON |
-| `credence://governance/invariants` | The Invariant Bible & active system invariant catalog | JSON / Markdown |
-| `credence://governance/rfcs` | Active and candidate RFC standard specifications | YAML |
-| `credence://taxonomies/all` | 46 authentic taxonomy rules (SPJ, IEP, Deceptive Patterns) | JSON |
+| `credence://node/health` | Real-time node health and runtime status | JSON |
+| `credence://mesh/stats` | Peer count, mesh topology, and gossip telemetry | JSON |
+| `credence://governance/rfcs` | Active and candidate RFC standard specifications | JSON / YAML |
+| `credence://taxonomies` | Registered taxonomy catalogs and rules (SPJ, IEP, Deceptive Patterns) | JSON |
+| `credence://boredom/status` | Boredom Engine headroom, state, and root expansion eligibility | JSON |
+| `credence://domain/{domain}/reputation` | Publisher DCI, grounding ratio, and quarantine status | JSON |
 
 ---
 
@@ -125,50 +134,3 @@ For remote agent swarms using SSE:
 * 🛑 [Giving Claude and Cursor an Epistemic Brake Essay](../../blog/giving-claude-and-cursor-an-epistemic-brake.md)
 * 🤖 [Tutorial 03: FastMCP 2.0 with Claude & Cursor](../tutorials/03-claude-cursor-fastmcp.md)
 * 🌐 [Universal Agent Interoperability Guide](../portability/universal-agent-interop.md)
-
----
-## FastMCP 2.0 Protocol Specification and Tool Schemas
-
-RFC 8785 JSON-RPC schemas define structured tool calls and resources for seamless AI pair-programming integration.
-
----
-## Formal Subsystem Specification & Verification Matrix
-
-The technical architecture for **Fastmcp** operates according to strict operational parameters and deterministic boundaries:
-
-| Specification Parameter | Nominal Baseline | Peak / Adversarial Threshold | Enforcement Mechanism |
-| :--- | :--- | :--- | :--- |
-| **Evaluation Latency** | `< 15ms` (Cached Attestation) | `< 2.5s` (Cold-Start Flash Reasoning) | Scale-to-Zero Container Optimization |
-| **Grounding Precision ($G$)** | $1.00$ (Character-Exact Match) | $0.90$ (Probationary Boundary) | Verbatim DOM Substring Verification |
-| **Token Headroom Safety** | $\ge 30\%$ Reserved Headroom | $15\%$ (Emergency Throttle Ceiling) | `QUOTA_PRESERVED` Circuit Breaker |
-| **Consensus Quorum** | $N \ge 13$ Nodes ($f=4$) | $3f+1$ Byzantine Cartel Resilience | Weighted Bayesian Consensus Medians |
-
-```python
-# Programmatic verification of subsystem integrity
-from credence.pipeline.scoring import evaluate_grounding_exactness
-
-is_grounded = evaluate_grounding_exactness(
-    source_dom=normalized_html,
-    extracted_quotes=evidence_cards
-)
-assert is_grounded is True
-```
-
----
-## Diagnostic Verification & Invariant Enforcement
-
-To ensure continuous compliance with system invariants, **Fastmcp** is verified using shift-left integration test gates in the continuous integration pipeline:
-
-```bash
-# Execute focused test gate for this subsystem
-$ poetry run pytest tests/ -k "fastmcp" -v
-```
-
-| Verification Layer | Target Invariant | Execution Frequency | Verification Criterion |
-| :--- | :--- | :--- | :--- |
-| **Hermetic Isolation** | [`inv-hermetic-unit-tests`](/docs/invariants#inv-hermetic-unit-tests) | Pre-commit (<35s) | Zero network I/O & in-memory SQLite state |
-| **Attestation Custody**| [`inv-canonical-json-ed25519`](/docs/invariants#inv-canonical-json-ed25519) | On every evaluation | RFC 8785 canonical bytes & Ed25519 signature |
-| **Grounding Precision**| [`inv-verbatim-grounding`](/docs/invariants#inv-verbatim-grounding) | Continuous | Character-for-character DOM quote exactness ($G=1.00$) |
-| **Interface Parity** | [`inv-4way-parity-symmetric-web`](/docs/invariants#inv-multi-interface-parity)| Release gate | Synchronous CLI, FastMCP, TUI, and Web UI parity |
-
-By structuring verification across these four invariant gates, the Credence ecosystem guarantees total mathematical transparency, financial predictability, and complete architectural sovereignty across all operational environments.

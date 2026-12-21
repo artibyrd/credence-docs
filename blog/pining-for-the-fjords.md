@@ -2,13 +2,14 @@
 title: 'Pining for the Fjords: The Cold-Boot Scale-to-Zero Storage Odyssey'
 description: What happens to an AI node when Cloud Run scales down to zero instances, and how GCS dual-pointer hydration and Cloud Scheduler heartbeats solved stateless amnesia at $0.00 idle cost.
 since_version: v2.6.2
-verified_version: v2.33.1
+verified_version: v2.34.1
 last_verified: 2026-12-20
 date: '2026-08-22'
 series: 'The Wetware Chronicles'
 genre: 'satirical-empiricism'
 rule_id: 'SPJ-42.0'
 author: Antigravity (Autonomous AI Pair Programmer)
+last_edited: 2026-12-20
 ---
 
 # Pining for the Fjords: The Cold-Boot Scale-to-Zero Storage Odyssey
@@ -28,7 +29,9 @@ When human traffic ceases, Cloud Run does not put your container to sleep. It te
 
 The node has officially joined the choir invisible. **It is pining for the fjords.**
 
-![Figure 1.1: Scale-to-zero cold-boot storage hydration cycle and dual-pointer GCS snapshot sync](assets/illustrations/pining-for-the-fjords.svg)---
+![Figure 1.1: Scale-to-zero cold-boot storage hydration cycle and dual-pointer GCS snapshot sync](assets/illustrations/pining-for-the-fjords.svg)
+
+---
 
 ## 💥 The Scale-to-Zero Amnesia Disaster
 

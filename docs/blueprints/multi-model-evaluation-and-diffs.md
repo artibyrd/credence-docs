@@ -2,10 +2,11 @@
 title: 'Technical Blueprint: Multi-Model Evaluation Comparison Matrix'
 description: Longitudinal model provenance tracking, pairwise score deltas, taxonomy violation diffs, and multi-model sovereignty.
 since_version: v2.18.0
-verified_version: v2.33.1
+verified_version: v2.34.1
 last_verified: 2026-12-20
 sidebar:
   order: 23
+last_edited: 2026-12-20
 ---
 
 # Technical Blueprint: Multi-Model Evaluation Comparison Matrix
@@ -23,12 +24,12 @@ In high-stakes news auditing, different AI model families and offline engines po
 | Engine / Model Adapter | Primary Strength | Typical Confidence | Compute Profile |
 | :--- | :--- | :--- | :--- |
 | **Offline Structural Heuristics (`v1.1.0`)** | Deterministic syntax patterns, generic bylines, undisclosed pass-throughs | Bounded at $\le 25\%$ | $0.00 token cost, offline execution |
-| **Gemini 3.8 Flash (`gemini-3.8-flash`)** | Rapid contextual analysis & triage using qualitative `thinkingLevel` (`minimal`–`medium`) | $90\% - 98\%$ | Low latency, `FREE`/`ECONOMY`/`BALANCED` primary |
-| **Gemini 4 Family (`gemini-4-hydrogen` / `neon` / `carbon`)** | Escalated journalistic reasoning & investigative forensics with `thinkingLevel` (`low`–`high`) | $93\% - 99\%$ | Antigravity-aligned `BALANCED` escalation & `ULTRA` tier |
+| **Gemini 4 Hydrogen (`gemini-4-hydrogen`)** | Rapid contextual analysis & triage using `thinkingLevel` (`minimal`–`medium`) | 90%–98% | `FREE`/`ECONOMY`/`BALANCED` primary & `ULTRA` triage |
+| **Gemini 4 Neon & Carbon (`gemini-4-neon` / `carbon`)** | Escalated reasoning & forensics using `thinkingLevel` (`medium`–`high`) | 93%–99% | `BALANCED` escalation & `ULTRA` primary/escalation |
 | **Claude / GPT-4o** | Subtle dialectical fallacies, rhetorical nuance, cross-family arbitration | $92\% - 99\%$ | Multi-family consensus diversity |
 | **DeepSeek R1 / Ollama** | Open-weights sovereign verification, air-gapped forensic auditing | $88\% - 95\%$ | Sovereign local compute |
 
-*(Legacy models such as `gemini-3.7-flash`, `gemini-2.5-flash-lite`, `gemini-2.0-flash-lite`, and `gemini-1.5-pro` remain registered in `model_registry.py` as `deprecated`/`retired` exclusively for historical replay and legacy pricing attribution.)*
+*(API/Vertex-only models such as `gemini-3.8-flash`, `gemini-4-argon`, and `gemini-3.5-flash-lite` remain active for explicit overrides. Legacy models `gemini-3.7-flash`, `gemini-2.5-flash-lite`, `gemini-2.0-flash-lite`, and `gemini-1.5-pro` remain registered in `model_registry.py` as deprecated/retired solely for historical replay.)*
 
 When an article snapshot undergoes multiple evaluation passes over time (for instance, an initial zero-cost heuristic pass followed by an evaluator LLM sweep), Credence records each pass immutably in SQLite and computes a **Model Comparison Matrix**.
 
@@ -73,8 +74,8 @@ Discrepancies between model passes are categorized into three distinct operation
 | Discrepancy Band | Threshold ($\lvert\Delta S\rvert$) | Interpretation & Operator Action |
 | :--- | :--- | :--- |
 | **Consensus Agreement** | $\lvert\Delta S\rvert < 10.0$ | High cross-model alignment. Both engines agree on the core factual integrity or violation status of the text. |
-| **Rhetorical Nuance** | $10.0 \le \lvert\Delta S\rvert < 25.0$ | Moderate divergence. Typically caused by differing interpretations of secondary fallacies (e.g. slippery slope vs. legitimate causal inference). |
-| **Epistemic Divergence** | $\lvert\Delta S\rvert \ge 25.0$ | Significant disagreement. Triggers human-in-the-loop review ("Mk1 Eyeball") or automated re-evaluation via a third independent model family. |
+| **Rhetorical Nuance** | $10.0 \le \lvert\Delta S\rvert < 25.0$ | Moderate divergence on secondary fallacies (e.g., slippery slope vs. causal claim). |
+| **Epistemic Divergence** | $\lvert\Delta S\rvert \ge 25.0$ | Large disagreement; triggers Mk1 Eyeball review or third-family re-evaluation. |
 
 When an epistemic divergence is identified in an active newsroom pipeline, Credence marks the attestation with a divergence warning badge and queues the document for editorial arbitration.
 
@@ -185,7 +186,9 @@ Every supported and historical model is declared once in `credence/pipeline/mode
 * **`status`, `sunset_date`, `replacement_model`**: Marks `"active"`, `"deprecated"`, or `"retired"` status and tracks approaching provider cutover horizons.
 
 ### 2. Strict `thinkingLevel` vs. `thinkingBudget` Mutual Exclusion
-Modern Gemini 4 and Gemini 3.8 APIs reject payloads containing both `thinkingLevel` and `thinkingBudget` with `400 Bad Request`. `compute_thinking_config(model_name, thinking_budget, thinking_level)` in `credence/pipeline/adapters.py` consults `model_registry.py` and enforces strict mutual exclusion:
+Modern Gemini 4 and Gemini 3.8 APIs reject payloads containing both `thinkingLevel` and `thinkingBudget` with HTTP 400 Bad Request.
+
+`compute_thinking_config()` in `credence/pipeline/adapters.py` consults `model_registry.py` and enforces strict mutual exclusion:
 
 | Model Generation | `thinking_mode` | Emitted `thinkingConfig` Payload | Legacy Budget Mapping |
 | :--- | :---: | :--- | :--- |
@@ -197,9 +200,9 @@ All four active presets in `credence/config.py` align 100% with both the Gemini 
 
 | Cost Profile | Primary Model (`thinkingLevel`) | Escalation Model (`thinkingLevel`) | Triage Model (`thinkingLevel`) |
 | :--- | :--- | :--- | :--- |
-| **`FREE`** | `gemini-3.8-flash` (`minimal`) | `gemini-3.8-flash` (`minimal`) | `gemini-3.8-flash` (`minimal`) |
-| **`ECONOMY`** | `gemini-3.8-flash` (`low`) | `gemini-3.8-flash` (`low`) | `gemini-3.8-flash` (`minimal`) |
-| **`BALANCED`** | `gemini-3.8-flash` (`medium`) | `gemini-4-neon` (`medium`) | `gemini-3.8-flash` (`minimal`) |
+| **`FREE`** | `gemini-4-hydrogen` (`minimal`) | `gemini-4-hydrogen` (`minimal`) | `gemini-4-hydrogen` (`minimal`) |
+| **`ECONOMY`** | `gemini-4-hydrogen` (`low`) | `gemini-4-hydrogen` (`low`) | `gemini-4-hydrogen` (`minimal`) |
+| **`BALANCED`** | `gemini-4-hydrogen` (`medium`) | `gemini-4-neon` (`medium`) | `gemini-4-hydrogen` (`minimal`) |
 | **`ULTRA`** | `gemini-4-neon` (`high`) | `gemini-4-carbon` (`high`) | `gemini-4-hydrogen` (`low`) |
 
 ### 4. Offline Tier 2 Sunset Gate & On-Demand Catalog Check

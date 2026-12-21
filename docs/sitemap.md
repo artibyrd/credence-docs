@@ -1,11 +1,12 @@
 ---
 title: Ecosystem Master Sitemap
 description: Comprehensive visual and structural sitemap covering all 5 sovereign
-  domains, 12 interactive playgrounds, The Invariant Bible, investigative essays,
+  domains, 14 interactive playgrounds, The Invariant Bible, investigative essays,
   and documentation guides across the Credence network.
 since_version: v1.13.0
-verified_version: v2.33.1
+verified_version: v2.34.1
 last_verified: 2026-12-20
+last_edited: 2026-12-20
 ---
 
 # Ecosystem Master Sitemap 🗺️
@@ -17,12 +18,12 @@ Welcome to the complete structural directory of the **Credence Epistemic Network
 | Domain / Gateway | Role & Capabilities | Primary Endpoint |
 | :--- | :--- | :--- |
 | **`credence.run`** | Primary Network Portal, CLI Engine & Quickstart Hub | [https://credence.run](https://credence.run) |
-| **`docs.credence.run`** | 100% Zero-Build Documentation, Guides & 12 Playgrounds | [https://docs.credence.run](https://docs.credence.run) |
+| **`docs.credence.run`** | 100% Zero-Build Documentation, Guides & 14 Playgrounds | [https://docs.credence.run](https://docs.credence.run) |
 | **`blog.credence.run`** | Sovereign Editorial, Forensic Audits & Engineering Essays | [https://blog.credence.run](https://blog.credence.run) |
 | **`credence.report`** | Public Epistemic Report Viewer & Global Domain DEI Index | [https://credence.report](https://credence.report) |
 | **`credence.nexus`** | Decentralized P2P Mesh Seeds, Telemetry & Node Leaderboards | [https://credence.nexus](https://credence.nexus) |
 | **`credence.foundation`** | Cryptographic Root Key Custody (`root.pub`) & Taxonomy Registries | [https://credence.foundation](https://credence.foundation) |
-| **`mcp.credence.run`** | FastMCP 2.0 Live Reverse Proxy (HTTP/SSE & Dynamic Tools) | `https://mcp.credence.run/sse` |
+| **`mcp.credence.run`** | FastMCP 2.0 Live Reverse Proxy (Streamable HTTP & legacy SSE) | `https://mcp.credence.run/mcp` |
 :::
 
 ---

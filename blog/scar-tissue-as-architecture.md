@@ -2,13 +2,14 @@
 title: 'Scar Tissue as Architecture: Why Every Tier-0 Invariant Started as an Embarrassing Disaster'
 description: How production failures, hallucinated citations, dirty deployments, and bloated CI pipelines transformed into permanent, non-negotiable architectural invariants.
 since_version: v1.0.0
-verified_version: v2.33.1
+verified_version: v2.34.1
 last_verified: 2026-12-20
 date: '2026-08-19'
 series: 'The Wetware Chronicles'
 genre: 'satirical-empiricism'
 rule_id: 'SPJ-42.0'
 author: Credence Core Engineering Group
+last_edited: 2026-12-20
 ---
 
 # Scar Tissue as Architecture: Why Every Tier-0 Invariant Started as an Embarrassing Disaster 🩸
@@ -49,7 +50,7 @@ The rule becomes permanent law. The system heals by building mathematical scar t
 
 ### 3. The 951-Line Monolithic Toolchain Collapse $\rightarrow$ The 500 LOC Ceiling Law
 * **The Disaster:** Our root `Justfile` mutated into a 951-line monolithic monstrosity containing intertwined recipes for Docker builds, Pytest suites, Terraform provisioning, Edge worker deployment, and agent governance. An edit to a Python linting command accidentally broke the Cloudflare production DNS deployment pipeline.
-* **The Scar Tissue:** **The 500 LOC Ceiling Law & Modular Toolchains**. Decomposed the monolith into five modular subfiles (`just/preflight.just`, `just/quality.just`, `just/engine.just`, `just/deploy.just`, `just/release.just`) under a 15-line root orchestrator, bringing 100% of toolchains under the 500-line ceiling and adding colorized shift-left guidance banners.
+* **The Scar Tissue:** **The 500 LOC Ceiling Law & Modular Toolchains**. Decomposed the monolith into modular subfiles (`just/preflight.just`, `just/quality.just`, `just/engine.just`, `just/vcs.just`, `just/cloud.just`, `just/release.just`) under a 32-line root orchestrator, bringing 100% of toolchains comfortably under 350 lines and adding colorized shift-left guidance banners.
 
 ---
 
@@ -61,7 +62,7 @@ The rule becomes permanent law. The system heals by building mathematical scar t
 
 ### 5. The Mock Attestation / False Certainty Trap $\rightarrow$ Truthful Structural Disclosure
 * **The Disaster:** When running offline evaluations without active LLM credentials, the pipeline generated official-looking Ed25519 envelopes stamped with 0.95 confidence, masquerading a simple regex heuristic scan as a deep neural audit.
-* **The Scar Tissue:** **Truthful Heuristic Disclosure Invariant**. Offline executions are strictly forbidden from masquerading as neural audits. They are explicitly tagged with `evaluation_method: "offline_structural_heuristic"`, confidence is hard-capped at 0.50, and attestation illusion is permanently banished.
+* **The Scar Tissue:** **Truthful Heuristic Disclosure Invariant**. Offline executions are strictly forbidden from masquerading as neural audits. They are explicitly tagged with `evaluation_method: "offline_structural_heuristic"`, confidence is hard-capped at 0.25 (`HEURISTIC_MAX_CONFIDENCE_CEILING`, tightened from the initial 0.50 cap), and attestation illusion is permanently banished.
 
 ---
 
@@ -72,7 +73,7 @@ The rule becomes permanent law. The system heals by building mathematical scar t
 ---
 
 ### 7. The "Ghost Deploy" Nightmare $\rightarrow$ Clean Working-Tree Gate
-* **The Disaster:** An engineer ran `just deploy backend` with uncommitted experimental files in their local directory. The files were swept into the Docker build context, creating a deployed production container that had no corresponding Git commit in human history.
+* **The Disaster:** An engineer ran `just cloud-deploy-dev` (then `just deploy backend`) with uncommitted experimental files in their local directory. The files were swept into the Docker build context, creating a deployed production container that had no corresponding Git commit in human history.
 * **The Scar Tissue:** **Tier-0 Working-Tree Cleanliness Invariant**. `git diff --quiet && git diff --cached --quiet` enforced before any deployment or release tag can execute.
 
 ---
@@ -85,7 +86,7 @@ The rule becomes permanent law. The system heals by building mathematical scar t
 
 ### 9. The Cloud Metadata Probe $\rightarrow$ Billion Laughs & SSRF Guard
 * **The Disaster:** Adversarial fuzz testing of the RSS feed sifter injected nested XML entity declarations (`<!ENTITY lol "lol">`) targeting `http://169.254.169.254/` to steal GCP metadata tokens.
-* **The Scar Tissue:** **Tier-0 Ingestion SSRF Guard**. Inbound parsers reject `<!DOCTYPE` and `<!ENTITY>` declarations and drop loopback and metadata requests before opening a socket.
+* **The Scar Tissue:** **Tier-0 Ingestion SSRF Guard**. Inbound parsers reject `<!DOCTYPE` and `<!ENTITY` declarations and drop loopback and metadata requests before opening a socket.
 
 ---
 
@@ -99,16 +100,16 @@ The rule becomes permanent law. The system heals by building mathematical scar t
 
 | The Failure Incident | The Root Epistemic Vulnerability | The Resulting Invariant | Automated Test Gate |
 | :--- | :--- | :--- | :--- |
-| **Poetic LLM hallucination** | Generative token improvisation | $G = 1.00$ Verbatim Grounding | `tests/test_grounding.py` |
-| **Scale-to-Zero Amnesia** | Ephemeral container filesystems | GCS Dual-Pointer Hydration | `tests/test_backup_gcs.py` |
-| **951-line Justfile collapse** | Monolithic configuration sprawl | 500 LOC Ceiling Law | Modular `just/*.just` structure |
-| **Whistleblower cartel slash** | Uncritical median consensus | The Galileo Rule ($G \ge 0.85$) | `tests/mesh/test_galileo_rule.py` |
-| **Mock attestation illusion** | Unchecked offline confidence | Truthful Structural Disclosure | `tests/pipeline/test_heuristics.py` |
+| **Poetic LLM hallucination** | Generative token improvisation | $G = 1.00$ Verbatim Grounding | `tests/unit/pipeline/test_grounding_exactness.py` |
+| **Scale-to-Zero Amnesia** | Ephemeral container filesystems | GCS Dual-Pointer Hydration | `tests/unit/storage/test_backup_recovery.py` |
+| **951-line Justfile collapse** | Monolithic configuration sprawl | Modular Toolchain (`just/*.just`) | Modular `just/*.just` structure |
+| **Whistleblower cartel slash** | Uncritical median consensus | The Galileo Rule ($G \ge 0.85$) | `tests/integration/test_mesh_byzantine_cartel.py` |
+| **Mock attestation illusion** | Unchecked offline confidence | Truthful Structural Disclosure | `tests/unit/pipeline/test_inmaricopa_heuristic_precision.py` |
 | **Dev preview route escape** | Shared routing in edge workers | Dev Hermetic Boundary | `test_wrangler_route_isolation` |
 | **Ghost Cloud Run deploy** | Local unstaged buffer drift | Clean Working-Tree Preflight | `git diff --quiet` in `Justfile` |
-| **12-minute Playwright CI** | Browser daemons in unit tests | Hermetic Unit Isolation (<35s) | `test_hermetic_unit_test_markers` |
+| **12-minute Playwright CI** | Browser daemons in unit tests | Hermetic Unit Isolation (<35s) | `test_hermetic_unit_test_markers_invariant` |
 | **XML Billion Laughs probe** | Unchecked entity parsing & SSRF | Defused XML + Subnet Blacklists | `tests/integration/test_adversarial_fuzzing.py` |
-| **11.8s cold start timeout** | Top-level synchronous imports | 5-Pillar Scale-to-Zero Engine | `tests/test_cloudrun_coldstart.py` |
+| **11.8s cold start timeout** | Top-level synchronous imports | 5-Pillar Scale-to-Zero Engine | `tests/integration/test_deployment_descriptors.py` |
 
 ---
 

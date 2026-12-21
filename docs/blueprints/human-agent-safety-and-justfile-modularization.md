@@ -2,8 +2,9 @@
 title: Human/Agent Workflow Safety & Justfile Modularization
 description: Architectural blueprint for safe autonomous agent pairing, discrete Justfile recipe topologies, parallel QA gates, and brain scratch script execution.
 since_version: v2.13.0
-verified_version: v2.33.1
+verified_version: v2.34.1
 last_verified: 2026-12-20
+last_edited: 2026-12-20
 ---
 
 # Human/Agent Workflow Safety & Justfile Modularization
@@ -19,8 +20,11 @@ Autonomous AI coding agents operate at extreme velocity, executing hundreds of f
 
 | Safety Domain | Approval Status | Typical Workflows | Invariant Guardrail |
 | :--- | :--- | :--- | :--- |
-| **Autonomous Zone** | Pre-Approved / Always Allow | `just lint`, `just format`, `just test-unit`, `just test-docs`, `just status`, `just git-diff`, `just cloud-status`, `just cloud-probe`, off-repo scratch scripts | 100% Read-Only, Hermetic, Zero Destructive Drift |
-| **Human Review Gate** | Gated / Manual Mk1 Sign-Off | `just branch <name>`, `just commit <msg>`, `just pr-create <title>`, `just pr-merge`, `just cloud-deploy-prod`, `just cloud-rollback`, `just release <ver> <msg>` | [`inv-mk1-eyeball`](/docs/invariants#inv-mk1-eyeball), Commit-Before-Deploy, Sovereign Human Authority |
+| **Autonomous Zone** | Pre-Approved / Always Allow | Read-only checks, unit tests, git status, cloud probes | Hermetic, zero destructive drift |
+| **Human Review Gate** | Gated / Manual Mk1 Sign-Off | Branching, commits, PRs, deploys, rollbacks, releases | [`inv-mk1-eyeball`](/docs/invariants#inv-mk1-eyeball), Commit-Before-Deploy |
+
+*Autonomous Zone examples:* `just lint`, `just format`, `just test-unit`, `just test-docs`, `just status`, `just git-diff`, `just cloud-status`, `just cloud-probe`, and off-repo scratch scripts.
+*Human Review Gate examples:* `just branch <name>`, `just commit <msg>`, `just pr-create <title>`, `just pr-merge`, `just cloud-deploy-prod`, `just cloud-rollback`, and `just release <ver> <msg>`.
 
 ---
 
@@ -47,19 +51,19 @@ Credence resolves this via **Discrete Recipe Decoupling**:
 
 ---
 
-## 3. Sub-300 LOC Modular Justfile Architecture
+## 3. Modular Justfile Architecture (~300 LOC per Module)
 
 Pairing **Ousterhout Deep Modules** (`~500 LOC` soft internal decomposition trigger, 1,000-LOC anti-god-file rail) with clean separation between open-source contributor workflows and maintainer-specific cloud deployment pipelines, the Justfile suite is partitioned into 6 focused modules:
 
-| Modular Justfile Module | Purpose & Contained Recipes | Max Permitted Lines |
+| Modular Justfile Module | Purpose & Contained Recipes | Approximate Size |
 | :--- | :--- | :---: |
-| `Justfile` | Root entrypoint with modern settings & imports | `< 30 LOC` |
-| `just/preflight.just` | Toolchain CLI verification & environment checks | `< 120 LOC` |
-| `just/quality.just` | Parallel check, static analysis, unit suites | `< 110 LOC` |
-| `just/engine.just` | Local servers, web preview, seeds, mesh cluster | `< 220 LOC` |
-| `just/vcs.just` | Safe git inspection & gated PR triad lifecycle | `< 140 LOC` |
-| `just/cloud.just` | Cloud Run compute, Cloudflare Edge, Terraform | `< 240 LOC` |
-| `just/release.just` | 7-Manifest version sync & atomic releases | `< 60 LOC` |
+| `Justfile` | Root entrypoint with modern settings & imports | ~32 LOC |
+| `just/preflight.just` | Toolchain CLI verification & environment checks | ~256 LOC |
+| `just/quality.just` | Parallel check, static analysis, unit suites | ~141 LOC |
+| `just/engine.just` | Local servers, web preview, seeds, mesh cluster | ~306 LOC |
+| `just/vcs.just` | Safe git inspection & gated PR triad lifecycle | ~190 LOC |
+| `just/cloud.just` | Cloud Run compute, Cloudflare Edge, Terraform | ~301 LOC |
+| `just/release.just` | 7-Manifest version sync & atomic releases | ~67 LOC |
 
 Forks and open-source contributors can clone the repository, run `just check`, `just dev`, `just preview`, and `just test-unit` locally without requiring GCP or Cloudflare credentials.
 
@@ -72,7 +76,7 @@ Pre-commit validation latency is a primary source of cognitive friction. Utilizi
 ```just
 [group('core: quality')]
 [parallel]
-check: lint test-unit test-docs tf-validate agent-check
+check: lint test-unit test-docs test-web-crypto tf-validate agent-check
     @echo -e "\033[1;32m🎉 Complete Multi-Plane QA Verification Passed Cleanly in Parallel!\033[0m"
     @echo -e "\033[1;36m💡 NEXT STEP: If on a feature branch, run 'just sync-version <vX.Y.Z>' and 'just pr-create <title>'.\033[0m"
 ```
@@ -118,9 +122,11 @@ Credence pairs optional native Antigravity lifecycle hook plugins with its harne
 
 | Guardrail Layer | Hook Lifecycle / Mechanism | Enforcement Behavior | Harness Scope |
 | :--- | :--- | :--- | :--- |
-| **`git-guardrails`** | Antigravity `PreToolUse` | Hard-blocks (`deny`) destructive git ops (`push --force`, `reset --hard`, `clean -f`, `branch -D`, `checkout .`, `restore .`) and forces interactive confirmation (`force_ask`) on standard `git push`. | Optional Antigravity plugin |
-| **`workspace-hygiene-hooks`** | Antigravity `PostToolUse` & `Stop` | Auto-formats edited workspace files via `ruff`/`prettier`/`gofmt`/`rustfmt` after writes and checks for stray root files before finishing a turn. | Optional Antigravity plugin |
-| **`credence-agent/scripts/install_hooks.py`** | Standard Git `commit-msg` hook | Enforces Credence's conventional commit format and 6 subsystem scopes (`governance`, `forensics`, `mesh`, `crypto`, `ui`, `ops`). | Universal (all harnesses & terminals) |
+| **`git-guardrails`** | Antigravity `PreToolUse` | Blocks destructive git ops; prompts on `git push` | Optional Antigravity plugin |
+| **`workspace-hygiene-hooks`** | `PostToolUse` & `Stop` | Auto-formats edits; checks stray root files | Optional Antigravity plugin |
+| **`install_hooks.py`** | Git `commit-msg` hook | Enforces conventional commits and 6 scopes | Universal (all harnesses) |
+
+*Details:* `git-guardrails` denies `push --force`, `reset --hard`, `clean -f`, `branch -D`, `checkout .`, and `restore .`. `workspace-hygiene-hooks` runs `ruff`, `prettier`, `gofmt`, or `rustfmt` after writes. `credence-agent/scripts/install_hooks.py` checks scopes `governance`, `forensics`, `mesh`, `crypto`, `ui`, and `ops`.
 
 ---
 

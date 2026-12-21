@@ -3,8 +3,9 @@ title: Watts-Strogatz Small-World Dynamics
 description: Mathematical formulation of small-world network topology (N=13, k=4,
   p=0.20), clustering coefficients, and epidemic gossip diffusion.
 since_version: v1.0.0
-verified_version: v2.33.1
+verified_version: v2.34.1
 last_verified: 2026-12-20
+last_edited: 2026-12-20
 ---
 
 # Watts-Strogatz Small-World Dynamics
@@ -27,79 +28,43 @@ Credence models its 13-node cluster and global overlay network on the **Watts-St
 
 ---
 
-## 2. Clustering Coefficient & Average Path Length
+## 2. Clustering Coefficient & Characteristic Path Length
 
-### High Clustering Coefficient ($C \approx 0.50$):
-The clustering coefficient measures the probability that two neighbors of a node are also neighbors of each other:
+### Ring & Small-World Clustering Coefficient
+On the unrewired regular ring lattice ($p = 0$) with even degree $k = 4$, the exact local clustering coefficient is:
 
-$$C(p) \approx \frac{3(k-2)}{4(k-1)} (1-p)^3$$
+$$C(0) = \frac{3(k - 2)}{4(k - 1)} = \frac{3(4 - 2)}{4(4 - 1)} = 0.50$$
 
-For $k=4, p=0.20$: $C \approx 0.486$.
+Under Barrat-Weigt small-world rewiring ($p = 0.20$), triangles survive when all three constituent edges remain unrewired:
 
-### Short Characteristic Path Length ($L \le 2.3$ hops):
-Despite having only 26 total edges, the average shortest path between any two arbitrary nodes is:
+$$C(p) \approx C(0) \cdot (1 - p)^3 = 0.50 \times (0.80)^3 = 0.256$$
 
-$$L \le 2.30 \text{ hops}$$
+As network size $N$ scales into the hundreds or thousands of nodes, $C(0.20) \approx 0.256$ remains $O(1)$—orders of magnitude higher than an Erdős-Rényi random graph of identical density ($C_{\text{rand}} = \frac{k}{N - 1} \to 0$)—preserving local multi-path corroboration around every node.
 
----
+### Logarithmic Characteristic Path Length ($L \le 2.30$ hops)
+With $\frac{N \cdot k}{2} = 26$ bidirectional WebSocket links across $N = 13$ nodes, random shortcuts collapse the diameter from $O(N / k)$ on a pure ring to logarithmic small-world scaling:
 
-## 3. Epidemic Gossip Diffusion (The Invariant Bible)
-
-When a node completes an audit and gossips the signed envelope:
-1. **Hop 1**: Reaches 4 direct neighbors ($T = 0 \text{ms} + \text{latency}$).
-2. **Hop 2**: Reaches 85% of the cluster ($T \approx 120 \text{ms}$).
-3. **Hop 3**: 100% saturation of all 13 nodes ($T \le 250 \text{ms}$).
-
-The Watts-Strogatz topology guarantees that every node receives signed attestations in $\le 3$ hops while minimizing redundant network socket overhead.
+$$L(N, k) = O\left(\frac{\ln N}{\ln k}\right), \quad L_{N=13, k=4, p=0.20} \le 2.30 \text{ hops}$$
 
 ---
-## Small-World Watts-Strogatz Lattice Dynamics
 
-The P2P gossip layer implements a Watts-Strogatz small-world graph ($N=13, k=4, p=0.15$) to minimize gossip propagation latency while ensuring Byzantine partition tolerance:
+## 3. Epidemic Gossip Diffusion & Dynamic Degree Governance
 
-$$\bar{L} \approx \frac{\ln(N)}{\ln(k)} \approx 1.84 \text{ hops}$$
+When a node signs an `AuditReport` and broadcasts `ANNOUNCE_ATTESTATION` (`MeshGossipRelay` in `credence/mesh/relay.py`):
+1. **Hop 1**: Reaches $k = 4$ direct WebSocket neighbors ($T \approx \text{link RTT}$).
+2. **Hop 2**: Reaches $\approx 85\%$ of the 13-node cluster ($T \approx 120\text{ms}$), with duplicate envelopes dropped in $O(1)$ by the 10,000-entry `LRUDeduplicator`.
+3. **Hop 3**: Saturates 100% of the 13-node cluster ($T \le 250\text{ms}$), well inside the default `gossip_ttl` ceiling.
 
-| Lattice Dimension | Parameter | Operational Impact |
-| :--- | :---: | :--- |
-| **Node Count ($N$)** | `13` | Smallest complete cluster for $3f+1$ Byzantine safety ($f=4$) |
-| **Mean Degree ($k$)** | `4` | Each node maintains 4 persistent WebSocket links |
-| **Rewiring Probability ($p$)** | `0.15` | Creates long-range short-cuts across global regions |
+### Profile-Adaptive Degree & Byzantine Quorum Scaling (`hardware_guard.py`)
+In live deployments, `compute_max_mesh_peers` scales peer degree and connection ceilings dynamically across operational profiles while enforcing the small-world connectivity lower bound $k \ge \max(2, \lceil 2 \ln N \rceil)$ and Byzantine fault tolerance $N \ge 3f + 1$ ($f = \lfloor(N - 1)/3\rfloor$):
 
----
-## Small-World Graph Properties in P2P Gossip
-
-A Watts-Strogatz lattice guarantees high clustering and short average path lengths, enabling sub-second gossip dissemination.
-
----
-## Technical Reference & Deployment Matrix
-
-| Parameter / Dimension | Configuration Value | Architectural Purpose |
-| :--- | :--- | :--- |
-| **Runtime Environment** | Python 3.12+ (Linux / macOS) | Core epistemic execution kernel |
-| **Transport Protocols** | stdio (Local) & SSE (Remote) | FastMCP 2.0 dual-transport substrate |
-| **State Storage Engine** | SQLAlchemy 2.0 Async (SQLite / Postgres) | Verifiable attestation and snapshot persistence |
-| **Frontend Standard** | Vanilla HTML5 / Native ES Modules | Zero-npm, zero-build client presentation |
+| Operational Profile | Peer Hunger Mode | Base Degree ($k$) | Connection Cap |
+| :--- | :--- | :---: | :---: |
+| **`OFFLINE` / `FREE` / `ECONOMY`** | `lean` | $2$ | $8 - 16$ peers |
+| **`BALANCED`** | `active` | $4$ | $48$ peers |
+| **`ULTRA`** | `voracious` | $8$ | $128$ peers |
 
 ```bash
-# Verify system configuration
-$ credence stats
+# Inspect live local node and P2P Watts-Strogatz quorum telemetry
+credence stats --mesh
 ```
-
----
-## Diagnostic Verification & Invariant Enforcement
-
-To ensure continuous compliance with system invariants, **Watts Strogatz Dynamics** is verified using shift-left integration test gates in the continuous integration pipeline:
-
-```bash
-# Execute focused test gate for this subsystem
-$ poetry run pytest tests/integration/test_mesh_cluster_gossip.py -v
-```
-
-| Verification Layer | Target Invariant | Execution Frequency | Verification Criterion |
-| :--- | :--- | :--- | :--- |
-| **Hermetic Isolation** | [`inv-hermetic-unit-tests`](/docs/invariants#inv-hermetic-unit-tests) | Pre-commit (<35s) | Zero network I/O & in-memory SQLite state |
-| **Attestation Custody**| [`inv-canonical-json-ed25519`](/docs/invariants#inv-canonical-json-ed25519) | On every evaluation | RFC 8785 canonical bytes & Ed25519 signature |
-| **Grounding Precision**| [`inv-verbatim-grounding`](/docs/invariants#inv-verbatim-grounding) | Continuous | Character-for-character DOM quote exactness ($G=1.00$) |
-| **Interface Parity** | [`inv-4way-parity-symmetric-web`](/docs/invariants#inv-multi-interface-parity)| Release gate | Synchronous CLI, FastMCP, TUI, and Web UI parity |
-
-By structuring verification across these four invariant gates, the Credence ecosystem guarantees total mathematical transparency, financial predictability, and complete architectural sovereignty across all operational environments.

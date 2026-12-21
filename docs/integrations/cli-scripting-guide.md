@@ -3,8 +3,9 @@ title: CLI Automation & Shell Scripting Guide
 description: Advanced shell automation using JSON output, jq filtering, parallel batch
   processing with xargs, and CI/CD PR review gates.
 since_version: v1.0.0
-verified_version: v2.33.1
+verified_version: v2.34.1
 last_verified: 2026-12-20
+last_edited: 2026-12-20
 ---
 
 # CLI Automation & Shell Scripting Guide
@@ -13,32 +14,32 @@ The **`credence` CLI** is built with rich formatting for human terminals and str
 
 ### CLI Exit Codes & CI Behavior
 
-| Exit Code | Classification | Meaning & Recommended CI Action |
+`credence check` (alias: `audit`) exits 0 when a report is produced and 1 if auditing returns no report. To gate CI on a suspicion score threshold, parse `--format json` with `jq`:
+
+| Exit Code | Meaning | Recommended CI Action |
 | :--- | :--- | :--- |
-| **`0`** | `RELIABLE / GROUNDED` | Suspicion score $< 25.0$, all citations verified. Pass PR. |
-| **`1`** | `QUESTIONABLE / DECEPTIVE` | Suspicion score $\ge 50.0$, fallacies or deceptive patterns detected. Fail PR. |
-| **`2`** | `OFFLINE HEURISTIC` | Evaluated under offline structural rules (quota preserved). |
-| **`3`** | `INGESTION ERROR` | Network timeout, SSRF rejection, or invalid target format. |
+| **0** | Report generated (check `.suspicion_score` in JSON) | Inspect score with `jq` to decide pass/fail |
+| **1** | No report returned / execution failure | Fail CI step and inspect logs |
 
 > [!TIP]
-> **Zero-Cost CI Runs**: Use `--profile FREE` in GitHub Actions and GitLab CI to run 100% offline structural heuristic audits in $< 0.1\text{s}$ at **$0.00 token cost**.
+> **Zero-Cost CI Runs**: Pass `--profile offline` in GitHub Actions or GitLab CI to run deterministic structural heuristics in under 0.1s at $0.00 token spend.
 
 ---
 
 ## 1. JSON Output & `jq` Filtering
 
-Extract specific fields from an audit report using `--json`:
+Extract specific fields from an audit report using `--format json`:
 
 ```bash
 # Get the calibrated suspicion score
-credence audit https://example.com/article --json | jq '.suspicion_score'
+credence check https://example.com/article --format json | jq '.suspicion_score'
 # Output: 42.5
 
 # List all grounded violation quotes
-credence audit https://example.com/article --json | jq -r '.violations[].quote'
+credence check https://example.com/article --format json | jq -r '.violations[].quote_or_element'
 
 # Extract the Ed25519 signature and evaluator key
-credence audit https://example.com/article --json | jq '{evaluator: .evaluator_pubkey, sig: .signature_ed25519}'
+credence check https://example.com/article --format json | jq '{evaluator: .node_pubkey, sig: .node_signature}'
 ```
 
 ---
@@ -49,7 +50,7 @@ To audit an entire list of URLs in parallel using local multi-core concurrency:
 
 ```bash
 # urls.txt contains 50 target links
-cat urls.txt | xargs -n 1 -P 4 -I {} credence audit {} --profile FREE --quiet
+cat urls.txt | xargs -n 1 -P 4 -I {} credence check {} --profile offline --format compact
 ```
 
 ---
@@ -82,7 +83,7 @@ jobs:
         run: |
           # Extract all http links from markdown and audit
           grep -oP 'https?://[^\s\)]+' README.md | while read -r url; do
-            score=$(credence audit "$url" --profile FREE --json | jq '.suspicion_score')
+            score=$(credence check "$url" --profile offline --format json | jq '.suspicion_score')
             echo "Audited $url: Score $score"
           done
 ```
@@ -94,34 +95,25 @@ jobs:
 Automate dynamic RSS/Atom discovery and run real-time background sifting:
 
 ```bash
-# Autodiscover feed endpoints dynamically from a website
-credence feed discover https://arstechnica.com
+# List subscribed feeds and Sentinel status
+credence feeds list
 
-# Pre-flight forensic audit on a candidate feed
-credence feed inspect https://example.com/rss.xml
+# View subscribed feed status
+credence feeds status
 
-# View live feed health rankings (F_j score, topic entropy, suspicion)
-credence feed health
-
-# Launch real-time background sifter daemon
-credence sifter --interval 300 --profile balanced
+# Trigger an on-demand sifter cycle (continuous polling runs inside `credence serve`)
+credence sifter --burst
 ```
 
 ---
 
 ## 5. Daily Morning Epistemic Digest Generation
 
-Compile daily intelligence briefings for newsletters, Slack webhooks, or automated reports:
+Compile the 24-hour Morning Epistemic Digest in the terminal (for JSON output, use the FastMCP `credence_generate_digest(hours=24)` tool or `credence://digest/morning`):
 
 ```bash
-# Terminal high-contrast view
-credence digest --format terminal
-
-# Export to clean Markdown for static sites / newsletters
-credence digest --format markdown --output /srv/web/morning_brief.md --hours 24
-
-# Stream JSON for custom alerting pipes
-credence digest --format json | jq '{clean: .clean_articles_count, flagged: .flagged_articles_count, tokens_saved: .estimated_tokens_saved}'
+# Display the past 24 hours in the terminal
+credence digest --hours 24
 ```
 
 ---
@@ -162,10 +154,15 @@ Run an automated volunteer worker contributing compute to the public mempool:
 # Basic worker connecting to community node
 uvx --from git+https://github.com/artibyrd/credence credence worker --node https://credence.run
 
-# Worker running local Ollama or vLLM open-weights model
+# Worker running local Ollama open-weights model
 uvx --from git+https://github.com/artibyrd/credence credence worker \
   --node https://credence.run \
-  --model ollama/llama3.3:70b \
+  --model ollama/llama3.3:70b
+
+# Or OpenAI-compatible endpoint (vLLM / LM Studio / Ollama /v1)
+uvx --from git+https://github.com/artibyrd/credence credence worker \
+  --node https://credence.run \
+  --model llama3.3:70b \
   --api-base http://localhost:11434/v1
 
 # Paired worker with Self-Serve Affinity accelerating local IDE queries

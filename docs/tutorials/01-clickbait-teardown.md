@@ -2,117 +2,95 @@
 title: 'Tutorial 01: Dissecting Sensationalized Headlines & Clickbait'
 description: Learn how Credence uses offline heuristic regexes and syllogistic reasoning to tear down hyperbolic headlines.
 since_version: v1.0.0
-verified_version: v2.33.1
+verified_version: v2.34.1
 last_verified: 2026-12-20
 sidebar:
   order: 1
+last_edited: 2026-12-20
 ---
 
 # Tutorial 01: Dissecting Sensationalized Headlines & Clickbait
 
-In this hands-on tutorial, you will learn how Credence analyzes sensationalized headlines, detects emotional manipulation, and calculates the **Clickbait Severity Index (CSI)** using both offline heuristics and reasoning models.
+In this hands-on tutorial, you will run a Credence audit on a hyperbolic headline and inspect the rule violations, grounding ratio, and calibrated suspicion score that Credence produces.
 
 ---
 
 ## 1. The Anatomy of Clickbait
 
-Clickbait relies on specific linguistic patterns designed to trigger dopamine responses and exploit curiosity gaps:
-1. **The Curiosity Gap**: Deliberately withholding the core subject (`"You won't believe what happened next..."`).
-2. **Superlative Saturation**: Excessive use of extreme adjectives (`"Shocking"`, `"Mind-blowing"`, `"Unbelievable"`).
-3. **Emotional Provocation**: Framing neutral events in high-arousal moral outrage terms.
+Clickbait relies on predictable linguistic patterns to drive clicks:
+1. **The Curiosity Gap**: Withholding the core fact until after the click (for example, "You won't believe what happened next").
+2. **Superlative Saturation**: Overusing extreme adjectives like "Shocking", "Mind-blowing", or "Unbelievable".
+3. **Emotional Provocation**: Framing ordinary events in high-arousal outrage or panic language.
 
 ---
 
 ## 2. Running Your First Clickbait Audit
 
-Execute an audit on a hyperbolic headline using the CLI:
+Run an audit from your terminal using `credence audit` (an alias for `credence check`). By default, the CLI runs the free tier profile on Gemini 4 Hydrogen with minimal thinking. Pass `--profile offline` for zero-token structural heuristics, or `--profile balanced` for deeper reasoning.
 
 ```bash
-# Basic audit using the default BALANCED profile (1,024 thinking tokens)
-$ credence audit "https://example-news-blog.com/shocking-breakthrough-revealed"
+# Default CLI profile: Gemini 4 Hydrogen (minimal thinking)
+credence audit "https://example-news-blog.com/shocking-breakthrough-revealed"
 
-# Run in FREE offline mode (0 tokens, 100% heuristic regexes)
-$ credence audit "https://example-news-blog.com/shocking-breakthrough-revealed" --profile free
+# Zero-token offline structural heuristics (experimental, 25% confidence ceiling)
+credence audit "https://example-news-blog.com/shocking-breakthrough-revealed" --profile offline
+
+# Deeper analysis with Gemini 4 Hydrogen (medium thinking) and Gemini 4 Neon escalation
+credence audit "https://example-news-blog.com/shocking-breakthrough-revealed" --profile balanced --format json
 ```
 
-### Understanding the Terminal Output
+> [!TIP]
+> Pass `--format json` for machine-readable output in scripts or CI. Supported formats are human, json, compact, ndjson, and tsv.
+
+### Sample JSON Output (Illustrative)
 
 ```json
 {
   "url": "https://example-news-blog.com/shocking-breakthrough",
   "classification": "SUSPICIOUS",
   "suspicion_score": 58.4,
-  "grounding_ratio": 0.42,
-  "verdict": "Low grounding ratio and unverified claims"
+  "confidence_score": 0.88,
+  "violations": [
+    {
+      "rule_id": "SPJ-1.2",
+      "severity": 4,
+      "quote_or_element": "Scientists confirm miracle discovery that changes everything"
+    },
+    {
+      "rule_id": "SPJ-1.3",
+      "severity": 3,
+      "quote_or_element": "According to anonymous insiders close to the project"
+    }
+  ]
 }
 ```
+
+Credence maps the calibrated suspicion score (0 to 100) to four main bands: `CLEAN` (0–15), `LOW_SUSPICION` (15.1–40), `SUSPICIOUS` (40.1–70), and `DECEPTIVE` (above 70).
 
 ---
 
 ## 3. Dissecting the Forensic Evidence
 
-Credence compares the extracted headline against the core claim entities extracted from the article DOM:
-- **Headline Claim**: `"Scientists Reveal Miracle Cancer Cure!"`
-- **Article Body Reality**: Study conducted in petri dishes on isolated cell cultures with no clinical trials.
-- **Verdict**: Critical headline-body dissonance violation (`SPJ-1.1`), elevating suspicion by $+35.0$ points.
+Credence compares the page headline against the extracted article body text (the cleaned DOM, or HTML document text) and checks every cited quote verbatim against that text:
+
+- **Headline claim**: "Scientists Reveal Miracle Cancer Cure!"
+- **Article body reality**: Lab study conducted in petri dishes on isolated cell cultures with no clinical trials.
+- **Flagged rules**:
+  - `SPJ-1.2` (**Headline / Body Distortion**, severity 4): The headline grossly exaggerates what the body supports.
+  - `SPJ-1.3` (**Uncorroborated Anonymous Sourcing**, severity 3): Damaging or sweeping claims rely on unnamed insiders without corroboration.
+
+| Signal | What Credence Checks | Example Finding | Verdict |
+| :--- | :--- | :--- | :--- |
+| **Headline vs. body** | Title assertions vs. body text | Exaggerated "miracle cure" claim | Triggers `SPJ-1.2` |
+| **Verbatim grounding (G)** | Cited quote matches extracted text | Quote missing or altered (G < 1.00) | Fails G = 1.00 gate |
+| **Unnamed attribution** | Uncorroborated anonymous sources | "Anonymous insiders" with no detail | Triggers `SPJ-1.3` |
+
+Grounding ratio (G) measures whether every quoted citation matches the source text character-for-character; G = 1.00 means zero paraphrasing or hallucinated quotes. To inspect every rule ID across the Society of Professional Journalists (SPJ) and logical fallacy catalogs, run `credence taxonomies`.
 
 ---
 
 ## 4. Next Steps
 
-* 🎓 [Tutorial 02: Poe's Law & Satire Cloaking](02-satire-vs-disinformation.md)
-* 🤖 [Tutorial 03: FastMCP 2.0 with Claude & Cursor](03-claude-cursor-fastmcp.md)
-
----
-## Step-by-Step CLI Forensic Teardown
-
-To deconstruct sensationalist clickbait and unnamed sourcing using the Credence CLI, follow these sequential steps:
-
-### Step 1: Execute Heuristic & Claim Analysis
-```bash
-$ credence audit https://example.com/shocking-breakthrough --verbose
-```
-
-### Step 2: Interpret the Multi-Vector Forensic Output
-```json
-{
-  "url": "https://example.com/shocking-breakthrough",
-  "clickbait_index": 84.5,
-  "superlative_density": 0.12,
-  "verbatim_grounding_ratio": 0.42,
-  "suspicion_score": 58.4,
-  "classification": "SUSPICIOUS",
-  "violations": [
-    { "rule_id": "SPJ-1.1", "severity": "HIGH", "quote": "Scientists confirm miracle discovery that changes everything" },
-    { "rule_id": "IEP-SRC-3", "severity": "MEDIUM", "quote": "According to anonymous insiders close to the project" }
-  ]
-}
-```
-
-| Detection Vector | Metric Formula / Pattern | Measured Value | Threshold & Verdict |
-| :--- | :--- | :---: | :--- |
-| **Clickbait Title Index** | Superlatives / Total Title Tokens | `84.5 / 100` | Exceeds 60.0 (Flagged) |
-| **Verbatim Grounding ($G$)** | Cited DOM Text / Claim Text | `0.42` | Fails $G=1.00$ mandate |
-| **Unnamed Attribution** | `regex: anonymous (sources / insiders / officials)` | `2 occurrences` | Triggers SPJ-1.1 warning |
-
----
-## Hands-On Clickbait Analysis and Claim Extraction
-
-Practical tutorial demonstrating how to extract assertions, identify unnamed sources, and interpret suspicion scores.
-
----
-## Summary Verification Checklist & Command Reference
-
-Complete the following validation steps to confirm successful execution of **01 Clickbait Teardown**:
-
-| Verification Step | Target Output / State | Troubleshooting Action |
-| :--- | :--- | :--- |
-| **1. Identity Check** | Valid Ed25519 public key printed | Run `credence germinate` to mint identity |
-| **2. Storage Status** | SQLite WAL state store initialized | Verify directory write permissions (`chmod 0755 data/`) |
-| **3. Mesh Peering** | Connected to $\ge 3$ seed peers | Check firewall WebSocket ports (`8080/tcp`) |
-| **4. Attestation Proof**| RFC 8785 signed JSON receipt minted | Verify `assets/attestations.json` sync |
-
-```bash
-# Execute end-to-end verification
-$ credence stats --json
-```
+- [Tutorial 02: Poe's Law & Satire Cloaking](02-satire-vs-disinformation.md)
+- [Tutorial 03: FastMCP 2.0 with Claude & Cursor](03-claude-cursor-fastmcp.md)
+- [The Invariant Bible: Verbatim Grounding](../invariants.md#inv-verbatim-grounding)

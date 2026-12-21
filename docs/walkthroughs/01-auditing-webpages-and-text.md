@@ -3,36 +3,37 @@ title: 'Feature Walkthrough: Webpage & Prose Epistemic Auditing'
 description: Comprehensive multi-interface walkthrough for auditing live URLs and
   raw prose text across CLI, FastMCP 2.0, Python SDK, and Zero-Build Web UI.
 since_version: v1.0.0
-verified_version: v2.33.1
+verified_version: v2.34.1
 last_verified: 2026-12-20
 sidebar:
   order: 1
+last_edited: 2026-12-20
 ---
 
 # Feature Walkthrough: Webpage & Prose Epistemic Auditing
 
-Learn how to audit digital media, news articles, and raw prose against formal journalistic ethics (SPJ), logical fallacies (IEP), and deceptive UI patterns across all supported interfaces.
+Learn how to audit live URLs and raw prose against journalistic ethics (SPJ), logical fallacies (IEP), and deceptive patterns across CLI, FastMCP 2.0, Python, Web UI, and Textual TUI.
 
 > [!NOTE]
-> **Persistent Interface Preference**: Selecting a tab below saves your preference (`localStorage`). As you navigate across documentation pages, all tabbed examples will automatically match your selected interface.
+> Selecting a tab below saves your preference in `localStorage` so tabbed examples across the portal stay aligned with your workflow.
 
 ---
 
 ## 1. Auditing a Live Webpage URL
 
-Audit any public URL for journalistic bias, missing citations, deceptive UI, or satire.
+Audit any public URL for unsupported claims, missing citations, deceptive framing, or satire.
 
 :::tabs
 === CLI
 ```bash
-# Basic audit with default Balanced profile (1,024 thinking tokens)
+# Default CLI profile: Gemini 4 Hydrogen (minimal thinking)
 credence audit "https://arstechnica.com/science/2026/08/fusion-breakthrough"
 
-# Free offline heuristic audit (0 tokens, instant CI gate)
-credence audit "https://arstechnica.com/science/2026/08/fusion-breakthrough" --profile FREE
+# Zero-token offline structural heuristics (experimental, 25% confidence ceiling)
+credence audit "https://arstechnica.com/science/2026/08/fusion-breakthrough" --profile offline
 
-# Deep investigative audit with 8k thinking tokens
-credence audit "https://arstechnica.com/science/2026/08/fusion-breakthrough" --profile ULTRA
+# Deeper analysis with Gemini 4 Neon (high thinking) and Carbon escalation
+credence audit "https://arstechnica.com/science/2026/08/fusion-breakthrough" --profile ultra --format json
 ```
 
 === FastMCP 2.0 (Claude / Cursor)
@@ -44,7 +45,7 @@ credence audit "https://arstechnica.com/science/2026/08/fusion-breakthrough" --p
     "name": "credence_check_url",
     "arguments": {
       "url": "https://arstechnica.com/science/2026/08/fusion-breakthrough",
-      "cost_profile": "BALANCED"
+      "profile": "balanced"
     }
   }
 }
@@ -53,17 +54,17 @@ credence audit "https://arstechnica.com/science/2026/08/fusion-breakthrough" --p
 === Python SDK
 ```python
 import asyncio
-from credence import CredenceEngine
+from credence.config import COST_PROFILES, CostProfile
+from credence.pipeline.evaluator import audit_url
 
 async def main():
-    engine = CredenceEngine()
-    report = await engine.audit_url(
+    report = await audit_url(
         url="https://arstechnica.com/science/2026/08/fusion-breakthrough",
-        profile="BALANCED"
+        profile_override=COST_PROFILES[CostProfile.BALANCED],
     )
     print(f"Suspicion Score: {report.suspicion_score}")
     print(f"Classification: {report.classification}")
-    print(f"Ed25519 Signature: {report.signature_ed25519[:16]}...")
+    print(f"Ed25519 Signature: {(report.node_signature or '')[:16]}")
 
 asyncio.run(main())
 ```
@@ -71,36 +72,32 @@ asyncio.run(main())
 === Zero-Build Web UI
 1. Navigate to **[credence.report](https://credence.report)** in your browser.
 2. Enter `https://arstechnica.com/science/2026/08/fusion-breakthrough` into the URL field.
-3. Select **Balanced (4k Thinking)**.
-4. Click **Run Epistemic Audit** to view rendered DOM highlights and character-offset verification in real time.
+3. Select **Balanced** (Gemini 4 Hydrogen with Neon escalation).
+4. Click **Run Epistemic Audit** to view grounded findings and character-offset citations.
 
-=== 📟 Textual TUI Workstation
+=== Textual TUI Workstation
 1. Launch `credence tui`.
 2. Press `/` to open the **Target URL Audit** modal.
 3. Enter `https://arstechnica.com/science/2026/08/fusion-breakthrough` and press `Enter`.
-4. Inspect the split-screen report:
-   - **Top Banner**: Calibrated suspicion score, classification badge, and density per 1k words.
-   - **Left Panel**: Itemized grounded findings table with severity indicators (1–5).
-   - **Right Panel**: In-context cited excerpts and specialist reasoning.
-   - Press `f` to live-filter findings by keyword (e.g. `MED`, `SPJ`, `fallacy`).
+4. Inspect the split-screen report (summary banner, findings table, and cited excerpts).
 
 ![Credence TUI Inspector](../../assets/tui/01-inspector-rich.svg)
 :::
 
 ---
 
-## 2. Auditing Raw Unstructured Prose (Zero Scraping Overhead)
+## 2. Auditing Raw Unstructured Prose
 
-When evaluating draft articles, emails, or offline snippets, audit raw text directly without network requests.
+When checking draft articles, emails, or offline snippets, evaluate raw text directly without scraping overhead.
 
 :::tabs
 === CLI
 ```bash
-# Audit raw text directly from shell pipeline
-echo "Preliminary in-vitro lab studies definitively prove that drinking green tea cures 100% of human cancers immediately." | credence evaluate -
+# Audit raw text piped over stdin
+echo "Preliminary in-vitro lab studies definitively prove that green tea cures all human cancers." | credence evaluate -
 
-# Audit text from a local markdown file
-credence evaluate --file draft_article.md --title "Draft Medical Report"
+# Audit text read from a local markdown file
+cat draft_article.md | credence evaluate - --profile balanced
 ```
 
 === FastMCP 2.0 (Claude / Cursor)
@@ -111,7 +108,7 @@ credence evaluate --file draft_article.md --title "Draft Medical Report"
   "params": {
     "name": "credence_evaluate_text",
     "arguments": {
-      "text": "Preliminary in-vitro lab studies definitively prove that drinking green tea cures 100% of human cancers immediately.",
+      "text": "Preliminary in-vitro lab studies definitively prove that green tea cures all human cancers.",
       "title": "Draft Medical Report"
     }
   }
@@ -120,22 +117,21 @@ credence evaluate --file draft_article.md --title "Draft Medical Report"
 
 === Python SDK
 ```python
-from credence import CredenceEngine
+from credence.pipeline.evaluator import evaluate_standalone_text
 
-engine = CredenceEngine()
-report = await engine.evaluate_text(
-    text="Preliminary in-vitro lab studies definitively prove that drinking green tea cures 100% of human cancers immediately.",
-    title="Draft Medical Report"
+report = await evaluate_standalone_text(
+    text="Preliminary in-vitro lab studies definitively prove that green tea cures all human cancers.",
+    title="Draft Medical Report",
 )
 
 for v in report.violations:
-    print(f"[{v.rule_id}] Sev {v.severity}: {v.quote}")
+    print(f"[{v.rule_id}] Sev {v.severity}: {v.quote_or_element}")
 ```
 
-=== 📟 Textual TUI Workstation
-1. In `credence tui`, press `/` to audit or paste content into the terminal inspector.
-2. Press `v` to cycle between **Rich Takeaway**, **Compact Digest**, and **Raw RFC 8785 JSON** view modes.
-3. Review flagged deceptions with instant severity highlighting and grounding checks.
+=== Textual TUI Workstation
+1. In `credence tui`, press `/` to audit content from the terminal inspector.
+2. Press `v` to cycle epistemic view lenses (**Rich**, **Compact**, and **Forensic**).
+3. Review flagged violations alongside exact quoted text.
 
 ![Credence TUI Compact View](../../assets/tui/02-inspector-compact.svg)
 :::
@@ -144,12 +140,11 @@ for v in report.violations:
 
 ## 3. Verifying Cryptographic Attestations
 
-Verify an Ed25519 signature and verbatim DOM offsets against the canonical RFC 8785 envelope.
+Verify an Ed25519 signature over canonical RFC 8785 JSON bytes (deterministic key ordering for exact hash matching).
 
 :::tabs
 === CLI
 ```bash
-# Verify attestation JSON payload
 credence verify attestation.json
 ```
 
@@ -161,7 +156,7 @@ credence verify attestation.json
   "params": {
     "name": "credence_verify_attestation",
     "arguments": {
-      "signed_attestation_json": "{\"content_sha256\": \"...\", \"signature_ed25519\": \"...\"}"
+      "signed_attestation_json": "{\"content_sha256\": \"...\", \"node_signature\": \"...\"}"
     }
   }
 }
@@ -169,9 +164,11 @@ credence verify attestation.json
 
 === Python SDK
 ```python
-from credence.identity import verify_attestation_envelope
+from credence.identity import verify_attestation_signature
+from credence.pipeline.schemas import AuditReport
 
-is_valid = verify_attestation_envelope(attestation_dict)
+report = AuditReport.model_validate(attestation_dict)
+is_valid = verify_attestation_signature(report)
 print(f"Attestation Valid: {is_valid}")
 ```
 
@@ -186,24 +183,26 @@ const isValid = await window.crypto.subtle.verify(
 );
 ```
 
-=== 📟 Textual TUI Workstation
-1. Launch `credence tui` and select any audit in the **Recent Audits** sidebar (`Up`/`Down` arrows).
-2. The header automatically verifies the cryptographic signature: `[✓ Signed]` or `[Unsigned]`.
-3. Press `6` to jump to the **Node Identity** pane to inspect your local Ed25519 public key and attestation capabilities.
+=== Textual TUI Workstation
+1. Launch `credence tui` and select any audit in the **Recent Audits** sidebar.
+2. Check the signature verification indicator in the header.
+3. Press `7` to jump to the **Node Identity** pane and inspect your local Ed25519 public key.
 
 ![Credence Node Identity](../../assets/tui/10-node-identity.svg)
 :::
 
 ---
 
-## 4. Operational Comparison Matrix
+## 4. Interface Comparison
 
-| Feature / Interface | CLI (`credence`) | FastMCP 2.0 | Python SDK | Zero-Build Web | Textual TUI |
-| :--- | :--- | :--- | :--- | :--- | :--- |
-| **Audit URL** | `credence audit` | `credence_check_url` | `.audit_url()` | Interactive Input | TUI Modal |
-| **Evaluate Raw Prose** | `credence evaluate` | `credence_evaluate_text` | `.evaluate_text()` | Textarea Input | TUI Modal |
-| **Ed25519 Verification** | `credence verify` | `credence_verify_attestation` | `.verify_envelope()` | `window.crypto` | Auto-verify |
-| **Primary Audience** | DevOps & Shell Scripts | Claude, Cursor, AI Agents | Python Devs & Data Science | End Users & Readers | Power Operators |
+| Interface | URL Audit | Raw Prose | Best For |
+| :--- | :--- | :--- | :--- |
+| **CLI** (`credence`) | `credence audit` | `credence evaluate` | Scripts and CI pipelines |
+| **FastMCP 2.0** | `credence_check_url` | `credence_evaluate_text` | Claude, Cursor, and agents |
+| **Python SDK** | `audit_url()` | `evaluate_standalone_text()` | Apps and data notebooks |
+| **Web UI / TUI** | [credence.report](https://credence.report) / `/` | Textarea / `/` | Interactive review |
+
+Use `credence verify` (CLI), `credence_verify_attestation` (MCP), `verify_attestation_signature()` (Python), or `window.crypto.subtle.verify` (browser) to validate Ed25519 receipts offline.
 
 > [!TIP]
-> Use `--profile FREE` for hermetic CI pipelines to perform offline structural audits in $< 0.1\text{s}$ at **$0.00 token cost**.
+> Pass `--profile offline` in hermetic CI jobs for zero-token structural checks with zero network calls.

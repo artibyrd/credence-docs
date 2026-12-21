@@ -3,8 +3,9 @@ title: 'Operational Guide: Docker Compose 5-Minute Quickstart'
 description: Quickstart guide for launching a sovereign Credence node or full-stack
   cluster locally using Docker Compose in under 5 minutes.
 since_version: v1.18.0
-verified_version: v2.33.1
+verified_version: v2.34.1
 last_verified: 2026-12-20
+last_edited: 2026-12-20
 ---
 
 # Operational Guide: Docker Compose 5-Minute Quickstart
@@ -29,8 +30,8 @@ The Basic configuration runs Credence with an embedded SQLite WAL database and l
 # 1. Clone repository
 git clone https://github.com/artibyrd/credence.git && cd credence
 
-# 2. Set your Gemini API Key
-export GEMINI_API_KEY="your_api_key_here"
+# 2. Set your Gemini API Key (docker-compose.yml reads CREDENCE_GEMINI_API_KEY)
+export CREDENCE_GEMINI_API_KEY="your_api_key_here"
 
 # 3. Launch container
 docker compose up -d
@@ -78,27 +79,32 @@ docker compose down -v
 ```
 
 ---
-## Docker Compose Multi-Container Orchestration
 
-For self-hosters deploying a complete production-grade Credence cluster on a single VPS or dedicated server:
+## 5. Single-Node Production Compose Reference
+
+For a minimal self-hosted deployment matching the repository's `docker-compose.yml` contract (port 8000, `ENV=production`, `CREDENCE_GEMINI_API_KEY`):
 
 ```yaml
-version: '3.8'
 services:
-  credence-server:
-    image: ghcr.io/artibyrd/credence:v2.16.2
-    container_name: credence-server
+  credence:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: credence-node
     restart: unless-stopped
     ports:
-      - "8080:8080"
+      - "8000:8000"
     environment:
-      - CREDENCE_ENV=production
-      - GEMINI_API_KEY=${GEMINI_API_KEY}
-      - DATABASE_URL=sqlite+aiosqlite:////data/credence.db
+      - ENV=production
+      - CREDENCE_PROFILE=economy
+      - CREDENCE_GEMINI_API_KEY=${CREDENCE_GEMINI_API_KEY:-}
+      - DATABASE_URL=sqlite+aiosqlite:///data/credence.db
+      - STORAGE_BACKEND=local
+      - SNAPSHOT_DIR=/data/snapshots
     volumes:
       - credence-data:/data
     healthcheck:
-      test: ["CMD", "curl", "-f", "http://localhost:8080/health"]
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://localhost:8000/health')"]
       interval: 15s
       timeout: 5s
       retries: 3
@@ -107,30 +113,15 @@ volumes:
   credence-data:
 ```
 
-| Deployment Parameter | Value | Description |
+| Parameter | Value | Description |
 | :--- | :--- | :--- |
-| **Container Port** | `8080` | Starlette REST & FastMCP SSE endpoint |
-| **Persistent Volume** | `/data` | SQLite WAL state store and node Ed25519 identity |
-| **Healthcheck Interval**| `15s` | Docker daemon automatic restart on failure |
+| **Container Port** | `8000` | Starlette REST & FastMCP SSE endpoint |
+| **Persistent Volume** | `/data` | SQLite WAL store, snapshots, and `node_identity.key` |
+| **Healthcheck Interval** | 15s | Probed against `http://localhost:8000/health` |
 
----
-## Production-Ready Docker Compose Multi-Service Stack
-
-Deploying Credence with Docker Compose provides an instant, self-contained node stack with automatic restart policies.
-
----
-## Production Operational Runbook & Maintenance Protocols
-
-When managing **Docker Compose Quickstart** in production, operators should adhere to the following maintenance procedures:
-
-| Operational Phase | Frequency | Standard Command / Tool | Verification Target |
-| :--- | :--- | :--- | :--- |
-| **Pre-Flight Health Check** | Prior to deploy | `just preflight` | Toolchain, Python 3.12, Docker status |
-| **Diagnostic Scan** | Hourly (Automated) | `credence stats --json` | Latency, memory usage, token headroom |
-| **State Pruning** | Weekly | `credence db prune --retention-days 30` | SQLite WAL cleanup & disk optimization |
-| **Failover Drill** | Monthly | `credence db backup --verify-replica` | Cross-region replica readiness verification |
+Verify Compose config and runtime state with:
 
 ```bash
-# Verify operational readiness
-$ credence stats --detailed
+docker compose config
+poetry run pytest tests/integration/test_docker_compose_config.py -v
 ```

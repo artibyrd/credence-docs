@@ -2,130 +2,80 @@
 title: 'Tutorial 11: Autonomous Node Germination & Swarm Ignition'
 description: Bootstrap a self-healing node swarm in under 30 seconds using the automated ignition sequence.
 since_version: v1.12.0
-verified_version: v2.33.1
+verified_version: v2.34.1
 last_verified: 2026-12-20
 sidebar:
   order: 11
+last_edited: 2026-12-20
 ---
 
 # Tutorial 11: Autonomous Node Germination & Swarm Ignition
 
-In this tutorial, you will execute the automated **Node Germination & Swarm Ignition** sequence, bringing a fresh host from an uninitialized state to an active, peering node in under **30 seconds**.
+In this tutorial, you will run the automated **node germination** sequence — taking a fresh local workspace from zero state to an initialized Ed25519 identity, SQLite WAL database, and baseline audit burst.
 
 ---
 
-## 1. Single-Command Node Germination
+## 1. One-Command Onboarding (`just ignite`)
 
-Run the pre-approved `just ignite` recipe:
-
-```bash
-# Using standard Justfile recipe
-$ just ignite
-```
-
-Or via direct CLI invocation:
+From the `credence` repository root, run the `just ignite` recipe (installs dependencies, runs preflight checks, bootstraps a local admin key, germinates, runs mock E2E tests, and runs `just doctor`):
 
 ```bash
-# Direct germination with custom burst verification depth
-$ credence germinate --burst 3 --alias "swarm-worker-01"
+just ignite
 ```
 
-### What Happens Behind the Scenes:
-1. **Genesis (<0.5s)**: High-entropy Ed25519 keypair minted with POSIX `0600` permissions.
-2. **State Store (<1.0s)**: SQLite Write-Ahead Logging (WAL) initialized with busy timeouts.
-3. **Seed Discovery (<2.0s)**: Downloads seed list from `seeds.credence.nexus` and discovers peers via DNS SRV.
-4. **Miracle-Gro Burst (<15.0s)**: Audits 3 canonical benchmark articles to self-certify scoring heuristics and establish initial node quality ($Q_i \ge 0.90$).
+Or invoke germination directly with the CLI (accepts `--burst`, `--no-mesh`, and `--profile` with free, balanced, or ultra):
+
+```bash
+# Direct germination with 3 burst items and free profile
+credence germinate --burst 3 --profile free
+
+# Offline-safe germination without peer mesh sync
+credence germinate --burst 1 --no-mesh --profile free
+```
+
+### What Germination Does
+
+1. **Identity generation**: Creates an Ed25519 keypair at `data/node_identity.key` (inspect with `credence identity show`).
+2. **State store setup**: Initializes SQLite with write-ahead logging (WAL) at `data/credence.db`.
+3. **Optional peer sync**: Seeds from peer lists unless `--no-mesh` is passed.
+4. **Initial audit burst**: Evaluates `--burst` starter items to populate local telemetry.
 
 ---
 
 ## 2. Launching Unified Services
 
-Start the unified FastMCP 2.0 SSE transport, REST API, and background feed sifter:
+Start the FastAPI REST API and FastMCP server (serving Streamable HTTP on `/mcp` and legacy `/sse`):
 
 ```bash
-# Launch unified FastMCP SSE + REST API + Background Sifter
-$ credence serve --transport sse --port 8765 --sifter
+credence serve --transport sse --port 8000
 ```
+
+To run the full local dual-plane dev stack (backend on port 8000 plus static web UIs on port 8080), use `just dev`.
 
 ---
 
-## 3. Verifying Swarm Health (`credence doctor`)
+## 3. Verifying Node Health (`credence stats` & `just doctor`)
 
-Run the comprehensive health probe:
+Print local node and mesh telemetry as JSON:
 
 ```bash
-$ credence stats
+credence stats
+credence stats --mesh
 ```
 
-```json
-{
-  "sqlite_wal_state_store": { "status": "HEALTHY", "latency_ms": 0.01 },
-  "ed25519_node_identity": { "status": "VERIFIED", "pubkey": "9580dc9160..." },
-  "p2p_gossip_connectivity": { "status": "ACTIVE", "connected_peers": 4 },
-  "token_safety_governor": { "status": "ONLINE", "headroom_pct": 85.0 },
-  "fastmcp_substrate": { "status": "READY", "transports": ["stdio", "sse"] }
-}
-```
+For a multi-plane diagnostic check (agent workspace, Cloud Run, Cloudflare edge, and Terraform), run `just doctor`.
+
+| Subsystem | Verification Command | What It Checks |
+| :--- | :--- | :--- |
+| **Node identity** | `credence identity show` | Ed25519 public key and keyfile path |
+| **Local DB & backups** | `credence db status` | Storage backend and retained snapshots |
+| **Mesh telemetry** | `credence stats --mesh` | Active peers and Byzantine quorum |
+| **Unit lifecycle gate** | `poetry run pytest tests/unit/lifecycle/test_germinate_lifecycle.py -v` | Blank-DB genesis & restore flows |
 
 ---
 
 ## 4. Next Steps
 
-* 🎓 [Tutorial 12: Climbing the Epistemic Tiers](12-climbing-the-epistemic-tiers.md)
-* ☁️ [Google Cloud Run Deployment Guide](../deployment-cloudrun.md)
-
----
-## Node Germination & Doctor Diagnostics
-
-```bash
-# Run complete system diagnostic health check
-$ credence stats --json
-```
-
-| Subsystem Component | Health Status | Verification Metric |
-| :--- | :--- | :--- |
-| **SQLite WAL State Store** | `HEALTHY` | 0.01ms query latency |
-| **Ed25519 Node Identity** | `VERIFIED` | Public key: `9580dc9160...` |
-| **P2P Gossip Connectivity** | `ACTIVE` | 4 connected peers |
-| **Token Safety Governor** | `ONLINE` | 85.0% headroom remaining |
-
----
-## Rapid Node Germination and Health Verification
-
-Guide to minting Ed25519 identities, running doctor checks, and verifying local database health.
-
----
-## Summary Verification Checklist & Command Reference
-
-Complete the following validation steps to confirm successful execution of **11 Autonomous Node Germination And Swarm Ignition**:
-
-| Verification Step | Target Output / State | Troubleshooting Action |
-| :--- | :--- | :--- |
-| **1. Identity Check** | Valid Ed25519 public key printed | Run `credence germinate` to mint identity |
-| **2. Storage Status** | SQLite WAL state store initialized | Verify directory write permissions (`chmod 0755 data/`) |
-| **3. Mesh Peering** | Connected to $\ge 3$ seed peers | Check firewall WebSocket ports (`8080/tcp`) |
-| **4. Attestation Proof**| RFC 8785 signed JSON receipt minted | Verify `assets/attestations.json` sync |
-
-```bash
-# Execute end-to-end verification
-$ credence stats --json
-```
-
----
-## Diagnostic Verification & Invariant Enforcement
-
-To ensure continuous compliance with system invariants, **11 Autonomous Node Germination And Swarm Ignition** is verified using shift-left integration test gates in the continuous integration pipeline:
-
-```bash
-# Execute focused test gate for this subsystem
-$ poetry run pytest tests/unit/lifecycle/test_germinate_lifecycle.py -v
-```
-
-| Verification Layer | Target Invariant | Execution Frequency | Verification Criterion |
-| :--- | :--- | :--- | :--- |
-| **Hermetic Isolation** | [`inv-hermetic-unit-tests`](/docs/invariants#inv-hermetic-unit-tests) | Pre-commit (<35s) | Zero network I/O & in-memory SQLite state |
-| **Attestation Custody**| [`inv-canonical-json-ed25519`](/docs/invariants#inv-canonical-json-ed25519) | On every evaluation | RFC 8785 canonical bytes & Ed25519 signature |
-| **Grounding Precision**| [`inv-verbatim-grounding`](/docs/invariants#inv-verbatim-grounding) | Continuous | Character-for-character DOM quote exactness ($G=1.00$) |
-| **Interface Parity** | [`inv-4way-parity-symmetric-web`](/docs/invariants#inv-multi-interface-parity)| Release gate | Synchronous CLI, FastMCP, TUI, and Web UI parity |
-
-By structuring verification across these four invariant gates, the Credence ecosystem guarantees total mathematical transparency, financial predictability, and complete architectural sovereignty across all operational environments.
+- [Tutorial 12: Climbing the Epistemic Tiers](12-climbing-the-epistemic-tiers.md)
+- [Google Cloud Run Deployment Guide](../deployment-cloudrun.md)
+- [Node Germination Lifecycle Protocol](../protocols/node-germination-lifecycle.md)

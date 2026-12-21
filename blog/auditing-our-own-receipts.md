@@ -2,10 +2,11 @@
 title: "Auditing Our Own Receipts: How Cold-Start Adversarial Verification Caught What 560 Unit Tests Missed"
 description: How turning Credence's own skepticism inward—through a baseline reality check and a cold-start adversarial review—exposed overwritten benchmarks, a cross-vendor routing bug, and a test that couldn't fail.
 since_version: v2.33.0
-verified_version: v2.33.1
+verified_version: v2.34.1
 last_verified: 2026-12-20
 date: '2026-12-20'
 author: Credence Research & Engineering
+last_edited: 2026-12-20
 ---
 
 # Auditing Our Own Receipts: How Cold-Start Adversarial Verification Caught What 560 Unit Tests Missed
@@ -52,11 +53,11 @@ Why does a cold-start reviewer catch bugs that the author misses? Because the au
 Within minutes, that cold-start pass surfaced three subtle blind spots:
 
 ### 1. The Cross-Vendor Model ID Leak
-Credence defines five built-in `COST_PROFILES` (`OFFLINE`, `FREE`, `ECONOMY`, `BALANCED`, `ULTRA`) that configure token budgets, thinking depth, and default models. We had just wired those profiles directly into `evaluate_snapshot` (our core article-auditing function) so running `credence audit <url> --profile balanced` actively selected `gemini-4-hydrogen` instead of a static fallback.
+Credence defines five built-in `COST_PROFILES` (OFFLINE, FREE, ECONOMY, BALANCED, and ULTRA) that configure token budgets, thinking depth, and default models. We had just wired those profiles directly into `evaluate_snapshot` (our core article-auditing function) so running `credence audit <url> --profile balanced` actively selected `gemini-4-hydrogen` instead of a static fallback.
 
 All 560 unit tests passed—because they tested Gemini configs and offline configs. The cold-start reviewer asked one devastating question: *what happens if a user configures only a single non-Gemini provider—such as `ANTHROPIC_API_KEY`, `OPENAI_API_KEY`, or local `OLLAMA_BASE_URL` (auto-selected when no Gemini key is set)—and runs `--profile balanced`?*
 
-Sure enough, `evaluate_snapshot` forwarded `"gemini-4-hydrogen"` straight into `ClaudeProvider`, `OpenAIProvider`, and `OllamaProvider`—breaking single-key non-Gemini users! We fixed it with a `resolve_compatible_model_id` guard that keeps a profile's model ID only when it matches the active vendor and otherwise falls back to that provider's own configured model (such as `OLLAMA_MODEL`, while still honoring the profile's token-governor ceilings and escalation rules), backed by new regression tests (tests written specifically to lock a fixed bug) for every non-Gemini provider.
+Sure enough, `evaluate_snapshot` forwarded "gemini-4-hydrogen" straight into ClaudeProvider, OpenAIProvider, and OllamaProvider—breaking single-key non-Gemini users! We fixed it with a `resolve_compatible_model_id` guard that keeps a profile's model ID only when it matches the active vendor and otherwise falls back to that provider's own configured model (such as `OLLAMA_MODEL`, while still honoring the profile's token-governor ceilings and escalation rules), backed by new regression tests (tests written specifically to lock a fixed bug) for every non-Gemini provider.
 
 ### 2. Echoes of Retracted Numbers in Five Secondary Docs
 We had rewritten our flagship benchmark essay and protocol spec to lead with live cloud and open-weights measurements. Yet five secondary essays and architecture notes still echoed retracted projection figures and a rounded `~22-word` average for `calibration_corpus_v1.json` (our 104-article synthetic benchmark dataset, whose actual mean is `27.1` words). Because the authors focused on headline files, secondary echoes survived until an outsider swept the full docs tree.

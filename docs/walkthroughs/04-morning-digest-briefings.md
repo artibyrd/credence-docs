@@ -3,46 +3,35 @@ title: 'Feature Walkthrough: Daily Morning Epistemic Briefings'
 description: Multi-interface walkthrough for compiling executive intelligence briefings,
   newsletter exports, and FastMCP morning digest streams.
 since_version: v1.0.0
-verified_version: v2.33.1
+verified_version: v2.34.1
 last_verified: 2026-12-20
 sidebar:
   order: 4
+last_edited: 2026-12-20
 ---
 
 # Feature Walkthrough: Daily Morning Epistemic Briefings
 
-Learn how to aggregate 24-hour syndicated coverage into high-contrast executive briefings, filter verified journalism from rhetorical fallacies, and measure BitTorrent mesh compute savings across all interfaces.
+Learn how to compile 24-hour syndicated coverage into concise briefings, separate grounded journalism from fallacies and satire, and inspect peer-mesh compute savings across CLI, FastMCP 2.0, Python, and TUI.
 
 > [!NOTE]
-> **Persistent Interface Preference**: Switching tabs updates your active preference across all documentation pages in the portal.
+> Selecting a tab below saves your interface preference across walkthroughs in this portal.
 
 ---
 
 ## 1. Compiling 24-Hour Epistemic Briefings
 
-Generate the daily executive morning briefing across verified journalism, fallacy warnings, and satire alerts.
+Generate the daily briefing covering verified journalism, warning flags, deceptive items, and satire.
 
 :::tabs
-=== 🖥️ CLI Terminal
+=== CLI Terminal
 ```bash
-# Render high-contrast colored executive briefing directly in terminal
-credence digest --format terminal
+# Render colored executive briefing directly in terminal (default 24 hours)
+credence digest --hours 24
 ```
 
-```json
-{
-  "total_articles_sifted": 61,
-  "clean_verified": 49,
-  "flagged_deceptions": 11,
-  "satire_cues_detected": 1,
-  "swarm_mesh_compute_savings_tokens": 32000,
-  "dollar_savings_usd": 0.01,
-  "zero_token_adoptions": 10
-}
-```
-
-=== ⚡ FastMCP 2.0
-Query the live 24-hour morning briefing directly over FastMCP tool or resource:
+=== FastMCP 2.0
+Query the live briefing through the local `stdio` FastMCP tool:
 
 ```json
 {
@@ -55,36 +44,39 @@ Query the live 24-hour morning briefing directly over FastMCP tool or resource:
 }
 ```
 
-Or subscribe to dynamic live updates via `credence://digest/morning`.
+Or read the dynamic resource at `credence://digest/morning`.
 
-=== 📟 Textual TUI
+=== Python Export (JSON / Markdown)
+```python
+from pathlib import Path
+from credence.db import get_async_session, init_db
+from credence.feeds.digest import generate_morning_digest
+
+await init_db()
+async with get_async_session() as session:
+    digest = await generate_morning_digest(session, timeframe_hours=24)
+    Path("morning_brief.md").write_text(digest.to_markdown(), encoding="utf-8")
+    payload = digest.to_dict()
+```
+
+=== Textual TUI
 1. Launch `credence tui`.
-2. Press `5` or navigate to the **🌅 Morning Digest** pane.
-3. Review the live 24-hour briefing breakdown and zero-token compute savings.
+2. Press `4` for **Feeds** or `5` for **Dossiers** to inspect recent coverage and zero-token adoptions.
 
 ![Credence TUI Morning Digest](../../assets/tui/08-morning-digest.svg)
-
-=== 📄 Export & JSON
-```bash
-# Export formatted Markdown report for static sites or newsletters
-credence digest --format markdown --output morning_brief.md --hours 24
-
-# Export structured JSON for database ingestion or webhook alerts
-credence digest --format json --output /var/log/credence/digest.json
-```
 :::
 
 ---
 
-## 2. Inspecting Swarm Compute Savings
+## 2. Inspecting Swarm Compute Savings & Token Headroom
 
-Measure the empirical compute savings achieved by adopting signed attestations from peer nodes.
+Track how many LLM tokens your node saved by reusing signed peer attestations, and monitor active spend limits.
 
 :::tabs
-=== CLI Digest
+=== CLI Quota
 ```bash
-# Display compute savings breakdown
-credence digest stats
+credence quota status
+credence stats
 ```
 
 === FastMCP Tools
@@ -101,53 +93,51 @@ credence digest stats
 
 === Python SDK
 ```python
-from credence.feeds.digest import calculate_digest_savings
+from credence.db import get_async_session
+from credence.feeds.digest import generate_morning_digest
 
-stats = await calculate_digest_savings(hours=24)
-print(f"Total Sifted: {stats.total_articles}")
-print(f"Tokens Saved: {stats.tokens_saved}")
-print(f"Mesh Savings %: {stats.savings_percentage}%")
+async with get_async_session() as session:
+    digest = await generate_morning_digest(session, timeframe_hours=24)
+    print(f"Total Evaluated: {digest.total_articles_evaluated}")
+    print(f"Tokens Saved: {digest.estimated_tokens_saved}")
+    print(f"Mesh Adoptions: {digest.mesh_adoptions_count}")
 ```
 
-=== 📟 Textual TUI Workstation
-1. In `credence tui`, press `5` to open the **⚡ Token Quota** pane.
-2. Monitor your hourly and daily token headroom budgets in real time.
-3. Verify that the **Circuit Breaker Status** remains `🟢 HEALTHY (Normal Concurrency)` and review 24h estimated spend.
+=== Textual TUI Workstation
+1. In `credence tui`, press `6` to open the **Quota** pane.
+2. Monitor hourly and daily token headroom alongside circuit-breaker status.
 
 ![Credence TUI Token Quota](../../assets/tui/09-token-quota.svg)
 :::
 
 ---
 
-## 3. Executive Intelligence Section Breakdown
+## 3. Briefing Section Breakdown
 
-| Section | Inclusion Criteria | Key Metadata Displayed |
+Bands below match `credence/feeds/digest.py`:
+
+| Section | Inclusion Criteria | Key Metadata |
 | :--- | :--- | :--- |
-| **🛡️ Verified Journalism** | Suspicion $< 20.0$, $G = 1.00$, diverse sources | Publisher identity, character offset, topic entropy |
-| **⚠️ Rhetorical Warnings** | Suspicion $20.0 - 50.0$, informal fallacies | Rule URI (`IEP:INFORMAL/...`), verbatim quote |
-| **🚨 Flagged Deceptions** | Suspicion $\ge 50.0$, corporate astroturfing | Violation severity (1–5), dark pattern classifier |
-| **🎭 Validated Satire** | Suspicion $= 0.00$, Poe's Law cues matched | Schema.org badge, satire indicator, neutral verdict |
-| **⚡ Swarm Compute Savings** | Zero-token adoptions across 13-node cluster | Total LLM tokens avoided, $0.00 cost multiplier |
+| **Clean & Verified** | Suspicion $\le 15.0$, grounded | Title, URL, score |
+| **Rhetorical Warnings** | Suspicion 15.1–70.0 | Top rule ID, quoted excerpt |
+| **High Deception** | Suspicion > 70.0 | High-severity rule ID, quote |
+| **Verified Satire** | Satire cue (score 0.0) | Neutralized parody label |
 
 > [!TIP]
-> Run `credence digest --hours 12` in a cron job at 06:00 UTC to automate your morning briefing dispatch via email or webhooks.
-
+> Schedule `credence digest --hours 12` via cron each morning, or call `digest.to_markdown()` in Python to write static newsletter files.
 
 ---
 
-## 4. Automation & Headless Sifter Integration
+## 4. Exporting Verified Attestation Packs
 
-For enterprise newsrooms and automated intelligence pipelines, Credence can compile and syndicate morning briefings autonomously:
+Share audited records downstream as a signed RFC 8785 JSON pack:
 
 ```bash
-# Automated cron job recipe: compiles digest, verifies cryptographic signatures, and dispatches markdown
-$ credence digest --hours 24 --format markdown --output /var/www/reports/morning-digest.md
-
-# Publish live cryptographic attestation feed
-$ credence sifter publish-feed --output /var/www/feeds/verified-morning.xml
+credence export-pack --output ./verified-morning-pack.json
 ```
 
 ### Architectural Invariants Enforced
-- **Zero-Token Adoptions ([`inv-multi-model-sovereignty`](/docs/invariants#inv-multi-model-sovereignty))**: Verified attestations signed by mesh peer nodes with $Q_i \ge 0.70$ are adopted with $0$ LLM tokens.
-- **Verbatim Grounding ([`inv-verbatim-grounding`](/docs/invariants#inv-verbatim-grounding))**: Briefing claim summaries are linked directly to character-offset DOM quotes.
-- **RFC 8785 Serialization ([`inv-canonical-json-ed25519`](/docs/invariants#inv-canonical-json-ed25519))**: All JSON exports use deterministic canonical byte ordering.
+
+- **Multi-Model Sovereignty ([`inv-multi-model-sovereignty`](../invariants.md#inv-multi-model-sovereignty))**: Signed peer attestations can be reused without re-spending LLM tokens.
+- **Verbatim Grounding ([`inv-verbatim-grounding`](../invariants.md#inv-verbatim-grounding))**: Quoted violation excerpts match the normalized article text verbatim.
+- **RFC 8785 Serialization ([`inv-canonical-json-ed25519`](../invariants.md#inv-canonical-json-ed25519))**: Exported packs use deterministic canonical JSON ordering for Ed25519 verification.

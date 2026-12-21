@@ -3,8 +3,9 @@ title: Building a Zero-Build Browser Extension (Manifest V3)
 description: How to build a lightweight, zero-npm Chrome and Firefox extension to
   query Credence scores on active browser tabs.
 since_version: v1.0.0
-verified_version: v2.33.1
+verified_version: v2.34.1
 last_verified: 2026-12-20
+last_edited: 2026-12-20
 ---
 
 # Building a Zero-Build Browser Extension (Manifest V3)
@@ -80,12 +81,16 @@ async function auditCurrentTab() {
   document.getElementById('site-title').textContent = new URL(tab.url).hostname;
 
   try {
-    const res = await fetch('http://localhost:8000/api/audit', {
-      method: 'POST',
-      headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({ url: tab.url, cost_profile: 'FREE' })
-    });
+    // Public read-only badge lookup (never embed CREDENCE_ADMIN_API_KEY in browser code).
+    // For operator-only local nodes, POST /api/audit?profile=offline with Bearer auth instead.
+    const res = await fetch(
+      `http://localhost:8000/api/v1/badge/${encodeURIComponent(tab.url)}`
+    );
 
+    if (res.status === 404) {
+      document.getElementById('status-tag').textContent = 'UNAUDITED';
+      return;
+    }
     const report = await res.json();
     document.getElementById('score-val').textContent = report.suspicion_score.toFixed(1);
     document.getElementById('status-tag').textContent = report.classification;
@@ -104,43 +109,6 @@ document.addEventListener('DOMContentLoaded', auditCurrentTab);
 1. Open `chrome://extensions/` in Chrome.
 2. Toggle on **Developer Mode** (top right).
 3. Click **Load Unpacked** and select the `credence-extension/` folder.
-4. Click the Credence icon on any active webpage to see live in-browser epistemic audit scores!
+4. Click the Credence icon on any active webpage to see cached epistemic audit scores.
 
----
-## Chrome Manifest V3 Browser Extension Architecture
-
-The Manifest V3 extension runs client-side WebCrypto verification in a service worker with zero npm dependencies.
-
----
-## Technical Reference & Deployment Matrix
-
-| Parameter / Dimension | Configuration Value | Architectural Purpose |
-| :--- | :--- | :--- |
-| **Runtime Environment** | Python 3.12+ (Linux / macOS) | Core epistemic execution kernel |
-| **Transport Protocols** | stdio (Local) & SSE (Remote) | FastMCP 2.0 dual-transport substrate |
-| **State Storage Engine** | SQLAlchemy 2.0 Async (SQLite / Postgres) | Verifiable attestation and snapshot persistence |
-| **Frontend Standard** | Vanilla HTML5 / Native ES Modules | Zero-npm, zero-build client presentation |
-
-```bash
-# Verify system configuration
-$ credence stats
-```
-
----
-## Diagnostic Verification & Invariant Enforcement
-
-To ensure continuous compliance with system invariants, **Browser Extension Mv3** is verified using shift-left integration test gates in the continuous integration pipeline:
-
-```bash
-# Execute focused test gate for this subsystem
-$ poetry run pytest tests/integration/test_widget_api.py -v
-```
-
-| Verification Layer | Target Invariant | Execution Frequency | Verification Criterion |
-| :--- | :--- | :--- | :--- |
-| **Hermetic Isolation** | [`inv-hermetic-unit-tests`](/docs/invariants#inv-hermetic-unit-tests) | Pre-commit (<35s) | Zero network I/O & in-memory SQLite state |
-| **Attestation Custody**| [`inv-canonical-json-ed25519`](/docs/invariants#inv-canonical-json-ed25519) | On every evaluation | RFC 8785 canonical bytes & Ed25519 signature |
-| **Grounding Precision**| [`inv-verbatim-grounding`](/docs/invariants#inv-verbatim-grounding) | Continuous | Character-for-character DOM quote exactness ($G=1.00$) |
-| **Interface Parity** | [`inv-4way-parity-symmetric-web`](/docs/invariants#inv-multi-interface-parity)| Release gate | Synchronous CLI, FastMCP, TUI, and Web UI parity |
-
-By structuring verification across these four invariant gates, the Credence ecosystem guarantees total mathematical transparency, financial predictability, and complete architectural sovereignty across all operational environments.
+Widget API responses are covered by `tests/integration/test_widget_api.py`.

@@ -2,8 +2,9 @@
 title: 'Gazing into the Abyss: Hunting Disinformation Without Drowning in Slop'
 description: Empirical findings from 13-node Watts-Strogatz mesh cluster simulations, solving the Swarm Stampede with HRW rendezvous hashing, and dialing in the optimal boredom ratio in Credence v1.21.0.
 since_version: v1.21.0
-verified_version: v2.33.1
+verified_version: v2.34.1
 last_verified: 2026-12-20
+last_edited: 2026-12-20
 ---
 
 # Gazing into the Abyss: Hunting Disinformation Without Drowning in Slop
@@ -22,14 +23,14 @@ Here are the empirical findings from our **13-node Watts-Strogatz local mesh clu
 
 We simulated 500 reader queries across varying values of the Boredom Ratio $\rho \in [0.0, 1.0]$:
 
-| Allocation Ratio ($\rho$) | Positive Soil ($\rho$) | Adversarial Radar ($1-\rho$) | Preemptive Viral Cache Hits | Clean Root Depth | Slop Tokens Burned | Net Utility |
-| :---: | :---: | :---: | :---: | :---: | :---: | :---: |
-| **0.00** | $0\%$ | $100\%$ | **38 / 40** (95%) | $0$ | $12,000$ | $2,600$ |
-| **0.20** | $20\%$ | $80\%$ | **30 / 40** (75%) | $5$ | $9,600$ | $3,540$ |
-| **0.40** | $40\%$ | $60\%$ | **23 / 40** (58%) | $11$ | $7,200$ | $3,830$ |
-| **0.60** *(Pareto Optimal)* | **60%** | **40%** | **15 / 40** (38%) | **16** | **4,800** | **4,320** |
-| **0.80** | $80\%$ | $20\%$ | $8 / 40$ (20%) | $22$ | $2,400$ | $3,960$ |
-| **1.00** | $100\%$ | $0\%$ | $0 / 40$ (0%) | **27** | **0** | $2,700$ |
+| Ratio ($\rho$) | Clean / Adversarial Soil | Cache Hits & Root Depth | Slop Tokens & Utility |
+| :---: | :---: | :---: | :---: |
+| **0.00** | $0\%$ / $100\%$ | **38/40** (95%) · depth $0$ | $12,000$ · $2,600$ |
+| **0.20** | $20\%$ / $80\%$ | **30/40** (75%) · depth $5$ | $9,600$ · $3,540$ |
+| **0.40** | $40\%$ / $60\%$ | **23/40** (58%) · depth $11$ | $7,200$ · $3,830$ |
+| **0.60** *(Pareto)* | **60% / 40%** | **15/40** (38%) · **depth 16** | **$4,800$ · $4,320$** |
+| **0.80** | $80\%$ / $20\%$ | 8/40 (20%) · depth $22$ | $2,400$ · $3,960$ |
+| **1.00** | $100\%$ / $0\%$ | 0/40 (0%) · **depth 27** | **$0$** · $2,700$ |
 
 ### Empirical Takeaway
 - Pure adversarial hunting ($\rho = 0.00$) quickly exhausts compute on low-value link farms.

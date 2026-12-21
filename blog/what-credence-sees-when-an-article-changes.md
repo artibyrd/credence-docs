@@ -4,9 +4,10 @@ description: A deep forensic analysis of how Credence evaluates content updates 
   time, contrasting honest editorial corrections with deceptive stealth edits and
   poisoned comments.
 category: Sovereign Essays
-verified_version: v2.33.1
+verified_version: v2.34.1
 last_verified: 2026-12-20
 since_version: v2.1.0
+last_edited: 2026-12-20
 ---
 
 # What Credence Sees When an Article Changes: From Stealth Edits to Honest Corrections
@@ -17,7 +18,7 @@ In **Credence v2.1.0**, we introduce the **Temporal Content & Score History Trac
 
 > [!NOTE]
 > ### 🔍 Forensic Simulation & Differential Mechanics
-> The scenarios presented below are **representative editorial simulations** illustrating Credence's temporal diffing algorithms. They demonstrate how `compute_evolution_delta()` programmatically distinguishes between transparent corrections and deceptive stealth editing.
+> The scenarios presented below are **representative editorial simulations** illustrating Credence's temporal diffing concepts using real primitives (`extract_editorial_notices()` in `credence.ingestion.extractor` and `compute_token_drift()` / `simhash_hamming_distance()` in `credence.ingestion.hasher`).
 
 ---
 
@@ -33,14 +34,14 @@ Consider a breaking news report that initially cited an unverified social media 
 ### What Credence Sees:
 1. **Editorial Notice Detection**: `extract_editorial_notices()` identifies the formal `[Correction: ...]` block.
 2. **Grounding Verification**: The new DOI link is validated against peer-reviewed academic registries ([$G=1.00$ under `inv-verbatim-grounding`](/docs/invariants#inv-verbatim-grounding)).
-3. **Violation Resolution**: The initial [`SPJ-1.1`](/docs/cookbooks/taxonomy-engineering) (Unverified Anonymous Claim) is marked resolved.
+3. **Violation Resolution**: The initial [`SPJ-1.3`](/docs/cookbooks/taxonomy-engineering) (Uncorroborated Anonymous Sourcing) is marked resolved.
 4. **Trajectory Output**: Suspicion score plummets from **45.0** (Notable Flags) to **2.1** (Pristine), recording a **$\Delta S = -42.9$ pts** trust improvement on the public history dashboard.
 
 ---
 
 ## Scenario B: The Deceptive Stealth Edit (Score Degrades: $5.0 \to 72.0$)
 
-Now consider an innocuous lifestyle article that secretly injects an unlabelled affiliate affiliate scam three months after publication:
+Now consider an innocuous lifestyle article that secretly injects an unlabelled affiliate scam three months after publication:
 
 ```diff
 - Many hikers enjoy taking daily walks in the forest for stress relief.
@@ -49,7 +50,7 @@ Now consider an innocuous lifestyle article that secretly injects an unlabelled 
 
 ### What Credence Sees:
 1. **Token Drift**: `compute_token_drift()` detects a 0.18 semantic shift without any corresponding editorial update notice.
-3. **Trajectory Output**: Suspicion score surges from **5.0** to **72.0** (High Suspicion).
+2. **Trajectory Output**: Suspicion score surges from **5.0** to **72.0** (High Suspicion).
 
 ---
 ## The Mechanics of Epistemic Differential Tracking
@@ -65,13 +66,13 @@ Credence tracks article evolution using a multi-layered differential analysis pi
 | **Astroturf Spin** | Rephrasing marketing copy with identical keywords | [Entropy collapse ($H < 0.30$)](/blog/case-study-astroturfing-entropy) | Flagged in [syndicated sifter digest](/docs/tutorials/09-zero-trust-feed-sifter-digest) |
 
 ```python
-from credence.pipeline.temporal_diff import compute_evolution_delta
+from credence.ingestion.hasher import compute_simhash, compute_token_drift, simhash_hamming_distance
 
-# Analyze structural and epistemic shifts between two document snapshots
-delta = compute_evolution_delta(snapshot_v1, snapshot_v2)
-print(f"Hamming Distance: {delta.hamming_distance} bits")
-print(f"Grounding Shift: {delta.grounding_delta:+.2f}")
-print(f"Suspicion Shift: {delta.suspicion_delta:+.2f}")
+# Analyze structural and vocabulary drift between two extracted snapshot texts
+hamming = simhash_hamming_distance(compute_simhash(text_v1), compute_simhash(text_v2))
+drift = compute_token_drift(text_v1, text_v2)
+print(f"Hamming Distance: {hamming} bits")
+print(f"Token Drift: {drift:.4f}")
 ```
 
 By continuously computing the SimHash bitwise distance ($d_H$) and syntactic drift across consecutive snapshots, Credence creates an unalterable forensic record of editorial behavior across the decentralized web.

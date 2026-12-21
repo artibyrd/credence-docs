@@ -3,8 +3,9 @@ title: Topic Index & Quick Reference
 description: Comprehensive concept index, cheat sheet, and fast-lookup directory for
   the Credence ecosystem.
 since_version: v1.11.0
-verified_version: v2.33.1
+verified_version: v2.34.1
 last_verified: 2026-12-20
+last_edited: 2026-12-20
 ---
 
 # 🧭 Topic Index & Quick Reference
@@ -17,27 +18,27 @@ last_verified: 2026-12-20
 
 | Category | Key Topics Covered |
 | :--- | :--- |
-| [🎮 Interactive Zero-Build Playgrounds](playground.md) | 12 in-browser simulators: 13-node mesh, SimHash, Token Governor, Forensics |
+| [🎮 Interactive Zero-Build Playgrounds](playground.md) | 14 in-browser simulators: 13-node mesh, SimHash, Token Governor, Forensics |
 | [🚀 Getting Started & Setup](#1-getting-started-setup) | One-line install, Docker, API keys, first audit, node germination |
-| [💻 CLI & Workstation Reference](#2-cli-commands-workstation-reference) | `audit`, `tui`, `digest`, `sifter`, `serve`, `quota`, `rank` |
-| [🤖 AI Agents & FastMCP 2.0](#3-ai-agents-fastmcp-20-integrations) | Claude Desktop, Cursor, Antigravity SDK, LangGraph epistemic brake |
-| [💰 Cost, Tokens & Gemini Profiles](#4-cost-profiles-token-economics) | `FREE`, `BALANCED`, `ULTRA`, 30% Headroom circuit breaker |
+| [💻 CLI & Workstation Reference](#2-cli-commands-workstation-reference) | `audit`, `tui`, `digest`, `sifter`, `serve`, `quota`, `merit` |
+| [🤖 AI Agents & FastMCP 2.0](#3-ai-agents-fastmcp-20-integrations) | Google Antigravity, Claude Desktop, Cursor, Cline, Epistemic Brake |
+| [💰 Cost, Tokens & Gemini Profiles](#4-cost-profiles-token-economics) | `OFFLINE`, `FREE`, `ECONOMY`, `BALANCED`, `ULTRA`, 30% breaker |
 | [📜 Ethics & Taxonomy Catalogs](#5-ethics-logic-taxonomy-catalogs) | SPJ Ethics, IEP Fallacies, Deceptive Patterns, Custom YAML rules |
 | [🎭 Satire & Disinformation Defense](#6-satire-parody-disinformation-defense) | Poe's Law, satire neutralization, `SPJ-1.6` cloaking override |
 | [🕸️ P2P Mesh Network & Consensus](#7-p2p-mesh-network-consensus) | 3-node quickstart, 13-node chaos lab, seed nodes, DNS SRV |
 | [📐 Mathematical Proofs & Theory](#8-mathematical-foundations-proofs) | Weighted medians, Galileo Rule proof, SimHash-64, BitTorrent model |
 | [☁️ Self-Hosting & Operations](#9-self-hosting-operations) | Raspberry Pi, GCP Cloud Run, Tailscale, SQLite WAL maintenance |
 | [🏛️ The Invariant Bible](#the-invariant-bible) | Complete living canon of architectural, epistemic, and security rules |
-| [🗂️ Knowledge Modal Registry](#modal-registry) | Complete index of all 30 workstation and dashboard info modals |
+| [🗂️ Knowledge Modal Registry](#modal-registry) | Complete index of all 31 workstation and dashboard info modals |
 | [🌐 External Standards & Specifications](#12-external-standards-authoritative-specifications) | IETF RFCs, W3C WebCrypto, Model Context Protocol, SPJ Ethics |
 
 ---
 
 ## 🚀 1. Getting Started & Setup
 
-* **🎮 Interactive Playgrounds**: Test 12 in-browser models and the InMaricopa forensics workbench → [Interactive Playgrounds](playground.md)
+* **🎮 Interactive Playgrounds**: Test 14 in-browser models and forensic labs → [Interactive Playgrounds](playground.md)
 * **🧭 The Credence Graduation Path**: Progressive guide from MCP consumer to worker to node → [Graduation Path Hub](quickstart.md)
-* **⚡ FastMCP 2.0 AI Assistant**: Connect Claude Desktop and Cursor in <60s → [FastMCP Quickstart](quickstart-mcp.md)
+* **⚡ FastMCP 2.0 AI Assistant**: Connect Antigravity, Claude Desktop, Cursor, and Cline in <60s → [FastMCP Quickstart](quickstart-mcp.md)
 * **🐝 Volunteer Worker Daemon**: Contribute spare compute and earn merit badges → [Volunteer Worker Quickstart](quickstart-worker.md)
 * **🏛️ Sovereign Node Hosting**: Run a full coordinator node with 1-command ignition → [Sovereign Node Quickstart](quickstart-node.md)
 * **One-Liner Install (POSIX)**: Run `curl -fsSL https://credence.run/install.sh | bash` → [Sovereign Node Quickstart](quickstart-node.md)
@@ -55,16 +56,16 @@ last_verified: 2026-12-20
 | Command | Action | Deep Guide |
 | :--- | :--- | :--- |
 | `credence audit <url>` | Live forensic evaluation of a webpage | [Auditing Webpages & Text](walkthroughs/01-auditing-webpages-and-text.md) |
-| `credence audit <url> --profile free` | Low-latency zero-cost heuristic audit | [Operational Cost Profiles](protocols/token-governor.md) |
+| `credence audit <url> --profile offline` | Zero-cost offline structural heuristic audit | [Operational Cost Profiles](protocols/token-governor.md) |
 | `credence tui` | Launch full-screen interactive terminal workstation | [Textual TUI Workstation](integrations/tui-workstation.md) |
 | `credence digest --hours 24` | Print 24-hour morning epistemic briefing | [Morning Digest Briefings](walkthroughs/04-morning-digest-briefings.md) |
 | `credence sifter --burst` | Run autonomous background RSS feed filter | [Zero-Trust Feed Sifting](walkthroughs/02-zero-trust-feed-sifting.md) |
 | `credence serve --mcp` | Start FastMCP 2.0 server on `stdio` | [Claude & Cursor Integration](tutorials/03-claude-cursor-fastmcp.md) |
-| `credence serve --transport sse` | Start FastMCP 2.0 streaming HTTP/SSE server | [FastMCP 2.0 Protocol](protocols/fastmcp.md) |
+| `credence serve --transport sse` | Start FastMCP 2.0 server (`/mcp` Streamable HTTP + legacy `/sse`) | [FastMCP 2.0 Protocol](protocols/fastmcp.md) |
 | `credence quota` | Inspect current token usage and headroom safety | [Token Governor Protocol](protocols/token-governor.md) |
 | `credence stats` | Real-time node health, SRE vitals, and mesh telemetry | [Node & Mesh Telemetry Blueprint](blueprints/node-and-mesh-telemetry-dashboard.md) |
-| `credence rank` | View local and peer P2P node quality leaderboard ($Q_i$) | [Epistemic Merit & Leaderboards](protocols/epistemic-merit-and-leaderboards.md) |
-| `credence rankings inmaricopa.com` | View publisher DEI score, trust band, and forensic sourcing ratios | [Conflict of Pun-terest](../blog/conflict-of-pun-terest.md) |
+| `credence merit --mesh` | View domain rankings and live Byzantine quorum capacity | [Epistemic Merit & Leaderboards](protocols/epistemic-merit-and-leaderboards.md) |
+| `credence rankings [best|worst|quality|uptime]` | Display domain epistemic merit leaderboard | [Epistemic Merit & Leaderboards](protocols/epistemic-merit-and-leaderboards.md) |
 | `credence export-analytics <domain>` | Export machine-readable publisher analytics JSON/CSV | [Conflict of Pun-terest](../blog/conflict-of-pun-terest.md) |
 | `credence benchmark` | Run the Golden 12 cross-profile evaluation suite | [Golden 12 Benchmark Suite](protocols/benchmark-suite.md) |
 | `credence germinate` | Autonomous node ignition and genesis inoculation | [Tutorial 11: Swarm Ignition](tutorials/11-autonomous-node-germination-and-swarm-ignition.md) |
@@ -91,9 +92,11 @@ last_verified: 2026-12-20
 ## 💰 4. Cost Profiles & Token Economics
 
 * **Profile Overview**: Compare latency, token limits, thinking tokens, and spend limits → [Cost Profiles Guide](protocols/token-governor.md)
-* **`FREE` Profile ($0.00 / Zero Spend)**: Strict zero-cost offline heuristic auditing → [Token Governor](protocols/token-governor.md)
-* **`BALANCED` Profile (Default)**: Gemini 3.7 Flash with 1,024–4,096 thinking tokens for daily news → [ADR: Why Gemini 3.7 Flash](portability/gemini-economic-rationale.md)
-* **`ULTRA` Profile (Investigative)**: Deep reasoning with up to 16,384 thinking tokens for legal/financial filings → [Financial 10-K Cookbook](cookbooks/financial-disclosures.md)
+* **`OFFLINE` Profile ($0.00 / Zero Spend)**: Strict zero-cost offline structural heuristics (`offline-heuristic`) → [Token Governor](protocols/token-governor.md)
+* **`FREE` Profile ($0.00 / Gemini Free Tier)**: `gemini-4-hydrogen` with minimal thinking (250k tokens/day cap) → [Token Governor](protocols/token-governor.md)
+* **`ECONOMY` Profile (Default)**: `gemini-4-hydrogen` with low `thinkingLevel` ($0.15/day cap) → [Token Governor](protocols/token-governor.md)
+* **`BALANCED` Profile**: `gemini-4-hydrogen` (medium `thinkingLevel`) with `gemini-4-neon` escalation ($0.50/day cap) → [Token Governor](protocols/token-governor.md)
+* **`ULTRA` Profile (Investigative)**: `gemini-4-neon` (high `thinkingLevel`), `gemini-4-carbon` escalation, and `gemini-4-hydrogen` triage ($5.00/day cap) → [Financial 10-K Cookbook](cookbooks/financial-disclosures.md)
 * **30% Headroom Circuit Breaker**: Automatic offline fallback to prevent unexpected cloud API bills → [Token Safety Governor](protocols/token-governor.md)
 * **BitTorrent Work-Sharing Economics**: How peer nodes share up to 92.3% theoretical (N=13) compute work at $0.00 peer token cost → [Economics of Truth](mathematics/economics-of-truth.md)
 
@@ -128,7 +131,7 @@ last_verified: 2026-12-20
 * **13-Node Chaos Lab**: Test Byzantine cartels ($f=4$) and network partition resilience → [13-Node Chaos Lab](tutorials/06-thirteen-node-chaos-lab.md)
 * **Zero-Coordination Swarm Rendezvous Hashing**: Highest Random Weight (HRW) feed partitioning without central locks → [Swarm Rendezvous Hashing](mesh-engineering/rendezvous-hashing-feed-partitioning.md)
 * **Zero-Touch Node Germination**: Autonomous cryptographic identity minting and genesis inoculation in <5s → [Zero-Touch Node Germination](protocols/zero-touch-germination-and-swarm-ignition.md)
-* **P2P Gossip Protocol**: Watts-Strogatz small-world lattice ($N=13, k=4, \beta=0.10$) → [Mesh Protocol Spec](protocols/mesh-protocol.md)
+* **P2P Gossip Protocol**: Watts-Strogatz small-world lattice ($N=13, k=4, \beta=0.20$) → [Mesh Protocol Spec](protocols/mesh-protocol.md)
 * **Seed Node Governance**: Genesis bootstrap seeds (`seeds.credence.nexus`) and Ed25519 verification → [Bootstrap Seed Governance](bootstrap-seeds.md)
 * **Dynamic DNS SRV Discovery**: Decentralized peer autodiscovery via RFC 2782 DNS records → [DNS SRV Discovery](mesh-engineering/dns-srv-discovery.md)
 * **Air-Gapped Sneakernets**: Sharing signed `.credence.json` bundles over USB / offline networks → [Air-Gapped Truth Bundles](mesh-engineering/airgapped-sneakernets.md)
@@ -183,12 +186,10 @@ For complete engineering invariants, safety constraints, and mathematical guaran
 
 ---
 
----
-
 <a id="modal-registry"></a>
 ## 🗂️ 11. Workstation & Dashboard Knowledge Modal Registry
 
-Every metric card, interactive table, and telemetry widget across the zero-build web workstations (`credence.report`, `credence.nexus`, `credence.foundation`, and `admin.credence.run`) contains an **Information Lensing Modal (`ℹ`)**. This registry indexes all 30 modal knowledge topics, their bound system invariants, CLI command equivalents, and direct links into authoritative documentation.
+Every metric card, interactive table, and telemetry widget across the zero-build web workstations (`credence.report`, `credence.nexus`, `credence.foundation`, and `admin.credence.run`) contains an **Information Lensing Modal (`ℹ`)**. This registry indexes all 31 modal knowledge topics, their bound system invariants, CLI command equivalents, and direct links into authoritative documentation.
 
 <!-- BEGIN_MODAL_REGISTRY -->
 | Topic Key | Topic Name & Domain | Classification | Bound Invariant Slugs | CLI Tool | Authoritative Blueprint / Essay |
@@ -247,7 +248,7 @@ Every metric card, interactive table, and telemetry widget across the zero-build
 ## 💬 Looking for Something Else?
 
 * 🔍 Use the documentation search bar at the top of the sidebar (`/` or `Ctrl+K`) to search across all topics and keywords.
-* 🎮 Try the **[12 Interactive Zero-Build Playgrounds](playground.md)** directly in your browser.
+* 🎮 Try the **[14 Interactive Zero-Build Playgrounds](playground.md)** directly in your browser.
 * 🔬 Inspect the **[Conflict of Pun-terest Forensic Case Study](../blog/conflict-of-pun-terest.md)** for live exurban monopoly auditing.
 * 🐙 Open an issue or discussion on the **[Credence GitHub Repository](https://github.com/artibyrd/credence)**.
 

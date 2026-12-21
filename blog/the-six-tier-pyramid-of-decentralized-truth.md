@@ -5,7 +5,7 @@ description: 'Why static benchmarks fail in decentralized epistemic systems: How
   combines hermetic unit isolation with daily mutating live web gauntlets, zero-npm
   Playwright rendering, and 13-node Byzantine mesh chaos labs.'
 since_version: v1.0.0
-verified_version: v2.33.1
+verified_version: v2.34.1
 last_verified: 2026-12-20
 tags:
 - testing
@@ -31,6 +31,7 @@ invariants:
 - 36
 difficulty: Advanced
 read_time: 11 min
+last_edited: 2026-12-20
 ---
 
 # The 6-Tier Verification Pyramid: Why Fact-Checking AI Requires Mutating Gauntlets, Zero-npm Longevity, and Byzantine Simulations
@@ -114,7 +115,7 @@ Decentralized consensus cannot be verified with simple mock functions. To prove 
 
 | Mesh Node Cluster Role | Node ID Range | Verification Workload | Compute Headroom Impact |
 | :--- | :--- | :--- | :--- |
-| **Ingestion Origin Node** | Node 0 | Evaluates target with Gemini 3.7 | 100% full evaluation spend |
+| **Ingestion Origin Node** | Node 0 | Evaluates target with Gemini 4 Hydrogen | 100% full evaluation spend |
 | **Honest Peer Swarm** | Nodes 1..11 | Adopts signed Ed25519 receipt | 0 tokens spent (theoretical 92.3% 13-node compute savings) |
 | **Adversarial Byzantine Peer** | Node 12 | Submits forged audit payload | Identified & slashed 50% Concordance |
 
@@ -135,7 +136,7 @@ Tier 5 verifies this using async Playwright in Python:
 * Spawns an ephemeral Python HTTP server on port 0.
 * Navigates headless Chromium across all documentation pages.
 * Checks that all Mermaid code blocks render into SVGs with non-zero dimensions (`width > 50px`, `height > 30px`).
-* Verifies interactive state transitions across all 8 playground widgets (Mesh Simulator, SimHash Calculator, WebCrypto Verifier, etc.).
+* Verifies interactive state transitions across all 14 playground widgets (Mesh Simulator, SimHash Calculator, WebCrypto Verifier, etc.).
 * Confirms zero browser console errors and zero unhandled exceptions.
 
 ```python
@@ -156,13 +157,13 @@ async def test_mermaid_diagrams_render_to_svg(page: Page, docs_server: str) -> N
 
 ## 6. Summary Testing Matrix
 
-| Tier | Focus Area | Command | Network? | Latency | Key Invariants Enforced |
-| :--- | :--- | :--- | :--- | :--- | :--- |
-| **Tier 1** | **Hermetic Unit & Math** | `just test` | ❌ No | `<65s` | The Invariant Bible (Hermetic), The Invariant Bible (Satire), The Invariant Bible (Offline Fallback) |
-| **Tier 2** | **4-Way Interface Parity** | `pytest tests/integration/test_interfaces_isolation.py` | ❌ No | `<3s` | The Invariant Bible (Universal Feature Parity) |
-| **Tier 3** | **P2P Mesh Cluster** | `pytest tests/integration/test_mesh_cluster_gossip.py` | ❌ No | `<25s` | The Invariant Bible (Ed25519 Custody), The Invariant Bible (The Galileo Rule), The Invariant Bible (Work-Sharing) |
-| **Tier 4** | **Adversarial Red Team** | `pytest tests/integration/test_red_team_cluster_attacks.py` | ❌ No | `<5s` | The Invariant Bible (SSRF Guard), The Invariant Bible (XML Safety & Prompt Containment) |
-| **Tier 5** | **Zero-Build Playwright** | `pytest tests/governance/test_docs_rendering.py` | ❌ No | `<25s` | The Invariant Bible (Zero-npm Standard), The Invariant Bible (Playwright DOM Contracts) |
-| **Tier 6** | **Live Rotating E2E** | `just test-live` | 🌐 Yes | `<30s` | The Invariant Bible (Live Universal Parity), The Invariant Bible (FastMCP SSE Security) |
+| Tier & Focus | Command | Network / Latency | Key Invariants |
+| :--- | :--- | :--- | :--- |
+| **Tier 1: Hermetic Unit & Math** | `just test` | Local · <65s | Hermetic, Satire, Offline Fallback |
+| **Tier 2: 4-Way Interface Parity** | `pytest tests/integration/test_interfaces_isolation.py` | Local · <3s | Universal Feature Parity |
+| **Tier 3: P2P Mesh Cluster** | `pytest tests/integration/test_mesh_cluster_gossip.py` | Local · <25s | Ed25519 Custody, Galileo Rule, Work-Sharing |
+| **Tier 4: Adversarial Red Team** | `pytest tests/integration/test_red_team_cluster_attacks.py` | Local · <5s | SSRF Guard, XML Safety & Containment |
+| **Tier 5: Zero-Build Playwright** | `pytest tests/governance/test_docs_rendering.py` | Local · <25s | Zero-npm Standard, Playwright DOM Contracts |
+| **Tier 6: Live Rotating E2E** | `just test-live` | Live · <30s | Live Parity, FastMCP SSE Security |
 
 By structuring verification into these 6 complementary layers, Credence delivers sub-second developer feedback, total supply-chain longevity, and bulletproof confidence in real-world decentralized operation.

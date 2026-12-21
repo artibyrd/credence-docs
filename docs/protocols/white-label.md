@@ -2,10 +2,11 @@
 title: White-Label Sovereign Federation
 description: Multi-tenant sovereign organization federation, custom DNS namespaces, signed seed trees, and decentralized identity.
 since_version: v1.11.0
-verified_version: v2.33.1
+verified_version: v2.34.1
 last_verified: 2026-12-20
 sidebar:
   order: 12
+last_edited: 2026-12-20
 ---
 
 # White-Label Sovereign Federation Protocol
@@ -31,14 +32,14 @@ Scaffolding a sovereign federation takes under 60 seconds using the `credence in
 
 ```bash
 # Initialize sovereign organization repository structure
-$ credence init-org --name "Acme Investigative Syndicate" --slug "acme" --domain "acmenews.org"
+$ credence init-org "Acme Investigative Syndicate" acmenews.org --cloud gcp
 ```
 
-Generated directory topology:
-* 📁 **`config/`**: Organization metadata (`org.yaml`) & custom taxonomy definitions
-* 📁 **`keys/`**: Root authority Ed25519 public key (`root.pub`) and signed peer directory
-* 📁 **`terraform/`**: Multi-cloud infrastructure blueprints for GCP Cloud Run and Cloudflare
-* 📁 **`web/`**: Zero-build vanilla Web UI pre-configured with sovereign branding
+Generated directory topology (`credence/cli/commands/org.py`):
+* 📄 **`credence.json`**: Organization metadata, apex domain, catalogs, and peer seeds
+* 📄 **`org-config.yaml`**: YAML configuration mirror with cloud provider selection
+* 📁 **`keys/`**: Root authority placeholder (`keys/root.pub`) for replacing with your Ed25519 root key
+*(Pair with the repository's `terraform/` templates and `web/` zero-build assets for hosted multi-domain deployment.)*
 
 ### Step 1: Configure Custom DNS Endpoints
 The organization points its DNS CNAME and SRV records to Cloudflare Edge CDN and Cloud Run compute backends:
@@ -58,10 +59,10 @@ $ terraform apply -var="org_domain=acmenews.org"
 ```
 
 ### Step 3: Publish Signed Seeds & Web of Trust
-The organization signs its initial bootstrap seed manifest with its root Ed25519 key:
+The organization generates and publishes its signed bootstrap seed manifest via the seed tooling:
 ```bash
-$ credence mesh sign-seeds --key keys/root.key --output keys/peers.json
-$ credence mesh publish-seeds --endpoint https://seeds.trust.acmenews.org/peers.json
+$ credence seeds generate --output keys/peers.json
+$ just publish-seeds false
 ```
 
 ---
@@ -78,14 +79,15 @@ Sovereign organizations can peer with the global Credence network while maintain
 ## 4. Administrative CLI Reference
 
 ```bash
-# Verify organization configuration and cryptographic signatures
-$ credence org verify config/org.yaml
+# Inspect configured bootstrap seeds
+$ credence seeds list
 
-# Generate live SVG merit and trust badges with custom organization branding
-$ credence badge generate --org "acme" --theme dark --output assets/acme-trust-badge.svg
+# Export a live SVG merit badge with organization branding
+$ credence badge export acme --node acme --theme dark --output assets/acme-trust-badge.svg
 
-# Inspect multi-tenant federation routing status
-$ credence org routes
+# Validate multi-cloud Terraform templates and edge worker status
+$ just tf-validate
+$ just edge-status
 ```
 
 ---
@@ -110,33 +112,5 @@ Organizations can deploy independent white-label verification portals with custo
 
 ```bash
 # Initialize new white-label federation portal
-$ credence init-org --name "Acme News Trust" --domain "acme.trust.credence.run"
-```
-
----
-## Sovereign Organization Customization and Federation
-
-White-label scaffolding allows organizations to maintain custom taxonomies while participating in the global mesh.
-
----
-## Formal Subsystem Specification & Verification Matrix
-
-The technical architecture for **White Label** operates according to strict operational parameters and deterministic boundaries:
-
-| Specification Parameter | Nominal Baseline | Peak / Adversarial Threshold | Enforcement Mechanism |
-| :--- | :--- | :--- | :--- |
-| **Evaluation Latency** | `< 15ms` (Cached Attestation) | `< 2.5s` (Cold-Start Flash Reasoning) | Scale-to-Zero Container Optimization |
-| **Grounding Precision ($G$)** | $1.00$ (Character-Exact Match) | $0.90$ (Probationary Boundary) | Verbatim DOM Substring Verification |
-| **Token Headroom Safety** | $\ge 30\%$ Reserved Headroom | $15\%$ (Emergency Throttle Ceiling) | `QUOTA_PRESERVED` Circuit Breaker |
-| **Consensus Quorum** | $N \ge 13$ Nodes ($f=4$) | $3f+1$ Byzantine Cartel Resilience | Weighted Bayesian Consensus Medians |
-
-```python
-# Programmatic verification of subsystem integrity
-from credence.pipeline.scoring import evaluate_grounding_exactness
-
-is_grounded = evaluate_grounding_exactness(
-    source_dom=normalized_html,
-    extracted_quotes=evidence_cards
-)
-assert is_grounded is True
+$ credence init-org "Acme News Trust" acme.trust.credence.run
 ```

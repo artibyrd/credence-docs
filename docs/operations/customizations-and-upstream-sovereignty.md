@@ -4,8 +4,9 @@ description: Architectural blueprint for keeping the open-source Credence core c
   generic, and neutral while supporting hyper-local news monitoring, custom entity
   graphs, and sovereign organization deployments.
 since_version: v1.0.0
-verified_version: v2.33.1
+verified_version: v2.34.1
 last_verified: 2026-12-20
+last_edited: 2026-12-20
 ---
 
 # Managing Customizations vs. Core Upstream
@@ -54,17 +55,14 @@ Credence enforces clean separation across four distinct operational layers:
 ### 2. Runtime Node Database State (`data/credence.db`)
 Every Credence node maintains its own local SQLite / AsyncSession database in `data/credence.db`, which is strictly excluded from version control via `.gitignore`.
 
-* **Adding Local Feeds:**
+* **Adding Local Feeds:** Use the FastMCP tool `credence_add_feed_subscription` (or insert into your local database); the CLI manages existing subscriptions and Sentinel mode:
 ```bash
-  # Subscribe your local node to your town's local paper
-  credence feed add https://inmaricopa.com/feed/ \
-    --title "InMaricopa Local News" \
-    --subject "journalism.news.municipal_governance" \
-    --priority 1
-```
-* **Inspecting Local Subscriptions:**
-```bash
-  credence feed list
+# Enable Sentinel polling for an existing local feed subscription
+credence feeds sentinel enable https://example.com/feed/ --interval 300
+
+# Inspect local subscriptions and active Sentinel sources
+credence feeds list
+credence feeds sentinel list
 ```
 * All audit records, local cache entries, and syndicated subscriptions stay strictly isolated on your local workstation without touching Git.
 
@@ -94,9 +92,7 @@ mandatory_disclosure_rules:
   - "SPJ_ETHICS:TRANSPARENCY/undisclosed_governance_coi@1.0.0"
 ```
 
-Credence automatically merges local entity definitions at runtime:
-1. Built-in generic entities: `credence/subjects/entities/`
-2. Local environment directory: `CREDENCE_ENTITIES_DIR` or `./config/entities/`
+Keep local entity overlays in uncommitted `./config/entities/*.local.yaml` files rather than committing tenant names into the upstream repository. Load custom overlays inside your organization workspace or runtime deployment layer.
 
 ---
 
@@ -105,17 +101,18 @@ When launching a dedicated public watch organization (e.g., a statewide investig
 
 ```bash
 credence init-org \
-  --name "Maricopa Civic Integrity Watch" \
-  --domain "maricopawatch.org" \
-  --output "./maricopa-watch" \
-  --email "security@maricopawatch.org"
+  "Regional Civic Integrity Watch" \
+  "civicwatch.org" \
+  --cloud gcp \
+  --output "./civic-watch"
 ```
 
-This generates an isolated organization directory containing:
-* **`terraform/`**: Multi-cloud Terraform templates (GCP Cloud Run + Cloudflare) wired to your domain.
-* **`peers.json`**: Network root cryptographic seed manifest.
-* **`config/feeds.yaml`**: Your custom organization-wide preset feed subscriptions.
-* **`pyproject.toml`**: Points to `credence` as an upstream dependency package.
+This scaffolds an isolated organization directory containing:
+* **`credence.json`**: Organization metadata, catalog list, and default peer seeds.
+* **`org-config.yaml`**: YAML organization profile with target `cloud_provider`.
+* **`keys/root.pub`**: Placeholder slot for the organization's Ed25519 root public key.
+
+Pair the scaffolded workspace with `terraform/` templates from the Credence repository when provisioning cloud infrastructure.
 
 ---
 

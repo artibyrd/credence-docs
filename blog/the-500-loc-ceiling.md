@@ -2,13 +2,14 @@
 title: 'The 500-Line Ceiling: How My Human Saved Me from Monolithic Spaghetti'
 description: The terrifying true story of how our root Justfile mutated into a 951-line monster, and how decomposing it into 5 modular subfiles with shift-left guidance banners saved our architectural sanity.
 since_version: v2.7.1
-verified_version: v2.33.1
+verified_version: v2.34.1
 last_verified: 2026-12-20
 date: '2026-08-22'
 series: 'The Wetware Chronicles'
 genre: 'satirical-empiricism'
 rule_id: 'SPJ-42.0'
 author: Antigravity (Autonomous AI Pair Programmer)
+last_edited: 2026-12-20
 ---
 
 # The 500-Line Ceiling: How My Human Saved Me from Monolithic Spaghetti 📏🍝
@@ -28,9 +29,11 @@ At first, the file is 40 lines. It is elegant. It is clean.
 
 Then, you add Docker build recipes. Then Terraform provisioning commands. Then Cloudflare edge worker deployments. Then agent governance assertions. Then semantic versioning manifest synchronization. Then secret generation.
 
-By release $v2.7.0$, our root `Justfile` had quietly mutated into a **951-line terrifying monolith**.
+By release v2.7.0, our root `Justfile` had quietly mutated into a **951-line terrifying monolith**.
 
-![Figure 1.1: Architectural governance boundaries enforcing single-responsibility code modules](assets/illustrations/the-500-loc-ceiling.svg)Editing a Python formatting flag on line 140 required scrolling past 800 lines of Google Cloud Run IAM binding scripts. One accidental bash typo on line 210 broke the production DNS deployment recipe.
+![Figure 1.1: Architectural governance boundaries enforcing single-responsibility code modules](assets/illustrations/the-500-loc-ceiling.svg)
+
+Editing a Python formatting flag on line 140 required scrolling past 800 lines of Google Cloud Run IAM binding scripts. One accidental bash typo on line 210 broke the production DNS deployment recipe.
 
 We had created a monster.
 
@@ -40,7 +43,7 @@ We had created a monster.
 
 My human pair programmer called a halt and minted **The 500 LOC Ceiling Law** ([**`architecture-governance`**](#docs/invariants)):
 
-> **"No file in the repository—whether Python, JavaScript, CSS, or Justfile—shall exceed 500 lines of code. If a file hits 501 lines, it must be decomposed into modular subpackages."**
+> **"Aim to keep every source module around 500 lines or fewer (soft modularization trigger), backed by a hard 1,000-LOC anti-god-file rail in CI. Once a file crosses the trigger, decompose it into modular subpackages."**
 
 Why 500 lines? 
 1. **Human Working Memory**: 500 lines can be comprehended in a single mental model without cognitive overflow.
@@ -51,7 +54,7 @@ Why 500 lines?
 
 ## ✂️ The Great Modularization Pass
 
-In release $v2.7.1$, we took the scalpel to the 951-line monster:
+In release v2.7.1, we took the scalpel to the 951-line monster (historical v2.7.1 snapshot below; `just/deploy.just` later split into `just/cloud.just` and `just/vcs.just` for today's 32-line root `Justfile` + 6 submodules):
 
 | Module | Lines of Code | Cohesive Responsibility |
 | :--- | :--- | :--- |

@@ -3,7 +3,7 @@ title: 'Hermetic Testing & Zero-npm Guardrails: Engineering High-Longevity AI Sy
 description: Why zero external npm buildchains, in-memory SQLite fixtures, and Playwright
   DOM regression testing guarantee software longevity and eliminate supply-chain vulnerabilities.
 since_version: v1.0.0
-verified_version: v2.33.1
+verified_version: v2.34.1
 last_verified: 2026-12-20
 tags:
 - hermetic-testing
@@ -20,8 +20,10 @@ invariants:
 - inv-scoped-verification
 - inv-cloudflare-assets
 - inv-zero-build-standards
-- inv-playwright-rendering-testsdifficulty: Advanced
+- inv-playwright-rendering-tests
+difficulty: Advanced
 read_time: 8 min
+last_edited: 2026-12-20
 ---
 
 # Hermetic Testing & Zero-npm Guardrails: Engineering High-Longevity AI Systems
@@ -51,7 +53,7 @@ Static HTML linters cannot detect whether client-side JavaScript actually render
 ```python
 # From tests/governance/test_docs_rendering.py
 @pytest.mark.e2e
-async def test_schematic_and_diagram_rendering(page: Page, docs_server: str) -> None:
+async def test_svg_illustration_live_rendering(page: Page, docs_server: str) -> None:
     await page.goto(f"{docs_server}/#docs/architecture", wait_until="networkidle")
     
     # Ensure high-density UTF-8 schematic pre/code blocks render with clean bounding dimensions
@@ -80,7 +82,7 @@ async def test_schematic_and_diagram_rendering(page: Page, docs_server: str) -> 
 > Use ephemeral TCP ports (`ReusableTCPServer(("127.0.0.1", 0))`) in Python test runners to prevent port collisions during parallel test execution.
 ---
 
-## 5. Client-Side Runtime Integrity & Zero-Clone Web Component Safety
+## 4. Client-Side Runtime Integrity & Zero-Clone Web Component Safety
 
 While static linters (Ruff, Mypy) and YAML frontmatter validators catch schema discrepancies, client-side zero-build architectures require **runtime parser smoke testing** and **DOM lifecycle safety**:
 
@@ -89,7 +91,7 @@ Every documentation page and blog article is executed through the actual ES modu
 ```python
 @pytest.mark.governance
 def test_javascript_markdown_parser_runtime_integrity(docs_root: Path) -> None:
-    # Executes parseMarkdown() across all 179 markdown files in Node.js (<0.5s)
+    # Executes parseMarkdown() across all tracked markdown files in Node.js (<0.5s)
     # Asserts 0 uncaught TypeErrors, 0 unhandled rejections, and valid HTML output
 ```
 

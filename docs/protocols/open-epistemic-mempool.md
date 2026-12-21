@@ -2,8 +2,9 @@
 title: "Protocol: The Open Epistemic Mempool Queue & Multi-Model Consensus"
 description: "Architectural specification of the decentralized audit job queue, atomic lease state machine, multi-model Bayesian consensus quorum, and the Galileo Rule."
 since_version: "v2.22.0"
-verified_version: v2.33.1
+verified_version: v2.34.1
 last_verified: 2026-12-20
+last_edited: 2026-12-20
 ---
 
 # Protocol: The Open Epistemic Mempool Queue & Multi-Model Consensus
@@ -72,15 +73,17 @@ To prevent weaponization by fresh Sybils or compromised veteran nodes executing 
 
 ## 5. Security Architecture & Threat Model
 
-| Attack Vector | Defense Mechanism | Invariant / Rule |
+| Attack Vector | Defense Mechanism | Rule |
 | :--- | :--- | :--- |
-| **Sybil Lease Exhaustion & Pubkey DoS** | Ed25519 proof-of-possession signature (`claim_timestamp` + `claim_signature`, 300s replay window) plus max 3 concurrent active leases per worker pubkey (`HTTP 429`). | Vector 7 |
-| **Model Slug Injection** | Strict regex validation (`^(?!.*\.\.)[a-zA-Z0-9_\-\.\/]{1,64}(?::[a-zA-Z0-9_\-\.]{1,32})?$`) and server-side canonical family derivation (`resolve_model_family`). | Vector 9 & 10 |
-| **Untrusted Enqueue Poisoning** | Public `http(s)://` enqueues ignore untrusted caller prose and capture authoritative text via SSRF-safe, rate-limited, 10 MB-capped coordinator fastpath fetch. | Vector 1 & 3 |
-| **Hallucinated Quotes** | Fail-closed grounding assertion $G=1.00$: every quote must exist verbatim in coordinator source text; failures reject with `HTTP 422` and slash worker $Q_w$. | Vector 4 & 8 |
-| **Stored XSS Injection** | Reject HTML tags, event handlers, and dangerous URI schemes on submit; sanitize worker aliases; render via safe DOM APIs (`textContent`). | Vector 5 & 13 |
-| **Signature Forgery & Replay** | RFC 8785 Ed25519 verification bound to `worker_pubkey`, claimed `job.url`, `content_sha256`, and active unexpired lease. | Vector 6 & 12 |
-| **Zero-Reputation Galileo Hijack & Slow-Drip Drift** | Delegate mempool consensus to `BayesianConsensusAggregator`, enforce rolling-window concordance, divergence acceleration dampening, automated slashing after 3 consecutive zero-dampening windows, and single-lineage `+1` quorum escalation. | Vector 15 |
+| **Sybil Lease Exhaustion** | Ed25519 PoP (`claim_timestamp` + `claim_signature`, 300s window); max 3 leases/pubkey (`HTTP 429`). | Vector 7 |
+| **Model Slug Injection** | Strict slug regex and server-side canonical family derivation (`resolve_model_family`). | Vector 9 & 10 |
+| **Untrusted Enqueue Poisoning** | Public `http(s)://` enqueues ignore caller prose; SSRF-safe 10 MB-capped fastpath fetch. | Vector 1 & 3 |
+| **Hallucinated Quotes** | Fail-closed $G=1.00$ verbatim check; failures return `HTTP 422` and slash worker $Q_w$. | Vector 4 & 8 |
+| **Stored XSS Injection** | Reject HTML tags, event handlers, and unsafe URIs; sanitize aliases; render via `textContent`. | Vector 5 & 13 |
+| **Signature Forgery & Replay** | RFC 8785 Ed25519 check bound to pubkey, `job.url`, `content_sha256`, and active lease. | Vector 6 & 12 |
+| **Galileo Hijack & Slow-Drip** | `BayesianConsensusAggregator`, rolling concordance, dampening, 3-window slash, +1 quorum escalation. | Vector 15 |
+
+*(Vector 9/10 slug regex: `^(?!.*\.\.)[a-zA-Z0-9_\-\.\/]{1,64}(?::[a-zA-Z0-9_\-\.]{1,32})?$`.)*
 
 ---
 

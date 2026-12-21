@@ -4,8 +4,9 @@ title: 'Scaling System Invariants: How We Prevented Context Bloat and Attention 
 description: Why flat AGENTS.md rulebooks fail at scale, and how a 3-tier governance
   architecture with shift-left automated tests preserves LLM reasoning precision.
 since_version: v1.15.0
-verified_version: v2.33.1
+verified_version: v2.34.1
 last_verified: 2026-12-20
+last_edited: 2026-12-20
 ---
 
 # Scaling System Invariants: How We Prevented Context Bloat and Attention Dilution in Autonomous AI Coding
@@ -57,21 +58,28 @@ To solve this, we stratified our invariant ecosystem into three clear tiers base
   - **Class β (Beta)**: Execution Topology & Release Lifecycle (P1: 4-phase lifecycle, cart-before-horse, CI/CD gates, hermetic tests).
   - **Class γ (Gamma)**: Interface Symmetry & Governance (P2: 4-way parity, epistemic lensing pyramid, multi-model sovereignty).
 
-### Tier 1: Progressive Subsystem Skills (`.agents/skills/`)
+### Tier 1: Progressive Subsystem Skills (`credence-agent/skills/`)
 - **Scope**: On-demand procedural playbooks and specialized domain knowledge.
 - **Mechanism**: Only skill titles and brief descriptions ($\le 280$ chars / $\le 40$ words) live in the agent's root prompt. When the agent works on Cloud Run compute, the `cloudrun-ops` skill dynamically loads. When testing P2P consensus, `mesh-cluster` activates.
-- **Enforcement**: Validated by automated linter (`scripts/lint_skills.py`).
+- **Enforcement**: Validated by automated linter (`credence-agent/scripts/lint_skills.py`).
 
-### Tier 2: Shift-Left Automated Test Gates (`test_docs_integrity.py` & `Justfile`)
+### Tier 2: Shift-Left Automated Test Gates (`tests/governance/test_docs_integrity.py` & `Justfile`)
 - **Philosophy**: *If a machine can assert it deterministically, never waste LLM attention tokens prompting for it.*
-- **Implementation**: Formatting, sitemap routing, and manifest version verification run in a lightning-fast Pytest suite (`test_docs_integrity.py` running in $<1.5\text{s}$).
-- **The Demotion Highway**: Automated static scanner (`just audit-demotions`) identifies rules that have reached 100% test coverage and graduates them out of Tier 0 prompt memory.
+- **Implementation**: Formatting, sitemap routing, and manifest version verification run in a fast Pytest suite (`tests/governance/test_docs_integrity.py`).
+- **The Demotion Highway**: Automated static scanner (`just audit-demotions`) identifies rules that have reached full test coverage and graduates them out of Tier 0 prompt memory.
 
 ---
 
 ## 4. Invariant Mutability: The 6-State Lifecycle
 
-Invariants are not permanent dogma; they reflect the strongest empirical findings at project epoch $t$. Credence manages invariants through a 6-state lifecycle:
+Invariants are not permanent dogma; they reflect the strongest empirical findings at project epoch $t$. Credence manages invariants through a 6-state lifecycle (see [`06-the-demotion-highway-and-invariant-lifecycle.md`](/docs/agentic/06-the-demotion-highway-and-invariant-lifecycle)):
+
+1. **`Proposed`**: Synthesized during `/learn` retrospectives or post-mortems in `learning_proposal.md`.
+2. **`Active`**: Formally adopted into `AGENTS.md` and `docs/invariants.md`.
+3. **`Under Review`**: Re-evaluated at minor version boundaries or constitutional reviews.
+4. **`Amended`**: Refined or merged with related invariants as the architecture evolves.
+5. **`Demoted`**: Graduated down the Demotion Highway into Tier 2 test gates or Tier 1 skills.
+6. **`Retired`**: Archived with rationale in `docs/invariants.md` when no longer needed.
 
 ---
 

@@ -2,10 +2,11 @@
 title: 'Technical Blueprint: Security Architecture & Threat Model'
 description: STRIDE threat model, Ed25519 key custody, SSRF defense, prompt injection boundaries, and keyless WIF CI/CD.
 since_version: v1.14.0
-verified_version: v2.33.1
+verified_version: v2.34.1
 last_verified: 2026-12-20
 sidebar:
   order: 6
+last_edited: 2026-12-20
 ---
 
 # Technical Blueprint: Security Architecture & Threat Model
@@ -75,49 +76,7 @@ Credence is engineered to withstand adversarial attacks across network, parsing,
 | **Bait-and-Switch Tampering**| Modifying article text post-audit | [`inv-canonical-json-ed25519`](/docs/invariants#inv-canonical-json-ed25519) | SHA-256 CAS digest validation |
 | **Sybil Cartel Smears** | Colluding nodes submitting fake 0.0 scores| Weighted Bayesian Medians | $3f+1$ Byzantine isolation |
 
----
-## Multi-Layered Threat Mitigation Architecture
-
-By isolating untrusted ingestion inside XML wrappers and enforcing Ed25519 signatures, the system neutralizes SSRF, DoS, and prompt injection attacks.
-
----
-## Formal Subsystem Specification & Verification Matrix
-
-The technical architecture for **Security Architecture And Threat Model** operates according to strict operational parameters and deterministic boundaries:
-
-| Specification Parameter | Nominal Baseline | Peak / Adversarial Threshold | Enforcement Mechanism |
-| :--- | :--- | :--- | :--- |
-| **Evaluation Latency** | `< 15ms` (Cached Attestation) | `< 2.5s` (Cold-Start Flash Reasoning) | Scale-to-Zero Container Optimization |
-| **Grounding Precision ($G$)** | $1.00$ (Character-Exact Match) | $0.90$ (Probationary Boundary) | Verbatim DOM Substring Verification |
-| **Token Headroom Safety** | $\ge 30\%$ Reserved Headroom | $15\%$ (Emergency Throttle Ceiling) | `QUOTA_PRESERVED` Circuit Breaker |
-| **Consensus Quorum** | $N \ge 13$ Nodes ($f=4$) | $3f+1$ Byzantine Cartel Resilience | Weighted Bayesian Consensus Medians |
-
-```python
-# Programmatic verification of subsystem integrity
-from credence.pipeline.scoring import evaluate_grounding_exactness
-
-is_grounded = evaluate_grounding_exactness(
-    source_dom=normalized_html,
-    extracted_quotes=evidence_cards
-)
-assert is_grounded is True
-```
-
----
-## Diagnostic Verification & Invariant Enforcement
-
-To ensure continuous compliance with system invariants, **Security Architecture And Threat Model** is verified using shift-left integration test gates in the continuous integration pipeline:
-
 ```bash
-# Execute focused test gate for this subsystem
+# Execute widget security red-team tests
 $ poetry run pytest tests/integration/test_widget_security_redteam.py -v
 ```
-
-| Verification Layer | Target Invariant | Execution Frequency | Verification Criterion |
-| :--- | :--- | :--- | :--- |
-| **Hermetic Isolation** | [`inv-hermetic-unit-tests`](/docs/invariants#inv-hermetic-unit-tests) | Pre-commit (<35s) | Zero network I/O & in-memory SQLite state |
-| **Attestation Custody**| [`inv-canonical-json-ed25519`](/docs/invariants#inv-canonical-json-ed25519) | On every evaluation | RFC 8785 canonical bytes & Ed25519 signature |
-| **Grounding Precision**| [`inv-verbatim-grounding`](/docs/invariants#inv-verbatim-grounding) | Continuous | Character-for-character DOM quote exactness ($G=1.00$) |
-| **Interface Parity** | [`inv-4way-parity-symmetric-web`](/docs/invariants#inv-multi-interface-parity)| Release gate | Synchronous CLI, FastMCP, TUI, and Web UI parity |
-
-By structuring verification across these four invariant gates, the Credence ecosystem guarantees total mathematical transparency, financial predictability, and complete architectural sovereignty across all operational environments.

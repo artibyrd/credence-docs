@@ -2,10 +2,11 @@
 title: 'The Compute Ontology Revolution: Why Pure Math Belongs in compute_* Functions'
 description: How standardizing on compute_* naming across Python, TypeScript, and Rust eliminates state mutation bugs.
 since_version: v1.13.0
-verified_version: v2.33.1
+verified_version: v2.34.1
 last_verified: 2026-12-20
 sidebar:
   order: 23
+last_edited: 2026-12-20
 ---
 
 # The Compute Ontology Revolution: Why Pure Math Belongs in compute_* Functions
@@ -51,15 +52,24 @@ async def get_node_quality(node_id: str) -> float:
 
 ### ✓ The Modular Compute Ontology (v2.x)
 ```python
-# Pure mathematical function (Instant, thread-safe, hermetic)
-def compute_node_quality(
-    uptime: float, 
-    concordance: float, 
-    grounding: float, 
-    latency_ms: float, 
-    seed_valid: bool
+# Pure mathematical weighting matching credence/mesh/quality.py:
+# U_i (Uptime & Latency), C_i (Concordance), G_i (Grounding),
+# T_i (Taxonomy Currency), K_i (Key Longevity & Sybil Damping)
+def compute_composite_quality(
+    uptime_i: float,
+    concordance_i: float,
+    grounding_i: float,
+    taxonomy_i: float,
+    longevity_i: float,
 ) -> float:
-    return (0.25 * uptime) + (0.30 * concordance) + (0.25 * grounding) + (0.10 * latency_ms) + (0.10 * (1.0 if seed_valid else 0.0))
+    return round(
+        (0.25 * uptime_i)
+        + (0.30 * concordance_i)
+        + (0.25 * grounding_i)
+        + (0.10 * taxonomy_i)
+        + (0.10 * longevity_i),
+        4,
+    )
 ```
 
 ---

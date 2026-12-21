@@ -2,10 +2,11 @@
 title: 'The Boredom Engine & Expanding Roots: How Autonomous Nodes Self-Direct Epistemic Discovery'
 description: How Credence nodes escape idle stagnation by converting surplus token headroom into autonomous citation extraction, RSS/Atom feed discovery, and P2P mesh attestation gossip.
 since_version: v1.16.0
-verified_version: v2.33.1
+verified_version: v2.34.1
 last_verified: 2026-12-20
 date: '2026-08-19'
 author: Credence Core Architecture Team
+last_edited: 2026-12-20
 ---
 
 # The Boredom Engine & Expanding Roots: How Autonomous Nodes Self-Direct Epistemic Discovery
@@ -47,7 +48,7 @@ $$\text{EffortAvoidance}(u) = \begin{cases} \text{Adopt Local Cache} & \text{if 
 If an identical article was already audited by another node in the 13-node Watts-Strogatz mesh cluster, the bored node adopts the signed Ed25519 receipt directly into its database at **0 LLM tokens ($0.00)**.
 
 ### Novel Audits & Swarm Broadcasting
-If the article is novel, the node audits the URL using its configured model adapter (e.g. Gemini 3.7 Flash with a 4,000-token thinking budget), signs the resulting `AuditRecord` with its Ed25519 key, and broadcasts the signed envelope across the P2P mesh relay. Peer nodes receive the attestation via gossip in $<350\text{ms}$.
+If the article is novel, the node audits the URL using its configured model adapter (e.g. `gemini-4-hydrogen` under `ECONOMY`/`BALANCED` `thinkingLevel`; originally legacy Gemini 3.7 Flash in v1.16.0), signs the resulting `AuditRecord` with its Ed25519 key, and broadcasts the signed envelope across the P2P mesh relay. Peer nodes receive the attestation via gossip in $<350\text{ms}$.
 
 ---
 
@@ -86,7 +87,7 @@ In accordance with our universal parity invariant, the Boredom Engine is accessi
 
 | Interface | Command / URI / Endpoint | Purpose |
 | :--- | :--- | :--- |
-| **CLI** | `credence boredom`<br>`credence expand-roots`<br>`credence roots tree` | Manual cycle trigger, autonomous root inspection, and tree rendering |
+| **CLI** | `credence boredom`<br>`credence roots expand`<br>`credence roots tree` | Manual cycle trigger, autonomous root expansion, and tree rendering |
 | **FastMCP 2.0** | `credence_trigger_boredom_cycle`<br>`credence_expand_roots`<br>`credence://roots/tree` | AI agent tool calls from Claude Desktop & Cursor |
 | **REST API** | `POST /api/boredom/cycle`<br>`GET /api/boredom/status`<br>`GET /api/roots/tree` | Web UI & edge dashboard telemetry feeds |
 | **Zero-Build Web** | `credence.report` &amp; `credence.run` | Vanilla HTML5/CSS live root network visualization |

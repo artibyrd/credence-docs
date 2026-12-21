@@ -2,10 +2,11 @@
 title: 'The Anti-Diploma Invariant: Why Credentials Cannot Substitute for Verifiable Grounding'
 description: Why institutional pedigrees and domain authority must be continuously proven through character-offset evidence.
 since_version: v1.12.0
-verified_version: v2.33.1
+verified_version: v2.34.1
 last_verified: 2026-12-20
 sidebar:
   order: 29
+last_edited: 2026-12-20
 ---
 
 # The Anti-Diploma Invariant: Why Credentials Cannot Substitute for Verifiable Grounding
@@ -35,7 +36,7 @@ Credence was built on a radical philosophical principle: **The Anti-Diploma Inva
 ## How Credence Evaluates Claims Without Bias
 
 Under the Anti-Diploma Invariant, Credence treats all incoming prose with identical epistemic skepticism:
-1. **Zero Domain Whitelisting**: A story on *The New York Times* or *The Wall Street Journal* is audited using the exact same 46 taxonomy rules and grounding requirements as a local municipal watchdog blog.
+1. **Zero Domain Whitelisting**: A story on *The New York Times* or *The Wall Street Journal* is audited using the exact same 42 canonical taxonomy rules and grounding requirements as a local municipal watchdog blog.
 2. **The 50% Hallucination Slash**: If a high-pedigree newsroom asserts a factual finding that cannot be grounded in source evidence ($G < 0.50$), its suspicion score is penalized without fear or favor.
 3. **Empirical Domain Authority ($E_i$)**: A node or publisher earns domain expertise strictly through continuous, verified grounding across $\ge 5$ distinct FQDNs over time.
 

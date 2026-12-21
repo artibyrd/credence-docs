@@ -2,10 +2,11 @@
 title: Mesh Protocol & P2P Consensus
 description: Watts-Strogatz small-world lattice, Ed25519 gossip envelopes, TTL bounds, and Bayesian consensus.
 since_version: v1.0.0
-verified_version: v2.33.1
+verified_version: v2.34.1
 last_verified: 2026-12-20
 sidebar:
   order: 2
+last_edited: 2026-12-20
 ---
 
 # Mesh Protocol & P2P Consensus
@@ -19,7 +20,7 @@ The **Credence Mesh** is an asynchronous, decentralized peer-to-peer trust netwo
 Centralized truth or fact-checking APIs have fundamental flaws:
 1. **Single Points of Failure & Censorship**: Centralized nodes can be blocked, DDoS'd, or politically coerced.
 2. **Duplicative Compute / Token Waste**: If Node A already spent tokens auditing a breaking news article, Node B can verify Node A's cryptographic attestation and reuse the result in $0$ LLM tokens.
-3. **Byzantine Fault Tolerance**: By gathering signed evaluations from multiple independent nodes and computing **Bayesian consensus**, the network eliminates rogue or compromised nodes.
+3. **Byzantine Fault Tolerance**: By gathering signed evaluations from multiple independent nodes and computing **Domain Authority Weighted Medians**, the network isolates rogue or compromised nodes ($N \ge 3f + 1$).
 
 ![Figure 1.1: 13-node Watts-Strogatz peer mesh topology and Byzantine Sybil cartel defense](assets/illustrations/mesh-network.svg)
 
@@ -27,160 +28,128 @@ Centralized truth or fact-checking APIs have fundamental flaws:
 
 ## 2. P2P Gossip Protocol Specification
 
-The Credence Gossip Protocol operates over bi-directional WebSocket transports (`ws://<peer-ip>:8765/gossip` or `wss://` over TLS). Nodes organize in a **Watts-Strogatz small-world topology** ($k=4, eta=0.20$), providing high local clustering alongside short characteristic path lengths ($L \approx O(\log N)$) across the global network.
+The Credence Gossip Protocol operates over bidirectional WebSocket transports (`ws://<peer-ip>:8765` or `wss://` over TLS, implemented in `credence/mesh/relay.py` and `credence/mesh/protocol.py`). Nodes organize in a **Watts-Strogatz small-world topology** ($k = 4, \beta = 0.20$), providing high local clustering alongside logarithmic characteristic path lengths ($L = O(\ln N / \ln k)$).
 
-### 2.1 Connection Lifecycle & Handshake
+### 2.1 Connection Lifecycle & Signed Envelope Handshake
 
-When Node $A$ establishes a peering session with Node $B$, the connection undergoes a strict 3-stage cryptographic handshake before any audit payloads are relayed:
+Every P2P frame is wrapped in a `MeshMessageEnvelope` signed with Ed25519 over RFC 8785 canonical JSON bytes (`{message_id, message_type, payload, sender_pubkey, timestamp}`). Inbound connections first pass `compute_max_mesh_peers()` dynamic capacity bounds:
 
-| Handshake Step | Sender $
-ightarrow$ Receiver | Wire Message Type | Cryptographic Proof & Payload |
+| Protocol Phase | Direction | `MeshMessageType` | Cryptographic & State Payload |
 | :--- | :--- | :--- | :--- |
-| **Step 1: Init** | Node A $
-ightarrow$ Node B | `HANDSHAKE_INIT` | `{ node_id: "A", pubkey: "...", nonce_a: "..." }` |
-| **Step 2: Challenge**| Node B $
-ightarrow$ Node A | `HANDSHAKE_CHALLENGE` | `{ nonce_b: "...", sig_b: "Ed25519(nonce_a)" }` |
-| **Step 3: Ack** | Node A $
-ightarrow$ Node B | `HANDSHAKE_ACK` | `{ sig_a: "Ed25519(nonce_b)", session_id: "..." }` |
-| **Step 4: Gossip** | Bidirectional | `ATTESTATION_BROADCAST`| Canonical RFC 8785 JSON + Ed25519 signature |
+| **1. Peer Hello** | Bidirectional | `PEER_HELLO` | `node_pubkey`, `node_alias`, `listen_mesh_port`, `supported_catalog_hashes` |
+| **2. Broadcast** | Epidemic Fan-Out | `ANNOUNCE_ATTESTATION` | Signed `AuditReport` + `gossip_ttl` hop counter |
+| **3. Hash Pull** | Peer A → Peer B | `REQUEST_ATTESTATION` | `content_sha256` lookup on cache miss or partition catch-up |
+| **4. Pull Reply** | Peer B → Peer A | `ATTESTATION_RESPONSE` | Matching signed `AuditReport` for `content_sha256` |
+| **5. Liveness** | Bidirectional | `HEARTBEAT` | UTC `timestamp` and active `peer_count` |
 
-1. **`HANDSHAKE_INIT`**: Node $A$ transmits its canonical Ed25519 public key hex string, supported protocol version, and a 32-byte cryptographic random nonce.
-2. **`HANDSHAKE_CHALLENGE`**: Node $B$ verifies that Node $A$ is not quarantined or blacklisted, signs Node $A$'s nonce with its own private key, generates a fresh 32-byte nonce, and returns the challenge.
-3. **`HANDSHAKE_ACK`**: Node $A$ verifies Node $B$'s signature, signs Node $B$'s nonce, and sends its current 5-factor quality score ($Q_i$). Both nodes mark the link as `ACTIVE`.
-
-### 2.2 Gossip Envelope & Wire Format
-
-All gossip messages are serialized as canonical UTF-8 JSON envelopes:
+### 2.2 Canonical `MeshMessageEnvelope` Wire Format
 
 ```json
 {
-  "type": "ATTESTATION_BROADCAST",
-  "protocol_version": "2.0",
-  "msg_id": "9f8b7c6a-5d4e-3f2a-1b0c-9e8d7c6b5a4f",
-  "origin_node_id": "ed25519:6c57f7b3a1b2c3d4e5f60718293a4b5c6d7e8f901a2b3c4d5e6f708192a3b4c5",
-  "ttl": 4,
-  "timestamp_utc": "2026-08-24T02:00:00Z",
+  "message_id": "9f8b7c6a-5d4e-3f2a-1b0c-9e8d7c6b5a4f",
+  "message_type": "ANNOUNCE_ATTESTATION",
+  "sender_pubkey": "6c57f7b3a1b2c3d4e5f60718293a4b5c6d7e8f901a2b3c4d5e6f708192a3b4c5",
+  "timestamp": "2026-08-24T02:00:00+00:00",
   "payload": {
-    "url": "https://example.com/investigation",
-    "content_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
-    "simhash_64": "a3f5b891c0e2478d",
-    "suspicion_score": 14.2,
-    "classification": "CLEAN",
-    "findings_count": 0,
-    "grounding_ratio": 1.0,
-    "audited_at": "2026-08-24T01:58:30Z",
-    "node_pubkey": "6c57f7b3a1b2c3d4e5f60718293a4b5c6d7e8f901a2b3c4d5e6f708192a3b4c5",
-    "signature": "3045022100abc123..."
-  }
+    "gossip_ttl": 3,
+    "attestation": {
+      "url": "https://example.com/investigation",
+      "content_sha256": "sha256:e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "simhash_64": "0xa3f5b891c0e2478d",
+      "suspicion_score": 14.2,
+      "classification": "CLEAN",
+      "audited_at": "2026-08-24T01:58:30+00:00",
+      "node_pubkey": "6c57f7b3a1b2c3d4e5f60718293a4b5c6d7e8f901a2b3c4d5e6f708192a3b4c5",
+      "node_signature": "c9a8b7..."
+    }
+  },
+  "signature": "4a1f9c..."
 }
 ```
 
-### 2.3 Epidemic Dissemination & Deduplication Cache
+### 2.3 Epidemic Dissemination, Deduplication & Traffic Shaping
 
-To eliminate broadcast storms and exponential bandwidth waste:
-- **Bloom Filter & LRU Deduplication**: Every node maintains a 65,536-bit Counting Bloom Filter combined with a 5,000-entry in-memory LRU ring buffer storing message IDs (`msg_id`) and content hashes (`content_sha256`). Messages already present in the filter are silently dropped with zero retransmission.
-- **TTL Bounding ($TTL \le 5$)**: Envelopes decrement `ttl` by 1 at each hop. When `ttl = 0`, relaying halts immediately.
-- **Rate-Limiting per Peer**: Inbound message rates are capped at 50 envelopes/second per peer link. Bursts exceeding the quota trigger temporary backpressure disconnects.
+To eliminate broadcast storms and Sybil socket floods (`MeshGossipRelay`):
+- **Dual Signature Verification**: Relays verify both the outer `MeshMessageEnvelope` signature (`sender_pubkey`) and the inner `AuditReport` signature (`verify_audit_report`), rejecting peer reports with $>50\%$ ungrounded citations.
+- **LRU Storm Suppression**: Every relay maintains a 10,000-entry `LRUDeduplicator` ring buffer keyed by `message_id`; previously seen envelopes are dropped with zero retransmission.
+- **TTL Hop Bounding**: `gossip_ttl` decrements by 1 at each relay hop (default 3 on `AnnounceAttestationPayload`, up to 6 on origin `broadcast_attestation`); relaying halts at `gossip_ttl == 0`.
+- **Closed-Loop Traffic Shaping (`PeerTrafficClass`)**: Per-peer rolling 1-second windows enforce `FAST_LANE` ($500\text{ msgs/s}$ for $Q_i \ge 0.85$), `STANDARD` ($50\text{ msgs/s}$), `CHOKED` ($1\text{ msg/s}$), and `QUARANTINED` ($0\text{ msgs/s}$), alongside `/24` IPv4 subnet extraction (`extract_ip_subnet`).
 
 ---
 
-## 3. Node Quality ($Q_i$) & Empirical Expertise ($E_i$)
+## 3. Node Quality ($Q_i$) & Empirical Expertise ($E_{i, \text{domain}}$)
 
-Every peer node in the mesh is evaluated using a continuous 5-factor quality rubric:
+Every peer node is scored continuously by the 5-factor quality rubric (`credence/mesh/quality.py`):
+
 $$Q_i = 0.25 U_i + 0.30 C_i + 0.25 G_i + 0.10 T_i + 0.10 K_i$$
 
 Where:
-- $U_i \in [0.0, 1.0]$: **Historical Node Uptime** (calculated using exponential decay over a 30-day sliding window).
-- $C_i \in [0.0, 1.0]$: **Consensus Concordance** (how closely the node's prior score outputs align with the network's ratified Bayesian medians).
-- $G_i \in [0.0, 1.0]$: **Verifiable Grounding Ratio** (verbatim character-offset precision $G=1.00$ on extracted DOM evidence).
-- $T_i \in [0.0, 1.0]$: **Latency Responsiveness** (P95 roundtrip gossip transmission time $<250\text{ms}$).
-- $K_i \in [0.0, 1.0]$: **Cryptographic Seed Verification** (valid signatures matching known roots or web-of-trust anchors).
+- $U_i \in [0, 1]$: **Uptime & Latency** — heartbeat delivery ratio scaled by $0.7 + 0.3 \cdot \max(0, 1 - \min(\bar{L}_{\text{ms}}, 1000)/1000)$.
+- $C_i \in [0, 1]$: **Consensus Concordance** — $1 - \bar{\Delta}_{\text{median}} / 50$ against network consensus medians.
+- $G_i \in [0, 1]$: **Quote Grounding Precision** — ratio of verbatim DOM-grounded citations across evaluated findings.
+- $T_i \in \{0, 1\}$: **Taxonomy Catalog Currency** — $1.0$ when `supported_catalog_hashes` match active governance schemas, else $0.0$.
+- $K_i \in [0, 1]$: **Key Longevity & Sybil Damping** — logarithmic maturity $\min(1, \ln(1 + d_{\text{days}}) / \ln(91))$ over a 90-day horizon.
 
-### Empirical Domain Authority ($E_i$)
+Nodes achieving $Q_i \ge 0.85$ with $U_i \ge 0.80$, $G_i \ge 0.80$, and valid catalog hashes qualify as seed relay candidates (`is_seed_candidate = True`).
 
-To prevent credentialist astroturfing, nodes earn empirical authority in specific subject namespaces (e.g., `finance`, `medicine`, `tech`) strictly through verified performance:
-$$E_i = \min\left(1.0, \frac{N_{\text{audits}}}{50}\right) \times H_{\text{domain}}$$
+### Empirical Subject Authority ($E_{i, \text{domain}}$)
 
-Where $H_{\text{domain}}$ represents Shannon entropy across $\ge 5$ distinct Fully Qualified Domain Names (FQDNs). Single-domain farming incurs an immediate authority clamp. Hallucinated findings or forged citations result in an autonomous 50% reputation slash.
+To prevent credentialist astroturfing, nodes earn subject-specific authority (`credence/subjects/expertise.py`) strictly from observed performance across $\ge 5$ distinct FQDNs:
 
----
+$$E_{i, \text{domain}} = \left(0.40 C_{\text{domain}} + 0.35 G_{\text{domain}} + 0.15 V_{\text{domain}} + 0.10 L_{\text{domain}}\right) \cdot \min\left(1, \sqrt{\frac{n_i}{20}}\right) \cdot 0.5^{\min(5, s_i)}$$
 
-## 4. Cryptographic Envelope & RFC 8785 Canonicalization
-
-To ensure that attestations cannot be tampered with in transit by intermediate relay nodes, all signatures are calculated over deterministic **RFC 8785 Canonical JSON bytes**:
-
-```json
-{
-  "audited_at": "2026-08-24T01:58:30Z",
-  "classification": "CLEAN",
-  "content_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
-  "origin_url": "https://example.com/investigation",
-  "simhash_64": "a3f5b891c0e2478d",
-  "suspicion_score": 14.2
-}
-```
-
-Key verification invariants enforced across all nodes:
-1. **RFC 8785 Ordering**: Keys sorted by UTF-16 code point order, zero extraneous whitespace, strict double quotes.
-2. **Ed25519 Custody**: Signatures verified against `node_pubkey`. Payload tampering invalidates the mathematical signature.
-3. **Replay Rejection**: Timestamps older than 72 hours without refreshed seed counters are rejected during Bayesian aggregation.
+Single-domain farming caps the entropy factor in $V_{\text{domain}}$, while hallucinated citations or sustained divergence pivots increment $s_i$, slashing subject expertise by 50% per incident.
 
 ---
 
-## 5. Bayesian Multi-Node Consensus & The Galileo Rule
+## 4. Cryptographic Custody & RFC 8785 Canonicalization
 
-When multiple peers audit the same target document, the network resolves the true suspicion score through an **Expertise-Weighted Bayesian Median**:
-
-$$\bar{S} = \frac{\sum_{i=1}^{M} w_i S_i}{\sum_{i=1}^{M} w_i}, \quad w_i = Q_i \times E_i$$
-
-### The Galileo Rule Override
-
-If a high-expertise specialist ($E_k \ge 0.90, G_k = 1.00$) identifies verified, verbatim-grounded forensic evidence that a swarm of generalist nodes missed, the network triggers **The Galileo Rule**:
-
-$$\text{Verdict} = \max\left(\bar{S}_{\text{consensus}}, S_k \times G_k\right)$$
-
-This mathematical guarantee prevents low-quality Sybil cartels ($3f+1$) from suppressing authentic investigative discoveries through sheer node count.
+All signatures (`credence/identity.py`) are computed over deterministic **RFC 8785 Canonical JSON bytes**:
+1. **Deterministic Serialization**: Dictionary keys sorted lexicographically with zero extraneous whitespace and UTF-8 encoding (`canonical_json_bytes`).
+2. **End-to-End Ed25519 Custody**: Intermediate relays re-sign their outer `MeshMessageEnvelope` hop while preserving the origin evaluator's inner `AuditReport` (`node_pubkey`, `node_signature`) byte-for-byte.
 
 ---
 
-## 6. Open Epistemic Mempool Gossip & Multi-Model Quorum
+## 5. Domain Authority Weighted Median & The Galileo Rule
 
-Credence nodes exchange mempool job state over WebSocket gossip to coordinate volunteer worker compute across decentralized clusters:
+When $N$ peers audit the same `content_sha256`, `BayesianConsensusAggregator` (`credence/mesh/consensus.py`) computes each peer's authority weight $B_i = 0.20 Q_i + 0.80 E_{i, \text{domain}}$ and effective attestation weight $W_i = \max(0.01, B_i \cdot c_i \cdot (0.5 + 0.5 g_i))$.
 
-| Wire Message Type | Payload Fields | Role in Cluster |
+Sorting scores $S_{(1)} \le \dots \le S_{(N)}$, the engine trims non-Galileo outliers with $|S_i - S_{\text{median}}| > 25.0$ ($N \ge 3$) and resolves the **Domain Authority Weighted Median** $S_{(k)}$ satisfying $\sum_{j=1}^{k} W_{(j)} \ge \frac{1}{2} \sum_{i=1}^{N} W_i$, requiring $\ge 66\%$ active band agreement for Byzantine quorum resilience ($N \ge 3f + 1$).
+
+### The Galileo Rule Anchor
+If verified authorities ($n_e \ge 25$ across $\ge 5$ FQDNs over $\ge 14$ days, $E_{e, \text{domain}} \ge 0.70$, $G_e \ge 0.80$, and divergence acceleration dampening $D_e > 0.50$) report grounded violations while an ungrounded swarm pulls the weighted median into `CLEAN` ($\le 15.0$), `compute_consensus` elevates the consensus score to the weighted median of the verified evidentiary peers (`galileo_override = True`).
+
+---
+
+## 6. Open Epistemic Mempool & Multi-Model Quorum
+
+Volunteer workers (`credence worker`) claim queued jobs over signed lease endpoints to build heterogeneous multi-model consensus:
+
+| Coordination Stage | Key Fields | Cluster Role |
 | :--- | :--- | :--- |
-| `MEMPOOL_JOB_ANNOUNCE` | `job_id`, `url`, `content_sha256`, `target_quorum`, `priority` | Broadcasts new audit request to cluster |
-| `MEMPOOL_JOB_CLAIMED` | `job_id`, `worker_pubkey`, `model_family`, `lease_expires_at` | Informs peers of active model family lease |
-| `MEMPOOL_JOB_COMPLETED` | `job_id`, `worker_pubkey`, `model_family`, `audit_id`, `sig` | Broadcasts completed pass to build consensus |
-
-### Multi-Model Consensus Quorum
-To protect against model monoculture and sybil attacks:
-1. **Target Quorum ($M \ge 3$)**: Requires passes from distinct cognitive model families (e.g. Gemini, Claude, DeepSeek).
-2. **Key Uniqueness**: Each pass must be signed by a distinct Ed25519 worker identity.
-3. **The Galileo Override**: Unanimously corroborated violations are prioritized, while grounded discoveries ($G=1.00$) from a single model override ungrounded majorities.
+| **Job Queueing** | `job_id`, `url`, `content_sha256`, `target_quorum` | Registers pending audit target for diverse workers |
+| **Lease Acquisition** | `job_id`, `worker_pubkey`, `model_family`, `lease_expires_at` | Prevents duplicate passes from the same model lineage |
+| **Signed Submission** | `job_id`, `worker_pubkey`, `AuditReport`, `node_signature` | Commits verified pass toward $M \ge 3$ family quorum |
 
 ---
 
 ## 7. Operator CLI & Mesh Diagnostics
 
-Operators can inspect and manage mesh connectivity directly from the terminal:
-
 ```bash
-# Query live mesh topology and active peer health
-$ credence mesh status
+# Query live mesh topology, Byzantine quorum capacity (N >= 3f + 1), and peer metrics
+credence mesh status
+credence mesh peers
+credence stats --mesh
 
-# Inspect specific peer quality ratings and gossip latency
-$ credence mesh peers --detailed
-
-# Query Bayesian consensus for a URL across connected peers
-$ credence mesh query https://example.com/article --min-peers 3
+# Evaluate and submit a signed attestation to a remote mesh coordinator node
+credence mesh submit https://example.com/article --node https://credence.run
 ```
 
 ---
 
 ## 8. RFC Standards & Mathematical References
 
-### 📚 Official IETF RFCs & Scientific Publications
+### Official IETF RFCs & Scientific Publications
 * **RFC 8785**: [JSON Canonicalization Scheme (JCS) - IETF](https://datatracker.ietf.org/doc/html/rfc8785)
 * **RFC 8032**: [Edwards-Curve Digital Signature Algorithm (Ed25519) - IETF](https://datatracker.ietf.org/doc/html/rfc8032)
 * **RFC 6455**: [The WebSocket Protocol - IETF](https://datatracker.ietf.org/doc/html/rfc6455)
@@ -188,10 +157,10 @@ $ credence mesh query https://example.com/article --min-peers 3
 * **Small-World Graph Theory**: [Watts & Strogatz (1998) - Collective Dynamics of Small-World Networks (*Nature*)](https://www.nature.com/articles/30918)
 * **Ed25519 Cryptography**: [Daniel J. Bernstein et al. - High-Speed High-Security Signatures](https://ed25519.cr.yp.to/)
 
-### 🔗 Related Mesh Guides in Credence
-* 🕸️ [Tutorial 05: 3-Node Mesh Local Quickstart](../tutorials/05-mesh-quickstart.md)
-* 💥 [Tutorial 06: 13-Node Chaos Lab & Byzantine Cartel Defense](../tutorials/06-thirteen-node-chaos-lab.md)
-* 📐 [Mathematics of Robust Consensus & Galileo Rule Proof](../mathematics/robust-consensus-proofs.md)
-* 💰 [Economics of Decentralized Truth (Theoretical 92.3% 13-Node Work-Sharing Ceiling)](../mathematics/economics-of-truth.md)
-* 💾 [Air-Gapped Truth Bundles & Sneakernet Distribution](../mesh-engineering/airgapped-sneakernets.md)
-* 🎮 [Interactive 13-Node Mesh Simulator in Browser](../playground.md)
+### Related Mesh Guides in Credence
+* [Tutorial 05: 3-Node Mesh Local Quickstart](../tutorials/05-mesh-quickstart.md)
+* [Tutorial 06: 13-Node Chaos Lab & Byzantine Cartel Defense](../tutorials/06-thirteen-node-chaos-lab.md)
+* [Mathematics of Robust Consensus & Galileo Rule Proof](../mathematics/robust-consensus-proofs.md)
+* [Economics of Decentralized Truth (Theoretical 92.3% 13-Node Work-Sharing Ceiling)](../mathematics/economics-of-truth.md)
+* [Air-Gapped Truth Bundles & Sneakernet Distribution](../mesh-engineering/airgapped-sneakernets.md)
+* [Interactive 13-Node Mesh Simulator in Browser](../playground.md)

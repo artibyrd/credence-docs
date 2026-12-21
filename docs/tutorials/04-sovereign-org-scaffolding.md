@@ -2,129 +2,87 @@
 title: 'Tutorial 04: Scaffolding a Sovereign Organization in 60 Seconds'
 description: Scaffold independent sovereign federation organizations (credence init-org), configure root keys, and deploy multi-cloud Terraform.
 since_version: v1.11.0
-verified_version: v2.33.1
+verified_version: v2.34.1
 last_verified: 2026-12-20
 sidebar:
   order: 4
+last_edited: 2026-12-20
 ---
 
 # Tutorial 04: Scaffolding a Sovereign Organization in 60 Seconds
 
-In this tutorial, you will scaffold an autonomous, white-labeled Credence organization with independent Ed25519 root keys, custom domain taxonomies, and production Terraform infrastructure.
+In this tutorial, you will scaffold an independent, white-labeled Credence organization workspace, generate its Ed25519 signing keypair, and validate infrastructure deployment settings with Terraform.
 
 ---
 
 ## 1. Scaffolding Your Organization
 
-Run `credence init-org` from your terminal:
+`credence init-org` takes two positional arguments — organization name and apex domain — plus optional `--cloud` (gcp, cloudflare, or multi-cloud) and `--output` flags:
 
 ```bash
-# Initialize organization repository
-$ credence init-org \
-    --name "Cascade Investigative Bureau" \
-    --slug "cascade" \
-    --domain "cascade.org" \
-    --output ./cascade-sovereign-mesh
+credence init-org "Cascade Investigative Bureau" "cascade.org" \
+  --cloud multi-cloud \
+  --output ./cascade-sovereign-mesh
 ```
 
-### Generated Repository Structure
+### What `credence init-org` Generates
 
-* 📁 **`config/`**: Organization settings (`org.yaml`) and custom domain taxonomy rules
-* 📁 **`keys/`**: Sovereign Ed25519 root authority public key (`root.pub`) and peer lists
-* 📁 **`terraform/`**: Multi-cloud deployment modules for GCP Cloud Run and Cloudflare
-* 📁 **`web/`**: Zero-build vanilla Web UI with custom branding and domain routing
+| Path | Purpose |
+| :--- | :--- |
+| `credence.json` | JSON manifest with org name, apex domain, catalogs, and seed peers |
+| `org-config.yaml` | YAML config including `cloud_provider` and catalog list |
+| `keys/root.pub` | Placeholder file for your organization's root public key |
+
+For a fuller scaffold, call `generate_mesh_org()` in `credence/mesh/org.py`:
+- Generates a fresh Ed25519 keypair under `keys/`.
+- Writes `terraform.tfvars` and static JSON taxonomy mirrors under `static/taxonomies/v1/`.
+- Creates branded starter web files (`index.html` and `install.sh`) under `web/`.
 
 ---
 
-## 2. Minting Sovereign Root Keys
+## 2. Generating Your Root Ed25519 Keypair
+
+Because the CLI scaffold writes a placeholder `keys/root.pub`, generate a real Ed25519 keypair using `credence key generate` (which creates a private key with restricted POSIX permissions):
 
 ```bash
 cd cascade-sovereign-mesh
 
-# Mint sovereign root Ed25519 keypair
-$ credence identity mint-root --output-dir keys/
+# Generate a new Ed25519 keypair at a custom path
+credence key generate --key-file keys/root.key
 
-# Verify permissions are secure (0600)
-$ ls -la keys/root.key
+# Inspect the key fingerprint and public key
+credence key show --key-file keys/root.key
 ```
+
+Store `keys/root.key` securely offline and never commit private keys to Git.
 
 ---
 
-## 3. Deploying Multi-Cloud Infrastructure
+## 3. Validating and Deploying Infrastructure
+
+Credence keeps its Terraform modules in a single flat `terraform/` directory inside the `credence` repository. Use the Justfile wrappers to validate and plan changes before applying:
 
 ```bash
-# 1. Provision GCP Cloud Run Compute Plane
-$ cd terraform/gcp
-$ terraform init
-$ terraform apply -var="org_domain=cascade.org"
+# Format-check and validate Terraform modules (safe, offline)
+just tf-validate
 
-# 2. Deploy Cloudflare Edge CDN & Documentation Portal
-$ cd ../cloudflare
-$ terraform init
-$ terraform apply -var="org_domain=cascade.org"
+# Preview infrastructure changes for your target environment
+just tf-plan prod
+
+# Apply after reviewing the plan (requires confirmation)
+just tf-apply prod
+```
+
+To verify scaffolding behavior in unit tests without touching cloud resources, run:
+
+```bash
+poetry run pytest tests/unit/cli/test_org.py -v
 ```
 
 ---
 
 ## 4. Next Steps
 
-* 🕸️ [Tutorial 05: 3-Node Mesh Quickstart](05-mesh-quickstart.md)
-* 🏛️ [White-Label Sovereign Federation Protocol](../protocols/white-label.md)
-
----
-## Scaffolding Sovereign Federation Organizations
-
-To initialize a white-label sovereign organization with custom domain taxonomy and Ed25519 root keys:
-
-```bash
-# Scaffold new sovereign organization
-$ credence init-org --name "Cascade Trust" --domain "cascade.nexus"
-```
-
-| Scaffolding Directory | File Path | Purpose |
-| :--- | :--- | :--- |
-| `config/` | `config/org.yaml` | Organization settings and taxonomy overrides |
-| `keys/` | `keys/root.pub` | Public Ed25519 root authority trust anchor |
-| `terraform/` | `terraform/main.tf` | Multi-cloud Cloud Run & Cloudflare edge IaC |
-| `web/` | `web/index.html` | Custom-branded zero-build Web UI |
-
----
-## Deploying Sovereign Organizations with Terraform
-
-Guide to scaffolding custom organizations and provisioning multi-cloud infrastructure with Terraform.
-
----
-## Summary Verification Checklist & Command Reference
-
-Complete the following validation steps to confirm successful execution of **04 Sovereign Org Scaffolding**:
-
-| Verification Step | Target Output / State | Troubleshooting Action |
-| :--- | :--- | :--- |
-| **1. Identity Check** | Valid Ed25519 public key printed | Run `credence germinate` to mint identity |
-| **2. Storage Status** | SQLite WAL state store initialized | Verify directory write permissions (`chmod 0755 data/`) |
-| **3. Mesh Peering** | Connected to $\ge 3$ seed peers | Check firewall WebSocket ports (`8080/tcp`) |
-| **4. Attestation Proof**| RFC 8785 signed JSON receipt minted | Verify `assets/attestations.json` sync |
-
-```bash
-# Execute end-to-end verification
-$ credence stats --json
-```
-
----
-## Diagnostic Verification & Invariant Enforcement
-
-To ensure continuous compliance with system invariants, **04 Sovereign Org Scaffolding** is verified using shift-left integration test gates in the continuous integration pipeline:
-
-```bash
-# Execute focused test gate for this subsystem
-$ poetry run pytest tests/unit/cli/test_org.py -v
-```
-
-| Verification Layer | Target Invariant | Execution Frequency | Verification Criterion |
-| :--- | :--- | :--- | :--- |
-| **Hermetic Isolation** | [`inv-hermetic-unit-tests`](/docs/invariants#inv-hermetic-unit-tests) | Pre-commit (<35s) | Zero network I/O & in-memory SQLite state |
-| **Attestation Custody**| [`inv-canonical-json-ed25519`](/docs/invariants#inv-canonical-json-ed25519) | On every evaluation | RFC 8785 canonical bytes & Ed25519 signature |
-| **Grounding Precision**| [`inv-verbatim-grounding`](/docs/invariants#inv-verbatim-grounding) | Continuous | Character-for-character DOM quote exactness ($G=1.00$) |
-| **Interface Parity** | [`inv-4way-parity-symmetric-web`](/docs/invariants#inv-multi-interface-parity)| Release gate | Synchronous CLI, FastMCP, TUI, and Web UI parity |
-
-By structuring verification across these four invariant gates, the Credence ecosystem guarantees total mathematical transparency, financial predictability, and complete architectural sovereignty across all operational environments.
+- [Tutorial 05: 3-Node Mesh Quickstart](05-mesh-quickstart.md)
+- [White-Label Sovereign Federation Protocol](../protocols/white-label.md)
+- [Multi-Tenant Org Subdomain Federation Cookbook](../cookbooks/multi-tenant-org-subdomain-federation.md)

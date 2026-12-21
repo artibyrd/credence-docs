@@ -3,8 +3,9 @@ title: Cloud Run Deployment & Dual-Tier Monitoring Guide
 description: Deploying to Google Cloud Run with Terraform, $15/mo budget cap, scale-to-zero
   compute, Workload Identity Federation, and automated CI/CD.
 since_version: v1.8.0
-verified_version: v2.33.1
+verified_version: v2.34.1
 last_verified: 2026-12-20
+last_edited: 2026-12-20
 ---
 
 # Cloud Run Deployment & Dual-Tier Monitoring Guide
@@ -15,20 +16,22 @@ This guide covers deploying the **Credence FastMCP Server** to **Google Cloud Pl
 
 ## 1. Architecture Overview
 
-![Figure 1.1: Google Cloud Run serverless compute plane deployment with keyless WIF authentication](assets/illustrations/deployment-cloudrun.svg)---
+![Figure 1.1: Google Cloud Run serverless compute plane deployment with keyless WIF authentication](assets/illustrations/deployment-cloudrun.svg)
+
+---
 
 ## 2. Dual-Tier Monitoring Architecture
 
 Credence provisions observability according to two operational modes controlled by `monitoring_tier`:
 
-| Feature | "Guy in His Basement" Easy Mode (`monitoring_tier = "simple"`) | Advanced Production Tier (`monitoring_tier = "advanced"`) |
+| Feature | Simple Mode (`monitoring_tier = "simple"`) | Advanced Mode (`monitoring_tier = "advanced"`) |
 | :--- | :--- | :--- |
-| **Default** | Yes (Default) | Optional |
-| **Notification Channels**| Discord / Powercord Webhook (`discord_webhook_url`), Direct Email | Discord Webhook, Direct Email, Multi-Channel |
-| **Budget Alerts** | 50%, 80%, 100% cap alerts sent to Discord & Email | 50%, 80%, 100% cap alerts sent to Discord & Email |
-| **Core Failure Alerts** | 1. 🛑 Global Uptime Probe Failure (`/health`)<br/>2. 🔥 5xx Server Error Spike ($>5$ in 5m)<br/>3. ⚠️ Memory Near-OOM ($>85\%$) | 1. 🛑 Global Uptime Probe Failure<br/>2. 🔥 5xx Server Error Spike<br/>3. ⚠️ Memory Near-OOM |
-| **Extended Alerts** | *Disabled (Zero false alarms)* | 4. ⏱️ P95 Latency Degradation ($>5000\text{ms}$)<br/>5. ⚙️ CPU Saturation ($>90\%$)<br/>6. 📅 Seed Publisher Cron Failure<br/>7. 📜 Log metric for `ERROR`/`CRITICAL` logs |
-| **Dashboard** | 4-Quadrant SRE Visual Console | Multi-widget console with error log streams |
+| **Default** | Yes (default) | Optional |
+| **Channels** | Discord webhook, direct email | Discord webhook, email, multi-channel |
+| **Budget Alerts** | 50%, 80%, 100% cap alerts | 50%, 80%, 100% cap alerts |
+| **Core Alerts** | Uptime (`/health`), 5xx (>5 in 5m), memory >85% | Same 3 core alerts |
+| **Extended Alerts** | Disabled (zero false alarms) | P95 latency >5000ms, CPU >90%, cron, ERROR logs |
+| **Dashboard** | 4-quadrant SRE console | Multi-widget console with error log streams |
 
 ---
 
@@ -89,7 +92,7 @@ terraform apply -var-file="terraform.prod.tfvars" -state="terraform.prod.tfstate
 ### Step 5: Build & Deploy the Container (Commit-Before-Deploy)
 Ensure your working tree is clean (`git status -s`), then deploy:
 ```bash
-just deploy backend
+just deploy-backend
 ```
 
 ---
@@ -253,11 +256,11 @@ The repository provides a single canonical parameterized operator command family
 | `just gcp probe` | Multi-Probe | Probes `/health`, `/api/health`, `/sse`, `/api/reports`, and `/api/sifter/status`. |
 | `just gcp germinate [burst]` | Remote Sifting | Invokes remote `/api/germinate` endpoint to trigger Miracle-Gro ignition. |
 | `just gcp rollback <revision>` | Safe Revert | Rolls back 100% traffic allocation to a previous healthy revision. |
-| `just deploy backend` | Safe Deploy | Submits container build via Cloud Build, deploys to Cloud Run, and executes health probe. |
+| `just deploy-backend` | Safe Deploy | Submits container build via Cloud Build, deploys to Cloud Run prod, and runs health probe. |
 
 > [!WARNING]
 > **Local Production Deployment Safety Gate**:
-> Running local production deployments (`just deploy prod`, `just deploy backend prod`, `just deploy all`, or `just edge deploy`) triggers a safety confirmation prompt requiring the operator to explicitly type `DEPLOY-PROD`. Production releases should standardly be executed via GitHub Actions PR merges to `main`. For non-interactive troubleshooting scripts, pass `FORCE_PROD_DEPLOY=true`.
+> Local production recipes (`just deploy-prod`, `just deploy-backend`, `just edge-deploy`) use Just `[confirm(...)]` interactive prompts before executing. Production releases should normally deploy via GitHub Actions on PR merge to `main`.
 
 ---
 

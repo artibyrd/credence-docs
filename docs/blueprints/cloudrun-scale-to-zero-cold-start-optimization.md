@@ -2,10 +2,11 @@
 title: 'Technical Blueprint: Cloud Run Scale-to-Zero & Cold Start Optimization'
 description: Sub-150ms container cold starts, lean OCI image layers, pre-warmed SQLite connections, and scale-to-zero economics.
 since_version: v1.14.0
-verified_version: v2.33.1
+verified_version: v2.34.1
 last_verified: 2026-12-20
 sidebar:
   order: 14
+last_edited: 2026-12-20
 ---
 
 # Technical Blueprint: Cloud Run Scale-to-Zero & Cold Start Optimization
@@ -37,7 +38,7 @@ Credence solves this with **The 140ms Lean Container Architecture**.
 1. Lean Multi-Stage OCI Build: Multi-stage slim base (<45MB image)
 2. Deferred Heavy Imports: Lazy-load frontier LLM SDKs on demand
 3. Pre-Compiled Regex Heuristics: Cached AST bytecode at startup (<2ms)
-4. Fast Liveness Probe Handshake: /healthz responds in <1ms
+4. Fast Liveness Probe Handshake: `/health` responds in <1ms
 
 ---
 
@@ -61,7 +62,7 @@ COPY --from=builder /app/.venv /app/.venv
 COPY credence/ ./credence/
 USER 10001:10001
 EXPOSE 8080
-ENTRYPOINT ["uvicorn", "credence.cli.server:app", "--host", "0.0.0.0", "--port", "8080"]
+ENTRYPOINT ["credence", "serve", "--transport", "sse", "--host", "0.0.0.0", "--port", "8080"]
 ```
 
 ---
@@ -87,7 +88,7 @@ resource "google_cloud_run_v2_service" "credence_server" {
         }
       }
       startup_probe {
-        http_get { path = "/healthz" }
+        http_get { path = "/health" }
         initial_delay_seconds = 0
         period_seconds        = 1
         failure_threshold     = 3
@@ -117,36 +118,16 @@ resource "google_cloud_run_v2_service" "credence_server" {
 * 📘 [The Invariant Bible](../invariants.md) — Scale-to-Zero & Cold Start Invariants
 
 ---
-## Detailed Container Lifecycle & Performance Profiling
+## 7. Startup Phases & CPU Boost
 
-To achieve sub-2.5s cold starts on scale-to-zero Cloud Run instances without sacrificing memory safety, the container initialization sequence is organized into 5 discrete phases:
+On scale-to-zero Cloud Run instances, enabling Startup CPU Boost allocates 4 vCPUs during container boot to keep initialization predictable:
 
 | Startup Phase | Target Budget | Optimization Mechanism | Validation Gate |
 | :--- | :---: | :--- | :--- |
-| **1. Container Image Pull** | `<800ms` | Minimal Debian slim base image with stripped dev dependencies | Distroless/Slim container size < 180MB |
-| **2. Python Bytecode Loading** | `<400ms` | Pre-compiled `.pyc` files via `python -m compileall` in Dockerfile | Sub-second module import times |
-| **3. Database & CAS Init** | `<300ms` | SQLite WAL connection pool with eager PRAGMA tuning | Zero connection handshake latency |
-| **4. FastMCP Tool Registration** | `<200ms` | Lazy-loaded tool registry with static metadata reflection | RFC 8785 tool catalog instant readiness |
-| **5. Health Probe Response** | `<100ms` | Non-blocking `/health` route returning immediately on port bind | Google Cloud Run startup probe pass |
+| **1. Container Image Pull** | <800ms | Minimal Debian slim base image with stripped dev dependencies | Slim container image budget |
+| **2. Python Bytecode Loading** | <400ms | Pre-compiled `.pyc` files via `python -m compileall` | Sub-second module import times |
+| **3. Database & CAS Init** | <300ms | SQLite WAL connection pool with eager PRAGMA tuning | Low connection handshake latency |
+| **4. MCP Tool Registration** | <200ms | Lazy-loaded tool registry with static metadata reflection | RFC 8785 tool catalog readiness |
+| **5. Health Probe Response** | <100ms | Non-blocking `/health` route returning immediately on bind | Cloud Run startup probe pass |
 
-```dockerfile
-# Multi-stage build enforcing bytecode precompilation and zero-bloat runtime
-FROM python:3.12-slim AS builder
-WORKDIR /app
-RUN pip install poetry && poetry config virtualenvs.create false
-COPY pyproject.toml poetry.lock ./
-RUN poetry install --no-root --no-dev
-
-FROM python:3.12-slim AS runner
-WORKDIR /app
-COPY --from=builder /usr/local/lib/python3.12/site-packages /usr/local/lib/python3.12/site-packages
-COPY credence ./credence
-RUN python3 -m compileall -q credence/
-EXPOSE 8080
-CMD ["python3", "-m", "credence.server.main"]
-```
-
----
-## Startup CPU Boost & Bytecode Precompilation
-
-Enabling GCP Startup CPU Boost allocates 4 vCPUs during container boot, dropping cold start initialization latency below 2.5 seconds.
+Production containers run `CMD ["credence", "serve", "--transport", "sse", "--host", "0.0.0.0", "--port", "8000"]` (see `Dockerfile`).

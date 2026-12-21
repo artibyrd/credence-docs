@@ -3,8 +3,9 @@ title: Raspberry Pi & HomeLab 24/7 Node Runbook
 description: Deploying a low-power ARM64 Credence mesh node with systemd, automated
   SQLite maintenance, and dynamic DNS.
 since_version: v1.0.0
-verified_version: v2.33.1
+verified_version: v2.34.1
 last_verified: 2026-12-20
+last_edited: 2026-12-20
 ---
 
 # Raspberry Pi & HomeLab 24/7 Node Runbook
@@ -57,7 +58,7 @@ Restart=always
 RestartSec=10
 LimitNOFILE=65536
 Environment=CREDENCE_GEMINI_API_KEY=your-gemini-key
-Environment=CREDENCE_PROFILE=BALANCED
+Environment=CREDENCE_PROFILE=balanced
 
 [Install]
 WantedBy=multi-user.target
@@ -99,24 +100,8 @@ If hosting a public seed peer behind a residential ISP:
 * 💡 [Blog: Testing 13-Node Swarms on a $35 Raspberry Pi](../../blog/testing-13-node-swarms-on-a-raspberry-pi.md)
 * 🚀 [Tutorial 11: Autonomous Node Germination & Ignition](../tutorials/11-autonomous-node-germination-and-swarm-ignition.md)
 
----
-## Hosting Sovereign Nodes on Raspberry Pi 4/5
-
-Low-power ARM64 single-board computers provide an ideal $0/month platform for running 24/7 decentralized truth nodes.
-
----
-## Production Operational Runbook & Maintenance Protocols
-
-When managing **Raspberry Pi Homelab** in production, operators should adhere to the following maintenance procedures:
-
-| Operational Phase | Frequency | Standard Command / Tool | Verification Target |
-| :--- | :--- | :--- | :--- |
-| **Pre-Flight Health Check** | Prior to deploy | `just preflight` | Toolchain, Python 3.12, Docker status |
-| **Diagnostic Scan** | Hourly (Automated) | `credence stats --json` | Latency, memory usage, token headroom |
-| **State Pruning** | Weekly | `credence db prune --retention-days 30` | SQLite WAL cleanup & disk optimization |
-| **Failover Drill** | Monthly | `credence db backup --verify-replica` | Cross-region replica readiness verification |
-
-```bash
-# Verify operational readiness
-$ credence stats --detailed
-```
+### Routine Maintenance
+- **Before updates:** Run `just preflight` to verify Python and Poetry tooling.
+- **Health & telemetry:** Query `credence stats` (JSON output) and `credence db status`.
+- **Backups:** Capture periodic archives with `credence db backup -o /var/backups/credence.db.gz`.
+- **REST/FastMCP service:** For HTTP/SSE endpoints in addition to mesh startup, run `credence serve --transport sse --port 8000`.

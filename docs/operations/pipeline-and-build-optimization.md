@@ -3,8 +3,9 @@ title: Multi-Plane Pipeline & Build Optimization Handbook
 description: Operational engineering reference for developer workstation tuning, multi-core
   pytest parallelization, lean container builds, and sub-40s QA gates.
 since_version: v1.14.1
-verified_version: v2.33.1
+verified_version: v2.34.1
 last_verified: 2026-12-20
+last_edited: 2026-12-20
 ---
 
 # Multi-Plane Pipeline & Build Optimization Handbook
@@ -13,9 +14,12 @@ This guide details the architectural optimizations, local tooling configurations
 
 ---
 
-## 1. The 5-Plane Verification Architecture (`just check`)
+## 1. The 6-Gate Verification Architecture (`just check`)
 
-Every pull request and pre-commit check runs through a unified, 5-stage verification gate defined in `Justfile`:
+Every pull request and pre-commit check runs through a parallel 6-gate verification recipe defined in `just/quality.just`:
+- `lint` and `test-unit`
+- `test-docs` and `test-web-crypto`
+- `tf-validate` and `agent-check`
 
 To execute the entire gate locally:
 ```bash
@@ -36,8 +40,8 @@ poetry run pytest tests/ -m "not integration and not e2e" -n auto --durations=10
 
 ### Hermetic Socket Mocking Invariant
 All unit tests in `tests/` must remain **100% network-free** and execute against in-memory SQLite fixtures (`sqlite+aiosqlite:///:memory:`):
-- Never issue live HTTP requests inside `tests/` unless executing the live rotating suite (`tests/test_live_rotating_suite.py`).
-- Always mock network entrypoints (e.g. `fetch_and_parse_feed`, `httpx.AsyncClient`) with `AsyncMock` to avoid hitting unmocked network socket timeouts (10+ seconds per invocation).
+- Never issue live HTTP requests inside `tests/` unless executing the live rotating suite (`tests/e2e/test_live_rotating_suite.py`).
+- Mock network entrypoints such as `fetch_and_parse_feed` and `httpx.AsyncClient` with `AsyncMock` to avoid unmocked network socket timeouts (10+ seconds per call).
 
 ### Concurrent Async Sockets in Swarm Simulations
 When testing multi-node WebSocket networks (`MeshGossipRelay`), avoid serial loops during startup and teardown:
@@ -90,7 +94,7 @@ tar --exclude-from=.gcloudignore -czf - . | wc -c
 ## 4. Lean Container Builds & BuildKit Caching
 
 ### Production Dependency Pruning (`--without dev`)
-Production `Dockerfile` builds exclude development tools (`pytest`, `mypy`, `ruff`, `pytest-cov`, `pytest-xdist`) to minimize attack surface and image size:
+Production `Dockerfile` builds exclude development tools (pytest, mypy, ruff, pytest-cov, pytest-xdist) to minimize attack surface and image size:
 
 ```dockerfile
 # Install production python dependencies only
@@ -117,7 +121,7 @@ steps:
   - name: 'python:3.12-slim'
     id: 'quality-gate'
     waitFor: ['-']
-    args: ['-c', 'pip install --no-cache-dir poetry && poetry install --no-root && poetry run ruff check . && poetry run mypy credence tests']
+    args: ['-c', 'pip install --no-cache-dir poetry && poetry install --no-root && poetry run ruff check . && poetry run ruff format --check . && poetry run mypy credence tests']
 
   # Hermetic Test Gate (Pytest with -n auto)
   - name: 'python:3.12-slim'

@@ -2,10 +2,11 @@
 title: 'Technical Blueprint: Operator Telemetry & Mesh Dashboard'
 description: Real-time operator metrics, WebSocket ring buffer aggregation, D3/SVG vector telemetry, and zero-mock production boundary.
 since_version: v1.12.0
-verified_version: v2.33.1
+verified_version: v2.34.1
 last_verified: 2026-12-20
 sidebar:
   order: 11
+last_edited: 2026-12-20
 ---
 
 # Technical Blueprint: Operator Telemetry & Mesh Dashboard
@@ -59,9 +60,11 @@ Zero-Build Web Dashboard (`credence.nexus`)
 ## 4. REST API & FastMCP Endpoints
 
 ```
-GET  /api/v1/telemetry/live        # Returns real-time JSON metrics snapshot
-GET  /api/v1/telemetry/history     # Returns 24-hour histogram buckets
-GET  /sse/telemetry                # Server-Sent Events stream for live dashboards
+GET  /health                       # Live node health and runtime metadata
+GET  /api/health                   # API alias for health snapshot
+GET  /api/node/stats               # Local node vitals and queue stats
+GET  /api/mesh/stats               # Mesh peer and attestation telemetry
+GET  /api/mesh/network-health      # Quorum and Byzantine health summary
 ```
 
 ### JSON Response Schema (Standalone Node Baseline)
@@ -98,11 +101,11 @@ To prevent synthetic or mocked data from re-entering production workstations and
 ## 6. Operator CLI & Diagnostic Inspection
 
 ```bash
-# Query live real-time telemetry metrics in terminal
+# Query local node telemetry
 $ credence stats
 
-# Stream continuous telemetry updates
-$ credence stats --watch --interval 1s
+# Include whole-mesh topology telemetry
+$ credence stats --mesh
 ```
 
 ---
@@ -126,41 +129,13 @@ The Credence operator telemetry dashboard (`credence.nexus`) provides real-time 
 | **SQLite WAL Lock Time** | Async Storage Engine | `< 0.05ms` | `> 5.0ms` (Checkpoint needed) |
 
 ```bash
-# Inspect live node telemetry from local CLI
-$ credence stats --json
-```
-
----
-## 9. Real-Time Prometheus & Starlette Telemetry Metrics
-
-The `/health` endpoint exports JSON telemetry covering memory usage, request counts, P50/P95 latencies, and active alerts.
-
----
-## 10. Formal Subsystem Specification & Verification Matrix
-
-The technical architecture for **Node And Mesh Telemetry Dashboard** operates according to strict operational parameters and deterministic boundaries:
-
-| Specification Parameter | Nominal Baseline | Peak / Adversarial Threshold | Enforcement Mechanism |
-| :--- | :--- | :--- | :--- |
-| **Evaluation Latency** | `< 15ms` (Cached Attestation) | `< 2.5s` (Cold-Start Flash Reasoning) | Scale-to-Zero Container Optimization |
-| **Grounding Precision ($G$)** | $1.00$ (Character-Exact Match) | $0.90$ (Probationary Boundary) | Verbatim DOM Substring Verification |
-| **Token Headroom Safety** | $\ge 30\%$ Reserved Headroom | $15\%$ (Emergency Throttle Ceiling) | `QUOTA_PRESERVED` Circuit Breaker |
-| **Consensus Quorum** | $N \ge 13$ Nodes ($f=4$) | $3f+1$ Byzantine Cartel Resilience | Weighted Bayesian Consensus Medians |
-
-```python
-# Programmatic verification of subsystem integrity
-from credence.pipeline.scoring import evaluate_grounding_exactness
-
-is_grounded = evaluate_grounding_exactness(
-    source_dom=normalized_html,
-    extracted_quotes=evidence_cards
-)
-assert is_grounded is True
+# Inspect mesh topology telemetry from local CLI
+$ credence stats --mesh
 ```
 
 ---
 
-## 11. Contributor Telemetry Deck & Leaderboards (`credence.nexus`)
+## 9. Contributor Telemetry Deck & Leaderboards (`credence.nexus`)
 
 In addition to node vitals, `credence.nexus` provides real-time observability into the distributed volunteer worker fleet:
 

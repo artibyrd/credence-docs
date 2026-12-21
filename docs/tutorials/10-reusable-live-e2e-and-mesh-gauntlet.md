@@ -2,7 +2,7 @@
 title: 10. Reusable Live Rotating E2E & Byzantine Mesh Gauntlet
 description: Step-by-step tutorial on executing, customizing, and scaling the reusable live rotating test suite across CLI, FastMCP 2.0 SSE, and 13-node P2P mesh clusters.
 since_version: v1.4.0
-verified_version: v2.33.1
+verified_version: v2.34.1
 last_verified: 2026-12-20
 tags:
 - tutorial
@@ -21,6 +21,7 @@ invariants:
 - inv-canonical-json-ed25519
 difficulty: Intermediate
 read_time: 10 min
+last_edited: 2026-12-20
 ---
 
 # Tutorial 10: Running the Reusable Live Rotating E2E & Byzantine Mesh Gauntlet
@@ -64,7 +65,7 @@ Credence includes an in-memory 13-node Watts-Strogatz small-world mesh simulator
 
 | Gauntlet Phase | Cluster Participant | Action Executed | Epistemic Result |
 | :--- | :--- | :--- | :--- |
-| **Phase 1: Ingestion** | Node 0 (Evaluator) | Evaluates target article with Gemini 3.7 | Mints signed RFC 8785 attestation |
+| **Phase 1: Ingestion** | Node 0 (Evaluator) | Evaluates target article with Gemini 4 Hydrogen | Mints signed RFC 8785 attestation |
 | **Phase 2: Gossip** | Nodes 1..11 (Honest) | Adopts signed attestation via WebSocket | 12 nodes adopt in 0 tokens ($0.00) |
 | **Phase 3: Attack** | Node 12 (Adversary) | Injects forged attestation with bad score | Quorum consensus rejects forged payload |
 | **Phase 4: Slashing** | Consensus Aggregator| Computes Bayesian median and penalizes Node 12 | Node 12 Concordance slashed by 50% |
@@ -74,8 +75,11 @@ The test verifies two critical properties:
 2. **Anti-Smear Slashing**: When Node 12 injects an ungrounded smear ($S=95.0, G=0.0$), the aggregator isolates Node 12 and drops it from the consensus score.
 
 ```bash
-# Execute 13-node Byzantine swarm test
-$ poetry run pytest tests/integration/test_ephemeral_mesh_gauntlet.py -v
+# Execute contributor submission gauntlet
+poetry run pytest tests/integration/test_ephemeral_mesh_gauntlet.py -v
+
+# Execute 13-node Byzantine cartel defense test
+poetry run pytest tests/integration/test_mesh_byzantine_cartel.py -v
 ```
 
 ---
@@ -90,7 +94,7 @@ $ poetry run pytest tests/unit/mcp/test_admin_tools.py -v
 ```
 
 This verifies that:
-* JSON-RPC request-response cycles complete in `<50ms`.
+* JSON-RPC request-response cycles complete under 50 ms locally.
 * Structured report resources adhere to RFC 8785 canonical serialization.
 * Token headroom limits are checked before executing LLM reasoning prompts.
 

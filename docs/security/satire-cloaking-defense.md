@@ -2,10 +2,11 @@
 title: Poe's Law & Satire Cloaking Defense
 description: Two-tier satire pipeline, linguistic irony detection, SPJ-1.6 overrides, and protecting genuine parody.
 since_version: v1.0.0
-verified_version: v2.33.1
+verified_version: v2.34.1
 last_verified: 2026-12-20
 sidebar:
   order: 1
+last_edited: 2026-12-20
 ---
 
 # Poe's Law & Satire Cloaking Defense
@@ -14,91 +15,40 @@ This security specification details how Credence differentiates authentic politi
 
 ---
 
-## 1. Two-Tier Satire Pipeline
+## 1. Two-Stage Satire & Cloaking Override Pipeline
 
-Poe's Law observes that without a clear indicator of intent, it is impossible to create a parody of extreme views so obviously exaggerated that it cannot be mistaken for genuine extremism. Credence resolves this with a **Two-Tier Evaluation Pipeline**:
+Poe's Law observes that without an overt indicator of authorial intent, extreme parody is indistinguishable from sincere extremism—and conversely, malicious actors routinely label defamatory fabrications or dark-pattern traps "just satire" after the fact. Credence resolves both failure modes in `credence/pipeline/evaluator.py` and `credence/pipeline/scoring.py`:
 
-| Security Evaluation Tier | Parody Cue / Grounding Test | Scoring Rule | Epistemic Resolution |
-| :--- | :--- | :--- | :--- |
-| **Tier 1: Linguistic Irony** | Parody framing, absurdism cues, publisher history | Neutralizes score ($S=0.00$) | Legitimate satire protected |
-| **Tier 2: Factual Allegation**| Verifiable real-world claims in parody context | Triggers SPJ-1.6 review | Inspects underlying defamation |
-| **Tier 3: Cloaking Detection**| Disinformation disguised under satire disclaimers | Flags deceptive masquerading | Assigns high suspicion score |
-
----
-
-## 2. Satire Neutralization vs. Defamation Overrides
-
-1. **Authentic Parody Neutralization**: When a recognized satire outlet (*The Onion*, *Babylon Bee*) publishes an absurd or exaggerated story, heuristic clickbait and superlative penalties are completely wiped ($S = 0.00$), and the document is classified as `PRISTINE (SATIRE)`.
-2. **The `SPJ-1.6` Malicious Cloaking Override**: If an unverified outlet publishes defamatory factual allegations (e.g., alleging a named election official was arrested for treason) and subsequently attempts to escape penalties by asserting "it was satire", Credence triggers the `SPJ-1.6` override:
-   - Evaluates whether reasonable readers would recognize parody.
-   - Assesses public disclosure notices and prominent satire labeling.
-   - If deceptive intent is proven, full disinformation penalties apply.
+| Evaluation Outcome | Detection & Grounding Gate | Calibrated Score | Canonical Verdict |
+| :--- | :--- | :---: | :--- |
+| **1. Authentic Parody** | Masthead/comedic cues (`is_satire = True`) & zero cloaking overrides | $S = 0.0$ | `SATIRE_PARODY` |
+| **2. Defamatory Cloaking** | Grounded `SPJ-1.6` criminal/factual allegation without parody disclosure | Full curve ($S > 0$) | `CLOAKED_DISINFORMATION` |
+| **3. Commercial Dark UI** | Grounded `DECEPTIVE_PATTERN` (e.g., sarcastic confirmshaming modals) | Full curve ($S > 0$) | Standard band (`DECEPTIVE_UI` content) |
 
 ---
 
-## 3. Operator CLI & FastMCP Verification
+## 2. Satire Neutralization vs. `SPJ-1.6` & `DECEPTIVE_PATTERN` Overrides
+
+1. **Authentic Parody Neutralization (`SATIRE_PARODY`)**: When `build_satire_provenance_prompt` or masthead extraction identifies overt comedy commentary (e.g., *The Onion*, *The Babylon Bee*) with zero cloaked defamation or commercial dark patterns, `compute_calibrated_score` neutralizes hyperbolic headline and rhetoric penalties to $S = 0.0$ and classifies the report as `SATIRE_PARODY`.
+2. **The `SPJ-1.6` Bad-Faith Cloaking Override (`CLOAKED_DISINFORMATION`)**: If a publication asserts specific criminal or defamatory factual allegations (such as felony, blackmail, wiretapping, or arrest fabrications) without clear satirical framing—or attempts to retroactively claim parody—grounded `SPJ-1.6` findings force `is_satire = False` and classify the verdict as `CLOAKED_DISINFORMATION`.
+3. **Commercial Deceptive Pattern Immunity Strip**: Under `validate_score_and_classification_consistency`, sarcastic confirmshaming buttons or disguised billing flows (`domain == "DECEPTIVE_PATTERN"`) are strictly barred from claiming satire neutralization.
+
+---
+
+## 3. Operator CLI & Consistency Verification
 
 ```bash
-# Evaluate a satire article with contextual disclosure
-$ credence audit https://theonion.com/article-example --profile balanced
+# Audit an overt satire article with the balanced Gemini 4 profile
+credence audit https://www.theonion.com/example-parody --profile balanced
 
-# Output:
-# [PRISTINE] Suspicion Score: 0.0 / 100
-# Flags: [SATIRE_IDENTIFIED] Parody context recognized; heuristic penalties neutralized.
+# Expected verdict when overt parody cues are verified with zero SPJ-1.6 cloaking:
+# Verdict: SATIRE_PARODY | Suspicion Score: 0.0 / 100.0
 ```
 
 ---
 
 ## 4. Related Protocols & Essays
 
-* 📰 [Poe's Law and the Satire Cloak Essay](../../blog/poes-law-and-the-satire-cloak.md)
-* 📘 [The Invariant Bible](../invariants.md) — Poe's Law & Satire Safeguards
-* 🎓 [Tutorial 02: Poe's Law & Satire Cloaking](../tutorials/02-satire-vs-disinformation.md)
-
----
-## Satire Cloaking & Deceptive Parody Neutralization
-
-| Detection Tier | Linguistic Indicator | Scoring Outcome |
-| :--- | :--- | :--- |
-| **Tier 1: Parody Frame** | Known satire publication history | Score neutralized ($S=0.0$) |
-| **Tier 2: SPJ-1.6 Allegation**| Verifiable real-world claims in satire | Triggers factual background audit |
-| **Tier 3: Deceptive Cloaking**| False news masquerading under joke tag | High Suspicion ($S \ge 75.0$) |
-
----
-## Protecting Parody While Exposing Malicious Cloaking
-
-Multi-tiered evaluation distinguishes harmless satire from deceptive propaganda disguised as humor.
-
----
-## Technical Reference & Deployment Matrix
-
-| Parameter / Dimension | Configuration Value | Architectural Purpose |
-| :--- | :--- | :--- |
-| **Runtime Environment** | Python 3.12+ (Linux / macOS) | Core epistemic execution kernel |
-| **Transport Protocols** | stdio (Local) & SSE (Remote) | FastMCP 2.0 dual-transport substrate |
-| **State Storage Engine** | SQLAlchemy 2.0 Async (SQLite / Postgres) | Verifiable attestation and snapshot persistence |
-| **Frontend Standard** | Vanilla HTML5 / Native ES Modules | Zero-npm, zero-build client presentation |
-
-```bash
-# Verify system configuration
-$ credence stats
-```
-
----
-## Diagnostic Verification & Invariant Enforcement
-
-To ensure continuous compliance with system invariants, **Satire Cloaking Defense** is verified using shift-left integration test gates in the continuous integration pipeline:
-
-```bash
-# Execute focused test gate for this subsystem
-$ poetry run pytest tests/unit/pipeline/test_scoring.py -k "satire" -v
-```
-
-| Verification Layer | Target Invariant | Execution Frequency | Verification Criterion |
-| :--- | :--- | :--- | :--- |
-| **Hermetic Isolation** | [`inv-hermetic-unit-tests`](/docs/invariants#inv-hermetic-unit-tests) | Pre-commit (<35s) | Zero network I/O & in-memory SQLite state |
-| **Attestation Custody**| [`inv-canonical-json-ed25519`](/docs/invariants#inv-canonical-json-ed25519) | On every evaluation | RFC 8785 canonical bytes & Ed25519 signature |
-| **Grounding Precision**| [`inv-verbatim-grounding`](/docs/invariants#inv-verbatim-grounding) | Continuous | Character-for-character DOM quote exactness ($G=1.00$) |
-| **Interface Parity** | [`inv-4way-parity-symmetric-web`](/docs/invariants#inv-multi-interface-parity)| Release gate | Synchronous CLI, FastMCP, TUI, and Web UI parity |
-
-By structuring verification across these four invariant gates, the Credence ecosystem guarantees total mathematical transparency, financial predictability, and complete architectural sovereignty across all operational environments.
+* [Poe's Law and the Satire Cloak Essay](../../blog/poes-law-and-the-satire-cloak.md)
+* [The Invariant Bible: Poe's Law & Satire Safeguards](../invariants.md#inv-poes-law-satire)
+* [Tutorial 02: Poe's Law & Satire Cloaking](../tutorials/02-satire-vs-disinformation.md)

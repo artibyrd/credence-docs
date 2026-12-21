@@ -2,10 +2,11 @@
 title: 'BitTorrent for Truth: The Theoretical 92.3% Work-Sharing Ceiling of Decentralized Epistemics'
 description: How P2P gossip distribution allows peer nodes to share Ed25519 audit receipts, reaching a theoretical 92.3% aggregate network inference reduction ceiling (1 - 1/13) in a 13-node cooperative mesh.
 since_version: v1.0.0
-verified_version: v2.33.1
+verified_version: v2.34.1
 last_verified: 2026-12-20
 sidebar:
   order: 1
+last_edited: 2026-12-20
 ---
 
 # BitTorrent for Truth: The Theoretical 92.3% Work-Sharing Ceiling of Decentralized Epistemics
@@ -24,12 +25,10 @@ Credence introduces **BitTorrent for Truth**: a decentralized peer-to-peer work-
 
 ![Figure 1.1: BitTorrent P2P fact-checking work-sharing economics and cryptographic verification savings](assets/illustrations/bittorrent-economics-of-fact-checking.svg)
 
-| Architecture Model | Query Execution Flow | Total Invocations | Aggregate Cost | Redundancy & Waste |
-| :--- | :--- | :---: | :---: | :--- |
-| **Traditional Centralized API** | 10,000 Users $
-ightarrow$ Centralized LLM API | 10,000 calls | $\$34.00$ | 100% Redundant API spend |
-| **Credence P2P Mesh** | Node A audits $
-ightarrow$ Nodes B..Z adopt via gossip | 1 call | **$\$0.0034$** | **$99.99\%$ Compute Savings** |
+| Architecture Model | Query Execution Flow | Calls & Cost | Redundancy & Waste |
+| :--- | :--- | :---: | :--- |
+| **Traditional Centralized API** | 10,000 Users $\rightarrow$ Centralized LLM API | 10,000 calls ($\$34.00$) | 100% Redundant API spend |
+| **Credence P2P Mesh** | Node A audits $\rightarrow$ Nodes B..Z adopt via gossip | 1 call (**$\$0.0034$**) | **$99.99\%$ Compute Savings** |
 
 In a standard 13-node Watts-Strogatz cluster monitoring active syndicated wire feeds, theoretical cooperative modeling demonstrates that **up to $92.3\%$ of incoming query URLs can be adopted from trusted peer signatures ($1 - 1/13$)**.
 

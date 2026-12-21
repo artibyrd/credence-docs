@@ -2,8 +2,9 @@
 title: "Cookbook: Worker Key Custody & Machine Migration"
 description: "How to backup, export, import, and manage your Ed25519 worker identity key to preserve your leaderboard rank, badges, and reputation across machines."
 since_version: "v2.22.0"
-verified_version: v2.33.1
+verified_version: v2.34.1
 last_verified: 2026-12-20
+last_edited: 2026-12-20
 ---
 
 # Cookbook: Worker Key Custody & Machine Migration
@@ -97,7 +98,7 @@ export CREDENCE_NODE_KEY_PEM="$(cat ~/my-credence-worker.pem)"
 docker run --rm \
   -e CREDENCE_NODE_KEY_PEM="$CREDENCE_NODE_KEY_PEM" \
   -e CREDENCE_MODEL_API_KEY="$CREDENCE_MODEL_API_KEY" \
-  ghcr.io/artibyrd/credence:v2.22.0 worker --continuous
+  ghcr.io/artibyrd/credence:latest credence worker --continuous
 ```
 
 When `CREDENCE_NODE_KEY_PEM` is set (and `--key-file` is not explicitly passed):

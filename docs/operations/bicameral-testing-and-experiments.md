@@ -2,8 +2,9 @@
 title: Bicameral Testing & Autonomous Experimentation Handbook
 description: Operational reference for executing dual-tier shadow auditing, environment configuration verification, and white-label mesh federation experiments.
 since_version: v1.19.0
-verified_version: v2.33.1
+verified_version: v2.34.1
 last_verified: 2026-12-20
+last_edited: 2026-12-20
 ---
 
 # Bicameral Testing & Autonomous Experimentation Handbook
@@ -19,12 +20,12 @@ To guarantee that benchmarks and experiments yield statistically sound results, 
 | Parameter / Dimension | Dev Instance (`credence-dev`) | Prod Instance (`credence-server`) | Invariant Rule |
 | :--- | :--- | :--- | :--- |
 | **`ENV`** | `development` | `production` | Strict isolation of logging & telemetry |
-| **`CREDENCE_PROFILE`** | `ECONOMY` (or `FREE`) | `BALANCED` (or `ULTRA`) | Differentiates fast triage vs deep audit |
-| **Primary Model** | `gemini-2.5-flash-lite` | `gemini-3.7-flash` | High-throughput vs high-reasoning |
-| **Thinking Budget** | **512 tokens** | **4,096 tokens** | Measures the 4k Pareto efficiency frontier |
-| **Escalation Budget**| **1,024 tokens** | **16,384 tokens** | Resolves complex or satirical ambiguity |
-| **Storage Backend** | SQLite WAL (`data/credence.db`) | PostgreSQL + MinIO S3 + Redis | Single-node vs clustered persistence |
-| **Ed25519 Identity** | Ephemeral Test Keypair | Root Sovereign Key (`root.key`) | Cryptographic non-collision (`dev != prod`) |
+| **`CREDENCE_PROFILE`** | `economy` (or `free`) | `balanced` (or `ultra`) | Differentiates fast triage vs deep audit |
+| **Primary / Escalation Model** | `gemini-4-hydrogen` | `gemini-4-hydrogen` / `gemini-4-neon` | Fast triage vs escalated reasoning |
+| **`thinkingLevel`** | low (triage: minimal) | medium (high on `ultra`) | Gemini 4 qualitative reasoning calibration |
+| **Legacy Budget Mapping** | 512 / 1,024 tokens | 2,048 / 4,096 tokens (8k/16k on `ultra`) | Compatibility reference for legacy models |
+| **Storage Backend** | SQLite WAL (`data/credence.db`) | GCS or S3/R2 + optional Postgres/Redis | Single-node vs cloud-backed persistence |
+| **Ed25519 Identity** | Ephemeral Test Keypair | Root Sovereign Key (`data/node_identity.key`) | Cryptographic non-collision (`dev != prod`) |
 
 ---
 
@@ -36,7 +37,7 @@ Before initiating live experiments, run the automated environment verifier:
 # Verify local dev vs remote production
 just config-verify \
   http://localhost:8000 \
-  https://credence-server-663899237633.us-central1.run.app
+  https://credence-server-psgqr4nwoq-uc.a.run.app
 ```
 
 ### What is Verified:
@@ -50,7 +51,7 @@ just config-verify \
 ## 3. Running Bicameral Experiments
 
 ### A. Differential Shadow Auditing (`just experiment shadow-audit`)
-Executes parallel audits across Dev (offline heuristics) and Prod (multi-agent Gemini 3.7 Flash 4k thinking):
+Compares fast offline structural heuristics against deep multi-agent evaluation (active `balanced` profile uses `gemini-4-hydrogen` with `medium` thinkingLevel and `gemini-4-neon` escalation):
 
 ```bash
 # Run shadow audit on the Golden 12 benchmark fixtures
@@ -91,7 +92,7 @@ just experiment federation-bridge \
 
 ---
 
-## 4. Experimentation Lifecycle & Statistical Significance
+## 5. Experimentation Lifecycle & Statistical Significance
 
 When testing novel taxonomy rules or heuristic weights, Credence runs A/B evaluation experiments across live feeds in shadow mode.
 

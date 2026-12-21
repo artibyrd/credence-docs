@@ -3,8 +3,9 @@ title: Master Deployment Prerequisites & Setup Guide
 description: Complete prerequisite checklists, credential matrices, CLI commands,
   and decision trees across all Credence deployment topologies.
 since_version: v1.18.0
-verified_version: v2.33.1
+verified_version: v2.34.1
 last_verified: 2026-12-20
+last_edited: 2026-12-20
 ---
 
 # Master Deployment Prerequisites & Setup Guide
@@ -15,15 +16,15 @@ Credence is architected as a **platform-agnostic sovereign stack**. Whether you 
 
 ## 1. Deployment Topology Decision Matrix
 
-| Topology | Best For | Compute Cost | Complexity | Persistence | Minimum Hardware |
-| :--- | :--- | :--- | :--- | :--- | :--- |
-| **GCP Cloud Run (Dual-Project)** | Enterprise / Multi-Tenant Teams | ~$0.00–$15.00/mo (Scale-to-Zero) | Medium | Cloud Storage / R2 + SQLite/Postgres | Serverless Container |
-| **GCP Cloud Run (Single-Project)** | Lean Startups / Solo Operators | ~$0.00–$15.00/mo (Scale-to-Zero) | Low | Local / Cloud Storage | Serverless Container |
-| **Cloudflare Edge Router & Pages** | Web Frontend, FastMCP SSE, Docs | $0.00/mo (Free Tier Workers/Pages) | Low | Edge Cache / KV | Serverless Edge Workers |
-| **Docker Compose (Basic Node)** | Solo Homelab / Air-Gapped Workstation | $0.00/mo (Local) | Very Low | Local SQLite / Volume | 1 vCPU, 512 MB RAM |
-| **Docker Compose (Planetary Stack)** | Self-Hosted High-Throughput Cluster | $10–$40/mo (VPS / Bare-Metal) | Medium | PostgreSQL + MinIO + Valkey | 2 vCPU, 4 GB RAM |
-| **Kubernetes / Helm** | Cloud-Native Enterprise Swarms | Varies by Cluster | High | PVC (RWX/RWO) / Managed DB | K8s 1.28+, 2 Nodes |
-| **Bare-Metal Linux / VPS (Systemd)** | Sovereign Node Operators (Hetzner/OVH)| ~$4.00–$10.00/mo | Low | Local SQLite / WAL | 1 vCPU, 1 GB RAM |
+| Topology | Best For | Est. Compute Cost | Persistence & Minimums |
+| :--- | :--- | :--- | :--- |
+| **GCP Cloud Run (Dual-Project)** | Enterprise / multi-tenant | ~$0–$15/mo (scale-to-zero) | GCS / R2 + SQLite or Postgres; serverless |
+| **GCP Cloud Run (Single-Project)** | Lean startups / solo ops | ~$0–$15/mo (scale-to-zero) | Local or GCS; serverless |
+| **Cloudflare Workers & Pages** | Web UI, FastMCP edge, docs | $0/mo (free tier) | Edge cache / KV; serverless |
+| **Docker Compose (Basic)** | Homelab / air-gapped dev | $0/mo (local) | SQLite volume; 1 vCPU, 512 MB RAM |
+| **Docker Compose (Planetary)** | Self-hosted cluster | $10–$40/mo (VPS) | Postgres + MinIO + Valkey; 2 vCPU, 4 GB RAM |
+| **Kubernetes / Helm** | Enterprise clusters | Varies by cluster | PVC / managed DB; K8s 1.28+, 2 nodes |
+| **Bare-Metal Linux (systemd)** | Sovereign VPS operators | ~$4–$10/mo | SQLite WAL; 1 vCPU, 1 GB RAM |
 
 ---
 
@@ -58,11 +59,11 @@ gcloud services enable \
 
 Credence enforces strict separation of concerns across runtime compute, cold-boot state persistence, and automated CI/CD deployment pipelines:
 
-| Identity / Service Account | Least-Privilege IAM Roles | Resource Scope | Operational Purpose |
+| Identity / Service Account | IAM Roles | Scope | Purpose |
 | :--- | :--- | :--- | :--- |
-| **Runtime Service Account**<br/>`credence-cloud-run-sa` | `roles/secretmanager.secretAccessor`<br/>`roles/storage.objectAdmin` | Secret Manager keys (`credence-gemini-api-key`)<br/>Storage Bucket (`<PROJECT_ID>-seeds-nexus`) | Decrypt API keys at startup;<br/>Cold-boot database restore, periodic snapshots, and scale-to-zero shutdown sync. |
-| **CI/CD Deployment Runner**<br/>(WIF / GitHub Actions SA) | `roles/run.admin`<br/>`roles/artifactregistry.writer`<br/>`roles/iam.serviceAccountUser` | Project-wide or Cloud Run service;<br/>Container Registry (`gcr.io` / Artifact Registry);<br/>Target runtime SA (`credence-cloud-run-sa`) | Build/push container images, deploy Cloud Run revisions, and bind the runtime execution service account. |
-| **Cloud Scheduler Heartbeat SA**<br/>`credence-boredom-cron-sa` | `roles/run.invoker` | Cloud Run Service (`credence-server`) | Authenticate and trigger autonomous Epistemic Boredom cycles (`/cron/boredom`). |
+| **Runtime SA** (`credence-cloud-run-sa`) | `roles/secretmanager.secretAccessor`, `roles/storage.objectAdmin` | API key secret & `<PROJECT_ID>-seeds-nexus` bucket | Decrypt secrets; cold-boot DB restore & snapshots |
+| **CI/CD Runner** (WIF / GitHub SA) | `roles/run.admin`, `roles/artifactregistry.writer`, `roles/iam.serviceAccountUser` | Cloud Run, Registry, Runtime SA | Build/push images & deploy revisions |
+| **Scheduler SA** (`credence-boredom-cron-sa`) | `roles/run.invoker` | `credence-server` service | Trigger `/cron/boredom` heartbeats |
 
 ### 2.3.1 Provisioning Least-Privilege IAM Policy Bindings
 
@@ -199,8 +200,8 @@ CREDENCE_ADMIN_API_KEY=your_secure_admin_key_here
 # Optional: PostgreSQL Database (Planetary Stack)
 # DATABASE_URL=postgresql+asyncpg://credence:credence_pass@postgres:5432/credence_db
 
-# Optional: Valkey Distributed Cache (Planetary Stack)
-# VALKEY_URL=redis://valkey:6379/0
+# Optional: Redis / Valkey Distributed Cache (Planetary Stack)
+# REDIS_URL=redis://valkey:6379/0
 ```
 
 ### 4.3 Launch Commands
@@ -263,7 +264,7 @@ Type=simple
 User=credence
 WorkingDirectory=/opt/credence
 EnvironmentFile=/opt/credence/.env
-ExecStart=/opt/credence/.venv/bin/uvicorn credence.server:app --host 127.0.0.1 --port 8000 --workers 2
+ExecStart=/opt/credence/.venv/bin/credence serve --transport sse --host 127.0.0.1 --port 8000
 Restart=always
 RestartSec=5s
 LimitNOFILE=65535
@@ -312,4 +313,4 @@ Before executing any production release:
 3. [ ] **Cloudflare Token Scoped**: "Edit Cloudflare Workers" with `All zones` resource access.
 4. [ ] **GitHub Secrets Configured**: `CLOUDFLARE_API_TOKEN` and `CLOUDFLARE_ACCOUNT_ID` in repo secrets.
 5. [ ] **Working Tree Clean**: Confirmed `git status --porcelain` is clean per the **Commit-Before-Deploy** invariant.
-6. [ ] **QA Gauntlet Passed**: 100% pass on `just check` (176 unit tests, static types, formatting, docs integrity).
+6. [ ] **QA Gauntlet Passed**: 100% pass on `just check` (parallel lint, hermetic unit tests, docs integrity, WebCrypto, Terraform, and agent checks).

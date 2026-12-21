@@ -4,8 +4,9 @@ description: How Credence P2P mesh clusters use Highest Random Weight (HRW) Rend
   Hashing to partition syndicated feeds without central coordinators, targeting a theoretical 92.3%
   13-node compute-savings ceiling.
 since_version: v1.14.1
-verified_version: v2.33.1
+verified_version: v2.34.1
 last_verified: 2026-12-20
+last_edited: 2026-12-20
 ---
 
 # Zero-Coordination Swarm Partitioning with Rendezvous Hashing
@@ -20,62 +21,55 @@ Credence solves this dilemma by employing **Highest Random Weight (HRW) Rendezvo
 
 ## 1. The Highest Random Weight (HRW) Hashing Algorithm
 
-Given a syndicated feed URL $f$ and a set of active mesh peer public keys $\mathcal{N} = \{N_1, N_2, \dots, N_k\}$, each node independently computes the affinity score $W(f, N_i)$:
+Given a syndicated feed URL $f$ and a set of active mesh peer Ed25519 public keys $P = \{N_1, N_2, \dots, N_k\}$, each node independently computes the normalized 32-bit SHA-256 prefix affinity weight $W(N_i, f) \in [0, 1]$:
 
-\[
-W(f, N_i) = \text{SHA-256}\Big(\text{canonical}(f) \mathbin{\Vert} N_i\Big)
-\]
+$$W(N_i, f) = \frac{\text{uint32}\left(\text{SHA-256}(N_i \parallel \text{":"} \parallel f)_{[0:32]}\right)}{2^{32} - 1}$$
 
-The node with the highest weight for feed $f$ is deterministically assigned primary auditing responsibility:
+The node maximizing $W(N_i, f)$ is deterministically assigned primary auditing responsibility for feed $f$:
 
-\[
-N^*(f) = \arg\max_{N_i \in \mathcal{N}} W(f, N_i)
-\]
+$$N^*(f) = \text{argmax}_{N_i \in P} W(N_i, f)$$
 
 ---
 
 ## 2. Mathematical Properties & Resilience
 
 ### 1. Zero Coordination Overhead
-Because SHA-256 is deterministic, every node in the cluster independently arrives at the exact same primary auditor assignment for feed $f$ without exchanging a single network handshake or acquiring a distributed lock.
+Because SHA-256 is deterministic, every node observing the same active peer set $P$ independently arrives at the identical primary auditor assignment for feed $f$ without central coordinators or distributed locks.
 
 ### 2. Minimal Disruption on Node Churn ($1/k$)
-When a new node joins or an existing node leaves a cluster of size $k$, traditional modulo hashing ($H(f) \pmod k$) shuffles nearly 100% of feed assignments. With HRW Rendezvous Hashing, only an optimal fraction of $\frac{1}{k}$ feeds are reassigned, preventing cluster-wide audit storms.
+When a new node joins or an existing node leaves a cluster of size $k$, naive modulo hashing ($H(f) \pmod{k}$) remaps nearly $1 - \frac{1}{k}$ of feeds. Under HRW Rendezvous Hashing, only the optimal expected fraction $\frac{1}{k}$ of feeds is reassigned, preventing cluster-wide re-evaluation storms.
 
-### 3. BitTorrent Work-Sharing Economics (Theoretical 92.3% 13-Node Savings)
-In a 13-node cluster:
-- 1 primary node performs the initial LLM evaluation and signs the resulting canonical receipt with its Ed25519 private key.
-- 12 peer nodes receive the signed attestation over multi-hop gossip diffusion, verify the cryptographic signature in under 1ms, and adopt the record locally into SQLite.
-- **Compute Savings**: **Theoretical 92.3% reduction in inference tokens** ($12/13$ of evaluations cost **$0.00** in LLM tokens across a 13-node cluster).
+### 3. BitTorrent Work-Sharing Economics (Theoretical 92.3% 13-Node Ceiling)
+In a 13-node cluster under single-primary partitioning:
+- 1 primary node performs the initial LLM evaluation and signs the canonical RFC 8785 payload with its Ed25519 private key.
+- 12 peer nodes receive the signed attestation via WebSocket gossip and adopt verified records from trusted peers ($Q_i \ge 0.85$) into SQLite via `check_mesh_effort_avoidance` (`credence/feeds/dedup.py`) in under $1\text{ms}$.
+- **Compute Savings**: Theoretical $1 - \frac{1}{13} \approx 92.3\%$ upper-bound reduction in redundant origin evaluations ($12/13$ of peer lookups consume $0$ LLM tokens).
 
 ---
 
 ## 3. Python Implementation Reference
 
-The core rendezvous affinity calculation is implemented in `credence/feeds/dedup.py`:
+The rendezvous affinity function is implemented in `credence/feeds/worker.py`, paired with zero-token peer adoption in `credence/feeds/dedup.py`:
 
 ```python
 import hashlib
 
-def compute_feed_affinity(feed_url: str, node_pubkey_hex: str) -> int:
-    """Compute deterministic Highest Random Weight (HRW) affinity score.
-    
-    Combines canonical feed URL bytes and node public key hex to derive
-    a 256-bit integer weight for zero-coordination swarm partitioning.
-    """
-    payload = f"{feed_url.strip().lower()}::{node_pubkey_hex.lower()}".encode("utf-8")
-    digest = hashlib.sha256(payload).hexdigest()
-    return int(digest, 16)
+
+def compute_feed_affinity(node_pubkey: str, feed_url: str) -> float:
+    """Calculate Rendezvous Hash (HRW) affinity score between node pubkey and feed URL."""
+    combined = f"{node_pubkey}:{feed_url}".encode("utf-8")
+    digest = hashlib.sha256(combined).hexdigest()
+    # Normalize top 32 bits to a deterministic float in [0.0, 1.0]
+    return int(digest[:8], 16) / 0xFFFFFFFF
 ```
 
-To determine whether the local node is the primary auditor for a feed among known peers:
+To determine whether the local node holds highest affinity for `feed_url` among active peer keys:
 
 ```python
-def is_primary_auditor(feed_url: str, local_pubkey: str, peer_pubkeys: list[str]) -> bool:
-    all_nodes = [local_pubkey] + peer_pubkeys
-    local_weight = compute_feed_affinity(feed_url, local_pubkey)
-    max_weight = max(compute_feed_affinity(feed_url, pk) for pk in all_nodes)
-    return local_weight == max_weight
+def is_primary_auditor(local_pubkey: str, feed_url: str, peer_pubkeys: list[str]) -> bool:
+    candidates = [local_pubkey, *peer_pubkeys]
+    best_node = max(candidates, key=lambda pk: (compute_feed_affinity(pk, feed_url), pk))
+    return best_node == local_pubkey
 ```
 
 ---

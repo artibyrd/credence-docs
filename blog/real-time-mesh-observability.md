@@ -4,8 +4,9 @@ description: "How Credence delivers first-person node visibility, BitTorrent com
 author: "Credence Core Architecture Guild"
 date: "2026-08-19"
 since_version: "v1.15.0"
-verified_version: v2.33.1
+verified_version: v2.34.1
 last_verified: 2026-12-20
+last_edited: 2026-12-20
 ---
 
 # Real-Time Epistemic Mesh Observability Without SaaS Telemetry
@@ -38,7 +39,7 @@ When an operator boots a Credence node on a local laptop, home server, or cloud 
 Whether an operator interacts via an embedded browser, SSH terminal, TUI workstation, or AI coding agent, the telemetry schema is 100% consistent:
 
 - **Zero-Build Web UI (`credence.nexus`)**: A lightweight, high-contrast dashboard running purely on vanilla ES Modules and SVG graphs with **zero npm packages and zero build toolchains**.
-- **CLI (`credence stats`)**: Rich terminal panels with `--watch` live auto-refresh and `--breakdown` tables for publisher domains and content categories.
+- **CLI (`credence stats`)**: Rich terminal panels with `--mesh` whole-mesh topology and node telemetry views.
 - **TUI Workstation (`credence tui`)**: Textual-based terminal UI with real-time rolling 5-minute latency percentiles (\(p_{50}, p_{95}, p_{99}\)) and incident alerts.
 - **FastMCP 2.0 (`credence://mesh/stats`)**: Direct JSON resource ingestion for autonomous agents pairing with the node.
 
@@ -58,7 +59,7 @@ Launch the live dashboard on your local node:
 
 ```bash
 # Terminal overview
-credence stats --breakdown
+credence stats --mesh
 
 # Open the zero-build web dashboard
 open web/credence.nexus/index.html

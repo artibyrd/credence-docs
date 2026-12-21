@@ -2,10 +2,11 @@
 title: 'Architectural Blueprint: Embeddable Badges, WebCrypto Hashing & Anti-Tamper'
 description: Client-side DOM canonicalization, inline WebCrypto Ed25519 verification, and defenses against scrubber cloaking.
 since_version: v1.11.0
-verified_version: v2.33.1
+verified_version: v2.34.1
 last_verified: 2026-12-20
 sidebar:
   order: 7
+last_edited: 2026-12-20
 ---
 
 # Architectural Blueprint: Embeddable Badges, WebCrypto Hashing & Anti-Tamper
@@ -66,7 +67,7 @@ To ensure that the content SHA-256 calculated by the browser matches the hash au
 <script type="module" src="https://credence.run/assets/credence-widget.js"></script>
 <!-- Embed Live Article Attestation Badge -->
 <credence-badge
-src="https://credence.report/api/v1/receipt/e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+src="https://credence.report/api/v1/badge/e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
 theme="dark"
 layout="pill">
 </credence-badge>
@@ -98,36 +99,11 @@ The `<credence-badge>` Custom Element provides a zero-npm, embeddable trust indi
 <!-- Canonical Embed Snippet for Web Publishers -->
 <script type="module" src="https://credence.run/assets/credence-widget.js"></script>
 <credence-badge 
-  src="https://credence.report/api/v1/attestations/sha256:4f8a9b..." 
+  src="https://credence.report/api/v1/badge/sha256:4f8a9b..." 
   data-theme="dark"
   data-lens="focus">
 </credence-badge>
 ```
 
----
-## Web Component Custom Element Definition
-
-The `<credence-badge>` element leverages Shadow DOM encapsulation and native WebCrypto to prevent CSS leakage and host DOM tampering.
-
----
-## Formal Subsystem Specification & Verification Matrix
-
-The technical architecture for **Embeddable Attestation Badges And Anti Tamper** operates according to strict operational parameters and deterministic boundaries:
-
-| Specification Parameter | Nominal Baseline | Peak / Adversarial Threshold | Enforcement Mechanism |
-| :--- | :--- | :--- | :--- |
-| **Evaluation Latency** | `< 15ms` (Cached Attestation) | `< 2.5s` (Cold-Start Flash Reasoning) | Scale-to-Zero Container Optimization |
-| **Grounding Precision ($G$)** | $1.00$ (Character-Exact Match) | $0.90$ (Probationary Boundary) | Verbatim DOM Substring Verification |
-| **Token Headroom Safety** | $\ge 30\%$ Reserved Headroom | $15\%$ (Emergency Throttle Ceiling) | `QUOTA_PRESERVED` Circuit Breaker |
-| **Consensus Quorum** | $N \ge 13$ Nodes ($f=4$) | $3f+1$ Byzantine Cartel Resilience | Weighted Bayesian Consensus Medians |
-
-```python
-# Programmatic verification of subsystem integrity
-from credence.pipeline.scoring import evaluate_grounding_exactness
-
-is_grounded = evaluate_grounding_exactness(
-    source_dom=normalized_html,
-    extracted_quotes=evidence_cards
-)
-assert is_grounded is True
-```
+> [!NOTE]
+> `<credence-badge>` uses Shadow DOM encapsulation (`attachShadow`) and native WebCrypto to isolate styles and prevent host DOM tampering.

@@ -3,8 +3,9 @@ title: 'Operational Guide: Multi-Environment Boundaries and Deployments'
 description: Comprehensive operational runbook detailing project, account, domain,
   CI/CD secrets, and data boundary isolation between Basic Dev and Advanced Prod deployments.
 since_version: v1.18.0
-verified_version: v2.33.1
+verified_version: v2.34.1
 last_verified: 2026-12-20
+last_edited: 2026-12-20
 ---
 
 # Operational Guide: Multi-Environment Boundaries and Deployments
@@ -40,7 +41,7 @@ To enable automated multi-environment CI/CD deployment pipelines, configure the 
 | **`GCP_WORKLOAD_IDENTITY_PROVIDER`** | Cloud Run Backend Deployments | `projects/PROJECT_NUMBER/locations/global/workloadIdentityPools/github-pool/providers/github-provider` |
 | **`GCP_SERVICE_ACCOUNT`** | Cloud Run Backend Deployments | `credence-cloud-run-sa@PROJECT_ID.iam.gserviceaccount.com` |
 | **`GCP_SA_KEY`** | Cloud Run (Fallback if not using WIF) | Base64-encoded GCP Service Account JSON key |
-| **`DISCORD_WEBHOOK_URL`** | SRE & Budget Alerting | Discord channel webhook URL for instant alert notifications |
+| **`DISCORD_ALERT_WEBHOOK_URL`** | SRE & Budget Alerting | Discord channel webhook URL for instant alert notifications |
 
 ---
 
@@ -49,13 +50,13 @@ To enable automated multi-environment CI/CD deployment pipelines, configure the 
 The ecosystem provides two dedicated deployment workflows:
 
 ### 1. Development Deployment (`.github/workflows/deploy-dev.yml`)
-- Triggered on push to `develop` or manual `workflow_dispatch`.
+- Triggered on pull requests to `main`, pushes to `develop` or `main`, or manual `workflow_dispatch`.
 - Builds container tag `gcr.io/<DEV_PROJECT>/credence-dev:latest`.
-- Deploys `credence-dev` in Economy profile (`512Mi` RAM, `min_instances=0`, `max_instances=1`).
+- Deploys `credence-dev` in Economy profile (512Mi RAM, `min_instances=0`, `max_instances=1`).
 - Runs live probe gate: `curl -sSL -f https://<DEV_SERVICE_URL>/health`.
 
 ### 2. Production Release Deployment (`.github/workflows/deploy-backend.yml`)
-- Triggered on push of version release tags (e.g. `v1.18.2`) or manual `workflow_dispatch`.
+- Triggered on pushes to `main` touching backend paths, version tags (`v*.*.*`), or manual `workflow_dispatch`.
 - Builds container tag `gcr.io/<PROD_PROJECT>/credence-server:latest`.
 - Deploys `credence-server` in Balanced profile (`1024Mi` RAM, `min_instances=0`, `max_instances=2`).
 - Runs live probe gate: `curl -sSL -f https://<PROD_SERVICE_URL>/health`.
@@ -75,15 +76,15 @@ git add -A
 git commit -m "feat(release): ecosystem version vX.Y.Z"
 
 # === Phase 3: Dev Deployment & Telemetry Gate ===
-just deploy dev
-just gcp probe credence-dev
+just deploy-dev
+just cloud-probe credence-dev dev
 
 # === Phase 4: Production Deployment & Telemetry Gate ===
-just deploy prod
-just gcp probe credence-server
+just deploy-prod
+just cloud-probe credence-server prod
 
 # === Phase 5: Edge Router Deployment ===
-just deploy edge
+just deploy-edge
 
 # === Phase 6: Multi-Plane Doctor Diagnostics ===
 just doctor prod

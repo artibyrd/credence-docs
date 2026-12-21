@@ -3,8 +3,9 @@ title: 'Folding@home for Truth: Gamification Without the Casino'
 description: Why epistemic trust requires scientific peer prestige rather than mobile
   game mechanics, microtransactions, or financialized speculation.
 since_version: v1.0.0
-verified_version: v2.33.1
+verified_version: v2.34.1
 last_verified: 2026-12-20
+last_edited: 2026-12-20
 ---
 
 # Folding@home for Truth: Gamification Without the Casino
@@ -34,13 +35,13 @@ Credence adopts this exact ethos. Prestige in the Credence mesh is earned throug
 
 In Credence, nodes do not "level up" by spending money. They ascend through **5 Epistemic Tiers** rooted in unforgeable mathematical proofs and observable performance:
 
-| Tier | Badge | Name | Key Qualification Criteria | Network Capability |
-| :--- | :---: | :--- | :--- | :--- |
-| **Tier I** | 🌱 | **Sprout** | Ed25519 identity initialized; subscribed to syndicated feeds | Peer message relay, local feed ingestion |
-| **Tier II** | 📡 | **Sifter** | $\ge 10$ evaluations, Quality $Q_i \ge 0.60$ | Distributed HRW feed rendezvous partitioning |
-| **Tier III** | 🛡️ | **Auditor** | $\ge 50$ evaluations, $Q_i \ge 0.75$, Grounding $G_i \ge 0.85$ | Consensus voting weight, attestation seeding |
-| **Tier IV** | 🏛️ | **Specialist** | Empirical Authority $E_i \ge 0.80$ across $\ge 5$ distinct FQDNs | Domain Authority weighted medians (Galileo Rule) |
-| **Tier V** | 💎 | **Root Anchor** | $Q_i \ge 0.85$, $U_i \ge 0.80$, $>30$ days active longevity | Inclusion in canonical `peers.json` bootstrap seed |
+| Tier & Badge | Name | Key Qualification Criteria | Network Capability |
+| :--- | :--- | :--- | :--- |
+| **Tier I** 🌱 | **Sprout** | Ed25519 identity initialized; subscribed to syndicated feeds | Peer message relay, local feed ingestion |
+| **Tier II** 📡 | **Sifter** | $\ge 10$ evaluations, Quality $Q_i \ge 0.60$ | Distributed HRW feed rendezvous partitioning |
+| **Tier III** 🛡️ | **Auditor** | $\ge 50$ evaluations, $Q_i \ge 0.75$, Grounding $G_i \ge 0.85$ | Consensus voting weight, attestation seeding |
+| **Tier IV** 🏛️ | **Specialist** | Empirical Authority $E_i \ge 0.80$ across $\ge 5$ distinct FQDNs | Domain Authority weighted medians (Galileo Rule) |
+| **Tier V** 💎 | **Root Anchor** | $Q_i \ge 0.85$, $U_i \ge 0.80$, $>30$ days active longevity | Inclusion in canonical `peers.json` bootstrap seed |
 
 ---
 
@@ -99,12 +100,12 @@ The P2P relay dynamically assigns connected peers to **4 Traffic Shaping Classes
 
 ![Figure 1.1: 4-tier peer quality traffic shaping classes and bandwidth allocation](assets/illustrations/gamifying-truth-without-the-casino.svg)
 
-| Quality Score Band ($Q_i$) | Peer Quality Class | Bandwidth & Rate Limit | Consensus Weight | Network Role |
-| :--- | :--- | :--- | :---: | :--- |
-| **$Q_i \ge 0.85$** | **FAST_LANE (Beacon)** | Unthrottled ($500\text{ msgs/sec}$) | $1.00$ | Preferred seed relay & attestation hub |
-| **$0.50 \le Q_i < 0.85$**| **STANDARD (Validator)**| Standard ($50\text{ msgs/sec}$) | $0.70$ | Standard gossip relay & validator |
-| **$0.25 \le Q_i < 0.50$**| **CHOKED (Candidate)** | Throttled ($1\text{ msg/sec}$) | $0.30$ | Restricted queue & probe candidate |
-| **$Q_i < 0.25$** | **QUARANTINED (Slashed)**| Severed ($0\text{ msgs/sec}$) | $0.00$ | Quarantined Sybil / cartel node |
+| Class & Quality Band ($Q_i$) | Bandwidth & Rate Limit | Consensus Weight | Network Role |
+| :--- | :--- | :---: | :--- |
+| **FAST_LANE (Beacon)** · $Q_i \ge 0.85$ | Unthrottled ($500\text{ msgs/sec}$) | $1.00$ | Preferred seed relay & attestation hub |
+| **STANDARD (Validator)** · $0.50 \le Q_i < 0.85$ | Standard ($50\text{ msgs/sec}$) | $0.70$ | Standard gossip relay & validator |
+| **CHOKED (Candidate)** · $0.25 \le Q_i < 0.50$ | Throttled ($1\text{ msg/sec}$) | $0.30$ | Restricted queue & probe candidate |
+| **QUARANTINED (Slashed)** · $Q_i < 0.25$ | Severed ($0\text{ msgs/sec}$) | $0.00$ | Quarantined Sybil / cartel node |
 
 
 If a node submits ungrounded citations or attempts to spam false consensus, its Quality Score ($Q_i$) is slashed. The routing engine automatically demotes its connection from `FAST_LANE` to `CHOKED` (1 msg/s) or `QUARANTINED` (0 msg/s). Good actors receive high-bandwidth fast lanes; adversaries are mathematically throttled out of existence.

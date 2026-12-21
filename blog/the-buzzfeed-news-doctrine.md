@@ -2,10 +2,11 @@
 title: 'The BuzzFeed News Doctrine: Why Soft Quarantine Beats Permanent Blacklists'
 description: How history taught us that low-quality clickbait outlets can break world-class investigative journalism, and how Credence handles redemption.
 since_version: v1.13.0
-verified_version: v2.33.1
+verified_version: v2.34.1
 last_verified: 2026-12-20
 sidebar:
   order: 35
+last_edited: 2026-12-20
 ---
 
 # The BuzzFeed News Doctrine: Why Soft Quarantine Beats Permanent Blacklists
@@ -35,11 +36,10 @@ This historical lesson is codified in Credence as **The BuzzFeed News Doctrine (
 
 ## The Mechanics of EPEP-17 Soft Quarantine & Redemption
 
-Under **EPEP-17**, Credence never permanently deletes or blacklists a domain:
-1. **Soft Quarantine**: Low-integrity domains are isolated—omitted from default morning briefings to protect general users from noise—but background sifters continue polling them with exponential backoff.
-2. **Half-Life Violation Decay**: Past infractions decay with a 90-day half-life:
-   $$S_{\text{historical}}(t) = S_0 \times e^{-\lambda t}, \quad \lambda = \frac{\ln 2}{90\text{ days}}$$
-3. **Evidentiary Redemption Windows**: When a quarantined outlet publishes consecutive high-grounding ($G \ge 0.90$), low-suspicion ($S \le 15.0$) articles, the network automatically initiates a 50-article probation review. If verified, the domain returns to `PRISTINE`.
+Under **EPEP-17**, Credence never permanently deletes or blacklists a domain (`credence/feeds/reputation.py`):
+1. **Soft Quarantine (`QUARANTINED_PROBATION`)**: Low-integrity domains are isolated with exponential polling backoff ($2^{\min(d, 6)}$, up to 64x the base 900s interval).
+2. **Asymmetric Bayesian Scoring**: Deceptive audits (suspicion $\ge 50.0$ or max severity $\ge 3$) slash reputation by $-15.0 \cdot (\text{max\_severity}/2) \cdot \text{conf}$, while clean audits ($\le 20.0$, `CLEAN` or `SATIRE_PARODY`) recover gradually by $+5.0 \cdot (1 - \text{suspicion}/100)$.
+3. **Evidentiary Redemption Windows**: Five consecutive clean audits spanning $\ge 2$ distinct subject namespaces graduate a domain from `QUARANTINED_PROBATION` to `PROBATIONARY_RECOVERY` (quartering its backoff multiplier). Reaching reputation $\ge 50.0$ restores `NEUTRAL`; relapsing during probation resets backoff to 64x immediately.
 
 ---
 
@@ -54,21 +54,22 @@ Under the BuzzFeed News Doctrine ([`inv-soft-quarantine`](/docs/invariants#inv-s
 
 | Quarantine Stage | Entry Trigger | Algorithmic Consequence | Redemption Path |
 | :--- | :--- | :--- | :--- |
-| **Active Baseline** | Suspicion Score $<20.0$ | Prioritized in syndicated digests | Normal continuous auditing |
-| **Probation Flag** | 3 consecutive audits with $S > 35.0$ | Prominent warning banner attached | Requires 10 consecutive $G=1.00$ audits |
-| **Soft Quarantine** | Repeated unverified claims | Downranked across all feed sifters | 30-day half-life score recovery |
-| **Hard Quarantine** | Coordinated Sybil cartel attack | Complete peer network isolation | Manual cryptographic re-keying |
+| **`TRUSTED`** | Reputation $\ge 75.0$ and 3 consecutive clean | Normal 1x polling | Continuous auditing |
+| **`NEUTRAL` / `SUSPICIOUS`** | Default 50.0 / drops $\le 40.0$ | Monitored closely | Clean audits raise score |
+| **`QUARANTINED_PROBATION`** | Score $\le 20.0$ or 3 deceptive in a row | Exponential backoff up to 64x | 5 clean across $\ge 2$ subjects |
+| **`PROBATIONARY_RECOVERY`** | Passed 5 clean / $\ge 2$ subjects gate | Backoff divided by 4x | Score $\ge 50.0$ restores `NEUTRAL` |
 
 ```python
-from credence.feeds.domain_reputation import update_domain_reputation
+from credence.feeds.reputation import update_domain_reputation
 
-# Update domain standing following an audit
-reputation = update_domain_reputation(
-    domain="example-tabloid.com",
-    new_suspicion_score=72.4,
-    grounding_ratio=0.35
+# Async update following an AuditReport evaluation
+reputation = await update_domain_reputation(
+    session=session,
+    url_or_domain="example-tabloid.com",
+    audit_report=audit_report,
+    subject_id="civic.news",
 )
-assert reputation.state == "SOFT_QUARANTINE"
+assert reputation.status in ("SUSPICIOUS", "QUARANTINED_PROBATION", "PROBATIONARY_RECOVERY", "NEUTRAL", "TRUSTED")
 ```
 
 ---

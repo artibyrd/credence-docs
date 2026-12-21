@@ -3,8 +3,9 @@ title: Bootstrap Operator Guide
 description: Comprehensive 10-section operational runbook for multi-cloud deployment,
   P2P mesh operations, and seed governance.
 since_version: v1.0.0
-verified_version: v2.33.1
+verified_version: v2.34.1
 last_verified: 2026-12-20
+last_edited: 2026-12-20
 ---
 
 # Bootstrap Operator Guide
@@ -32,21 +33,21 @@ A comprehensive, unabridged operations runbook for deploying, configuring, secur
 Credence is engineered to run as a multi-domain, hybrid-cloud federation spanning **Google Cloud Platform (GCP)** (for serverless compute, Secret Manager, and token governor monitoring) and **Cloudflare** (for global edge CDN, DDoS protection, zero-egress R2 distribution, and DNS delegation).
 
 > [!NOTE]
-> **Zero-Build Invariant**: All web properties (`credence.run`, `docs.credence.run`, `blog.credence.run`, `credence.nexus`, `credence.foundation`, and `credence.report`) run purely on vanilla HTML5, native CSS Custom Properties, and ES modules with **0 npm dependencies and 0 build steps**. All 18 production and development subdomains are bound in `wrangler.toml` and served with zero-cache headers.
+> **Zero-Build Invariant**: All web properties run vanilla HTML5, CSS Custom Properties, and ES modules with zero npm dependencies and zero build steps. All 20 production and dev routes (10 prod, 10 dev) are bound in `wrangler.toml`.
 
 ### Canonical Domain Routing Matrix
 
-| Domain | Infrastructure / Router | Purpose | Canonical Endpoint | Cache-Control Header |
-| :--- | :--- | :--- | :--- | :--- |
-| **`credence.run`** | Edge Worker -> Static Assets | Landing Portal & POSIX Install Script CDN | `https://credence.run/install.sh` | `public, max-age=0, must-revalidate` |
-| **`docs.credence.run`** | Edge Worker -> Pages Proxy | Zero-Build Documentation Portal | `https://docs.credence.run` | `no-cache, no-store, must-revalidate` |
-| **`blog.credence.run`** | Edge Worker -> Pages Proxy | Sovereign Editorial Blog & Essays | `https://blog.credence.run` | `no-cache, no-store, must-revalidate` |
-| **`mcp.credence.run`** | Edge Worker -> Cloud Run | FastMCP 2.0 Server (SSE Transport) | `https://mcp.credence.run/sse` | Streaming SSE |
-| **`credence.nexus`** | Edge Worker -> Static Assets | P2P Mesh Directory & Dashboard | `https://credence.nexus` | `public, max-age=0, must-revalidate` |
-| **`seeds.credence.nexus`** | Edge Worker -> Static Assets | Signed P2P Bootstrap Peer Directory | `https://seeds.credence.nexus/peers.json` | `public, max-age=0, must-revalidate` |
-| **`credence.foundation`**| Edge Worker -> Static Assets | Root Custody & Governance Portal | `https://credence.foundation` | `public, max-age=0, must-revalidate` |
-| **`keys.credence.foundation`**| Edge Worker -> Static Assets | Root Ed25519 Public Key | `https://keys.credence.foundation/root.pub` | `public, max-age=0, must-revalidate` |
-| **`credence.report`** | Edge Worker -> Static Assets | Zero-Build Cryptographic Audit Viewer | `https://credence.report/viewer.html` | `public, max-age=0, must-revalidate` |
+| Domain | Infrastructure | Purpose & Endpoint | Cache-Control |
+| :--- | :--- | :--- | :--- |
+| **`credence.run`** | Worker -> Assets | Landing & `https://credence.run/install.sh` | `public, max-age=0, must-revalidate` |
+| **`docs.credence.run`** | Worker -> Pages | Zero-build docs (`https://docs.credence.run`) | `no-cache, no-store, must-revalidate` |
+| **`blog.credence.run`** | Worker -> Pages | Editorial blog (`https://blog.credence.run`) | `no-cache, no-store, must-revalidate` |
+| **`mcp.credence.run`** | Worker -> Cloud Run | FastMCP `/mcp` (legacy `/sse`) | Streaming |
+| **`credence.nexus`** | Worker -> Assets | P2P mesh directory (`https://credence.nexus`) | `public, max-age=0, must-revalidate` |
+| **`seeds.credence.nexus`** | Worker -> Assets | Signed `peers.json` bootstrap list | `public, max-age=0, must-revalidate` |
+| **`credence.foundation`** | Worker -> Assets | Root custody & governance portal | `public, max-age=0, must-revalidate` |
+| **`keys.credence.foundation`** | Worker -> Assets | Root Ed25519 key (`root.pub`) | `public, max-age=0, must-revalidate` |
+| **`credence.report`** | Worker -> Assets | Audit viewer (`viewer.html`) | `public, max-age=0, must-revalidate` |
 
 ---
 
@@ -78,36 +79,16 @@ terraform -chdir=terraform init \
 In accordance with **[The Invariant Bible](invariants.md#invariant-16)** (*Cryptographic Identity & RFC 8785 Canonical JSON Invariant*), bootstrap seed manifests (`peers.json`) must be cryptographically signed by an air-gapped root Ed25519 keypair.
 
 ```bash
-# Step 1: On an air-gapped, offline secure workstation, generate root keypair
-poetry run python -c "
-from credence.identity import generate_node_keypair
-from cryptography.hazmat.primitives import serialization
-from pathlib import Path
+# Step 1: On an air-gapped workstation, generate and export the root Ed25519 keypair
+poetry run credence key generate --key-file root_identity.key
+poetry run credence key export --key-file root_identity.key -o root_private.pem
+poetry run credence key show --key-file root_identity.key
 
-priv = generate_node_keypair()
-pub = priv.public_key()
+# Step 2: Generate a local peers.json draft or publish a signed manifest via scripts/publish_seeds.py
+poetry run credence seeds generate --output peers.json
+just publish-seeds false
 
-Path('root_private.pem').write_bytes(
-    priv.private_bytes(
-        encoding=serialization.Encoding.PEM,
-        format=serialization.PrivateFormat.PKCS8,
-        encryption_algorithm=serialization.NoEncryption()
-    )
-)
-Path('root.pub').write_text(pub.public_bytes(
-    encoding=serialization.Encoding.Raw,
-    format=serialization.PublicFormat.Raw
-).hex())
-print('Air-gapped root key ceremony complete. Public Key Hex:', Path('root.pub').read_text())
-"
-
-# Step 2: Generate and sign canonical peers.json manifest (valid for 72 hours)
-poetry run credence seeds sign \
-  --key-path root_private.pem \
-  --output peers.json \
-  --valid-hours 72
-
-# Step 3: Publish public key and signed peers.json to origins
+# Step 3: Publish root public key and signed peers.json to origins
 gsutil cp root.pub gs://${PROJECT_ID}-taxonomies-foundation/keys/root.pub
 gsutil cp peers.json gs://${PROJECT_ID}-seeds-nexus/peers.json
 ```
@@ -116,7 +97,7 @@ gsutil cp peers.json gs://${PROJECT_ID}-seeds-nexus/peers.json
 
 ## 4. 13-Node Watts-Strogatz Local & Distributed Mesh Operations
 
-Credence utilizes a 13-node Watts-Strogatz small-world lattice ($N=13, K=4, \beta=0.15$) with Byzantine cartel tolerance ($N \ge 3f + 1, f = 4$).
+Credence utilizes a 13-node Watts-Strogatz small-world lattice ($N=13, K=4, \beta=0.20$) with Byzantine cartel tolerance ($N \ge 3f + 1, f = 4$).
 
 ```bash
 # Run hardware pre-flight check and spin up local cluster
@@ -157,7 +138,7 @@ gcloud run deploy credence-server \
   --allow-unauthenticated \
   --min-instances 0 \
   --max-instances 10 \
-  --memory 2Gi \
-  --cpu 2 \
+  --memory 1Gi \
+  --cpu 1 \
   --set-secrets CREDENCE_GEMINI_API_KEY=CREDENCE_GEMINI_API_KEY:latest
 ```

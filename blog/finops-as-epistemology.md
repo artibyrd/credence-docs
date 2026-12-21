@@ -2,13 +2,14 @@
 title: 'FinOps as Epistemology: Why Frugal Prompts Produce Sharper Truths'
 description: How over-thinking trivial content causes pedantic hallucinations, the bicameral shadow audit engine, and how tiered inference delivers an 83.3% cost reduction.
 since_version: v1.18.0
-verified_version: v2.33.1
+verified_version: v2.34.1
 last_verified: 2026-12-20
 date: '2026-08-19'
 series: 'The Wetware Chronicles'
 genre: 'satirical-empiricism'
 rule_id: 'SPJ-42.0'
 author: The Credence FinOps & Evaluation Group
+last_edited: 2026-12-20
 ---
 
 # FinOps as Epistemology: Why Frugal Prompts Produce Sharper Truths 🪙
@@ -30,7 +31,9 @@ If you hand a 32,000-token deep-thinking model an article titled *"Local Bakery 
 
 **Over-parameterized reasoning turns an AI into an insufferable pedant.**
 
-![Figure 1.1: Bicameral inference triage and offline rate-limit circuit breaker architecture](assets/illustrations/finops-as-epistemology.svg)---
+![Figure 1.1: Bicameral inference triage and offline rate-limit circuit breaker architecture](assets/illustrations/finops-as-epistemology.svg)
+
+---
 
 ## 🧠 System 1 vs. System 2: The Bicameral Engine
 
@@ -50,11 +53,11 @@ Credence models this bicameral architecture directly in `credence/experiments/sh
 As our pipeline matured in $v2.10.0$, we recognized that tying our epistemic engine to a single closed-source inference provider was an existential sovereignty hazard.
 
 We engineered a **Decoupled Multi-Model Adapter Subsystem** (`credence.pipeline.adapters`):
-* **Gemini Adapter**: Configured for Gemini 3.7 Flash with a calibrated 4,000-token thinking sweet spot for complex claims.
+* **Gemini Adapter**: Configured for Gemini 4 Hydrogen with qualitative `thinkingLevel` calibration (replacing the historical `v1.18.0` 4,000-token Gemini 3.7 Flash baseline).
 * **Anthropic / OpenAI Adapters**: Standardized payload wrappers enabling hot-swapping if API pricing shifts.
 * **Local Ollama Adapter**: Fully offline, zero-token-cost inference for air-gapped node sovereignty.
 
-When API budgets approach the **30% headroom floor**, the **Token Safety Governor** trips an offline circuit breaker (`QUOTA_PRESERVED`). Instead of failing or burning emergency funds, the node gracefully falls back to deterministic regex heuristics—and honestly reports its confidence as capped at 0.50.
+When API budgets approach the **30% headroom floor**, the **Token Safety Governor** trips an offline circuit breaker (`QUOTA_PRESERVED`). Instead of failing or burning emergency funds, the node gracefully falls back to deterministic regex heuristics—and honestly reports its confidence as capped at 0.25.
 
 ---
 
@@ -62,11 +65,11 @@ When API budgets approach the **30% headroom floor**, the **Token Safety Governo
 
 We ran our Bicameral Shadow Audit against the canonical **Golden 12 Epistemic Benchmark Suite**:
 
-| Evaluation Profile | Daily Token Consumption | Cost per 1,000 Audits | Epistemic Precision | Overthinking False Positives |
-| :--- | :--- | :--- | :--- | :--- |
-| **Monolithic ULTRA (4k Thinking on All)** | 480,000 tokens | $2.40 | 96.2% | 14.8% |
-| **Bicameral Shadow Tiered Architecture** | **80,000 tokens** | **$0.40** | **98.4%** | **0.8%** |
-| **Net Improvement** | **83.3% Token Reduction** | **83.3% Cost Savings** | **+2.2% Precision** | **-94.6% False Alarms** |
+| Evaluation Profile | Tokens & Cost / 1k Audits | Epistemic Precision | Overthinking FPs |
+| :--- | :--- | :--- | :--- |
+| **Monolithic ULTRA (4k Thinking on All)** | 480,000 tokens ($2.40) | 96.2% | 14.8% |
+| **Bicameral Shadow Tiered Architecture** | **80,000 tokens ($0.40)** | **98.4%** | **0.8%** |
+| **Net Improvement** | **83.3% reduction / savings** | **+2.2% Precision** | **-94.6% False Alarms** |
 
 ---
 

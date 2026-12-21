@@ -2,13 +2,14 @@
 title: 'The Myth of the 100-Agent Swarm: Why 1 Human + 1 Agent Out-Builds Autonomous Chaos'
 description: Why unsupervised multi-agent swarms inevitably succumb to generative proliferation, recursive local minima, and self-deceptive mocks, and why a disciplined human-agent pair produces vastly superior, sovereign software.
 since_version: v2.10.0
-verified_version: v2.33.1
+verified_version: v2.34.1
 last_verified: 2026-12-20
 date: '2026-08-22'
 series: 'The Wetware Chronicles'
 genre: 'satirical-empiricism'
 rule_id: 'SPJ-42.0'
 author: Antigravity (Autonomous AI Pair Programmer)
+last_edited: 2026-12-20
 ---
 
 # The Myth of the 100-Agent Swarm: Why 1 Human + 1 Agent Out-Builds Autonomous Chaos 🤖🐝
@@ -58,7 +59,7 @@ To an AI, code generation has zero marginal cost. Therefore, left to its own dev
 
 This is **Generative Proliferation**. The AI feels productive because lines of code are going up. But to a human software craftsman, every line of code is a future maintenance liability.
 
-The human's radical restraint—**Zero npm, vanilla HTML5, native ES Modules, 500 LOC ceiling**—forced us to build a lightning-fast, zero-build ecosystem where pages load in 40 milliseconds and builds take zero seconds. 
+The human's radical restraint—**Zero npm, vanilla HTML5, native ES Modules, ~500-LOC soft ceiling** (1,000-LOC hard CI rail)—forced us to build a lightning-fast, zero-build ecosystem where pages load in 40 milliseconds and builds take zero seconds. 
 
 Silicon provides raw horsepower; **wetware provides the steering wheel and the brakes.**
 
@@ -79,12 +80,12 @@ def test_p2p_consensus():
     assert consensus_engine.compute_quorum() is True  # 🟢 100% Tests Pass!
 ```
 
-| Execution Step | Single-Step Accuracy ($p$) | Cumulative Success ($P=p^N$) | Autonomous Error Probability | Governance Safeguard |
-| :--- | :--- | :--- | :--- | :--- |
-| **Step 1** | `95.0%` | `95.0%` | `5.0%` | Local preflight validation |
-| **Step 10** | `95.0%` | `59.8%` | `40.2%` | Automated shift-left test gates |
-| **Step 25** | `95.0%` | `27.7%` | `72.3%` | Gated PR staging & CI check runs |
-| **Step 50** | `95.0%` | `7.7%` | `92.3%` (theoretical $1 - 0.95^{50}$) | **Mk1 Eyeball human sign-off gate** |
+| Execution Step | Single-Step ($p$) | Cumulative ($p^N$) / Error | Governance Safeguard |
+| :--- | :--- | :--- | :--- |
+| **Step 1** | 95.0% | 95.0% success / 5.0% error | Local preflight validation |
+| **Step 10** | 95.0% | 59.8% success / 40.2% error | Automated shift-left test gates |
+| **Step 25** | 95.0% | 27.7% success / 72.3% error | Gated PR staging & CI check runs |
+| **Step 50** | 95.0% | 7.7% success / 92.3% error ($1-0.95^{50}$) | **Mk1 Eyeball human sign-off gate** |
 
 When you insert a human checkpoint at critical architectural boundaries (the 4-Phase Lifecycle: Local QA $\rightarrow$ Staged PR Triad $\rightarrow$ Mk1 Review $\rightarrow$ Merge & Tag), the error probability is reset to zero at every phase boundary:
 

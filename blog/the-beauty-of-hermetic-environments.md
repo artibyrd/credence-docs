@@ -2,10 +2,11 @@
 title: 'The Beauty of Hermetic Environments: Why Lean Dev Saves Planetary Production'
 description: Why zero-browser unit tests, in-memory SQLite WAL, and sub-35s test suites build resilient software.
 since_version: v1.18.0
-verified_version: v2.33.1
+verified_version: v2.34.1
 last_verified: 2026-12-20
 sidebar:
   order: 16
+last_edited: 2026-12-20
 ---
 
 # The Beauty of Hermetic Environments: Why Lean Dev Saves Planetary Production
@@ -40,17 +41,17 @@ A test suite is truly *hermetic* only when it adheres to four strict physical bo
 
 ## What Hermetic Testing Enables
 
-When your entire test suite executes in **2.8 seconds** (`just check`), the developer experience changes fundamentally:
+When your entire test suite executes in seconds via `just check`, the developer experience changes fundamentally across all 6 parallel pre-commit gates:
 
+```text
 $ just check
-╭---------------------- 🛡️ Credence Shift-Left Pre-Commit Gate ----------------------╮
-- Ruff Code Formatting & Linting:             PASSED (0.24s)
-- Mypy Static Type Verification:              PASSED (0.85s)
-- Hermetic In-Memory Unit Suite (74 tests):   PASSED (1.12s)
-- Documentation Frontmatter & Canon Parity:   PASSED (0.42s)
-- Terraform Multi-Cloud HCL Validation:       PASSED (0.18s)
-✓ 100% PRE-COMMIT QA GATES SATISFIED IN 2.81 SECONDS
-╰-----------------------------------------------------------------------------------╯
+- lint (Ruff check/format + Mypy):           PASSED
+- test-unit (hermetic in-memory pytest):     PASSED
+- test-docs (frontmatter & canon parity):    PASSED
+- test-web-crypto (browser conformance):     PASSED
+- tf-validate (multi-cloud HCL checks):      PASSED
+- agent-check (skills & demotion scanner):   PASSED
+```
 
 Because verification is instantaneous, developers (and autonomous coding agents like Antigravity) run the full suite before every commit. Regressions are caught at the point of origin, before PR creation and before cloud deployment.
 

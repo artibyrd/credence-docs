@@ -2,10 +2,11 @@
 title: 'Epistemic Protocol Specification: Domain Reputation, Soft Quarantine & Redemption (EPEP-17)'
 description: State machine transitions, half-life decay, exponential backoff, and evidentiary redemption for flagged publisher domains.
 since_version: v1.13.0
-verified_version: v2.33.1
+verified_version: v2.34.1
 last_verified: 2026-12-20
 sidebar:
   order: 8
+last_edited: 2026-12-20
 ---
 
 # Epistemic Protocol Specification: Domain Reputation, Soft Quarantine & Redemption (EPEP-17)
@@ -96,8 +97,8 @@ $ credence check https://inmaricopa.com --profile ultra
 # Enable high-frequency Sentinel Mode for longitudinal observation
 $ credence feeds sentinel enable https://inmaricopa.com/feed/
 
-# Query quarantine ledger via FastMCP 2.0
-$ credence_get_domain_dossier(domain="inmaricopa.com")
+# Query domain reputation via FastMCP 2.0 (stdio tool or credence://domain/{domain}/reputation resource)
+$ credence_get_domain_reputation(domain="inmaricopa.com")
 ```
 
 ---
@@ -127,11 +128,8 @@ $$\Delta C_i = \begin{cases}
 | **🚫 Quarantined Node** | $< 0.500$ | $< 0.500$ | Filtered from consensus medians |
 
 ```bash
-# Query local node concordance and quality score
-$ credence stats --json
+# Query local node and peer mesh telemetry
+$ credence stats --mesh
 ```
 
----
-## Bayesian Consensus and Sybil Slashing Penalties
-
-Ungrounded audits and coordinated smear attacks result in an immediate 50% concordance slash and peer quarantine.
+Ungrounded audits and coordinated smear attacks trigger an immediate 50% concordance slash and peer quarantine.

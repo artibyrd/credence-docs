@@ -4,7 +4,7 @@ description: When 1,000 autonomous AI agents browse the web, they waste 99.9% of
   compute re-auditing identical news. We model how Credence achieves up to
   92.3% theoretical compute savings (13-node ceiling) at $0.00 peer token cost.
 since_version: v1.0.0
-verified_version: v2.33.1
+verified_version: v2.34.1
 last_verified: 2026-12-20
 slug: bittorrent-for-truth
 date: '2026-08-18'
@@ -15,6 +15,7 @@ summary: When 1,000 autonomous AI agents browse the web, they waste 99.9% of the
   compute re-auditing identical news articles. We model how Credence turns a
   13-node Watts-Strogatz mesh into a BitTorrent work-sharing swarm, achieving up to
   92.3% theoretical compute savings (13-node ceiling) at $0.00 peer token cost.
+last_edited: 2026-12-20
 ---
 
 # BitTorrent for Truth: Theoretical 92.3% Compute Savings (N=13) in Decentralized AI Swarms
@@ -40,11 +41,13 @@ This is the **Duplication Trap**. In a centralized, siloed web, every agent oper
 Credence solves the Duplication Trap by treating truth attestations like BitTorrent pieces:
 
 1. **Partitioned Work Ingestion**: When syndicated RSS feeds or breaking URLs enter the network, nodes use consistent SimHash-64 modulo hashing to divide the ingestion workload across the swarm.
-2. **Cryptographic Attestation Signing**: Node 1 audits the URL with Gemini 3.7 Flash, verifies the verbatim DOM citations ($G=1.0$), and signs the canonical RFC 8785 JSON envelope with its Ed25519 private key.
+2. **Cryptographic Attestation Signing**: Node 1 audits the URL with Gemini 4 Hydrogen (originally Gemini 3.7 Flash in `v1.0.0`), verifies the verbatim DOM citations ($G=1.0$), and signs the canonical RFC 8785 JSON envelope with its Ed25519 private key.
 3. **Multi-Hop Epidemic Gossip**: Node 1 broadcasts the signed envelope across the Watts-Strogatz small-world lattice ($k=4, p=0.15$).
 4. **Zero-Token Adoption**: Nodes 2 through 13 receive the gossip envelope, verify the Ed25519 signature and citation grounding locally in $<1\text{ms}$, and store the attestation in cache.
 
-![Figure 1.1: BitTorrent P2P fact-checking work-sharing protocol and rendezvous feed hashing](assets/illustrations/bittorrent-for-truth.svg)### Economic Comparison: Centralized Silos vs. P2P Mesh
+![Figure 1.1: BitTorrent P2P fact-checking work-sharing protocol and rendezvous feed hashing](assets/illustrations/bittorrent-for-truth.svg)
+
+### Economic Comparison: Centralized Silos vs. P2P Mesh
 
 | Metric | Centralized Siloed AI | Credence BitTorrent Mesh |
 | :--- | :--- | :--- |
@@ -103,7 +106,7 @@ $$\text{Compute Savings} = \frac{N - 1}{N} = \frac{13 - 1}{13} = 92.3\%$$
       <!-- Central Worker Node -->
       <circle cx="120" cy="40" r="22" fill="#0284c7" stroke="#38bdf8" stroke-width="2.5" />
       <text x="120" y="44" fill="#fff" font-size="10" font-weight="bold" text-anchor="middle">Node 1</text>
-      <text x="120" y="18" fill="#38bdf8" font-size="10" font-weight="bold" text-anchor="middle">Gemini 3.7 ($0.0003)</text>
+      <text x="120" y="18" fill="#38bdf8" font-size="10" font-weight="bold" text-anchor="middle">Gemini 4 Hydrogen ($0.0003)</text>
 
       <!-- Gossip Arrows -->
       <line x1="100" y1="55" x2="50" y2="100" stroke="#38bdf8" stroke-width="1.5" stroke-dasharray="3" />
@@ -134,7 +137,7 @@ What happens if a rogue node attempts to game the system by broadcasting fabrica
 
 In classical voting systems, a simple majority rules. But in Credence, **reputation and authority are mathematically grounded in evidence**:
 
-* **5-Factor Node Quality ($Q_i$)**: A node's reputation is continuously ranked across Uptime ($U_i$), Confidence ($C_i$), Grounding Precision ($G_i$), Timeliness ($T_i$), and Key Stability ($K_i$).
+* **5-Factor Node Quality ($Q_i$)**: A node's reputation is continuously ranked across Uptime & Latency ($U_i$, 25%), Consensus Concordance ($C_i$, 30%), Grounding Precision ($G_i$, 25%), Taxonomy Currency ($T_i$, 10%), and Key Longevity ($K_i$, 10%).
 * **Empirical Expertise ($E_i$)**: Authority is earned through verified citations across $\ge 5$ distinct domains.
 * **The Galileo Rule Invariant**: A single verified domain authority submitting 100% grounded citations cannot be dismissed by a colluding cartel of ungrounded Sybil nodes ($N \ge 3f + 1$).
 

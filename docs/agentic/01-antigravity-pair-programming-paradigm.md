@@ -4,7 +4,7 @@ description: How human-agent pair programming with Google Antigravity accelerate
   complex software engineering through planning mode, asynchronous background tasks,
   and human gating.
 since_version: v1.0.0
-verified_version: v2.33.1
+verified_version: v2.34.1
 last_verified: 2026-12-20
 tags:
 - antigravity
@@ -23,6 +23,7 @@ invariants:
 - inv-progressive-disclosure
 difficulty: Intermediate
 read_time: 7 min
+last_edited: 2026-12-20
 ---
 
 # Antigravity Pair-Programming: Planning Mode, Background Tasks, & Mk1 Eyeball
@@ -30,7 +31,7 @@ read_time: 7 min
 Explore the operational methodology developed during the creation of Credence using **Google Antigravity (AGY)**—combining rigorous planning mode, non-blocking asynchronous task orchestration, and human-in-the-loop review ("Mk1 Eyeball"). Credence is **optimized for Antigravity and compatible with other harnesses** (Claude Code, Cursor, Codex, and OpenHands).
 
 > [!TIP]
-> **Reusable Plugins & Repo Overlays:** Looking for the standalone 20-plugin Antigravity workflow suite (`artibyrd/antigravity-customizations`) or Credence's harness-agnostic `.agents/overrides/` skill overlay pattern? See **[08. Antigravity Customizations & Skill Overlays](08-antigravity-customizations-and-skill-overlays.md)**.
+> **Reusable Plugins & Repo Overlays:** Looking for the standalone 21-plugin Antigravity workflow suite (`artibyrd/antigravity-customizations`) or Credence's harness-agnostic `.agents/overrides/` skill overlay pattern? See **[08. Antigravity Customizations & Skill Overlays](08-antigravity-customizations-and-skill-overlays.md)**.
 
 > [!IMPORTANT]
 > **[The Invariant Bible: Human Review Before Commits ("Mk1 Eyeball")](../invariants.md#invariant-6)**: Agents must never execute `git commit` or apply infrastructure changes autonomously without presenting live verification results for human approval first.
@@ -75,14 +76,14 @@ pytest tests/governance/test_docs_rendering.py -v
 
 ### Asynchronous Task Reactive Notification Flow
 
-| Step | Initiator | Recipient | Action / Event Payload | Operational Mode |
-| :---: | :--- | :--- | :--- | :--- |
-| **1** | Antigravity Agent | Background Worker | `launch_command(pytest...)` | Non-blocking dispatch |
-| **2** | Background Worker | Antigravity Agent | Returns Task ID (`task-610`) | Immediate return |
-| **3** | Antigravity Agent | Developer IDE | Update UI status | Non-blocking turn completion |
-| **4** | Background Worker | *(Worker Process)* | Executes test suite in background | ~18s in-memory execution |
-| **5** | Background Worker | Antigravity Agent | High-Priority Wakeup (`11 passed in 18.88s`) | Reactive wakeup (zero polling) |
-| **6** | Antigravity Agent | Developer IDE | Present Walkthrough Artifact & Results | Final turn presentation |
+| Step | Route | Action / Event Payload | Operational Mode |
+| :---: | :--- | :--- | :--- |
+| **1** | Agent → Worker | `launch_command(pytest...)` | Non-blocking dispatch |
+| **2** | Worker → Agent | Returns Task ID (`task-610`) | Immediate return |
+| **3** | Agent → IDE | Update UI status | Non-blocking turn completion |
+| **4** | Worker Process | Executes test suite in background | ~18s in-memory execution |
+| **5** | Worker → Agent | High-Priority Wakeup (`11 passed in 18.88s`) | Reactive wakeup (zero polling) |
+| **6** | Agent → IDE | Present Walkthrough Artifact & Results | Final turn presentation |
 
 ---
 

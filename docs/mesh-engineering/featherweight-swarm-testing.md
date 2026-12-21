@@ -3,8 +3,9 @@ title: Featherweight Swarm Simulation & Low-Resource Testing
 description: How Credence runs 13-node Byzantine-resistant P2P mesh cluster simulations
   in under 150MB of RAM and 4.5 seconds on dual-core laptops and Raspberry Pis.
 since_version: v1.6.0
-verified_version: v2.33.1
+verified_version: v2.34.1
 last_verified: 2026-12-20
+last_edited: 2026-12-20
 ---
 
 # Featherweight Swarm Simulation & Low-Resource Testing
@@ -46,88 +47,78 @@ Because all 13 nodes execute as lightweight async coroutines sharing zero databa
 ---
 
 ### Pillar 2: The Hardware Resource Governor (`hardware_guard.py`)
-When executing the multi-container Docker cluster (`just mesh-cluster-up`), the **Hardware Resource Governor** inspects available host memory before container ignition:
+When launching the multi-container Docker cluster (`just mesh-up`), the zero-dependency **Hardware Resource Governor** (`credence/mesh/hardware_guard.py`) queries available host RAM from `/proc/meminfo` or `os.sysconf` before container ignition:
 
-$$\text{RAM}_{\text{available}} = \frac{\text{MemAvailable}}{\text{TotalMemory}} \times 100\%$$
+$$\text{RAM}_{\text{avail, MB}} = \left\lfloor \frac{\text{MemAvailable}_{\text{kB}}}{1024} \right\rfloor$$
 
 ```python
-HARDWARE_THROTTLE_THRESHOLD_GB = 2.0  # Safe headroom threshold
+from credence.mesh.hardware_guard import get_available_system_memory_mb, recommend_cluster_size
 
-def preflight_hardware_check() -> HardwarePreflightStatus:
-    mem = psutil.virtual_memory()
-    available_gb = mem.available / (1024 ** 3)
-    if available_gb < HARDWARE_THROTTLE_THRESHOLD_GB:
-        return HardwarePreflightStatus(
-            can_launch_full_cluster=False,
-            recommended_nodes=3,  # Graceful fallback to 3-node triangle
-            warning="Low host memory detected (<2GB). Throttling swarm size.",
-        )
-    return HardwarePreflightStatus(can_launch_full_cluster=True, recommended_nodes=13)
+avail_mb = get_available_system_memory_mb()
+# Tiers: <2048 MB -> 3 nodes | 2048..4095 MB -> 7 nodes | >=4096 MB -> 13 nodes
+safe_nodes = recommend_cluster_size(requested=13)
 ```
 
-Each container is constrained by hard cgroup limits (`mem_limit: 128m`), ensuring that even a full 13-container Docker cluster consumes $<1.6\text{GB}$ total RAM.
+Operators can override throttling explicitly with `CREDENCE_ALLOW_HEAVY_CLUSTER=1`. At runtime, `compute_max_mesh_peers()` also intersects active `CostProfile` limits, 40% of `RLIMIT_NOFILE`, and host RAM tiers while preserving the Watts-Strogatz connectivity floor $k \ge \max(2, \lceil 2 \ln N \rceil)$. Each container is constrained by cgroup memory limits (`mem_limit: 128m`), keeping a full 13-container Docker cluster under $1.6\text{GB}$ total RAM.
 
 ---
 
 ### Pillar 3: Zero-Token Hermetic Ingestion Mocking
-Swarm tests execute 100% offline without hitting commercial LLM APIs or downloading large local model weights into memory. 
+Swarm tests execute 100% offline without hitting commercial LLM APIs or downloading large local model weights into memory.
 
-By mocking the outer HTTP boundary while preserving 100% real Ed25519 cryptography, RFC 8785 canonical serialization, and SQLite WAL operations, the swarm validates Byzantine cartel resistance and Rendezvous feed partitioning at **$0.00 token cost**.
+By mocking outer HTTP fetches while preserving real Ed25519 cryptography, RFC 8785 canonical serialization, and SQLite persistence, the suite validates Byzantine cartel resistance and Rendezvous feed partitioning at **$0.00 token cost**.
 
 ---
 
 ## 2. Resource Consumption Benchmark Comparison
 
-| Metric | Traditional K8s / Docker-Compose P2P | Credence Asyncio In-Memory Swarm | Credence 13-Container Homelab Cluster |
+| Metric | Traditional K8s / Compose P2P | Credence Asyncio In-Memory Swarm | Credence 13-Container Homelab Cluster |
 | :--- | :--- | :--- | :--- |
 | **Startup Latency** | $45\text{s} - 120\text{s}$ | **$0.8\text{s}$** | $4.2\text{s}$ |
 | **Peak Memory (RAM)** | $8,192\text{MB} - 16,384\text{MB}$ | **$<150\text{MB}$** | $1,280\text{MB}$ ($13 \times 98\text{MB}$) |
 | **CPU Utilization** | $600\% - 1200\%$ ($6-12$ cores) | **$<45\%$** (1 single core) | $120\%$ ($1.2$ cores) |
 | **Execution Duration** | $180\text{s} - 300\text{s}$ | **$4.5\text{s}$** | $12.5\text{s}$ |
-| **Token API Cost** | $\$5.00 - \$20.00$ | **$0.00** | **$0.00** |
-| **Minimum Hardware** | 16GB Server / Workstation | **256MB VPS / Raspberry Pi 3** | 2GB Raspberry Pi 4 |
+| **Token API Cost** | $5.00$ – $20.00$ | **$0.00$** | **$0.00$** |
+| **Minimum Hardware** | 16GB Server / Workstation | **256MB VPS / Raspberry Pi 3** | 4GB Host (3-node fallback $<2\text{GB}$) |
 
 ---
 
 ## 3. The 13-Node Pathological Test Gauntlet
 
-Despite its ultra-low resource profile, the test gauntlet verifies deep distributed systems properties:
+Despite its ultra-low resource profile, the integration gauntlet (`tests/integration/test_mesh_cluster_gossip.py` and `tests/integration/test_mesh_byzantine_cartel.py`) verifies five distributed systems invariants:
 
-13-NODE PATHOLOGICAL TEST GAUNTLET
---------------------------------------------------------------------------------+
-| Gauntlet Stage            | Invariant Tested & Expected Behavior                           |
---------------------------------------------------------------------------------+
-| 1. Epidemic Diffusion     | Single attestation reaches 13 nodes in <450ms with storm guard |
-| 2. Sybil Cartel (3f+1)    | 4 collusive nodes isolated; Galileo Rule overrides false swarm |
-| 3. Linear Daisy Chain     | Strict TTL and hop-count exhaustion prevents infinite loops    |
-| 4. Eclipse Partition      | Ring-shattering recovery heals network partitions (<1.2s)      |
-| 5. Swarm Germination      | HRW feed partitioning achieves theoretical 92.3% savings (N=13)|
---------------------------------------------------------------------------------+
+| Gauntlet Stage | Invariant Tested & Expected Behavior |
+| :--- | :--- |
+| **1. Epidemic Diffusion** | Single signed attestation reaches all peers in $<450\text{ms}$ with `LRUDeduplicator` storm suppression |
+| **2. Sybil Cartel ($3f+1$)** | 4 collusive nodes ($f=4, N=13$) trimmed; acceleration-dampened Galileo Rule resists pivot attacks |
+| **3. Linear Daisy Chain** | Strict `gossip_ttl` hop-count exhaustion terminates propagation cleanly without zombie loops |
+| **4. Barbell Partition** | Post-split reconnect reconciles divergent peer caches and demotes flapping/ungrounded peers |
+| **5. Swarm Germination** | HRW Rendezvous feed partitioning targets the theoretical 92.3% 13-node compute-savings ceiling |
 
 ### 1. Multi-Hop Epidemic Diffusion
-- Injects a single signed attestation at Node 1 and measures propagation time across 13 hops ($d=4$).
-- Validates that 100% of nodes receive and verify the attestation in $<450\text{ms}$ with LRU storm suppression deduplication.
+- Injects a single signed `AuditReport` at Node 1 and measures multi-hop propagation across connected `MeshGossipRelay` instances ($k=4$).
+- Validates that 100% of nodes receive and verify the Ed25519 envelope and report signatures in $<450\text{ms}$ with 10,000-entry `LRUDeduplicator` storm suppression.
 
 ### 2. Byzantine Sybil Cartel Collusion ($N \ge 3f + 1$)
-- Configures 4 malicious nodes to publish collusive $0.00$ scores for a fabricated defamatory article.
-- Validates that the 9 honest nodes isolate the cartel, invoke **The Galileo Rule**, and reject the manipulated consensus.
+- Configures 4 malicious nodes to publish collusive extreme scores against 9 honest nodes, plus tests a veteran $0.90$-expertise node pivoting to grounded-but-divergent findings.
+- Validates that `BayesianConsensusAggregator` trims the 4-node cartel and withdraws Galileo outlier immunity when divergence acceleration collapses $D_e \to 0.0$.
 
 ### 3. Pathological Linear Daisy Chain
-- Constrains the 13 nodes into a linear line ($1 \leftrightarrow 2 \leftrightarrow 3 \dots \leftrightarrow 13$) with `max_hops = 5`.
-- Validates clean message death at hop 5 without zombie loops or memory leaks.
+- Constrains nodes into a linear chain ($1 \leftrightarrow 2 \leftrightarrow 3 \dots$) with bounded `gossip_ttl`.
+- Validates clean message termination when `gossip_ttl` reaches 0 without broadcast loops or socket leaks.
 
 ### 4. Concurrent Swarm Germination & HRW Partitioning
-- Simultaneously boots all 13 nodes on 26 preset feeds with unseeded databases.
-- Validates that Rendezvous Hashing assigns orthogonal feeds to distinct nodes, eliminating dogpiling collisions with atomic sub-transaction safety.
+- Evaluates deterministic Highest Random Weight (HRW) feed affinity across 26 preset feeds across 6 categories (`PRESET_FEED_CATALOGS`).
+- Validates that `compute_feed_affinity` assigns orthogonal primary feeds without central locks.
 
 ---
 
 ## 4. Running the Gauntlet Locally
 
-### Running the Ultra-Fast In-Memory Swarm Suite:
+### Running the In-Memory Gossip & Byzantine Cartel Suites
 ```bash
-# Run all 14 mesh cluster tests in <35 seconds using <150MB RAM
-poetry run pytest tests/integration/test_mesh_cluster_gossip.py -v
+# Run multi-hop gossip, hardware governor, and 13-node Byzantine cartel tests offline
+poetry run pytest tests/integration/test_mesh_cluster_gossip.py tests/integration/test_mesh_byzantine_cartel.py -v
 ```
 
 ### Running the 13-Container Physical Cluster:

@@ -2,10 +2,11 @@
 title: 'Operational Guide: PostgreSQL Cloud Scaling & Connection Pooling'
 description: SQLAlchemy 2.0 asyncpg connection pooling, PgBouncer setup, read replica routing, and planetary scaling.
 since_version: v1.14.0
-verified_version: v2.33.1
+verified_version: v2.34.1
 last_verified: 2026-12-20
 sidebar:
   order: 17
+last_edited: 2026-12-20
 ---
 
 # Operational Guide: PostgreSQL Cloud Scaling & Connection Pooling
@@ -27,14 +28,14 @@ This operational guide details configuration parameters, connection pool tuning,
 ## 2. SQLAlchemy 2.0 Async Pool Configuration (`.env`)
 
 ```ini
-# PostgreSQL asyncpg connection string
+# PostgreSQL asyncpg connection string (read by credence/config.py)
 DATABASE_URL=postgresql+asyncpg://credence:secret_pass@127.0.0.1:5432/credence_prod
 
-# Connection pool limits tuned for Scale-to-Zero Cloud Run
-DB_POOL_SIZE=10
-DB_MAX_OVERFLOW=20
-DB_POOL_TIMEOUT=30
-DB_POOL_RECYCLE=1800
+# Optional operator/infra pool tuning notes (configure via PgBouncer or engine kwargs)
+# DB_POOL_SIZE=10
+# DB_MAX_OVERFLOW=20
+# DB_POOL_TIMEOUT=30
+# DB_POOL_RECYCLE=1800
 ```
 
 ---
@@ -48,55 +49,23 @@ Credence includes pre-tuned B-Tree and GIN indexes for fast lookup:
 
 ---
 
-## 4. Related Operational Guides
+## 4. Verification, Backups & Related Guides
+
+Verify SQLite/PostgreSQL dialect integration tests and backup status:
+
+```bash
+# Run dialect compatibility integration tests
+poetry run pytest tests/integration/test_db_dialects.py -v
+
+# Check database backup status and node telemetry
+credence db status
+credence stats
+```
+
+### Managed PostgreSQL 16 Backup & Replication
+- **Point-in-time recovery:** Continuous WAL archiving enables transaction rollbacks after corruption events.
+- **Read replicas:** Offload analytical queries from the primary ingestion node.
+- **Automated failover:** Managed Cloud SQL promotes standby replicas automatically during primary failure.
 
 * 🗄️ [Database Pruning & WAL Maintenance](database-pruning-wal.md)
 * 🚀 [Zero-Downtime Database Migrations](zero-downtime-database-migrations.md)
-
----
-## PostgreSQL 16 Scaling and PgBouncer Connection Pooling
-
-PgBouncer transaction pooling enables hundreds of concurrent FastMCP clients to query PostgreSQL without connection starvation.
-
----
-## Production Operational Runbook & Maintenance Protocols
-
-When managing **Postgresql Cloud Scaling** in production, operators should adhere to the following maintenance procedures:
-
-| Operational Phase | Frequency | Standard Command / Tool | Verification Target |
-| :--- | :--- | :--- | :--- |
-| **Pre-Flight Health Check** | Prior to deploy | `just preflight` | Toolchain, Python 3.12, Docker status |
-| **Diagnostic Scan** | Hourly (Automated) | `credence stats --json` | Latency, memory usage, token headroom |
-| **State Pruning** | Weekly | `credence db prune --retention-days 30` | SQLite WAL cleanup & disk optimization |
-| **Failover Drill** | Monthly | `credence db backup --verify-replica` | Cross-region replica readiness verification |
-
-```bash
-# Verify operational readiness
-$ credence stats --detailed
-```
-
----
-## Diagnostic Verification & Invariant Enforcement
-
-To ensure continuous compliance with system invariants, **Postgresql Cloud Scaling** is verified using shift-left integration test gates in the continuous integration pipeline:
-
-```bash
-# Execute focused test gate for this subsystem
-$ poetry run pytest tests/integration/test_db_dialects.py -v
-```
-
-| Verification Layer | Target Invariant | Execution Frequency | Verification Criterion |
-| :--- | :--- | :--- | :--- |
-| **Hermetic Isolation** | [`inv-hermetic-unit-tests`](/docs/invariants#inv-hermetic-unit-tests) | Pre-commit (<35s) | Zero network I/O & in-memory SQLite state |
-| **Attestation Custody**| [`inv-canonical-json-ed25519`](/docs/invariants#inv-canonical-json-ed25519) | On every evaluation | RFC 8785 canonical bytes & Ed25519 signature |
-| **Grounding Precision**| [`inv-verbatim-grounding`](/docs/invariants#inv-verbatim-grounding) | Continuous | Character-for-character DOM quote exactness ($G=1.00$) |
-| **Interface Parity** | [`inv-4way-parity-symmetric-web`](/docs/invariants#inv-multi-interface-parity)| Release gate | Synchronous CLI, FastMCP, TUI, and Web UI parity |
-
-By structuring verification across these four invariant gates, the Credence ecosystem guarantees total mathematical transparency, financial predictability, and complete architectural sovereignty across all operational environments.
-
-### Managed PostgreSQL 16 Backup & Replication Runbook
-
-In enterprise environments, PostgreSQL 16 operates with continuous Write-Ahead Log (WAL) archiving to cloud storage:
-- **Point-in-Time Recovery**: Enables sub-second transaction rollbacks during data corruption events.
-- **Read Replicas**: Distributes analytical query load away from the primary ingestion node.
-- **Automated Failover**: Managed Cloud SQL automatically promotes secondary replicas within 30 seconds of primary failure.

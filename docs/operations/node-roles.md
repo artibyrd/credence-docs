@@ -2,10 +2,11 @@
 title: 'Operator Guide: Node Operational Roles & Exhaustion Policies'
 description: Comprehensive operations runbook for configuring Evaluator, Serving, and Hybrid Credence nodes.
 since_version: v2.18.0
-verified_version: v2.33.1
+verified_version: v2.34.1
 last_verified: 2026-12-20
 sidebar:
   order: 10
+last_edited: 2026-12-20
 ---
 
 # Operator Guide: Node Operational Roles & Exhaustion Policies
@@ -21,8 +22,8 @@ In Credence `v2.18.0`, node compute responsibilities are cleanly decoupled into 
 | Operational Role | Primary Responsibility | Compute & Token Profile | Ideal Infrastructure |
 | :--- | :--- | :--- | :--- |
 | **`EVALUATOR`** | Executes multi-agent LLM specialist swarms, performs aggressive heuristic re-scoring sweeps, and deep forensic auditing. | High token spend; requires valid LLM API keys. | Hosted cloud containers (Google Cloud Run), local developer workstations. |
-| **`SERVING`** | Ingests and verifies peer attestations, performs SQLite cache lookups, and gossips verified reports across the P2P mesh. | Exactly $0.00 token cost; minimal CPU/RAM. | Edge routers, low-cost VPS instances, sovereign local relays. |
-| **`HYBRID`** *(Default)* | Autonomously balances active evaluations when token headroom permits, falling back to serving and relays when exhausted. | Variable; capped strictly by daily budget limits. | Standard node operators, institutional publishers, research nodes. |
+| **`SERVING`** *(Prod default)* | Ingests and verifies peer attestations, performs SQLite cache lookups, and gossips verified reports across the P2P mesh. | Exactly $0.00 token cost; minimal CPU/RAM. | Edge routers, low-cost VPS instances, sovereign local relays. |
+| **`HYBRID`** *(Dev/local default)* | Autonomously balances active evaluations when token headroom permits, falling back to serving and relays when exhausted. | Variable; capped strictly by daily budget limits. | Standard node operators, institutional publishers, research nodes. |
 
 ---
 
@@ -41,7 +42,7 @@ export CREDENCE_NODE_ROLE="serving"
 export CREDENCE_EXHAUSTION_STRATEGY="serving_mode"
 
 # Enable automatic heuristic re-scoring sweeps
-export CREDENCE_AUTO_RESCORE="true"
+export CREDENCE_AUTO_RESCORE_HEURISTICS="true"
 ```
 
 ### Method B: CLI Administration
@@ -76,7 +77,7 @@ $ curl -X POST https://admin.credence.run/api/admin/node-role \
 
 ## 3. Exhaustion Strategies & Governor Behavior
 
-When incoming article volume exceeds the configured daily budget (`CREDENCE_DAILY_BUDGET_USD`) or hourly token velocity ceiling (`CREDENCE_MAX_TOKENS_PER_HOUR`), the node engages its configured **Exhaustion Strategy**:
+When incoming article volume exceeds the configured daily budget (`MAX_DAILY_BUDGET_USD`) or hourly token velocity ceiling (`MAX_TOKENS_PER_HOUR`), the node engages its configured **Exhaustion Strategy**:
 
 1. **`HEURISTIC_FALLBACK`**: Seamlessly falls back to the deterministic offline structural heuristic engine (`offline_structural_heuristic@v1.1.0`). Confidence is capped at 25% max with verbatim DOM grounding ($G=1.00$). The report is saved with `quota_preserved=True`.
 2. **`SERVING_MODE`**: Drops all new evaluation requests and operates strictly as a zero-token attestation cache and P2P relay.

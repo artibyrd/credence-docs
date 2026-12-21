@@ -2,7 +2,7 @@
 title: 'Walkthrough 06: Embeddable Badges & Honest Docs Self-Auditing'
 description: Embed the fail-closed <credence-badge> Web Component and run change-scoped documentation verification, staleness advisories, and selective Full-Read sweeps.
 since_version: v1.11.0
-verified_version: v2.34.0
+verified_version: v2.34.1
 last_verified: 2026-12-20
 sidebar:
   order: 6

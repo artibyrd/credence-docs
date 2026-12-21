@@ -3,10 +3,11 @@ title: 'Testing 13-Node Swarms on a $35 Pi: The Featherweight Mesh Architecture'
 description: How we run mathematically rigorous 13-node Byzantine P2P mesh cluster
   simulations in under 150MB of RAM and 4.5 seconds on edge hardware.
 since_version: v1.6.0
-verified_version: v2.33.1
+verified_version: v2.34.1
 last_verified: 2026-12-20
 date: '2026-08-18'
 author: Credence Core Architecture Team
+last_edited: 2026-12-20
 ---
 
 # Testing 13-Node Swarms on a $35 Pi: The Featherweight Mesh Architecture
@@ -54,17 +55,18 @@ Because all 13 WebSocket servers run inside Python's native `asyncio` event loop
 
 ## 2. Hard Limits: The Hardware Resource Governor
 
-When running our physical multi-container homelab cluster (`just mesh-cluster-up`), we enforce strict hardware boundaries via `credence/hardware_guard.py`.
+When running our physical multi-container homelab cluster (`just mesh-cluster-up`), we enforce strict hardware boundaries via `credence/mesh/hardware_guard.py`.
 
 ![Figure 1.1: Hardware resource governor adaptive swarm topology and memory throttling](assets/illustrations/testing-13-node-swarms-on-a-raspberry-pi.svg)
 
-| Host Memory Capacity | Cluster Topology | Active Relays | Memory Limit (Cgroup) | Quorum Safety Model |
-| :--- | :--- | :---: | :--- | :--- |
-| **Sufficient ($\ge 2.0\text{ GB}$)** | Full Watts-Strogatz Lattice | `13` | `mem_limit: 128m` (1.6GB Total) | $N=13, f=4$ Byzantine tolerance |
-| **Constrained ($< 2.0\text{ GB}$)** | Edge Triangle Fallback | `3` | `mem_limit: 45m` (<150MB Total) | $N=3, f=0$ Triangle verification |
+| Host Memory Capacity | Cluster Topology | Active Relays | Quorum Safety Model |
+| :--- | :--- | :---: | :--- |
+| **$\ge 4.0\text{ GB}$ RAM** | Full Watts-Strogatz Lattice | 13 | $N=13, f=4$ Byzantine tolerance |
+| **$2.0\text{--}4.0\text{ GB}$ RAM** | Standard Laptop Mesh | 7 | $N=7, f=2$ Byzantine tolerance |
+| **$< 2.0\text{ GB}$ RAM** | Edge Triangle Fallback | 3 | $N=3, f=0$ Triangle verification |
 
-1. **Pre-Flight Memory Probing**: Before launching containers, the governor interrogates `psutil.virtual_memory()`. If available RAM is $<2\text{GB}$, it throttles cluster size down to a 3-node triangle with a clear warning.
-2. **128MB Hard Cgroups**: Every Docker container is strictly capped with `mem_limit: 128m` and `cpus: "0.25"`. The entire 13-container cluster is physically prevented from consuming more than $1.6\text{GB}$ of host memory.
+1. **Pre-Flight Memory Probing**: Before launching containers, `recommend_cluster_size()` queries available RAM (falling back to 4,096 MB if inaccessible). Under 2 GB it caps at 3 nodes, between 2 GB and 4 GB it caps at 7 nodes, and at 4 GB or more it launches the full 13-node mesh.
+2. **128MB Hard Cgroups**: Every Docker container in the 13-node cluster is capped with `mem_limit: 128m` and `cpus: "0.25"` (1.6 GB total ceiling; under 150 MB in the 3-node triangle fallback).
 
 ---
 
@@ -92,7 +94,7 @@ Run it yourself right now:
 
 ```bash
 # Clone and test the 13-node mesh in under 35 seconds
-git clone https://github.com/thependragon/credence.git
+git clone https://github.com/artibyrd/credence.git
 cd credence
 poetry install
 poetry run pytest tests/integration/test_mesh_cluster_gossip.py -v
