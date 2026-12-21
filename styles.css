@@ -2205,12 +2205,14 @@ textarea:focus-visible,
   display: flex;
   flex-direction: column;
   gap: 2.5rem;
+  min-width: 0;
+  max-width: 100%;
 }
 
 /* Blueprint-Mesh Split Evidence Hero */
 .home-hero-v2 {
   display: grid;
-  grid-template-columns: 1.1fr 0.9fr;
+  grid-template-columns: minmax(0, 1.1fr) minmax(0, 0.9fr);
   gap: 2rem;
   align-items: center;
   padding: 2.25rem;
@@ -2224,6 +2226,12 @@ textarea:focus-visible,
   background-size: 100% 100%, 100% 100%, 32px 32px, 32px 32px;
   border: 1px solid rgba(56, 189, 248, 0.25);
   box-shadow: 0 24px 60px rgba(0, 0, 0, 0.48), inset 0 1px 0 rgba(56, 189, 248, 0.16);
+  min-width: 0;
+  max-width: 100%;
+}
+
+.home-hero-v2 > * {
+  min-width: 0;
 }
 
 .home-eyebrow {
@@ -2309,6 +2317,9 @@ textarea:focus-visible,
   padding: 1rem 1.15rem 1.15rem;
   box-shadow: 0 20px 44px rgba(0, 0, 0, 0.55), inset 0 1px 0 rgba(56, 189, 248, 0.16);
   font-size: 0.8rem;
+  min-width: 0;
+  max-width: 100%;
+  overflow: hidden;
 }
 
 .receipt-tabs {
@@ -2318,6 +2329,12 @@ textarea:focus-visible,
   padding-bottom: 0.65rem;
   border-bottom: 1px solid rgba(148, 163, 184, 0.14);
   overflow-x: auto;
+  max-width: 100%;
+  scrollbar-width: none;
+}
+
+.receipt-tabs::-webkit-scrollbar {
+  display: none;
 }
 
 .receipt-tab {
@@ -2348,6 +2365,7 @@ textarea:focus-visible,
   display: flex;
   align-items: center;
   justify-content: space-between;
+  flex-wrap: wrap;
   gap: 0.5rem;
   padding-bottom: 0.7rem;
   margin-bottom: 0.75rem;
@@ -2430,6 +2448,8 @@ textarea:focus-visible,
   display: flex;
   align-items: center;
   justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 0.35rem;
   font-family: var(--font-mono, monospace);
   font-size: 0.7rem;
   color: #64748b;
@@ -2613,13 +2633,19 @@ textarea:focus-visible,
   background: rgba(11, 16, 29, 0.92);
   border: 1px solid rgba(56, 189, 248, 0.24);
   padding: 1.45rem 1.55rem;
+  min-width: 0;
+  max-width: 100%;
 }
 
 .launchpad-panel {
   display: none;
-  grid-template-columns: 0.95fr 1.05fr;
+  grid-template-columns: minmax(0, 0.95fr) minmax(0, 1.05fr);
   gap: 1.5rem;
   align-items: center;
+}
+
+.launchpad-panel > * {
+  min-width: 0;
 }
 
 .launchpad-panel.active {
@@ -2728,6 +2754,7 @@ textarea:focus-visible,
 .launchpad-code-pre {
   margin: 0;
   overflow-x: auto;
+  max-width: 100%;
   background: transparent;
   border: none;
   padding: 0;
@@ -2784,6 +2811,8 @@ textarea:focus-visible,
   background: rgba(16, 23, 39, 0.78);
   border: 1px solid rgba(148, 163, 184, 0.14);
   transition: border-color 0.18s ease;
+  min-width: 0;
+  max-width: 100%;
 }
 
 .home-section-row:hover {
@@ -2885,13 +2914,13 @@ textarea:focus-visible,
   .home-hero-v2,
   .home-spotlight-strip,
   .launchpad-panel {
-    grid-template-columns: 1fr;
+    grid-template-columns: minmax(0, 1fr);
   }
   .launchpad-tabs {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
   .home-ruled-row {
-    grid-template-columns: 1fr;
+    grid-template-columns: minmax(0, 1fr);
     gap: 0.25rem;
   }
   .home-ruled-arrow {
@@ -2901,10 +2930,20 @@ textarea:focus-visible,
 
 @media (max-width: 540px) {
   .home-hero-v2 {
-    padding: 1.4rem 1.15rem;
+    padding: 1.25rem 1rem;
+  }
+  .launchpad-stage,
+  .home-section-row {
+    padding: 1.1rem 1rem;
+  }
+  .home-spotlight-card {
+    padding: 1rem;
   }
   .launchpad-tabs {
-    grid-template-columns: 1fr;
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .receipt-metrics {
+    gap: 0.35rem;
   }
 }
 
