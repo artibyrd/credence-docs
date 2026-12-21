@@ -13,7 +13,7 @@ last_edited: 2026-12-21
 
 ### Added
 - **Documentation Homepage Hub (`credence-docs/modules/homepage.js`)**:
-  - Dedicated full-width landing hub at `docs.credence.run/` (`dev.credence.run/docs`) with Hero + instant search trigger, 4 persona-calibrated entry paths (`No-Code / AI Assistant`, `Developer & Builder`, `Operator & Self-Hoster`, `Researcher & Cryptographer`), 5 live section directory cards wired from `NAV_SECTIONS` + `DOCS_REGISTRY`, and a Quick Reference strip. `docs/intro.md` remains an intact Ed25519-attested article at `/intro`.
+  - Dedicated full-width landing hub at `docs.credence.run/` (`dev.credence.run/docs`) featuring a blueprint-mesh Split Evidence Hero with an interactive 3-tab Credence Audit Receipt preview, illustrated Playgrounds & Featured Case Study spotlight banners, a full-width 4-tab Interactive Launchpad with copyable role snippets, a filterable full-width ruled editorial Explore by Section directory (with one-sentence document summaries and zero hardcoded doc counts), and a Quick Reference strip. `docs/intro.md` remains an intact Ed25519-attested article at `/intro`.
 - **Canonical Credence Formula Reference (`docs/mathematics/formula-reference.md`)**:
   - Authoritative 20-formula catalog (`#formula-raw-suspicion` through `#formula-bittorrent-savings`) verified 1-to-1 against live Python source modules with display equations, variable tables, and stable heading anchors (`{#formula-...}`).
 - **Mechanized Density-Aware Read-Time Engine (`modules/read-time.js`, `credence/cli/commands/docs_impact.py`)**:

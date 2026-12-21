@@ -467,8 +467,8 @@ export function renderPageOutline() {
   outlineEl.open = true;
   outlineEl.innerHTML = `
     <summary class="page-outline-summary">
-      <span class="page-outline-title">On this page · ${h2Headings.length} sections</span>
-      <span class="page-outline-chevron" aria-hidden="true">▾</span>
+      <span class="page-outline-title">On This Page</span>
+      <span class="page-outline-meta">${h2Headings.length} sections <span class="page-outline-chevron" aria-hidden="true">▾</span></span>
     </summary>
     <ol class="page-outline-list">
       ${h2Headings

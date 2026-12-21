@@ -14,7 +14,7 @@ import {
   renderSectionBar,
   closeMobileDrawer,
 } from './nav.js';
-import { renderDocsHomepage } from './homepage.js';
+import { renderDocsHomepage, setupHomepageInteractivity } from './homepage.js';
 import { openSearchDialog } from './search.js';
 import { escapeHtml } from './formatters.js';
 import { setupPlaygroundWidgets } from './playgrounds/index.js';
@@ -117,6 +117,7 @@ export async function loadDocument(docId, anchorId = '') {
     renderSectionBar('docs/home');
     renderSidebar('docs/home');
     contentArea.innerHTML = renderDocsHomepage() + renderGlobalFooter();
+    setupHomepageInteractivity(contentArea);
     contentArea.querySelectorAll('[data-open-search="true"]').forEach((btn) => {
       btn.addEventListener('click', () => openSearchDialog());
     });
