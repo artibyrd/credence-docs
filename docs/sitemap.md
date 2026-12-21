@@ -4,7 +4,7 @@ description: Comprehensive visual and structural sitemap covering all 5 sovereig
   domains, 14 interactive playgrounds, The Invariant Bible, investigative essays,
   and documentation guides across the Credence network.
 since_version: v1.13.0
-verified_version: v2.34.1
+verified_version: v2.34.2
 last_verified: 2026-12-20
 last_edited: 2026-12-20
 ---
@@ -51,7 +51,7 @@ All playgrounds run **100% client-side** inside your browser using W3C WebCrypto
   4. **Calibrated Saturation Curve Plotter** (Interactive SVG exponential curve for $S = 100(1 - e^{-k V})$)
   5. **In-Browser WebCrypto Ed25519 Attestation Verifier** (RFC 8785 canonical verification and tamper detection)
   6. **Live Namespaced Taxonomy Rule Explorer** (46 authentic rules across SPJ, IEP, and Deceptive Patterns with pagination & 1-click URI copy)
-  7. **Multi-Model Cost, Latency & Sovereignty Comparator** (Gemini 3.7 Flash, Claude 3.7, GPT-4o, DeepSeek-R1, and Local Ollama)
+  7. **Multi-Model Cost, Latency & Sovereignty Comparator** (Gemini 4 Hydrogen, Claude 3.7, GPT-4o, DeepSeek-R1, and Local Ollama)
   8. **Zero-Trust Dynamic Feed Simulator** (Topic entropy astroturfing defense & Top-3 token concentration penalty)
   9. **The Galileo Rule Consensus Simulator** (Asymmetric grounded expert override vs. ungrounded Sybil cartels)
   10. **Epistemic Heuristic Text Scanner** (Instant client-side regex evaluation for clickbait, superlatives, and urgency)

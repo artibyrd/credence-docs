@@ -452,7 +452,7 @@ export function setupForensicWidgets() {
         govBadge.textContent = 'ACTIVE_THINKING (HEADROOM SAFE)';
       }
       if (govDesc) {
-        govDesc.textContent = 'Mode: Full Gemini 3.7 Flash Thinking Specialization Active';
+        govDesc.textContent = 'Mode: Full Gemini 4 Hydrogen Thinking Specialization Active';
         govDesc.style.color = '#4ade80';
       }
     }
