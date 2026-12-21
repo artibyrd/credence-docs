@@ -2,7 +2,7 @@
 title: '06. The Demotion Highway & Invariant Lifecycle Governance'
 description: How Credence re-evaluates system invariants, enforces Class Alpha/Beta/Gamma cognitive ranking, and graduates mechanical rules to automated test gates.
 since_version: v2.3.0
-verified_version: v2.33.1
+verified_version: v2.34.1
 last_verified: 2026-12-20
 tags:
 - invariants
@@ -17,6 +17,7 @@ interfaces:
 - FastMCP
 difficulty: Advanced
 read_time: 8 min
+last_edited: 2026-12-20
 ---
 
 # 06. The Demotion Highway & Invariant Lifecycle Governance
@@ -39,11 +40,13 @@ To prevent this, Credence establishes the **Constant-Ceiling Theorem**:
 
 Invariants in `AGENTS.md` are strictly organized into three ranked cognitive classes based on failure severity:
 
-| Class | Domain & Scope | Consequence of Violation | Key Guardrails |
+| Class | Domain & Scope | Consequence of Violation | Core Focus |
 | :--- | :--- | :--- | :--- |
-| **Class α (Alpha)** | **Sovereign Safety & Human Authority (P0)** | Fatal security breach, data tampering, unauthorized execution | • Mk1 Eyeball Human Review<br>• Epistemic Verbatim Grounding ($G=1.00$)<br>• RFC 8785 Canonical JSON & Ed25519 Custody<br>• Untrusted Ingestion Boundary & Network Defense<br>• Clean Scratch Script Approvals |
-| **Class β (Beta)** | **Execution Topology & Release Architecture (P1)** | Broken CI/CD, race conditions, deployment divergence | • 4-Phase Release & Learning Lifecycle<br>• Cart-Before-the-Horse Order-of-Operations<br>• Push-and-Delegate CI/CD Verification Gate<br>• 3-Plane Decoupling (Edge, Compute, Infra)<br>• Hermetic In-Memory Unit Isolation ($<35\text{s}$) |
-| **Class γ (Gamma)** | **Interface Symmetry & Epistemic Parity (P2)** | UX divergence, documentation bloat, cognitive friction | • Universal 4-Way Feature Parity (CLI, MCP, TUI, Web)<br>• Epistemic Lensing 3-Tier Cognitive Pyramid<br>• Session Documentation Anti-Proliferation<br>• Dynamic Living Canon Naming ("The Invariant Bible")<br>• Multi-Model Sovereignty & Offline Circuit Breakers |
+| **Class α (Alpha)** | Sovereign Safety (P0) | Security breach, data tampering, unauthorized execution | Mk1 sign-off, $G=1.00$, Ed25519 custody, SSRF, clean scratch |
+| **Class β (Beta)** | Topology & Release (P1) | Broken CI/CD, race conditions, deployment drift | 4-phase lifecycle, order-of-ops, CI gating, 3-plane, hermetic tests |
+| **Class γ (Gamma)** | Parity & Ergonomics (P2) | UX divergence, doc bloat, cognitive friction | 4-way parity, lensing, doc expansion, Living Canon, multi-model |
+
+See [`docs/invariants.md`](../invariants.md) for the complete card index per class.
 
 ---
 
@@ -70,7 +73,7 @@ The **Demotion Highway** is operationalized through the automated scanner script
 just audit-demotions
 ```
 
-The scanner (`scripts/audit_demotions.py`):
+The scanner (`credence-agent/scripts/audit_demotions.py`):
 1. Parses all Tier 0 invariants across Class $\alpha$, $\beta$, and $\gamma$.
 2. Matches each invariant against assertions in `tests/governance/test_docs_integrity.py` and `test_architecture_governance.py`.
 3. Flags rules that have achieved 100% deterministic test coverage.
@@ -104,18 +107,17 @@ Invariants are not immutable dogma. During Phase 4 (`/learn`) retrospectives and
 | Invariant Lifecycle Stage | Governance Action | Decision Threshold | Artifact Location |
 | :--- | :--- | :--- | :--- |
 | **1. Universal Core (Tier 0)** | Strict Class Alpha/Beta/Gamma guardrails | Non-negotiable sovereign safety | `AGENTS.md` (<800 tokens) |
-| **2. Progressive Skill (Tier 1)** | Domain-specific operational runbooks | On-demand task execution | `.agents/skills/` |
-| **3. Automated Test Gate (Tier 2)**| Deterministic code assertions | 100% automated CI pass | `tests/governance/` |
-----------------
-| Challenger Evaluation Matrix:                                                              |
----------------------------------------------------------------
-| Scrutiny Condition           | Decision Verdict              | Concrete Architecture Action|
----------------------------------------------------------------
-| Still Essential & Empirical  | Re-affirm Active Status       | Retain in Class α/β/γ       |
-| Threshold / Syntax Evolved   | Amend Invariant Scope         | Update proof / mathematical |
-| 100% Deterministic Test Gate | Demote to Tier 2 (Demotion)   | Move to pytest & save tokens|
-| Obsolete / Redundant         | Retire / Nullify Invariant    | Archive with historic reason|
----------------------------------------------------------------
+| **2. Progressive Skill (Tier 1)** | Domain-specific operational runbooks | On-demand task execution | `credence-agent/skills/` |
+| **3. Automated Test Gate (Tier 2)** | Deterministic code assertions | 100% automated CI pass | `tests/governance/` |
+
+### Challenger Evaluation Matrix
+
+| Scrutiny Condition | Decision Verdict | Architecture Action |
+| :--- | :--- | :--- |
+| Still essential & empirical | Re-affirm active status | Retain in Class α/β/γ |
+| Threshold / syntax evolved | Amend invariant scope | Update proof / math |
+| 100% deterministic test gate | Demote to Tier 2 | Move to pytest & save tokens |
+| Obsolete / redundant | Retire / nullify | Archive with rationale |
 
 ### The 4 Scrutiny Criteria:
 1. **Sovereign Safety (Class $\alpha$)**: Does this rule prevent epistemic hallucinations ($G < 1.00$), unauthorized git commits, or SSRF? $\to$ **Class $\alpha$ rules are never demoted.**
@@ -147,7 +149,7 @@ just audit-skills
 
 ---
 
-## 6. Declarative Subagent Delegation Architecture
+## 7. Declarative Subagent Delegation Architecture
 
 For multi-agent workflows, Credence declares reusable subagent configuration profiles in `credence-agent/templates/subagents/`:
 
@@ -159,7 +161,7 @@ For multi-agent workflows, Credence declares reusable subagent configuration pro
 
 ---
 
-## 7. Turnkey Developer Diagnostics
+## 8. Turnkey Developer Diagnostics
 
 Run the unified agent diagnostic preflight in $<0.3\text{s}$:
 

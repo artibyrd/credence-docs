@@ -2,20 +2,21 @@
 title: "Cookbook: Zero-API-Spend Open-Weights Benchmarking on Google Colab GPUs"
 description: Step-by-step guide to running Credence's dual-track open-weights benchmark (synthetic Track A + real-news Track B) on Google Colab GPUs with Ollama and colab-mcp at $0.00 external API spend.
 since_version: v2.33.0
-verified_version: v2.33.1
+verified_version: v2.34.1
 last_verified: 2026-12-20
+last_edited: 2026-12-20
 ---
 
 # Cookbook: Zero-API-Spend Open-Weights Benchmarking on Google Colab GPUs
 
-Credence is an open-source epistemic auditing engine that evaluates news articles against a 42-rule journalism ethics, logical fallacy, and deceptive-pattern taxonomy, scoring each article on a `0.0–100.0` suspicion scale (`<= 15.0` `CLEAN`, `<= 40.0` `LOW_SUSPICION`, `<= 70.0` `SUSPICIOUS`, `> 70.0` `DECEPTIVE`).
+Credence is an open-source epistemic auditing engine that evaluates news articles against a 42-rule journalism ethics, logical fallacy, and deceptive-pattern taxonomy, scoring each article on a 0.0–100.0 suspicion scale (up to 15.0 `CLEAN`, 40.0 `LOW_SUSPICION`, 70.0 `SUSPICIOUS`, above 70.0 `DECEPTIVE`).
 
 New open-weights models drop every few weeks—`deepseek-r1`, `gemma3`, `qwen`, `llama`—and before trusting a new model to power a private newsroom node or a [volunteer worker](/docs/quickstart-worker) claiming audit jobs from Credence's decentralized job queue (P2P mempool), evaluate it across Credence's **two-track benchmark**:
 
-- **Track A (Single-Pass Synthetic Coverage):** 104 short ground-truth test articles (`calibration_corpus_v1.json`) evaluated in 1 LLM call per article—measuring binary Detection F1, exact multi-label rule match (`Rule μF1`), satire neutralization (`Satire`, `N=10`), pre-filter verbatim quote rate (`RawG`), and latency.
-- **Track B (15-Call Real-News Sanity Check):** Full-length real articles—combining a high-red-flag target domain (`inmaricopa.com`, from our [InMaricopa case study](/blog/conflict-of-pun-terest)) with reputable investigative controls (`npr.org`, `propublica.org`, `themarkup.org`)—run through Credence's full production pipeline (**14 thematic rule clusters + 1 satire pass = 15 calls per article**) to catch models that ace short synthetic snippets but falsely flag real journalism (`score > 40.0`, counted as `FP>40`).
+- **Track A (Single-Pass Synthetic Coverage):** 104 short ground-truth test articles (`calibration_corpus_v1.json`) evaluated in 1 LLM call per article—measuring binary Detection F1, exact multi-label rule match (Rule μF1), satire neutralization (Satire, N=10), pre-filter verbatim quote rate (RawG), and latency.
+- **Track B (15-Call Real-News Sanity Check):** Full-length real articles—combining a high-red-flag target domain (inmaricopa.com, from our [InMaricopa case study](/blog/conflict-of-pun-terest)) with reputable investigative controls (npr.org, propublica.org, themarkup.org)—run through Credence's full production pipeline (**14 thematic rule clusters + 1 satire pass = 15 calls per article**) to catch models that ace short synthetic snippets but falsely flag real journalism (score above 40.0, counted as FP>40).
 
-**Prerequisites:** A Google Colab **Pro / Pay-As-You-Go** or **Google AI Pro/Ultra** plan with **Colab Compute Units (CCUs)** for L4 and A100 GPUs *(Colab's free T4 tier is enough for the 5-article smoke test only)*. You can execute this cookbook manually in a Colab notebook or drive it from an AI coding agent via [`colab-mcp`](https://github.com/googlecolab/colab-mcp) (see our [`colab-gpu` plugin setup guide](https://github.com/artibyrd/antigravity-customizations/tree/main/plugins/colab-gpu) for the 60-second browser pairing flow)—at **`$0.00` external API spend** *(expect ~15–45 minutes of Colab GPU time per model depending on reasoning token volume)*.
+**Prerequisites:** A Google Colab **Pro / Pay-As-You-Go** or **Google AI Pro/Ultra** plan with **Colab Compute Units (CCUs)** for L4 and A100 GPUs *(Colab's free T4 tier is enough for the 5-article smoke test only)*. You can execute this cookbook manually in a Colab notebook or drive it from an AI coding agent via [`colab-mcp`](https://github.com/googlecolab/colab-mcp) (see our [`colab-gpu` plugin setup guide](https://github.com/artibyrd/antigravity-customizations/tree/main/plugins/colab-gpu) for the 60-second browser pairing flow)—at **$0.00 external API spend** *(expect ~15–45 minutes of Colab GPU time per model depending on reasoning token volume)*.
 
 ---
 
@@ -195,7 +196,9 @@ print(
 
 ## 4. Run Track B (Real Articles) & Unload Between Models
 
-Track B loads the exact 12-article benchmark cohort (6 `inmaricopa.com` target articles + 6 investigative controls from NPR, ProPublica, and The Markup) straight from the cloned `data/benchmarks/tournament_v2_32_open_weights.json` and runs Credence's full 15-call `evaluate_snapshot` pipeline wrapped in `_MeteredReplayProvider(concurrency=2)`. Passing `provider=metered` (with default `profile_override=None` and `session=None`) bypasses cloud profile routing and sends all 15 calls per article directly to your local Ollama server.
+Track B loads the exact 12-article benchmark cohort (6 inmaricopa.com target articles plus 6 investigative controls from NPR, ProPublica, and The Markup) from `data/benchmarks/tournament_v2_32_open_weights.json`.
+
+It runs the full 15-call `evaluate_snapshot` pipeline wrapped in `_MeteredReplayProvider(concurrency=2)`. Passing `provider=metered` bypasses cloud profile routing and sends all 15 calls per article directly to your local Ollama server.
 
 *(If live fetches are blocked by a news site's bot wall from Colab IPs, upload archived HTML files from a local Credence node's `data/snapshots/` directory and build `DualCaptureResult` snapshots from disk using `credence.ingestion.extractor.extract_clean_content`.)*
 
@@ -280,8 +283,8 @@ print(f"Unloaded {MODEL_TAG} from VRAM.", flush=True)
 ## 5. Interpreting Your Results & Verified Export
 
 Compare your exported summary against our `v2.32.0` calibrated open-weights floor (`ollama/deepseek-r1:14b`):
-- **Track A Minimum Bar:** `errors_count == 0`, `Satire == 100%`, `Rule μF1 >= 0.35`, `RawG >= 0.90`.
-- **Track B Minimum Bar:** Clear separation between `target_mean_score` (closer to `55.65` reference) and `controls_mean_score` (lower is better; `< 35.0`), with `FP>40 <= 2/6` (and ideally `0/6` for unsupervised production deployment).
+- **Track A Minimum Bar:** `errors_count == 0`, Satire at 100%, Rule μF1 at least 0.35, and RawG at least 0.90.
+- **Track B Minimum Bar:** Clear separation between `target_mean_score` (closer to the 55.65 reference) and `controls_mean_score` (lower is better; under 35.0), with FP>40 at most 2/6 (ideally 0/6 for unsupervised production deployment).
 
 ### Operational Survival Tips
 - **3-minute `colab-mcp` RPC timeout is normal:** When an agent calls `run_code_cell` on a 10-minute sweep, the RPC times out at 3 minutes even though Colab keeps executing the cell. Never re-run on timeout—monitor non-destructively via `get_cells` and look for `flush=True` progress lines.
@@ -289,7 +292,9 @@ Compare your exported summary against our `v2.32.0` calibrated open-weights floo
 - **Keep secrets out of cells:** Never paste API keys or `HF_TOKEN` into cells. Read tokens via Colab Secrets (`from google.colab import userdata; userdata.get("KEY_NAME")`), or stick to ungated Ollama public tags.
 
 ### Cell 11: Export All Checkpoints BEFORE Switching GPU Tiers
-Clicking **Runtime → Change runtime type** erases `/content`. For large exports, mount Google Drive (`from google.colab import drive; drive.mount('/content/drive')`) and copy `/content/checkpoints/`. For compact JSON checkpoints (<100 KB), bundle every file in `/content/checkpoints/` as a `gzip` + `base64` payload with its `sha256` checksum:
+Clicking **Runtime → Change runtime type** erases `/content`. For large exports, mount Google Drive (`drive.mount('/content/drive')`) and copy `/content/checkpoints/`.
+
+For compact JSON checkpoints (under 100 KB), bundle every file in `/content/checkpoints/` as a gzip + base64 payload with its SHA-256 checksum:
 
 ```python
 import base64, gzip, hashlib, json

@@ -2,7 +2,7 @@
 title: 'The Agent-Readable Web: Why FastMCP & Structured Endpoints Kill Headless Scraping'
 description: Why spinning up headless Chromium instances to scrape HTML is an obsolete relic of the human-only web, and how FastMCP 2.0 dynamic resources enable instant semantic agent ingestion.
 since_version: v2.15.0
-verified_version: v2.33.1
+verified_version: v2.34.1
 last_verified: 2026-12-20
 slug: the-agent-readable-web-and-fastmcp
 date: '2026-08-23'
@@ -11,6 +11,7 @@ category: 'Dead Internet & Agentic Citizenship'
 author: Credence Core Architecture Team
 read_time: 8 min read
 summary: How FastMCP 2.0 dynamic resources, RFC 8785 canonical JSON receipts, and agent-readable endpoints replace destructive DOM screen-scraping with sub-millisecond cryptographic RPCs.
+last_edited: 2026-12-20
 ---
 
 # The Agent-Readable Web: Why FastMCP & Structured Endpoints Kill Headless Scraping ⚡
@@ -58,7 +59,7 @@ Credence implements the **Agent-Readable Web Architecture** through **FastMCP 2.
 
 ## 3. Dynamic Resources: Streaming Epistemic State
 
-FastMCP 2.0 in Credence is not limited to callable tools (`credence_audit_url`, `credence_verify_receipt`). It exposes live system state as **Dynamic MCP Resources** that agents can read as virtual filesystems:
+FastMCP 2.0 in Credence is not limited to callable tools (`credence_check_url`, `credence_verify_attestation`). It exposes live system state as **Dynamic MCP Resources** that agents can read as virtual filesystems:
 
 ```python
 # Agent querying real-time epistemic tree without scraping web UI
@@ -72,9 +73,9 @@ print(f"Top Grounded Feed: {data['roots'][0]['feed_url']}")
 ### Standardized Credence Resource Catalog
 
 * `credence://roots/tree`: Dynamic hierarchy of discovered RSS/Atom roots and citation soil.
-* `credence://merit/leaderboard`: Verified 5-factor node quality ($Q_i$) and empirical expertise ($E_i$) rankings.
-* `credence://reports/{domain}`: Real-time Domain Credence Index (DCI) and historical audit summaries.
-* `credence://mesh/status`: Live P2P Watts-Strogatz node peering, gossip telemetry, and BitTorrent compute savings.
+* `credence://leaderboard/{category}`: Verified 5-factor node quality ($Q_i$) and empirical expertise ($E_i$) rankings (with badge summaries at `credence://merit/badges` and local node metrics at `credence://node/merit`).
+* `credence://domain/{domain}/reputation`: Real-time Domain Credence Index (DCI) and historical reputation summaries (with per-report payloads at `credence://reports/{identifier}`).
+* `credence://mesh/stats`: Live P2P Watts-Strogatz node peering, gossip telemetry, and BitTorrent compute savings (plus `credence://mesh/network-health`).
 
 ---
 

@@ -3,7 +3,7 @@ title: 'The Invariant Bible: Living Canon of System-Wide Invariants & Protocols'
 description: Canonical reference for all mathematical rules, runtime safety guardrails,
   cryptographic protocols, and presentation invariants governing Credence.
 since_version: v1.0.0
-verified_version: v2.33.1
+verified_version: v2.34.1
 last_verified: 2026-12-20
 tags:
 - invariants
@@ -20,6 +20,7 @@ interfaces:
 - Textual TUI
 difficulty: Specification
 read_time: 15 min
+last_edited: 2026-12-20
 ---
 
 # The Invariant Bible: Living Canon of System-Wide Invariants & Protocols
@@ -391,7 +392,7 @@ Mandatory invariants, mathematical formulas, runtime guardrails, and agentic eng
       </ul>
     </div>
     <div class="agent-spec-meta">
-      <div class="agent-meta-item"><strong>Trigger Scopes:</strong> <code>credence/server.py</code></div>
+      <div class="agent-meta-item"><strong>Trigger Scopes:</strong> <code>credence/server/mcp/server.py</code></div>
       <div class="agent-meta-item"><strong>Verification Gate:</strong> <code>tests/unit/test_fastmcp.py</code></div>
     </div>
   </div>
@@ -421,7 +422,7 @@ Mandatory invariants, mathematical formulas, runtime guardrails, and agentic eng
       </ul>
     </div>
     <div class="agent-spec-meta">
-      <div class="agent-meta-item"><strong>Trigger Scopes:</strong> <code>credence/server.py, credence/models.py</code></div>
+      <div class="agent-meta-item"><strong>Trigger Scopes:</strong> <code>credence/server/mcp/server.py, credence/models.py</code></div>
       <div class="agent-meta-item"><strong>Verification Gate:</strong> <code>tests/unit/test_fastmcp.py</code></div>
     </div>
   </div>
@@ -1110,17 +1111,17 @@ Mandatory invariants, mathematical formulas, runtime guardrails, and agentic eng
   <h3><a href="#docs/invariants#inv-heuristic-disclosure">The Invariant Bible: Transparent Heuristic Disclosure</a></h3>
 </div>
 <div class="invariant-human-pane">
-  <p class="invariant-headline">When the offline governor triggers fallback heuristics, the audit explicitly declares its offline method and caps confidence at 50%.</p>
+  <p class="invariant-headline">When the offline governor triggers fallback heuristics, the audit explicitly declares its offline method and caps confidence at 25%.</p>
   <div class="invariant-rationale"><strong>Why It Matters:</strong> Prevents heuristic offline assessments from masquerading as full LLM forensic evaluations.</div>
   <div class="variable-anatomy-container">
     <table class="variable-anatomy-table">
       <thead><tr><th>Symbol</th><th>Component Factor</th><th>Weight</th><th>Epistemic Role</th></tr></thead>
       <tbody>
-        <tr><td><code>Confidence</code></td><td><strong>Heuristic Confidence Ceiling</strong></td><td><code>1.0</code></td><td>Maximum allowable confidence for offline heuristic audits.</td></tr>
+        <tr><td><code>Confidence</code></td><td><strong>Heuristic Confidence Ceiling</strong></td><td><code>1.0</code></td><td>Maximum allowable confidence for offline heuristic audits (<code>HEURISTIC_MAX_CONFIDENCE_CEILING</code>).</td></tr>
       </tbody>
     </table>
   </div>
-  <div class="invariant-formula-display">$$\text{Confidence} \le 0.50$$</div>
+  <div class="invariant-formula-display">$$\text{Confidence} \le 0.25$$</div>
 </div>
 <details class="agent-translation">
   <summary class="agent-summary"><span class="agent-icon">🤖</span> <strong>Agent Deontic Specification</strong> <span class="agent-slug-pill"><code>inv-heuristic-disclosure</code></span></summary>
@@ -1129,7 +1130,7 @@ Mandatory invariants, mathematical formulas, runtime guardrails, and agentic eng
       <span class="agent-spec-label">Deontic Execution Rules:</span>
       <ul class="agent-rules-list">
         <li><span class='deontic-when'>WHEN</span> offline governor activates, <span class='deontic-must'>MUST</span> explicitly set <code>evaluation_method: 'offline_structural_heuristic'</code>.</li>
-        <li><span class='deontic-must'>MUST</span> cap confidence score at <= 0.50.</li>
+        <li><span class='deontic-must'>MUST</span> cap confidence score at <= 0.25 (<code>HEURISTIC_MAX_CONFIDENCE_CEILING</code>).</li>
       </ul>
     </div>
     <div class="agent-spec-meta">
@@ -1580,7 +1581,7 @@ Mandatory invariants, mathematical formulas, runtime guardrails, and agentic eng
       </ul>
     </div>
     <div class="agent-spec-meta">
-      <div class="agent-meta-item"><strong>Trigger Scopes:</strong> <code>credence/cli.py, credence/server.py, credence/tui/, web/</code></div>
+      <div class="agent-meta-item"><strong>Trigger Scopes:</strong> <code>credence/cli/main.py, credence/server/app.py, credence/tui/, web/</code></div>
       <div class="agent-meta-item"><strong>Verification Gate:</strong> <code>tests/governance/test_docs_integrity.py::test_sitemap_integrity_and_route_coverage</code></div>
     </div>
   </div>
@@ -2104,55 +2105,68 @@ Mandatory invariants, mathematical formulas, runtime guardrails, and agentic eng
 
 ## Invariant Reference Index Matrix
 
-| Invariant Slug | Legacy ID | Scope | Class | Title | Key Formula / Enforcement |
-| :--- | :--- | :--- | :--- | :--- | :--- |
-| **[`inv-workspace-isolation`](#inv-workspace-isolation)** | Inv 1 | 🌐 Universal | Class β | Project & Workspace Isolation | The project executes completely hermetically ... |
-| **[`inv-sovereign-config-decoupling`](#inv-sovereign-config-decoupling)** | Inv 59 | 🌐 Universal | Class α | Sovereign Multi-Tenant Decoupling & Zero Hardcoded Tenant Config | Tenant-specific domains and configs reside strictly in env vars (`CREDENCE_SENTINEL_FEEDS`) with zero hardcoded core favoritism. |
-| **[`inv-async-sqlmodel`](#inv-async-sqlmodel)** | Inv 2 | 🌐 Universal | Class β | Python & SQLModel Async Architecture | Database operations are 100% asynchronous wit... |
-| **[`inv-version-governance`](#inv-version-governance)** | Inv 3 | 🌐 Universal | Class γ | Continuous Changelog & Semantic Version Governance | Every notable feature, blueprint, or fix upda... |
-| **[`inv-hermetic-unit-tests`](#inv-hermetic-unit-tests)** | Inv 4 | 🌐 Universal | Class β | Hermetic Unit Test Isolation & Zero-Browser CI | Unit test suites run 100% in-memory with zero... |
-| **[`inv-scoped-verification`](#inv-scoped-verification)** | Inv 5 | 🌐 Universal | Class β | Scoped Verification for Docs-Only Changes | Documentation and static asset edits use ligh... |
-| **[`inv-mk1-eyeball`](#inv-mk1-eyeball)** | Inv 6 | 🌐 Universal | Class α | Human Review Gate ("Mk1 Eyeball") | Open staged PRs & verify Dev deploy BEFORE Mk1 review; merges, tags, and prod deploys require sign-off. |
-| **[`inv-clean-scratch-scripts`](#inv-clean-scratch-scripts)** | Inv 46 | 🌐 Universal | Class α | Clean Off-Repo Scratch Script Approvals | Zero inline shell blobs or tracked scratch dirs; write temp scripts off-repo (session scratch dir or `/tmp/`). |
-| **[`inv-untrusted-ingestion`](#inv-untrusted-ingestion)** | Inv 8 | 🌐 Universal | Class α | Untrusted Ingestion Boundary & Network Defense | External network ingestion rejects internal m... |
-| **[`inv-xml-safety`](#inv-xml-safety)** | Inv 10 | 🌐 Universal | Class β | XML ElementTree Traversal Safety | XML tree parsers check element existence expl... |
-| **[`inv-ground-truth-config`](#inv-ground-truth-config)** | Inv 11 | 🌐 Universal | Class β | Model Default Truth & Verification Guardrail | Application defaults and pricing tiers are de... |
-| **[`inv-fastmcp-transport-security`](#inv-fastmcp-transport-security)** | Inv 12 | 🌐 Universal | Class β | FastMCP 2.0 Reverse Proxy Transport Security | FastMCP SSE servers configure permissive host... |
-| **[`inv-fastmcp-datetime-serialization`](#inv-fastmcp-datetime-serialization)** | Inv 16 | 🌐 Universal | Class γ | FastMCP Nested Datetime Serialization | All data payloads exposed via FastMCP tools s... |
-| **[`inv-content-decoupling`](#inv-content-decoupling)** | Inv 17 | 🌐 Universal | Class β | Content Decoupling & Hermetic CI | Application code, marketing content, and docu... |
-| **[`inv-progressive-disclosure`](#inv-progressive-disclosure)** | Inv 18 | 🌐 Universal | Class γ | Context Governance & Progressive Disclosure | $\text{Tokens}(\text{AGENTS.md}) < 800$ |
-| **[`inv-cart-before-horse`](#inv-cart-before-horse)** | Inv 43 | 🌐 Universal | Class β | The Cart-Before-the-Horse Order-of-Operations Invariant | Shared contracts & public test seams precede parallel downstream work; vertical-slice TDD tests pass before case studies. |
-| **[`inv-commit-before-deploy`](#inv-commit-before-deploy)** | Inv 47 | 🌐 Universal | Class β | Commit-Before-Deploy & Push-and-Delegate CI/CD Gate | Git trees must be clean and committed before ... |
-| **[`inv-incremental-commits-staging`](#inv-incremental-commits-staging)** | Inv 48 | 🌐 Universal | Class β | Incremental Commits & Staging Topology | Feature branches deploy to isolated dev previ... |
-| **[`inv-4phase-release-learning`](#inv-4phase-release-learning)** | Inv 49 | 🌐 Universal | Class β | 4-Phase Release & Lean Learning Lifecycle | Release sequence strictly follows: 1. Local Q... |
-| **[`inv-3plane-governance`](#inv-3plane-governance)** | Inv 50 | 🌐 Universal | Class β | 3-Plane Deployment Governance | System is decoupled into three independent pl... |
-| **[`inv-dual-env-least-privilege-cicd`](#inv-dual-env-least-privilege-cicd)** | Inv 51 | 🌐 Universal | Class β | Dual-Environment Least-Privilege CI/CD & Dev Preview Isolation | CI/CD uses keyless Workload Identity Federati... |
-| **[`inv-multi-model-sovereignty`](#inv-multi-model-sovereignty)** | Inv 7 | 🌐 Universal | Class γ | Multi-Model Sovereignty & Token Circuit Breakers | $\text{Headroom} \ge 30\%$ |
-| **[`inv-verbatim-anti-truncation`](#inv-verbatim-anti-truncation)** | Inv 52 | 🌐 Universal | Class α | Universal Verbatim Anti-Truncation UI | Evidence quotes, system rules, and forensic t... |
-| **[`inv-documentation-expansion`](#inv-documentation-expansion)** | Inv 53 | 🌐 Universal | Class γ | Session-Driven Documentation Expansion | New technical knowledge deepens existing cano... |
-| **[`inv-artifact-curation`](#inv-artifact-curation)** | Inv 60 | 🌐 Universal | Class γ | Artifact Archival & Anti-Wipe Protocol ("That Belongs in a Museum!") | Artifacts and implementation plans are permanent h... |
-| **[`inv-living-canon`](#inv-living-canon)** | Inv 54 | 🌐 Universal | Class γ | Dynamic Invariant Canon ("The Invariant Bible") | Invariants use semantic alphanumeric slugs (`... |
-| **[`inv-production-telemetry-boundary`](#inv-production-telemetry-boundary)** | Inv 55 | 🌐 Universal | Class γ | Production Telemetry vs. Simulation Boundary | Production dashboards display authentic syste... |
-| **[`inv-clean-slug-routing`](#inv-clean-slug-routing)** | Inv 56 | 🌐 Universal | Class γ | Zero-Hash Clean URL Routing & Canonical Slugs | Document slugs reside in clean URL paths; has... |
-| **[`inv-article-h1-header`](#inv-article-h1-header)** | Inv 57 | 🌐 Universal | Class γ | Anti-Headless Article Invariant | Every markdown document begins with a leading... |
-| **[`inv-topic-entropy-defense`](#inv-topic-entropy-defense)** | Inv 19 | 🔬 Domain | Class γ | Topic Entropy Astroturfing Defense (The Pizza Hut Problem) | $H_{\text{penalized}} = H_{\text{norm}} \times (1.0 - C_{\text{top3}}) \times \text{MATTR}_{W}$ |
-| **[`inv-poes-law-satire`](#inv-poes-law-satire)** | Inv 20 | 🔬 Domain | Class γ | Poe's Law & Satire Safeguards | Legitimate satire is recognized and neutraliz... |
-| **[`inv-fixed-taxonomies`](#inv-fixed-taxonomies)** | Inv 21 | 🔬 Domain | Class β | Namespaced Fixed Taxonomies | $\text{URI} = \text{domain}:\text{cluster}/\text{rule\_id}@\text{version}$ |
-| **[`inv-verbatim-grounding`](#inv-verbatim-grounding)** | Inv 22 | 🔬 Domain | Class α | Whitespace-Insensitive Grounding ($G=1.00$) | $G = \frac{\lvert\text{Grounded Citations}\rvert}{\lvert\text{Total Citations}\rvert} = 1.00$ |
-| **[`inv-heuristic-disclosure`](#inv-heuristic-disclosure)** | Inv 23 | 🔬 Domain | Class β | Transparent Heuristic Disclosure | $\text{Confidence} \le 0.50$ |
-| **[`inv-4k-thinking-budget`](#inv-4k-thinking-budget)** | Inv 15 | 🔬 Domain | Class γ | Calibrated Thinking Level & 4k Equivalence Sweet Spot | $\text{thinkingLevel} \in \{\text{minimal}, \text{low}, \text{medium}, \text{high}\} \;\land\; \neg(\text{thinkingLevel} \land \text{thinkingBudget})$ |
-| **[`inv-audit-entity-persistence`](#inv-audit-entity-persistence)** | Inv 58 | 🔬 Domain | Class γ | Audit Entity & Violation Persistence | All standalone text and URL audits persist Sn... |
-| **[`inv-canonical-json-ed25519`](#inv-canonical-json-ed25519)** | Inv 24 | 🔬 Domain | Class α | RFC 8785 Canonical JSON & Ed25519 Custody | $\text{Sig} = \text{Ed25519}_{\text{priv}}(\text{RFC8785}(\text{Payload}))$ |
-| **[`inv-5factor-node-quality`](#inv-5factor-node-quality)** | Inv 25 | 🔬 Domain | Class β | 5-Factor Node Quality ($Q_i$) | $Q_i = 0.25 U_i + 0.30 C_i + 0.25 G_i + 0.10 T_i + 0.10 K_i$ |
-| **[`inv-empirical-expertise`](#inv-empirical-expertise)** | Inv 26 | 🔬 Domain | Class β | Empirical Expertise ($E_i$) & Anti-Diploma Invariant | $E_i = 0.40 C + 0.35 G + 0.15 V + 0.10 L, \quad W_i = 0.20 Q_i + 0.80 E_i$ |
-| **[`inv-galileo-rule`](#inv-galileo-rule)** | Inv 27 | 🔬 Domain | Class β | The Galileo Rule (Asymmetric Grounded Evidence) | $\text{is\_outlier}(A) = \text{False} \quad \text{if } G_A = 1.00 \land E_A \ge \theta_{\text{auth}}$ |
-| **[`inv-bittorrent-worksharing`](#inv-bittorrent-worksharing)** | Inv 28 | 🔬 Domain | Class β | BitTorrent Work-Sharing & Generous Defaults | $\text{Savings} = 1 - \frac{1}{N} = 92.3\% \quad (N=13)$ |
-| **[`inv-byzantine-cartel-resistance`](#inv-byzantine-cartel-resistance)** | Inv 29 | 🔬 Domain | Class β | Byzantine Cartel Resistance ($3f+1$) | $N \ge 3f + 1, \quad f = \left\lfloor \frac{N-1}{3} \right\rfloor$ |
-| **[`inv-boredom-root-expansion`](#inv-boredom-root-expansion)** | Inv 39 | 🔬 Domain | Class β | Opportunistic Boredom Ingestion & Root Expansion | $\text{Headroom} \ge 30\%, \quad \text{Score} \le 25.0, \quad G = 1.00$ |
-| **[`inv-soft-blacklist-buzzfeed`](#inv-soft-blacklist-buzzfeed)** | Inv 40 | 🔬 Domain | Class β | Soft Blacklisting & BuzzFeed News Doctrine | $T_{\text{poll}} = T_{\text{base}} \times 2^{\min(\text{deceptions}, 6)}$ |
-| **[`inv-multi-interface-parity`](#inv-multi-interface-parity)** | Inv 30 | 🌐 Universal | Class γ | Universal Multi-Interface Feature Parity | All core system features are synchronously av... |
-| **[`inv-zero-build-standards`](#inv-zero-build-standards)** | Inv 31 | 🌐 Universal | Class γ | Universal Zero-Build Standards (Zero-npm Invariant) | All web applications, documentation portals, ... |
-| **[`inv-zero-build-math`](#inv-zero-build-math)** | Inv 32 | 🌐 Universal | Class γ | Zero-Build Math & Currency Invariant | Zero-build markdown parsers render mathematic... |
+| Invariant Slug (Legacy ID) | Scope & Class | Title | Key Formula / Rule |
+| :--- | :--- | :--- | :--- |
+| **[`inv-workspace-isolation`](#inv-workspace-isolation)** (Inv 1) | 🌐 Univ · β | Project & Workspace Isolation | Hermetic workspace execution |
+| **[`inv-sovereign-config-decoupling`](#inv-sovereign-config-decoupling)** (Inv 59) | 🌐 Univ · α | Sovereign Multi-Tenant Decoupling | Tenant config via `CREDENCE_SENTINEL_FEEDS` |
+| **[`inv-async-sqlmodel`](#inv-async-sqlmodel)** (Inv 2) | 🌐 Univ · β | Python & SQLModel Async Architecture | 100% async DB sessions |
+| **[`inv-version-governance`](#inv-version-governance)** (Inv 3) | 🌐 Univ · γ | Changelog & Semantic Version Governance | 7-manifest version parity |
+| **[`inv-hermetic-unit-tests`](#inv-hermetic-unit-tests)** (Inv 4) | 🌐 Univ · β | Hermetic Unit Test Isolation | In-memory SQLite, zero network, <35s |
+| **[`inv-scoped-verification`](#inv-scoped-verification)** (Inv 5) | 🌐 Univ · β | Scoped Verification for Docs-Only Changes | Lightweight static gate for docs edits |
+| **[`inv-mk1-eyeball`](#inv-mk1-eyeball)** (Inv 6) | 🌐 Univ · α | Human Review Gate ("Mk1 Eyeball") | PR + Dev verify before sign-off |
+| **[`inv-clean-scratch-scripts`](#inv-clean-scratch-scripts)** (Inv 46) | 🌐 Univ · α | Clean Off-Repo Scratch Script Approvals | No inline blobs or tracked scratch dirs |
+| **[`inv-untrusted-ingestion`](#inv-untrusted-ingestion)** (Inv 8) | 🌐 Univ · α | Untrusted Ingestion & Network Defense | Block private/metadata IPs & XXE |
+| **[`inv-xml-safety`](#inv-xml-safety)** (Inv 10) | 🌐 Univ · β | XML ElementTree Traversal Safety | Explicit `elem is not None` checks |
+| **[`inv-ground-truth-config`](#inv-ground-truth-config)** (Inv 11) | 🌐 Univ · β | Model Default Truth Guardrail | Single source in `credence/config.py` |
+| **[`inv-fastmcp-transport-security`](#inv-fastmcp-transport-security)** (Inv 12) | 🌐 Univ · β | FastMCP Reverse Proxy Transport Security | Permissive host headers behind edge proxy |
+| **[`inv-fastmcp-datetime-serialization`](#inv-fastmcp-datetime-serialization)** (Inv 16) | 🌐 Univ · γ | FastMCP Nested Datetime Serialization | ISO-8601 strings in `.to_dict()` |
+| **[`inv-content-decoupling`](#inv-content-decoupling)** (Inv 17) | 🌐 Univ · β | Content Decoupling & Hermetic CI | Pure Markdown docs; zero-secret CI |
+| **[`inv-progressive-disclosure`](#inv-progressive-disclosure)** (Inv 18) | 🌐 Univ · γ | Context Governance & Progressive Disclosure | $\text{Tokens}(\text{AGENTS.md}) < 800$ |
+| **[`inv-cart-before-horse`](#inv-cart-before-horse)** (Inv 43) | 🌐 Univ · β | Order-of-Operations Invariant | Contracts & tests precede docs/studies |
+| **[`inv-commit-before-deploy`](#inv-commit-before-deploy)** (Inv 47) | 🌐 Univ · β | Commit-Before-Deploy & CI/CD Gate | Clean tree before tags; `gh run watch` |
+| **[`inv-incremental-commits-staging`](#inv-incremental-commits-staging)** (Inv 48) | 🌐 Univ · β | Incremental Commits & Staging Topology | Feature branch → Dev preview → review |
+| **[`inv-4phase-release-learning`](#inv-4phase-release-learning)** (Inv 49) | 🌐 Univ · β | 4-Phase Release & Lean Learning Lifecycle | QA → PR/Dev → Mk1 → Prod → `/learn` |
+| **[`inv-3plane-governance`](#inv-3plane-governance)** (Inv 50) | 🌐 Univ · β | 3-Plane Deployment Governance | Decoupled Edge, Compute, Infra planes |
+| **[`inv-dual-env-least-privilege-cicd`](#inv-dual-env-least-privilege-cicd)** (Inv 51) | 🌐 Univ · β | Dual-Env Least-Privilege CI/CD | Keyless WIF & isolated Dev preview |
+| **[`inv-multi-model-sovereignty`](#inv-multi-model-sovereignty)** (Inv 7) | 🌐 Univ · γ | Multi-Model Sovereignty & Circuit Breakers | $\text{Headroom} \ge 30\%$ |
+| **[`inv-verbatim-anti-truncation`](#inv-verbatim-anti-truncation)** (Inv 52) | 🌐 Univ · α | Universal Verbatim Anti-Truncation UI | Zero ellipsis masking on evidence/rules |
+| **[`inv-documentation-expansion`](#inv-documentation-expansion)** (Inv 53) | 🌐 Univ · γ | Session-Driven Documentation Expansion | Deepen canonical docs over stubs |
+| **[`inv-artifact-curation`](#inv-artifact-curation)** (Inv 60) | 🌐 Univ · γ | Artifact Archival ("Museum") | Append milestones; never overwrite |
+| **[`inv-living-canon`](#inv-living-canon)** (Inv 54) | 🌐 Univ · γ | Dynamic Invariant Canon | Semantic `inv-*` slugs, no counters |
+| **[`inv-production-telemetry-boundary`](#inv-production-telemetry-boundary)** (Inv 55) | 🌐 Univ · γ | Production Telemetry vs. Simulation | Real runtime data; sims in playgrounds |
+| **[`inv-clean-slug-routing`](#inv-clean-slug-routing)** (Inv 56) | 🌐 Univ · γ | Zero-Hash Clean URL Routing | Clean paths; `#` for anchors only |
+| **[`inv-article-h1-header`](#inv-article-h1-header)** (Inv 57) | 🌐 Univ · γ | Anti-Headless Article Invariant | Leading `# Title` matches frontmatter |
+| **[`inv-topic-entropy-defense`](#inv-topic-entropy-defense)** (Inv 19) | 🔬 Dom · γ | Topic Entropy Astroturfing Defense | $H_{\text{penalized}} = H_{\text{norm}} (1-C_{\text{top3}}) \text{MATTR}_{W}$ |
+| **[`inv-poes-law-satire`](#inv-poes-law-satire)** (Inv 20) | 🔬 Dom · γ | Poe's Law & Satire Safeguards | Neutralize parody; override `SPJ-1.6` |
+| **[`inv-fixed-taxonomies`](#inv-fixed-taxonomies)** (Inv 21) | 🔬 Dom · β | Namespaced Fixed Taxonomies | $\text{domain}:\text{cluster}/\text{rule\_id}@\text{ver}$ |
+| **[`inv-verbatim-grounding`](#inv-verbatim-grounding)** (Inv 22) | 🔬 Dom · α | Whitespace-Insensitive Grounding | $G = 1.00$ exact DOM match |
+| **[`inv-heuristic-disclosure`](#inv-heuristic-disclosure)** (Inv 23) | 🔬 Dom · β | Transparent Heuristic Disclosure | $\text{Confidence} \le 0.25$ |
+| **[`inv-4k-thinking-budget`](#inv-4k-thinking-budget)** (Inv 15) | 🔬 Dom · γ | Calibrated Thinking Level | `thinkingLevel` XOR `thinkingBudget` |
+| **[`inv-audit-entity-persistence`](#inv-audit-entity-persistence)** (Inv 58) | 🔬 Dom · γ | Audit Entity & Violation Persistence | Persist Snapshot, Audit, Violation rows |
+| **[`inv-canonical-json-ed25519`](#inv-canonical-json-ed25519)** (Inv 24) | 🔬 Dom · α | RFC 8785 Canonical JSON & Ed25519 | $\text{Sig} = \text{Ed25519}(\text{RFC8785}(P))$ |
+| **[`inv-5factor-node-quality`](#inv-5factor-node-quality)** (Inv 25) | 🔬 Dom · β | 5-Factor Node Quality ($Q_i$) | $0.25 U + 0.30 C + 0.25 G + 0.10 T + 0.10 K$ |
+| **[`inv-empirical-expertise`](#inv-empirical-expertise)** (Inv 26) | 🔬 Dom · β | Empirical Expertise ($E_i$) | $0.40 C + 0.35 G + 0.15 V + 0.10 L$ |
+| **[`inv-galileo-rule`](#inv-galileo-rule)** (Inv 27) | 🔬 Dom · β | The Galileo Rule | Grounded authority never outlier |
+| **[`inv-bittorrent-worksharing`](#inv-bittorrent-worksharing)** (Inv 28) | 🔬 Dom · β | BitTorrent Work-Sharing | $\text{Savings} = 1 - 1/N = 92.3\%$ ($N=13$) |
+| **[`inv-byzantine-cartel-resistance`](#inv-byzantine-cartel-resistance)** (Inv 29) | 🔬 Dom · β | Byzantine Cartel Resistance | $N \ge 3f + 1$, $f = \lfloor (N-1)/3 \rfloor$ |
+| **[`inv-boredom-root-expansion`](#inv-boredom-root-expansion)** (Inv 39) | 🔬 Dom · β | Opportunistic Boredom Ingestion | Headroom $\ge 30\%$, Score $\le 25$, $G=1$ |
+| **[`inv-soft-blacklist-buzzfeed`](#inv-soft-blacklist-buzzfeed)** (Inv 40) | 🔬 Dom · β | Soft Blacklisting & Redemption | $T_{\text{poll}} = T_{\text{base}} \cdot 2^{\min(d, 6)}$ |
+| **[`inv-multi-interface-parity`](#inv-multi-interface-parity)** (Inv 30) | 🌐 Univ · γ | Universal Multi-Interface Parity | CLI, FastMCP, TUI, and Web sync |
+| **[`inv-zero-build-standards`](#inv-zero-build-standards)** (Inv 31) | 🌐 Univ · γ | Zero-Build Standards (Zero-npm) | Vanilla HTML/CSS/ES modules only |
+| **[`inv-zero-build-math`](#inv-zero-build-math)** (Inv 32) | 🌐 Univ · γ | Zero-Build Math & Currency | Safe math containers & `$0.00` literal |
+| **[`inv-cloudflare-assets`](#inv-cloudflare-assets)** (Inv 13) | 🔬 Dom · β | Cloudflare Zero-Build Assets | `ASSETS` binding + `.assetsignore` |
+| **[`inv-edge-origin-header`](#inv-edge-origin-header)** (Inv 14) | 🔬 Dom · β | Edge Origin Header Translation | Rewrite `Host` to `.run.app`; keep SSE |
+| **[`inv-edge-canonicalization`](#inv-edge-canonicalization)** (Inv 33) | 🔬 Dom · β | Edge Subdirectory Canonicalization | 301 strip internal site folder prefix |
+| **[`inv-mermaid-syntax-safety`](#inv-mermaid-syntax-safety)** (Inv 34) | 🌐 Univ · β | Technical Schematic Syntax Guardrail | UTF-8 schematics, width $\le 150$ chars |
+| **[`inv-visual-density`](#inv-visual-density)** (Inv 35) | 🌐 Univ · γ | Visual Density Invariant | $\ge 2.0$ visuals per 500 words |
+| **[`inv-playwright-rendering-tests`](#inv-playwright-rendering-tests)** (Inv 36) | 🌐 Univ · β | Live Rendering Regression Suite | Playwright non-zero SVG, zero leaks |
+| **[`inv-inline-html-math-integrity`](#inv-inline-html-math-integrity)** (Inv 37) | 🌐 Univ · γ | Inline HTML & Nested Math Integrity | Mask safe HTML; balanced-brace LaTeX |
+| **[`inv-anti-scrollbox`](#inv-anti-scrollbox)** (Inv 38) | 🌐 Univ · γ | Anti-Scrollbox Presentation | Natural flow; `<details>` accordions |
+| **[`inv-symmetric-navigation-zero-cache`](#inv-symmetric-navigation-zero-cache)** (Inv 41) | 🔬 Dom · γ | Symmetric Nav & Zero-Cache Edge | 5 header links, 4 footer pillars |
+| **[`inv-epistemic-lensing`](#inv-epistemic-lensing)** (Inv 42) | 🌐 Univ · γ | Epistemic Lensing Pyramid | Surface, Focus, Deep Spectrum |
+| **[`inv-web-component-isolation`](#inv-web-component-isolation)** (Inv 44) | 🌐 Univ · γ | Web Component Zero-Clone Safety | No `cloneNode(true)` on custom elements |
+| **[`inv-dense-workstation-viewport`](#inv-dense-workstation-viewport)** (Inv 45) | 🔬 Dom · γ | Dense Workstation Viewport | `.ws-scroll-pane` sticky headers |
+| **[`inv-narrative-plot-fidelity`](#inv-narrative-plot-fidelity)** (Inv 61) | 🌐 Univ · γ | Narrative Plot Fidelity | 4-stage arc, zero copy boilerplate |ic... |
 | **[`inv-cloudflare-assets`](#inv-cloudflare-assets)** | Inv 13 | 🔬 Domain | Class β | Cloudflare Workers Zero-Build Static Assets | Cloudflare Worker edge deployments define ASS... |
 | **[`inv-edge-origin-header`](#inv-edge-origin-header)** | Inv 14 | 🔬 Domain | Class β | Edge Routing Origin Header Translation | Edge routers rewrite incoming Host headers to... |
 | **[`inv-edge-canonicalization`](#inv-edge-canonicalization)** | Inv 33 | 🔬 Domain | Class β | Edge Subdirectory Canonicalization | Multi-domain edge routers intercept internal ... |

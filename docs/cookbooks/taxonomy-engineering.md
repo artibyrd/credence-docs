@@ -3,8 +3,9 @@ title: Taxonomy Rule Engineering 101
 description: Authoring custom namespaced YAML catalogs, calibrating numerical severities,
   and defining grounded citation requirements.
 since_version: v1.0.0
-verified_version: v2.33.1
+verified_version: v2.34.1
 last_verified: 2026-12-20
+last_edited: 2026-12-20
 ---
 
 # Taxonomy Rule Engineering 101
@@ -24,7 +25,7 @@ Every rule in Credence is identified by an immutable, content-addressed URI:
 
 $$\text{URI} = \text{domain}:\text{cluster}/\text{rule\_id}@\text{version}$$
 
-Example: `FINANCIAL_DISCLOSURES:PROJECTIONS/ungrounded_ebitda@1.0.0`
+Example: `financial-disclosures:projections/ungrounded_ebitda@v1.0.0` (lowercase kebab-case domain and cluster, `v`-prefixed version per `TaxonomyCatalog.populate_namespaced_uris()`).
 
 ---
 
@@ -33,13 +34,13 @@ Example: `FINANCIAL_DISCLOSURES:PROJECTIONS/ungrounded_ebitda@1.0.0`
 Place custom YAML files in `credence/taxonomies/`:
 
 ```yaml
+catalog_id: "financial_disclosures"
 version: "1.0.0"
 domain: "FINANCIAL_DISCLOSURES"
-name: "SEC & Financial Disclosure Integrity Catalog"
 description: "Rules auditing corporate earnings calls, 10-K filings, and investor disclosures."
 
 clusters:
-  - id: "PROJECTIONS"
+  - cluster_id: "PROJECTIONS"
     name: "Forward-Looking Projections & Non-GAAP Metrics"
     description: "Evaluates forward projections for substantiation and risk disclosures."
     rules:
@@ -50,10 +51,7 @@ clusters:
         detection_signals:
           - "Presentation of non-GAAP financial figures with no immediate reconciliation table."
           - "Exclusion of recurring normal cash expenses from adjusted performance metrics."
-        grounding_criteria:
-          - "Must quote the specific non-GAAP figure and the surrounding context lacking GAAP reference."
-        sample_violations:
-          - "Our Core Adjusted EBITDA rose 400%, completely excluding all operating expenses and stock compensation."
+        evidence_guidelines: "Quote the specific non-GAAP figure and surrounding context lacking GAAP reconciliation."
 
       - rule_id: "unsupported_guidance"
         name: "Definitive Guidance Without Caveats"
@@ -61,8 +59,8 @@ clusters:
         description: "Making categorical forward revenue guarantees without safe harbor forward-looking statements."
         detection_signals:
           - "Use of deterministic verbs ('will guarantee', 'certainly achieve') for future quarterly performance."
-        grounding_criteria:
-          - "Must quote the categorical projection verbatim."
+          - "Omission of forward-looking risk qualification."
+        evidence_guidelines: "Quote the categorical projection verbatim."
 ```
 
 ---
@@ -103,6 +101,9 @@ clusters:
         name: "Unverified Miracle Cure Claim"
         severity: 5
         description: "Promoting unapproved compounds as definitive cures."
+        detection_signals:
+          - "Claims of guaranteed cure without peer-reviewed clinical trial citations."
+          - "Absence of regulatory approval status or adverse-effect disclosure."
         evidence_guidelines: "Quote the specific medical efficacy claim."
 ```
 

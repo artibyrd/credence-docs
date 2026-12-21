@@ -5,7 +5,7 @@ description: 'An in-depth post-mortem and architectural essay on building Creden
   with Google Antigravity: Planning mode, zero-npm longevity, multi-model Pareto optimization,
   and continuous /learn invariant synthesis.'
 since_version: v1.0.0
-verified_version: v2.33.1
+verified_version: v2.34.1
 last_verified: 2026-12-20
 tags:
 - antigravity
@@ -35,6 +35,7 @@ invariants:
 - 36
 difficulty: Advanced
 read_time: 11 min
+last_edited: 2026-12-20
 ---
 
 # Architecting Sovereign AI with Google Antigravity: Multi-Agent Workflows, Hermetic Guardrails, and Continuous /learn Evolution
@@ -45,7 +46,9 @@ Building decentralized, cryptographic epistemic infrastructure requires uncompro
 
 This article details the hard-won engineering principles, agentic workflows, and continuous `/learn` feedback loops that enabled rapid, high-assurance development across 3 sovereign repositories, 68 documentation guides, and 12-factor automated test suites.
 
-![Figure 1.1: Antigravity 5-stage agentic engineering lifecycle and human Mk1 review gate](assets/illustrations/architecting-sovereign-ai-with-google-antigravity.svg)---
+![Figure 1.1: Antigravity 5-stage agentic engineering lifecycle and human Mk1 review gate](assets/illustrations/architecting-sovereign-ai-with-google-antigravity.svg)
+
+---
 
 ## 1. The Human-Agent Pair-Programming Paradigm
 
@@ -85,7 +88,7 @@ To ensure Credence documentation and sovereign blogs remain readable and functio
 
 In evaluating inference engines across our **Golden 12 Epistemic Benchmark Suite**, we discovered a remarkable Pareto frontier:
 
-**[The Invariant Bible](../docs/invariants.md#invariant-15)** codifies that `gemini-3.7-flash` with a 4,096 thinking token budget delivers the absolute highest precision-to-cost ratio, eliminating Poe's Law satire ambiguity and hallucinated findings without the 30x cost penalty of flagship Pro models.
+**[The Invariant Bible](../docs/invariants.md#invariant-15)** originally codified a 4,096 thinking token budget on historical `gemini-3.7-flash` (now deprecated) as the best precision-to-cost ratio, eliminating Poe's Law satire ambiguity and hallucinated findings without the 30x cost penalty of flagship Pro models. Live `v2.34.0` profiles migrate that sweet spot to `gemini-4-hydrogen` (with `gemini-4-neon` escalation in `BALANCED`) using qualitative `thinkingLevel` settings.
 
 ---
 

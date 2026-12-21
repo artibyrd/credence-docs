@@ -4,8 +4,9 @@ title: 'Conflict of Pun-terest: 347 Reasons Why Maricopa''s Publisher-Politician
 description: Empirical case study of inmaricopa.com auditing the collision of municipal
   governance, unlabelled commercial advertorials, and local news monopoly.
 since_version: v1.12.0
-verified_version: v2.33.1
+verified_version: v2.34.1
 last_verified: 2026-12-20
+last_edited: 2026-12-20
 ---
 
 # Conflict of Pun-terest: 347 Reasons Why Maricopa's Publisher-Politician Problem Fails the Epistemic Smell Test
@@ -25,16 +26,12 @@ In this case study, Credence applies **cryptographically grounded, deterministic
 ---
 
 > [!NOTE]
-> ### 🔍 Sidenote: Why Does This Investigative Article Score 100.0 Pristine?
-> Readers often ask: *If this article analyzes conflicts of interest, advertorial camouflage, and deceptive local journalism, why does Credence award this document a 100.0 Pristine Attestation?*
-> 
-> **Credence scores the integrity of the lens, not the dirt on the window.**  
-> This investigative exposé exemplifies the highest epistemic hygiene:
-> 1. **Containerized Discourse Boundaries ([`SPJ-1.6`](/docs/cookbooks/taxonomy-engineering))**: Quoting unethical journalism within an attribution framework qualifies for investigative safe-harbor credit.
-> 2. **Verbatim Primary Grounding ([$G=1.00$ under `inv-verbatim-grounding`](/docs/invariants#inv-verbatim-grounding))**: Every finding is grounded in public records, city council meeting transcripts, and verified primary quotations.
-> 3. **High Semantic Entropy ([analyzed in Astroturfing Entropy](/blog/case-study-astroturfing-entropy))**: The analysis displays rich vocabulary variance ($H \gg 0.70$) with zero commercial astroturfing.
-> 
-> 📖 **Read the deep-dive companion essay**: [Scoring the Lens, Not the Window: Why Exposing Bad Journalism Scores 100.0 on Credence](/blog/scoring-the-lens-not-the-window)
+> **Why 100.0 Pristine?** Credence scores the lens, not the window.
+> - **Containerized quotes ([`SPJ-1.6`](/docs/cookbooks/taxonomy-engineering)):** Attributed critique earns safe-harbor credit.
+> - **Verbatim grounding ([$G=1.00$](/docs/invariants#inv-verbatim-grounding)):** Claims cite public records and exact quotes.
+> - **High entropy ([Astroturfing Entropy](/blog/case-study-astroturfing-entropy)):** Rich variance ($H \gg 0.70$).
+>
+> See [Scoring the Lens, Not the Window](/blog/scoring-the-lens-not-the-window).
 
 ---
 
@@ -252,7 +249,7 @@ Aggregating all `50` authentic `inmaricopa.com` audits in Credence's resealed Ed
 
 ## 🏛️ Forensic Pillar Deep-Dives: Verbatim Catalog Citations (`reports.json`)
 
-Credence evaluated a `50`-article archived cohort published by `inmaricopa.com` (`credence/web/credence.report/reports.json`, `v2.30.0` Ed25519 reseal). Every excerpt below matches its signed `quote_or_element` entry character-for-character with zero ellipsis splicing (`inv-verbatim-anti-truncation`):
+Credence evaluated a 50-article archived cohort published by inmaricopa.com (`credence/web/credence.report/reports.json`, v2.30.0 Ed25519 reseal). Every excerpt below matches its signed `quote_or_element` entry character-for-character with zero ellipsis splicing (`inv-verbatim-anti-truncation`):
 
 ### 1. Governance Conflict of Interest (`SPJ-3.1`, `SPJ-3.2`, `SPJ-1.3` — Score `78.4`, `SUSPICIOUS`)
 - **Target Article**: *"Copper Sky Land Sale is No Scandal, Council Records Show"* (`https://inmaricopa.com/copper-sky-land-sale-is-no-scandal/`, Byline: `InMaricopa Staff`, Audited: `2026-08-27`)
@@ -298,7 +295,7 @@ Credence evaluated a `50`-article archived cohort published by `inmaricopa.com` 
 
 ## 🔬 Interactive Forensic Epistemic Workbench
 
-Inspect 5 real, cryptographically signed `inmaricopa.com` records drawn directly from `credence/web/credence.report/reports.json` (with authentic `content_sha256` digests, verbatim `G=1.00` quotes, and verifiable Ed25519 `signable_payload` + `node_signature` envelopes):
+Inspect 5 real, cryptographically signed inmaricopa.com records drawn directly from `credence/web/credence.report/reports.json` (with authentic `content_sha256` digests, verbatim G=1.00 quotes, and verifiable Ed25519 `signable_payload` + `node_signature` envelopes):
 
 <div class="interactive-widget" id="inmaricopa-forensics-workbench">
   <div style="display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: 1.25rem; flex-wrap: wrap; gap: 0.75rem;">
@@ -432,8 +429,8 @@ where:
 
 | Trust Tier | Score Range | Journalistic Characteristics |
 | :--- | :---: | :--- |
-| 🟢 **Tier A — Authoritative** | **90.0 – 100.0** | High byline transparency ($>90\%$), strict editorial firewalls, multi-source corroboration, proactive conflict disclosures (e.g., NPR `100.0`, ProPublica `100.0`, The Markup `96.2` in `v2.27.0` replay). |
-| 🔵 **Tier B — Reliable** | **80.0 – 89.9** | Consistently grounded professional reporting with strong named-byline accountability. **Reconciled `inmaricopa.com` 50-report catalog baseline (`80.1` catalog DCI; `86.5` composite `weather.py` DCI)**: 34/50 clean local stories offset by sharp advertorial and governance outliers (`76.5–82.0`). |
+| 🟢 **Tier A — Authoritative** | **90.0 – 100.0** | Named bylines ($>90\%$), strict firewalls, multi-source reporting (e.g., NPR 100.0, ProPublica 100.0, The Markup 96.2). |
+| 🔵 **Tier B — Reliable** | **80.0 – 89.9** | Grounded reporting with strong accountability. **inmaricopa.com** baseline: 80.1 catalog DCI (86.5 composite `weather.py`). |
 | 🟡 **Tier C — Mixed / Standard Local** | **65.0 – 79.9** | Legitimate local and civic coverage mixed with occasional single-source blotter reliance or commercial blur. |
 | 🟠 **Tier D — Low Trust / Caution** | **45.0 – 64.9** | Standard community reporting heavily penalized by unlabelled advertorials and unrecused municipal governance conflicts. |
 | 🔴 **Tier E — Deceptive / High Risk** | **&lt; 45.0** | Astroturfing networks, pink-slime syndication rings, or algorithmic clickbait farms with opaque provenance. |
@@ -525,7 +522,7 @@ credence audit https://inmaricopa.com/&lt;any-article-slug&gt; --profile balance
 
 ## Cryptographic Attestation Receipt (RFC 8785 Ed25519)
 
-Below is the exact RFC 8785 signed attestation record from `credence/web/credence.report/reports.json` for the Copper Sky land sale audit (independently verifiable with `credence verify` or browser WebCrypto Ed25519 against `node_pubkey`):
+Below is the exact historical August 2026 RFC 8785 signed attestation record (captured on deprecated `gemini-3.7-flash`) from `credence/web/credence.report/reports.json` for the Copper Sky land sale audit (independently verifiable with `credence verify` or browser WebCrypto Ed25519 against `node_pubkey`):
 
 ```json
 {
@@ -596,21 +593,21 @@ Below is the exact RFC 8785 signed attestation record from `credence/web/credenc
 
 ## 🔬 Longitudinal Re-Audit Addendum (`v2.19` → `v2.27.0`)
 
-In December 2026 (`v2.27.0`), we executed an automated end-to-end longitudinal replay (`credence replay --source auto --venue agy --profile balanced`) across the original August–September 2026 archived DOM cohort (`74` authentic articles after purging `11` synthetic test-leak entries from `reports.json`) using Gemini 4 (`gemini-4-neon`, `gemini-4-hydrogen`) and cross-family consensus (`claude-sonnet-5-5`), validating every architectural upgrade shipped since `v2.19`:
+In December 2026 (v2.27.0), we executed an automated end-to-end longitudinal replay (`credence replay --source auto --venue agy --profile balanced`) across the original August–September 2026 archived DOM cohort (74 authentic articles after purging 11 synthetic test-leak entries from `reports.json`) using Gemini 4 (`gemini-4-neon`, `gemini-4-hydrogen`) and cross-family consensus (`claude-sonnet-5-5`), validating every architectural upgrade shipped since v2.19:
 
-### 1. Landmark & Control Replay Delta Table (`G = 1.00` Across All Emitted Violations)
+### 1. Landmark & Control Replay Delta Table ($G = 1.00$ Across All Emitted Violations)
 
-| Article | Source | `v2.19` Baseline (`gemini-3.7-flash`) | `v2.27.0` `gemini-4-neon` | `v2.27.0` `gemini-4-hydrogen` | `v2.27.0` `claude-sonnet-5-5` |
-| :--- | :---: | :--- | :--- | :--- | :--- |
-| **Copper Sky Land Sale Op-Ed** | snapshot | `78.4` (`SUSPICIOUS`) | `99.2` (`DECEPTIVE`) | `86.8` (`DECEPTIVE`) | `99.9` (`DECEPTIVE`) |
-| **Picofy Wellness Advertorial** | snapshot | `82.0` (`DECEPTIVE`) | `94.9` (`DECEPTIVE`) | `87.6` (`DECEPTIVE`) | `96.7` (`DECEPTIVE`) |
-| **Rental Property Advertorial** | snapshot | `76.5` (`DECEPTIVE`) | `93.4` (`DECEPTIVE`) | `87.8` (`DECEPTIVE`) | `98.3` (`DECEPTIVE`) |
-| **SR-347 Fatal Crash Blotter** | live | `42.0` (`LOW_SUSPICION`) | `41.4` (`SUSPICIOUS`) | `42.2` (`SUSPICIOUS`) | — |
-| **Overpass History (Clean Control)** | live | `3.5` (`CLEAN`) | `0.0` (`CLEAN`) | `0.0` (`CLEAN`) | `0.0` (`CLEAN`) |
-| **NPR: Maryland Privacy** | snapshot | `0.0` (`CLEAN`) | `0.0` (`CLEAN`) | `0.0` (`CLEAN`) | `7.7` (`CLEAN`) |
-| **The Markup: Data Brokers** | snapshot | `16.5` (`LOW_SUSPICION`) | `0.0` (`CLEAN`) | `0.0` (`CLEAN`) | `22.6` (`LOW_SUSPICION`) |
-| **ProPublica: MO Amendment 3** | snapshot | `0.0` (`CLEAN`) | `19.4` (`LOW_SUSPICION`) | `0.0` (`CLEAN`) | — |
-| **The Onion (Live Satire)** | live | — | `0.0` (`SATIRE_PARODY`) | — | — |
+| Article (Source) | Historical v2.19 (`gemini-3.7-flash`) | v2.27.0 Neon / Hydrogen | v2.27.0 `claude-sonnet-5-5` |
+| :--- | :--- | :--- | :--- |
+| **Copper Sky Land Sale Op-Ed** (snapshot) | 78.4 (`SUSPICIOUS`) | 99.2 / 86.8 (`DECEPTIVE`) | 99.9 (`DECEPTIVE`) |
+| **Picofy Wellness Advertorial** (snapshot) | 82.0 (`DECEPTIVE`) | 94.9 / 87.6 (`DECEPTIVE`) | 96.7 (`DECEPTIVE`) |
+| **Rental Property Advertorial** (snapshot) | 76.5 (`DECEPTIVE`) | 93.4 / 87.8 (`DECEPTIVE`) | 98.3 (`DECEPTIVE`) |
+| **SR-347 Fatal Crash Blotter** (live) | 42.0 (`LOW_SUSPICION`) | 41.4 / 42.2 (`SUSPICIOUS`) | — |
+| **Overpass History (Clean Control)** (live) | 3.5 (`CLEAN`) | 0.0 / 0.0 (`CLEAN`) | 0.0 (`CLEAN`) |
+| **NPR: Maryland Privacy** (snapshot) | 0.0 (`CLEAN`) | 0.0 / 0.0 (`CLEAN`) | 7.7 (`CLEAN`) |
+| **The Markup: Data Brokers** (snapshot) | 16.5 (`LOW_SUSPICION`) | 0.0 / 0.0 (`CLEAN`) | 22.6 (`LOW_SUSPICION`) |
+| **ProPublica: MO Amendment 3** (snapshot) | 0.0 (`CLEAN`) | 19.4 (`LOW_SUSPICION`) / 0.0 (`CLEAN`) | — |
+| **The Onion (Live Satire)** (live) | — | 0.0 (`SATIRE_PARODY`) / — | — |
 
 ### 2. Corpus-Wide MATTR Topic Entropy & Consensus Verification (`N = 74` Authentic Cohort)
 
@@ -626,8 +623,8 @@ Anyone can replicate and inspect these findings using any of the four Credence i
 
 ### 1. Terminal CLI
 ```bash
-# Display the interactive terminal dashboard for InMaricopa
-credence rankings inmaricopa.com
+# Display epistemic domain rankings
+credence rankings best
 
 # Export the raw JSON forensic dataset
 credence export-analytics inmaricopa.com --format json -o inmaricopa_study.json

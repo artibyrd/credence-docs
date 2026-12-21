@@ -2,10 +2,11 @@
 title: 'Red-Teaming the Truth Badge: 4 Ways We Tried to Break Our Own Web Component'
 description: An adversarial engineering postmortem on attacking the <credence-badge> WebCrypto verification pipeline.
 since_version: v1.11.0
-verified_version: v2.33.1
+verified_version: v2.34.1
 last_verified: 2026-12-20
 sidebar:
   order: 19
+last_edited: 2026-12-20
 ---
 
 # Red-Teaming the Truth Badge: 4 Ways We Tried to Break Our Own Web Component
@@ -29,7 +30,7 @@ An adversarial publisher submits a clean, high-integrity news article to Credenc
 | :--- | :--- | :--- | :--- |
 | **1. Baseline Audit** | Publisher audits clean factual article | SHA-256: `0xa1b2...` signed by Ed25519 root | **Emerald Pill (`PRISTINE`)** |
 | **2. Bait-and-Switch** | Publisher alters CMS body with ungrounded scam | DOM body changes; hash shifts to `0xf9e8...` | Target attestation invalidated |
-| **3. Client-Side Defense**| `<credence-badge>` recomputes DOM hash via WebCrypto | Local hash does not match signed envelope | **Purple Alert (`TAMPERED`)** |
+| **3. Client-Side Defense**| `<credence-badge>` recomputes DOM hash via WebCrypto | Local hash does not match signed envelope | **Crimson Alert (`TAMPERED`)** |
 
 ### The Defense
 The `<credence-badge>` does not blindly trust the server receipt. Upon loading in the reader's browser, the component's client-side JavaScript extracts the live DOM text, runs the canonical DOM scrubber, and hashes the text using the native W3C WebCrypto API (`crypto.subtle.digest('SHA-256')`).
@@ -54,7 +55,9 @@ All Credence receipts are signed over **RFC 8785 Canonical JSON bytes**. The cli
 The attacker discovers that the DOM scrubber ignores HTML elements tagged with `[data-credence-ignore="true"]` (used legitimately for dynamic ad containers). The attacker places defamatory claims inside an ignored `<div>` while leaving only innocuous prose in the audited container.
 
 ### The Defense
-We introduced **The Scrubber Surface Ratio Invariant**: if ignored elements account for $>30\%$ of total body text, or if unverified assertions are detected within ignored containers, the crawler rejects the document and logs an automated `CLOAKING_ATTEMPT` violation.
+We introduced **DOM Camouflage Detection (`SEC-1.1`)** inside `strip_ignored_elements()` in `credence/ingestion/extractor.py`.
+
+If any non-badge element (other than `<credence-badge>` or `<span>`) carries `data-credence-ignore="true"` or `data-credence-widget="true"` with over 150 characters of visible text, the extractor raises a `SEC-1.1` camouflage flag.
 
 ---
 

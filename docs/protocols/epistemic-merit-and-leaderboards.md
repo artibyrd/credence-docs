@@ -2,8 +2,9 @@
 title: Epistemic Merit & Sovereign Node Leaderboards
 description: Technical specification and plain-English guide for 5-level node tiers, 11 sovereign node badges, 10 volunteer worker badges, operator maintenance half-life decay, and deterministic tie-breaking.
 since_version: v1.9.0
-verified_version: v2.33.1
+verified_version: v2.34.1
 last_verified: 2026-12-20
+last_edited: 2026-12-20
 ---
 
 # Epistemic Merit & Sovereign Node Leaderboards
@@ -49,19 +50,19 @@ def determine_node_tier(
 
 Badges are awarded automatically when observable metric records satisfy strict cryptographic or computational conditions:
 
-| Badge ID | Icon | Name | Tier | Requirement | Network Impact |
-| :--- | :---: | :--- | :--- | :--- | :--- |
-| `sprout_node` | 🌱 | Sprout Genesis | `SPROUT` | Identity initialized; signed genesis payload | Inoculated into peer routing |
-| `first_attestation` | 🌾 | First Attestation | `SPROUT` | $\ge 5$ verified grounded audits with 0 errors | Initial consensus participation |
-| `sifter_pioneer` | 🔍 | Sifter Century | `SIFTER` | $\ge 100$ feed items partitioned/sifted via HRW | Relays feed bundles to peers |
-| `cadence_keeper` | ⏱️ | Cadence Keeper | `SIFTER` | $\ge 7\text{d}$ longevity with $\ge 98.0\%$ operational uptime | Steady backbone heartbeat |
-| `verified_auditor` | ⚖️ | Verified Auditor | `AUDITOR` | $Q_i \ge 0.70$, $\ge 100$ citations, $G_i \ge 0.95$ | Attestation seeding adopted by peers |
-| `philanthropic_relay` | 🎁 | Philanthropic Relay | `AUDITOR` | $\ge 1,000,000$ LLM tokens saved for swarm | $0.00 compute relay champion |
-| `domain_specialist` | 🎯 | Domain Specialist | `SPECIALIST` | $E_i \ge 0.80$ across $\ge 5$ distinct FQDNs | Galileo median consensus weight |
-| `galileo_pioneer` | 🔭 | Galileo Pioneer | `SPECIALIST` | $\ge 1$ consensus-shifting grounded discovery | Override erroneous swarm consensus |
-| `root_seed_candidate` | 🌳 | Root Seed Candidate | `ROOT_ANCHOR` | $Q_i \ge 0.85, U_i \ge 0.80, G_i \ge 0.80, >30$d | Qualified for inclusion in `peers.json` |
-| `sybil_shield` | 🛡️ | Sybil Sentinel | `ROOT_ANCHOR` | $\ge 5,000$ audits with 0 collusion & 0 slashing | Root anchor candidate badge |
-| `century_anchor` | 🏛️ | Century Anchor | `ROOT_ANCHOR` | $\ge 100\text{d}$ longevity, $Q_i \ge 0.90, G_i \ge 0.98$ | Sovereign network pillar mark |
+| Badge (`id`) | Tier | Requirement | Network Impact |
+| :--- | :--- | :--- | :--- |
+| 🌱 Sprout Genesis (`sprout_node`) | `SPROUT` | Identity initialized; signed genesis payload | Inoculated into peer routing |
+| 🌾 First Attestation (`first_attestation`) | `SPROUT` | $\ge 5$ verified grounded audits with 0 errors | Initial consensus participation |
+| 🔍 Sifter Century (`sifter_pioneer`) | `SIFTER` | $\ge 100$ feed items partitioned/sifted via HRW | Relays feed bundles to peers |
+| ⏱️ Cadence Keeper (`cadence_keeper`) | `SIFTER` | $\ge 7\text{d}$ longevity with $\ge 98.0\%$ uptime | Steady backbone heartbeat |
+| ⚖️ Verified Auditor (`verified_auditor`) | `AUDITOR` | $Q_i \ge 0.70$, $\ge 100$ citations, $G_i \ge 0.95$ | Attestation seeding adopted by peers |
+| 🎁 Philanthropic Relay (`philanthropic_relay`) | `AUDITOR` | $\ge 1,000,000$ LLM tokens saved for swarm | $0.00 compute relay champion |
+| 🎯 Domain Specialist (`domain_specialist`) | `SPECIALIST` | $E_i \ge 0.80$ across $\ge 5$ distinct FQDNs | Galileo median consensus weight |
+| 🔭 Galileo Pioneer (`galileo_pioneer`) | `SPECIALIST` | $\ge 1$ consensus-shifting grounded discovery | Override erroneous swarm consensus |
+| 🌳 Root Seed Candidate (`root_seed_candidate`) | `ROOT_ANCHOR` | $Q_i \ge 0.85, U_i \ge 0.80, G_i \ge 0.80, >30$d | Qualified for `peers.json` |
+| 🛡️ Sybil Sentinel (`sybil_shield`) | `ROOT_ANCHOR` | $\ge 5,000$ audits, 0 collusion, 0 slashing | Root anchor candidate badge |
+| 🏛️ Century Anchor (`century_anchor`) | `ROOT_ANCHOR` | $\ge 100\text{d}$ longevity, $Q_i \ge 0.90, G_i \ge 0.98$ | Sovereign network pillar mark |
 
 ### Plain-English Guide: What Each Sovereign Node Badge Means
 
@@ -168,18 +169,18 @@ The mempool worker subsystem tracks volunteer compute donations, computing contr
 
 ### The 10 Volunteer Worker Achievement Badges
 
-| Badge ID | Name | Icon | Tier | Automated Unlock Criterion |
-| :--- | :--- | :---: | :--- | :--- |
-| `first_bounty` | First Bounty | 🎯 | `SPROUT` | Complete your first verified mempool audit (`total_completed >= 1` or `bounties_cleared >= 1`) |
-| `speed_demon` | Speed Demon | ⚡ | `SIFTER` | Claim, evaluate, and submit a verified audit in under 15 seconds |
-| `bounty_hunter` | Bounty Hunter | 🏹 | `SIFTER` | Clear 25+ open mempool bounties (`bounties_cleared >= 25`) |
-| `bounty_legend` | Bounty Legend | 👑 | `AUDITOR` | Clear 100+ open mempool bounties (`bounties_cleared >= 100`) |
-| `diversity_champion` | Diversity Champion | 🌈 | `AUDITOR` | Submit verified audits across 3+ distinct canonical model families |
-| `model_pioneer` | Model Pioneer | 🧪 | `AUDITOR` | Be the first worker to anchor a newly seen model family on the coordinator |
-| `night_owl` | Night Owl | 🦉 | `SPROUT` | Complete at least 1 verified audit during off-peak UTC hours (00:00–06:00 UTC) |
-| `weekend_warrior` | Weekend Warrior | ⚔️ | `SPROUT` | Complete 10+ verified audits on UTC Saturday or Sunday |
-| `precision_striker` | Precision Striker | 🎯 | `SPECIALIST` | Anchor 50+ verbatim grounded citations with zero rejections and $Q_w \ge 0.80$ |
-| `iron_worker` | Iron Worker | 🛡️ | `ROOT_ANCHOR` | Complete 500+ verified audits with zero grounding rejections and $Q_w \ge 0.85$ |
+| Badge (`id`) | Tier | Automated Unlock Criterion |
+| :--- | :--- | :--- |
+| 🎯 First Bounty (`first_bounty`) | `SPROUT` | Complete first verified mempool audit (`total_completed >= 1` or `bounties_cleared >= 1`) |
+| ⚡ Speed Demon (`speed_demon`) | `SIFTER` | Claim, evaluate, and submit a verified audit in under 15 seconds |
+| 🏹 Bounty Hunter (`bounty_hunter`) | `SIFTER` | Clear 25+ open mempool bounties (`bounties_cleared >= 25`) |
+| 👑 Bounty Legend (`bounty_legend`) | `AUDITOR` | Clear 100+ open mempool bounties (`bounties_cleared >= 100`) |
+| 🌈 Diversity Champion (`diversity_champion`) | `AUDITOR` | Submit verified audits across 3+ distinct canonical model families |
+| 🧪 Model Pioneer (`model_pioneer`) | `AUDITOR` | First worker to anchor a newly seen model family on the coordinator |
+| 🦉 Night Owl (`night_owl`) | `SPROUT` | Complete 1+ verified audit during 00:00–06:00 UTC |
+| ⚔️ Weekend Warrior (`weekend_warrior`) | `SPROUT` | Complete 10+ verified audits on UTC Saturday or Sunday |
+| 🎯 Precision Striker (`precision_striker`) | `SPECIALIST` | Anchor 50+ verbatim citations, 0 rejections, $Q_w \ge 0.80$ |
+| 🛡️ Iron Worker (`iron_worker`) | `ROOT_ANCHOR` | Complete 500+ verified audits, 0 grounding rejections, $Q_w \ge 0.85$ |
 
 ### Plain-English Guide: What Each Worker Badge Means
 

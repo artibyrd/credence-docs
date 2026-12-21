@@ -3,8 +3,9 @@ title: 'Playground 13: Content Evolution & Stealth Edit Forensic Lab'
 description: Interactive in-browser simulator demonstrating how Credence tracks text modifications over time, computing diffs and score trajectories in real time.
 category: Interactive Playgrounds
 since_version: v2.1.0
-verified_version: v2.33.1
+verified_version: v2.34.1
 last_verified: 2026-12-20
+last_edited: 2026-12-20
 ---
 
 # Playground 13: Content Evolution & Stealth Edit Forensic Lab 📝
@@ -16,7 +17,7 @@ When online publishers alter published articles after initial ingestion, whether
 | Guarantee | Mathematical Mechanism | Journalistic Standard |
 | :--- | :--- | :--- |
 | **Tamper Resistance** | SimHash-64 Locality-Sensitive Hashing ($d_H$) | Tracks substantive conceptual drift vs minor whitespace edits |
-| **Correction Honor** | SPJ Code of Ethics Rule `SPJ-1.6` | Rewards prominent transparent notices with score improvements ($\Delta S < 0$) |
+| **Correction Honor** | SPJ Code of Ethics Rule `SPJ-4.2` | Rewards prominent transparent notices with score improvements ($\Delta S < 0$) |
 | **Stealth Detection** | Commercial Keyword & Unannounced Drift Analysis | Slashing penalties for unannounced commercial or defamatory insertions |
 :::
 
@@ -65,7 +66,7 @@ Credence evaluates content revisions from raw ingestion through cryptographic at
 | Stage | Input Artifact | Evaluation Engine | Forensic Output |
 | :--- | :--- | :--- | :--- |
 | **1. Locality Fingerprinting** | Ingestion Baselines ($T_1, T_2$) | SimHash-64 Locality Hash | Differential Hamming Distance ($d_H$) |
-| **2. Journalistic Notice Scan** | Revision Diff ($T_2 \setminus T_1$) | SPJ Rule `SPJ-1.6` Classifier | Correction Credit ($\Delta S \le -40$) |
+| **2. Journalistic Notice Scan** | Revision Diff ($T_2 \setminus T_1$) | SPJ Rule `SPJ-4.2` Classifier | Correction Credit ($\Delta S \le -40$) |
 | **3. Deceptive Injection Scan** | Added n-grams | Astroturf & Fallacy Heuristics | Penalty Slashing ($\Delta S \ge +35$) |
 | **4. Cryptographic Envelope** | Score Velocity Report | RFC 8785 Canonical JSON | Signed Ed25519 Receipt |
 
@@ -74,7 +75,7 @@ Credence evaluates content revisions from raw ingestion through cryptographic at
 ## 4. Presets & Forensic Analysis Scenarios
 
 1. **Baseline Article (Rev 1)**: The unedited original ingestion record.
-2. **Honest Correction (DOI)**: Includes a standardized correction header (e.g., `[Correction: August 20, 2026]`) and an authoritative DOI citation. The engine detects compliance with Rule `SPJ-1.6` and improves the score.
+2. **Honest Correction (DOI)**: Includes a standardized correction header (e.g., `[Correction: August 20, 2026]`) and an authoritative DOI citation. The engine detects compliance with Rule `SPJ-4.2` and improves the score.
 3. **Stealth Affiliate Edit**: Injects promotional phrases (e.g., "MiracleKeto", "50% discount") without editorial notices. The engine flags commercial camouflage and degrades the score.
 4. **Poisoned Libel Injection**: Replaces factual nuance with unverified defamatory claims. The engine detects high token drift and triggers maximum suspicion slashing.
 

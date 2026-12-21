@@ -4,7 +4,7 @@ description: Architecture of the FastMCP 2.0 dual stdio/SSE server, Cloudflare e
   proxying, and maintaining synchronous feature parity across CLI, FastMCP, TUI, and
   Web.
 since_version: v1.0.0
-verified_version: v2.33.1
+verified_version: v2.34.1
 last_verified: 2026-12-20
 tags:
 - fastmcp
@@ -23,8 +23,10 @@ invariants:
 - inv-fastmcp-transport-security
 - inv-edge-origin-header
 - inv-fastmcp-datetime-serialization
-- inv-4way-feature-paritydifficulty: Advanced
+- inv-4way-feature-parity
+difficulty: Advanced
 read_time: 8 min
+last_edited: 2026-12-20
 ---
 
 # FastMCP 2.0 Substrate: Dual Transports & 4-Way Synchronous Parity
@@ -42,10 +44,20 @@ Credence implements dual FastMCP transports to support both local IDE pair-progr
 
 | Feature | `stdio` Transport | `sse` Transport |
 | :--- | :--- | :--- |
-| **Primary Use Case** | Local Claude Desktop & Cursor IDE | Multi-cloud mesh nodes & Webhooks |
+| **Primary Use Case** | Local Claude Desktop, Cursor, Antigravity | Remote mesh clients, webhooks, IDEs |
+| **Endpoints** | POSIX stdin/stdout pipes | Streamable HTTP (`/mcp`) & legacy SSE (`/sse`, `/messages/`) |
 | **Network Overhead** | **0ms** (Kernel UNIX pipes) | ~15–45ms (HTTPS / HTTP/3) |
-| **Authentication** | Local OS User Permissions | Ed25519 Signed Session Handshake |
+| **Tool Surface** | Full suite (public + privileged operator tools) | Least-privilege 23-tool `PUBLIC_HTTP_MCP_TOOLS` allowlist |
 | **Launch Command** | `credence serve --transport stdio` | `credence serve --transport sse --port 8000` |
+
+### Least-Privilege Transport Split (`create_mcp_server`)
+
+`credence/server/mcp/server.py` enforces transport-aware gating inside `create_mcp_server(transport_mode="http" | "stdio")`:
+
+- **Public HTTP / SSE (`transport_mode="http"`):** Exposes strictly the 23 tools in `PUBLIC_HTTP_MCP_TOOLS` (URL/text audits, verification, consensus, merit/rankings, RFC reads, quota status, badge export). Blocks local/private SSRF targets (`allow_local=False`) and ignores `force=True` cache-busting from unauthenticated callers. Fails fast on startup if any non-allowlisted tool is registered.
+- **Local `stdio` (`transport_mode="stdio"`):** Additionally registers privileged operator modules (`mesh_tools`, `feed_tools`, `admin_tools`) plus privileged cost, governance, and benchmark tools.
+
+See [`FastMCP 2.0 Integration Specification`](../protocols/fastmcp.md) for tool schemas and resource URIs.
 
 ---
 
@@ -56,7 +68,7 @@ When deploying FastMCP servers behind Cloudflare and Google Cloud Run, default D
 To ensure seamless production routing:
 1. **Configure Transport Security Settings**:
 ```python
-   # In credence/mcp/server.py
+   # In credence/server/mcp/server.py (mounted via credence/server/app.py)
    TransportSecuritySettings(
        enable_dns_rebinding_protection=False,
        allowed_hosts=["*"],
@@ -86,35 +98,12 @@ def to_dict(self) -> dict:
 > Always verify FastMCP payloads against standard JSON schema validators before publishing new tools or resources.
 
 ---
-## FastMCP Dual-Transport Architecture (stdio & SSE)
-
-FastMCP 2.0 provides seamless interop across local desktop IDEs and distributed container swarms:
-
-| Transport Layer | Protocol Binding | Ideal Deployment | Latency Profile |
-| :--- | :--- | :--- | :--- |
-| **stdio** | Standard POSIX Pipe | Claude Desktop, Cursor Local, Antigravity | Sub-millisecond (`<1ms`) |
-| **SSE (Server-Sent Events)**| HTTP/2 Streaming | Remote Cloud Run, Kubernetes swarms | Low latency (`<15ms`) |
-
-```bash
-# Launch FastMCP server over local stdio pipe
-$ credence serve --transport stdio
-
-# Launch FastMCP server over HTTP/2 SSE streaming endpoint
-$ credence serve --transport sse --port 8080 --host 0.0.0.0
-```
-
----
-## Dual Transport Implementation Details
-
-FastMCP 2.0 supports both stdio POSIX pipes and Server-Sent Events (SSE) streaming over HTTP/2, ensuring full compatibility across all environments.
-
----
-## Technical Reference & Deployment Matrix
+## 4. Technical Reference & Deployment Matrix
 
 | Parameter / Dimension | Configuration Value | Architectural Purpose |
 | :--- | :--- | :--- |
 | **Runtime Environment** | Python 3.12+ (Linux / macOS) | Core epistemic execution kernel |
-| **Transport Protocols** | stdio (Local) & SSE (Remote) | FastMCP 2.0 dual-transport substrate |
+| **Transport Protocols** | `stdio` (Local) & HTTP/SSE (Remote) | FastMCP 2.0 dual-transport substrate |
 | **State Storage Engine** | SQLAlchemy 2.0 Async (SQLite / Postgres) | Verifiable attestation and snapshot persistence |
 | **Frontend Standard** | Vanilla HTML5 / Native ES Modules | Zero-npm, zero-build client presentation |
 

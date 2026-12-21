@@ -2,10 +2,11 @@
 title: 'Technical Blueprint: Sentinel Mode & Sovereign Feed Automation'
 description: Decentralized newsroom RSS/Atom feed automation, sentinel source subscriptions, auto-discovery, and zero-token serving relays.
 since_version: v2.17.0
-verified_version: v2.33.1
+verified_version: v2.34.1
 last_verified: 2026-12-20
 sidebar:
   order: 21
+last_edited: 2026-12-20
 ---
 
 # Technical Blueprint: Sentinel Mode & Sovereign Feed Automation
@@ -45,7 +46,7 @@ When a Credence node boots, the server lifespan initializes the sifter worker wi
 
 ## 3. Evaluator vs. Serving Node Exhaustion Handling
 
-When an ingestion burst from high-frequency news feeds threatens to exceed the configured daily dollar budget (`CREDENCE_DAILY_BUDGET_USD`) or hourly token velocity limit (`CREDENCE_MAX_TOKENS_PER_HOUR`), the node transitions gracefully according to its configured **Exhaustion Strategy**:
+When an ingestion burst from high-frequency news feeds threatens to exceed the configured daily dollar budget (`MAX_DAILY_BUDGET_USD`) or hourly token velocity limit (`MAX_TOKENS_PER_HOUR`), the node transitions gracefully according to its configured **Exhaustion Strategy**:
 
 ### Heuristic Fallback Strategy (`HEURISTIC_FALLBACK`)
 The node automatically shifts inference from external LLM providers to the deterministic offline heuristic engine (`offline_structural_heuristic@v1.1.0`). In this state:
@@ -78,11 +79,11 @@ Sentinel operations maintain synchronous feature parity across all four official
 
 - **CLI**:
   - `credence feeds list`: Displays all active and inactive feed subscriptions.
-  - `credence sifter run`: Triggers an immediate one-shot sifter polling cycle.
-  - `credence boredom status`: Displays background worker telemetry and idle cycles.
+  - `credence sifter`: Triggers an immediate sifter polling cycle (add `--burst` for aggressive discovery).
+  - `credence boredom`: Triggers a background curiosity loop cycle (add `--force` to bypass threshold).
 - **FastMCP 2.0**:
   - `credence_list_feeds`: MCP tool returning structured JSON arrays of feed subscriptions.
-  - `credence_trigger_sifter_cycle`: MCP tool initiating background feed inspection.
+  - `credence_sync_feeds`: MCP tool initiating background feed inspection.
 - **Textual TUI Workstation**:
   - Tab 4 (`📡 Feeds Stream`): Interactive feed health matrix and live sifter log stream.
 - **Zero-Build Web UI**:

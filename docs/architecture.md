@@ -3,21 +3,24 @@ title: Decentralized Architecture
 description: Multi-tier architecture specification spanning ingestion, multi-agent
   evaluation, token governance, and P2P mesh.
 since_version: v1.0.0
-verified_version: v2.33.1
+verified_version: v2.34.1
 last_verified: 2026-12-20
+last_edited: 2026-12-20
 ---
 
 # Decentralized Architecture
 
 **Credence** is an autonomous epistemic evaluation engine, FastMCP 2.0 server, and decentralized trust network designed to analyze digital media against formal journalistic ethics, logical fallacies, and deceptive UI patterns.
 
-![Figure 1.1: Comprehensive Credence 3-plane ecosystem architecture and service topologies](assets/illustrations/architecture.svg)### Architectural Component Matrix
+![Figure 1.1: Comprehensive Credence 3-plane ecosystem architecture and service topologies](assets/illustrations/architecture.svg)
+
+### Architectural Component Matrix
 
 | Layer | Primary Responsibilities | Core Technologies | Key Invariants |
 | :--- | :--- | :--- | :--- |
 | **Ingestion** | Dual DOM/prose extraction, SimHash-64 deduplication | Trafilatura, Playwright, SQLite WAL | SSRF guard, semaphore concurrency |
 | **Governance** | Token budget metering, offline heuristics | TokenBudgetGovernor, Rule Catalogs | Circuit breaker at 30% headroom |
-| **Evaluation** | 4-specialist audit, verbatim substring grounding | Gemini 3.7 Flash, Namespaced Taxonomies | $G=1.00$ exact quote matching |
+| **Evaluation** | 4-specialist audit, verbatim substring grounding | Gemini 4 Hydrogen / Neon, Namespaced Taxonomies | $G=1.00$ exact quote matching |
 | **Cryptographic Mesh** | Ed25519 signing, epidemic gossip, consensus | RFC 8785 Canonical JSON, Ed25519 | $3f+1$ Sybil resistance, Galileo Rule |
 | **Presentation** | CLI, Textual TUI, FastMCP 2.0, Zero-Build Web | Rich, Textual, FastMCP, WebCrypto | 4-interface synchronous feature parity |
 
@@ -51,7 +54,7 @@ The evaluation pipeline dispatches 4 specialist agents:
 
 ## 3. Cryptographic Mesh & Bayesian Consensus
 
-Nodes sign audit reports using **Ed25519** over **RFC 8785 Canonical JSON**. Signed envelopes are gossiped across the 13-node Watts-Strogatz mesh, and consensus is aggregated using Domain Authority Weighted Medians with the Galileo Rule protection.
+Nodes sign audit reports using **Ed25519** over **RFC 8785 Canonical JSON**. Signed envelopes are gossiped across dynamic peer meshes ($N \ge 1$, $f = \lfloor (N-1)/3 \rfloor$; benchmarked with a 13-node Watts-Strogatz cluster), and consensus is aggregated using Domain Authority Weighted Medians with the Galileo Rule protection.
 
 ---
 ## Master 3-Plane Architectural Topology

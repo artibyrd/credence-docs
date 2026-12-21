@@ -2,7 +2,7 @@
 title: 'The Dead Internet Immune System: Surviving and Thriving in a Crawler-Dominant Web'
 description: How Credence navigates the synthetic slop collapse of the 2026 web through BitTorrent work-sharing, Shannon topic entropy filters, and cryptographic verbatim grounding.
 since_version: v2.15.0
-verified_version: v2.33.1
+verified_version: v2.34.1
 last_verified: 2026-12-20
 slug: the-dead-internet-immune-system
 date: '2026-08-23'
@@ -11,6 +11,7 @@ category: 'Dead Internet & Agentic Citizenship'
 author: Credence Research & Architecture Team
 read_time: 9 min read
 summary: An architectural deep-dive into how Credence acts as both a polite web citizen (targeting a theoretical 92.3% 13-node crawl-reduction ceiling) and an epistemic immune system against synthetic bot astroturfing and recursive LLM hallucinations.
+last_edited: 2026-12-20
 ---
 
 # The Dead Internet Immune System: Surviving and Thriving in a Crawler-Dominant Web 🧟‍♂️
@@ -43,7 +44,7 @@ The most destructive behavior of modern AI agents is the **Autonomous Agent Dupl
 Credence eliminates this planetary compute and bandwidth waste via the **BitTorrent Work-Sharing Protocol** ([`inv-bittorrent-worksharing`](#docs/invariants)):
 
 - **Traditional Scraper Swarm**: 13 siloed agents perform 13 separate HTTP GETs and 13x LLM inferences, overloading publisher origins and wasting compute.
-- **Credence Watts-Strogatz Mesh ($k=4, p=0.15$)**: 1 partitioned node performs a single HTTP GET and 1x LLM inference, generates a signed RFC 8785 Ed25519 receipt, and propagates it via epidemic gossip in <350ms to 12 peer nodes with zero origin re-scraping.
+- **Credence Watts-Strogatz Mesh ($d=4, \beta=0.20$)**: 1 partitioned node performs a single HTTP GET and 1x LLM inference, generates a signed RFC 8785 Ed25519 receipt, and propagates it via epidemic gossip in <350ms to 12 peer nodes with zero origin re-scraping.
 
 ### Rendezvous Feed Partitioning & Theoretical 92.3% 13-Node Compute Savings
 Rather than all nodes racing to scrape the same RSS/Atom feeds, nodes determine deterministic ownership using **Highest Random Weight (HRW) Rendezvous Hashing**:
@@ -69,9 +70,9 @@ Credence monitors rolling 24-hour ingestion windows using penalized Shannon entr
 
 $$H(X) = -\sum_{i=1}^{n} P(x_i) \log_2 P(x_i)$$
 
-$$H_{\text{penalized}} = H \times (1.0 - C_{\text{top3}})$$
+$$H_{\text{penalized}} = H_{\text{norm}} \times (1.0 - C_{\text{top3}}) \times \text{MATTR}_W$$
 
-Where $C_{\text{top3}} = \sum_{k=1}^3 P(\text{token}_k)$ measures the token mass monopolized by the top 3 entity keywords. Any feed collapsing below $H_{\text{penalized}} < 0.30$ triggers autonomous quarantine, preventing synthetic SEO campaigns from infiltrating the global epistemic index.
+Where $C_{\text{top3}} = \sum_{k=1}^3 P(\text{token}_k)$ measures the token mass monopolized by the top 3 entity keywords and $\text{MATTR}_W$ is the length-invariant moving-average type-token ratio (`credence/pipeline/entropy.py`). Any feed collapsing below $H_{\text{penalized}} < 0.30$ triggers autonomous quarantine, preventing synthetic SEO campaigns from infiltrating the global epistemic index.
 
 ---
 
@@ -116,7 +117,7 @@ Truth is empirical, not democratic. Under **The Galileo Rule** ([`inv-galileo-ru
 
 | Invariant Dimension | Credence Operational Policy in a Dead Internet World | Mathematical / Architectural Guardrail |
 | :--- | :--- | :--- |
-| **Consuming the Web** | BitTorrent work-sharing, exponential backoff on slop, citation soil discovery | Up to 92.3% theoretical 13-node crawl ceiling ($1 - 1/13$); $T_{\text{poll}} \times 2^{\min(\text{deceptions}, 6)}$; $G=1.00, \text{Susp} \le 25.0$ |
+| **Consuming the Web** | BitTorrent work-sharing, exponential backoff on slop, citation soil discovery | 92.3% ceiling ($1 - 1/13$); $2^{\min(d, 6)}$ backoff; $G=1.00$ |
 | **Evaluating Content** | Shannon Topic Entropy filters, verbatim DOM grounding, multi-model sovereignty | $H_{\text{penalized}} \ge 0.30$; exact character matching; 5 decoupled adapters |
 | **Serving the Web** | Zero-npm static HTML, native FastMCP 2.0 & RFC 8785 canonical endpoints | Sub-millisecond TTFB; scale-to-zero compute cold boots |
 | **Mesh Defense** | $3f+1$ Byzantine cartel isolation, Anti-Diploma domain entropy, Galileo Rule | $W_i = 0.20 Q_i + 0.80 E_i$; $\ge 5$ distinct FQDNs; grounded minority override |

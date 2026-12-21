@@ -3,8 +3,9 @@ title: Verbatim Grounding Mechanics & Slashing
 description: How exact character substring offsets, whitespace collapsing, and 50%
   reputation slashes eliminate model hallucinations.
 since_version: v1.0.0
-verified_version: v2.33.1
+verified_version: v2.34.1
 last_verified: 2026-12-20
+last_edited: 2026-12-20
 ---
 
 # Verbatim Grounding Mechanics & Slashing
@@ -25,65 +26,41 @@ In Credence, an evaluation that cannot cite exact, verifiable substrings from th
 
 ## 1. The Grounding Precision Metric ($G_i$)
 
-For any specialist audit reporting $K$ itemized rule violations $\{v_1, v_2, \dots, v_K\}$:
+For any specialist or peer evaluation reporting $K$ itemized rule violations $\{v_1, v_2, \dots, v_K\}$:
 
-$$G_i = \frac{\sum_{k=1}^K \mathbb{I}(\text{quote}_k \in \text{DOM}_{\text{clean}})}{K}$$
+$$G_i = \frac{1}{K} \sum_{k=1}^{K} \mathbb{I}\left(\text{quote}_k \in \text{DOM}_{\text{clean}}\right)$$
 
 Where:
-- $\mathbb{I}(\cdot) \in \{0, 1\}$ is an exact substring indicator.
-- $\text{DOM}_{\text{clean}}$ is the NFKC-normalized, whitespace-collapsed source prose.
+- $\mathbb{I}(\cdot) \in \{0, 1\}$ is the exact normalized substring indicator (`validate_grounded_quote` in `credence/pipeline/subagents.py`).
+- $\text{DOM}_{\text{clean}}$ comprises the NFKC-normalized, whitespace-collapsed snapshot prose (`title`, `byline`, `clean_text`) plus non-trivial DOM HTML markup.
+
+Credence enforces grounding at two distinct boundaries:
+1. **Local Pre-Emission Filter ($G_{\text{emitted}} = 1.00$)**: Inside `evaluate_snapshot` (`credence/pipeline/evaluator.py`), `validate_all_violations` discards every ungrounded candidate finding before computing suspicion scores or signing an `AuditReport`.
+2. **Quality-Gate Escalation & Peer Verification**: Pre-filter grounding ratios below $0.75$ trigger escalation locally (`evaluate_quality_and_should_escalate` in `credence/pipeline/governor.py`), while P2P relays reject incoming peer reports with $>50\%$ ungrounded citations.
 
 ---
 
-## 2. Whitespace-Insensitive Character Indexing (The Invariant Bible)
+## 2. Whitespace-Insensitive Substring Verification (`validate_grounded_quote`)
 
-Web typography often contains inconsistent linebreaks, non-breaking spaces (`&nbsp;`), and variable indentation.
+Web typography introduces inconsistent line breaks, non-breaking spaces (`\u00A0`), smart quotes, and zero-width characters (`\u200B-\u200D`, `\uFEFF`). To achieve deterministic matching without fuzzy-edit-distance hallucination loopholes:
 
-To ensure robust matching without fuzzy string degradation:
-1. **Collapsing**: All contiguous whitespace sequences in both the candidate citation and the source DOM are collapsed to a single ASCII space (`0x20`):
-   $$\text{normalize}(S) = \text{re.sub}(r'\backslash s+', '\ ', \text{unicodedata.normalize}('NFKC', S)).\text{strip}()$$
-2. **Exact Matching**: The validator executes exact case-sensitive substring location.
-3. **Offset Calculation**: If matched, character start/end index offsets (`start_char`, `end_char`) are recorded in the attestation payload.
+1. **Canonical Normalization**: Both candidate `quote_or_element` and source snapshot pass through outer quote stripping, `normalize_text` (Unicode NFKC + invisible character removal), contiguous whitespace collapsing to single ASCII spaces (`0x20`), and case folding.
+2. **Minimum Length & Trivial-Tag Guard**: Quotes shorter than 3 normalized characters—or bare single-word HTML tag names (`div`, `span`, `p`, `script`, `table`)—are rejected to prevent accidental HTML tag collisions.
+3. **DOM Selector Guard**: Matches occurring exclusively in raw HTML (absent from extracted prose) must either contain explicit CSS/attribute selector syntax (`.`, `#`, `[`, `]`, `>`, `:`, `=`) or span $\ge 8$ normalized characters.
 
----
+```python
+from credence.pipeline.subagents import validate_all_violations, validate_grounded_quote
 
-## 3. The 50% Hallucination Slash (The Invariant Bible)
-
-If a node submits a single audit finding with a fabricated quote where $G_i < 0.75$:
-
-1. **Gate Rejection**: The finding is rejected by the local quality gate and never admitted into consensus.
-2. **Escalation**: Local evaluator nodes trigger a high-thinking re-evaluation with Gemini 3.7 Flash.
-3. **P2P Gossip Slashing**: Peer nodes tracking evaluator reputation slash that node's historical authority score ($W_i$) by **50% across all domains**.
-
----
-## The Mathematics of $G=1.00$ Verbatim Grounding
-
-Every citation generated during an audit must match the normalized source DOM character-for-character:
-
-$$G = \frac{\sum_{i=1}^{m} \text{len}(\text{verbatim\_quote}_i)}{\sum_{i=1}^{m} \text{len}(\text{claimed\_assertion}_i)} = 1.00$$
-
-| Grounding Ratio (G) | Severity Assessment | System Action |
-| :---: | :--- | :--- |
-| **$G = 1.00$** | **Certified Pristine** | Mint signed Ed25519 attestation receipt |
-| **$0.90 \le G < 1.00$** | Minor Ellipsis / Paraphrase | Warning attached; node enters 14-day probation |
-| **$G < 0.90$** | **Hallucination / Fabrication**| **Autonomous 50% Concordance Slash Penalty** |
-
----
-## Character-for-Character Citation Grounding Guarantees
-
-Mandatory $G=1.00$ grounding ensures every audit finding is directly supported by verbatim text in the source webpage.
-
----
-## Technical Reference & Deployment Matrix
-
-| Parameter / Dimension | Configuration Value | Architectural Purpose |
-| :--- | :--- | :--- |
-| **Runtime Environment** | Python 3.12+ (Linux / macOS) | Core epistemic execution kernel |
-| **Transport Protocols** | stdio (Local) & SSE (Remote) | FastMCP 2.0 dual-transport substrate |
-| **State Storage Engine** | SQLAlchemy 2.0 Async (SQLite / Postgres) | Verifiable attestation and snapshot persistence |
-| **Frontend Standard** | Vanilla HTML5 / Native ES Modules | Zero-npm, zero-build client presentation |
-
-```bash
-# Verify system configuration
-$ credence stats
+assert validate_grounded_quote("the budget passed 5-2", raw_text=article_text, raw_html=raw_html)
+grounded = [v for v in validate_all_violations(findings, raw_text=article_text, raw_html=raw_html) if v.is_grounded]
 ```
+
+---
+
+## 3. Escalation & The 50% Hallucination Slash (The Invariant Bible)
+
+When pre-filter or peer grounding drops below $0.75$:
+
+1. **Local Escalation Routing**: `evaluate_quality_and_should_escalate` flags `grounded_ratio < 0.75` and escalates the pass to the active cost profile's `escalation_model` (`gemini-4-neon` in `BALANCED`, `gemini-4-carbon` in `ULTRA`, or `gemini-4-hydrogen` in `ECONOMY`).
+2. **Consensus Admission Gate**: `should_adopt_attestation` (`credence/mesh/consensus.py`) refuses zero-token cache adoption whenever peer quality $Q_i < 0.70$ or citation grounding $G_i < 0.85$.
+3. **Exponential 50% Authority Slashing**: Submitting fabricated citations or tripping 3 consecutive zero-dampening divergence windows invokes `slash_domain_expertise` (`credence/subjects/expertise.py`), multiplying the node's empirical subject expertise by $0.5^{\min(5, s_i)}$.

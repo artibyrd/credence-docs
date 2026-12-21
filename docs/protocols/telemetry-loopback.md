@@ -2,10 +2,11 @@
 title: Interface Telemetry Loopback Protocol (ITLP-v1)
 description: Privacy-preserving local usability metrics, performance telemetry, and anonymous feedback loops.
 since_version: v1.12.0
-verified_version: v2.33.1
+verified_version: v2.34.1
 last_verified: 2026-12-20
 sidebar:
   order: 11
+last_edited: 2026-12-20
 ---
 
 # Interface Telemetry Loopback Protocol (ITLP-v1)
@@ -57,8 +58,11 @@ Unlike conventional surveillance analytics, ITLP-v1 is strictly **zero-knowledge
 # View live real-time telemetry metrics in terminal
 $ credence stats
 
-# Export machine-readable telemetry JSON
-$ credence stats --json --window 24h
+# Include whole-mesh topology counts
+$ credence stats --mesh
+
+# Or query machine-readable JSON via REST API
+$ curl -s http://localhost:8000/api/node/stats
 ```
 
 ---
@@ -81,59 +85,11 @@ Credence closes the loop between production telemetry and epistemic evaluation t
 | **3. Token Exhaustion**| Hourly quota burn rate | $> 80,000$ tokens/hr | Throttles background feed sifter interval |
 
 ```bash
-# Check telemetry loopback status and active self-corrections
-$ credence stats --detailed
-```
-
----
-## Automated Telemetry Feedback and Self-Correction
-
-Telemetry feedback loops dynamically adjust thinking token budgets and rate limits based on real-time network conditions.
-
----
-## Formal Subsystem Specification & Verification Matrix
-
-The technical architecture for **Telemetry Loopback** operates according to strict operational parameters and deterministic boundaries:
-
-| Specification Parameter | Nominal Baseline | Peak / Adversarial Threshold | Enforcement Mechanism |
-| :--- | :--- | :--- | :--- |
-| **Evaluation Latency** | `< 15ms` (Cached Attestation) | `< 2.5s` (Cold-Start Flash Reasoning) | Scale-to-Zero Container Optimization |
-| **Grounding Precision ($G$)** | $1.00$ (Character-Exact Match) | $0.90$ (Probationary Boundary) | Verbatim DOM Substring Verification |
-| **Token Headroom Safety** | $\ge 30\%$ Reserved Headroom | $15\%$ (Emergency Throttle Ceiling) | `QUOTA_PRESERVED` Circuit Breaker |
-| **Consensus Quorum** | $N \ge 13$ Nodes ($f=4$) | $3f+1$ Byzantine Cartel Resilience | Weighted Bayesian Consensus Medians |
-
-```python
-# Programmatic verification of subsystem integrity
-from credence.pipeline.scoring import evaluate_grounding_exactness
-
-is_grounded = evaluate_grounding_exactness(
-    source_dom=normalized_html,
-    extracted_quotes=evidence_cards
-)
-assert is_grounded is True
-```
-
----
-## Diagnostic Verification & Invariant Enforcement
-
-To ensure continuous compliance with system invariants, **Telemetry Loopback** is verified using shift-left integration test gates in the continuous integration pipeline:
-
-```bash
-# Execute focused test gate for this subsystem
+# Check telemetry loopback status and run parity test gate
+$ credence stats
 $ poetry run pytest tests/unit/server/test_nexus_telemetry_parity.py -v
 ```
 
-| Verification Layer | Target Invariant | Execution Frequency | Verification Criterion |
-| :--- | :--- | :--- | :--- |
-| **Hermetic Isolation** | [`inv-hermetic-unit-tests`](/docs/invariants#inv-hermetic-unit-tests) | Pre-commit (<35s) | Zero network I/O & in-memory SQLite state |
-| **Attestation Custody**| [`inv-canonical-json-ed25519`](/docs/invariants#inv-canonical-json-ed25519) | On every evaluation | RFC 8785 canonical bytes & Ed25519 signature |
-| **Grounding Precision**| [`inv-verbatim-grounding`](/docs/invariants#inv-verbatim-grounding) | Continuous | Character-for-character DOM quote exactness ($G=1.00$) |
-| **Interface Parity** | [`inv-4way-parity-symmetric-web`](/docs/invariants#inv-multi-interface-parity)| Release gate | Synchronous CLI, FastMCP, TUI, and Web UI parity |
-
-By structuring verification across these four invariant gates, the Credence ecosystem guarantees total mathematical transparency, financial predictability, and complete architectural sovereignty across all operational environments.
-
 ### Autonomous Closed-Loop Self-Healing Dynamics
 
-When telemetry loopback detects abnormal query latency spikes or sudden drops in peer concordance, the engine automatically adjusts concurrency throttles, expands thinking token budgets, and flags compromised peers for isolation.
-
-Furthermore, loopback telemetry records rolling moving averages of token consumption, grounding variance, and network transport health. These telemetry signals feed directly into the operator's admin dashboard, allowing engineering teams to monitor node health and prevent performance degradation before it impacts active users.
+When telemetry loopback detects abnormal query latency spikes or sudden drops in peer concordance, the engine adjusts concurrency throttles, raises thinking tiers where configured, and flags compromised peers for isolation. Loopback telemetry also records rolling moving averages of token consumption, grounding variance, and transport health for the operator admin dashboard.

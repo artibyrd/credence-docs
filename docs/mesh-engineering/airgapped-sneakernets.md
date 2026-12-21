@@ -3,8 +3,9 @@ title: Air-Gapped Truth Bundles & Sneakernets
 description: Exporting and importing cryptographically signed .credence.bundle archives
   across air-gapped secure facilities, vessels, or conflict zones.
 since_version: v1.0.0
-verified_version: v2.33.1
+verified_version: v2.34.1
 last_verified: 2026-12-20
+last_edited: 2026-12-20
 ---
 
 # Air-Gapped Truth Bundles & Sneakernets
@@ -26,98 +27,59 @@ Sneakernet synchronization operates through a three-step physical custody transf
 
 ## 2. Exporting an Epistemic Truth Bundle
 
-From an online node:
+From an online frontier node (`credence/storage/backup/packs.py`):
 
 ```bash
-# Export all attestations and taxonomy updates from the past 48 hours
+# Export verified public attestations into an RFC 8785 signed pack
 credence bundle export \
   --output ./bundles/truth-bundle-2026-08-17.credence.json \
-  --since 48h \
-  --include-taxonomies
+  --since 2026-08-15
 ```
 
-### Bundle Structure (`truth-bundle.credence.json`):
+Operators can equivalently invoke `credence db export-pack --output ./bundles/truth-bundle-2026-08-17.credence.json` or `credence export-pack -o ./bundles/truth-bundle-2026-08-17.credence.json`. During export, `build_signed_attestation_from_db` verifies every stored peer signature before inclusion and skips any row whose stored signature fails cryptographic verification.
+
+### Canonical Pack Schema (`credence-attestation-pack/1.0`)
+
 ```json
 {
-  "bundle_version": "1.0.0",
-  "generated_at_utc": "2026-08-17T18:00:00Z",
-  "issuer_pubkey": "ed25519:e4d9b2a1f0c8e7d6b5a4938271605f4e3d2c1b0a9f8e7d6c5b4a3928170f",
-  "attestation_count": 142,
-  "attestations": [ ... ],
-  "taxonomies": [ ... ],
-  "bundle_signature_ed25519": "c9a8b7..."
+  "protocol": "credence-attestation-pack/1.0",
+  "exported_at": "2026-08-17T18:00:00+00:00",
+  "exporter_node_pubkey": "e4d9b2a1f0c8e7d6b5a4938271605f4e3d2c1b0a9f8e7d6c5b4a3928170f1a2b",
+  "total_attestations": 142,
+  "attestations": [
+    {
+      "url": "https://example.org/civic-report",
+      "content_sha256": "sha256:9f86d081884c7d659a2feaa0c55ad015a3bf4f1b2b0b822cd15d6c15b0f00a08",
+      "simhash_64": "0x8a7b6c5d4e3f2a1b",
+      "suspicion_score": 8.4,
+      "classification": "CLEAN",
+      "node_pubkey": "6c57f7b3a1b2c3d4e5f60718293a4b5c6d7e8f901a2b3c4d5e6f708192a3b4c5",
+      "node_signature": "c9a8b7..."
+    }
+  ],
+  "bundle_signature": "4f3e2d..."
 }
 ```
 
 ---
 
-## 3. Importing into an Air-Gapped Node
+## 3. Importing & Verifying on an Air-Gapped Node
 
-On the isolated system:
+On the isolated workstation, import the bundle or verify an individual signed report JSON file with zero network I/O:
 
 ```bash
+# Import a signed attestation pack into local SQLite at $0.00 token cost
 credence bundle import ./bundles/truth-bundle-2026-08-17.credence.json
+
+# Verify an individual signed AuditReport JSON file offline
+credence verify ./reports/signed-audit-report.json
 ```
 
-### Verification Safeguards:
-1. **Root Signature Verification**: Verifies the bundle envelope signature against known genesis public keys.
-2. **Itemized Attestation Verification**: Iterates over every enclosed `AuditReport`, checking Ed25519 signatures and RFC 8785 canonical bytes.
-3. **Hermetic DB Ingestion**: Populates local SQLite database without initiating any outbound network connections.
+### Cryptographic & Anti-Squatting Safeguards (`import_attestation_pack`)
 
----
-## Air-Gapped Sneakernets & Offline Truth Bundles
-
-For journalists and researchers operating in restricted environments with zero internet access, Credence exports signed attestations to offline USB bundles:
-
-```bash
-# Export signed attestations to air-gapped bundle
-$ credence verify --export-bundle /media/usb/truth-bundle-2026.tar.gz
-
-# Verify offline bundle on air-gapped laptop
-$ credence verify --import-bundle /media/usb/truth-bundle-2026.tar.gz --offline
-```
-
-| Offline Bundle Structure | File Path | Verification Requirement |
+| Verification Stage | Cryptographic & State Check | Failure / Conflict Disposition |
 | :--- | :--- | :--- |
-| **Attestation Registry** | `attestations.json` | RFC 8785 Ed25519 signature checks |
-| **Normalized DOM CAS** | `cas/sha256/...` | SHA-256 content address validation |
-| **Public Trust Anchors** | `keys/peers.pub` | Hardcoded genesis public keys |
-
----
-## Offline Attestation Verification on Air-Gapped Sneakernets
-
-Exporting signed CAS bundles to USB media allows researchers to verify truth attestations in completely disconnected environments.
-
----
-## Technical Reference & Deployment Matrix
-
-| Parameter / Dimension | Configuration Value | Architectural Purpose |
-| :--- | :--- | :--- |
-| **Runtime Environment** | Python 3.12+ (Linux / macOS) | Core epistemic execution kernel |
-| **Transport Protocols** | stdio (Local) & SSE (Remote) | FastMCP 2.0 dual-transport substrate |
-| **State Storage Engine** | SQLAlchemy 2.0 Async (SQLite / Postgres) | Verifiable attestation and snapshot persistence |
-| **Frontend Standard** | Vanilla HTML5 / Native ES Modules | Zero-npm, zero-build client presentation |
-
-```bash
-# Verify system configuration
-$ credence stats
-```
-
----
-## Diagnostic Verification & Invariant Enforcement
-
-To ensure continuous compliance with system invariants, **Airgapped Sneakernets** is verified using shift-left integration test gates in the continuous integration pipeline:
-
-```bash
-# Execute focused test gate for this subsystem
-$ poetry run pytest tests/integration/test_backup_cli_and_api.py -v
-```
-
-| Verification Layer | Target Invariant | Execution Frequency | Verification Criterion |
-| :--- | :--- | :--- | :--- |
-| **Hermetic Isolation** | [`inv-hermetic-unit-tests`](/docs/invariants#inv-hermetic-unit-tests) | Pre-commit (<35s) | Zero network I/O & in-memory SQLite state |
-| **Attestation Custody**| [`inv-canonical-json-ed25519`](/docs/invariants#inv-canonical-json-ed25519) | On every evaluation | RFC 8785 canonical bytes & Ed25519 signature |
-| **Grounding Precision**| [`inv-verbatim-grounding`](/docs/invariants#inv-verbatim-grounding) | Continuous | Character-for-character DOM quote exactness ($G=1.00$) |
-| **Interface Parity** | [`inv-4way-parity-symmetric-web`](/docs/invariants#inv-multi-interface-parity)| Release gate | Synchronous CLI, FastMCP, TUI, and Web UI parity |
-
-By structuring verification across these four invariant gates, the Credence ecosystem guarantees total mathematical transparency, financial predictability, and complete architectural sovereignty across all operational environments.
+| **1. Envelope Verification** | Ed25519 `bundle_signature` over RFC 8785 canonical pack bytes (`exporter_node_pubkey`) | Rejects entire pack before touching SQLite |
+| **2. Item Signature & Method** | Per-item `verify_attestation_dict` + rejects `NON_AUTHORITATIVE_AUDIT_METHODS` | Increments `rejected_invalid_signatures` and skips item |
+| **3. Anti-Squatting Precedence** | Trusted Genesis / Network Root signers supersede untrusted rows on `content_sha256` collisions | Untrusted signers never overwrite trusted rows (`conflict`) |
+| **4. Hermetic DB Inoculation** | Persists `Snapshot`, `Audit`, and grounded `Violation` rows preserving original `audited_at` | Zero outbound DNS, HTTP, or LLM API calls |

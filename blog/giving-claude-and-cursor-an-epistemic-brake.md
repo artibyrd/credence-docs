@@ -2,10 +2,11 @@
 title: 'Giving Claude and Cursor an Epistemic Brake: FastMCP 2.0'
 description: How autonomous coding agents can audit claims in real time to prevent hallucinated dependencies and architectural flaws.
 since_version: v1.0.0
-verified_version: v2.33.1
+verified_version: v2.34.1
 last_verified: 2026-12-20
 sidebar:
   order: 5
+last_edited: 2026-12-20
 ---
 
 # Giving Claude and Cursor an Epistemic Brake: FastMCP 2.0
@@ -47,8 +48,7 @@ Credence exposes high-performance **FastMCP 2.0** tools over standard I/O (`stdi
     "name": "credence_check_url",
     "arguments": {
       "url": "https://example-benchmark-blog.com/python-fastest-db",
-      "profile": "balanced",
-      "thinking_budget": 1024
+      "profile": "balanced"
     }
   }
 }
@@ -81,14 +81,14 @@ Add Credence to your local `claude_desktop_config.json` or `.cursorrules`:
 }
 ```
 
-### Remote Swarm Configuration (Server-Sent Events)
-For remote agent swarms running across Cloud Run or Kubernetes clusters:
+### Remote Swarm Configuration (Streamable HTTP / Legacy SSE)
+For remote agent swarms running across Cloud Run or Kubernetes clusters (legacy `/sse` also remains mounted):
 
 ```json
 {
   "mcpServers": {
     "credence-remote": {
-      "url": "https://mcp.credence.run/sse"
+      "url": "https://mcp.credence.run/mcp"
     }
   }
 }
@@ -109,10 +109,10 @@ When configured with Credence FastMCP, the agent's internal monologue changes dr
   },
   "tool_response": {
     "suspicion_score": 82.5,
-    "classification": "UNRELIABLE",
+    "classification": "DECEPTIVE",
     "grounding_ratio": 0.31,
     "issues": [
-      "IEP-COMM-1: Undisclosed commercial affiliate links",
+      "SPJ-3.1: Undisclosed commercial affiliate links",
       "SPJ-1.1: Unsubstantiated performance claims without benchmark repository"
     ]
   },

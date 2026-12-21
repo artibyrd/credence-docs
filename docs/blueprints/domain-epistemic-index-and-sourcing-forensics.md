@@ -2,10 +2,11 @@
 title: 'Technical Blueprint: Domain Epistemic Index & Sourcing Forensics'
 description: Rolling Domain Credence Index (DCI), 30-day Bayesian decay, source network graphs, and conflict-of-interest detection.
 since_version: v1.12.0
-verified_version: v2.33.1
+verified_version: v2.34.1
 last_verified: 2026-12-20
 sidebar:
   order: 15
+last_edited: 2026-12-20
 ---
 
 # Technical Blueprint: Domain Epistemic Index & Sourcing Forensics
@@ -105,30 +106,8 @@ Where:
 | **$45.0 – 64.9$** | **Tier D: Watchlist** | Frequent clickbait headers, ungrounded opinion cloaked as news | Priority heuristic audit |
 | **$0.0 – 44.9$** | **Tier E: Quarantine** | Coordinated astroturfing, scam lures, ungrounded deception | Flagged in morning briefing & Wall of Shame |
 
----
-## Domain Credence Index Aggregation Architecture
+In live scoring, `compute_domain_dci()` in `credence/pipeline/scoring.py` calculates:
 
-The DCI aggregator computes rolling 30-day exponential decay scores across all tracked newsroom domains, updating trust badges in real time.
+$$\text{DCI} = \text{clamp}_{[0,100]}\!\left(100 - \left(0.50 \cdot \bar{S}_{\text{recency}} + 0.30 \cdot \min(50.0, \bar{D}) + 0.20 \cdot (1 - \bar{R}_{\text{byline}}) \cdot 100\right)\right)$$
 
----
-## Formal Subsystem Specification & Verification Matrix
-
-The technical architecture for **Domain Epistemic Index And Sourcing Forensics** operates according to strict operational parameters and deterministic boundaries:
-
-| Specification Parameter | Nominal Baseline | Peak / Adversarial Threshold | Enforcement Mechanism |
-| :--- | :--- | :--- | :--- |
-| **Evaluation Latency** | `< 15ms` (Cached Attestation) | `< 2.5s` (Cold-Start Flash Reasoning) | Scale-to-Zero Container Optimization |
-| **Grounding Precision ($G$)** | $1.00$ (Character-Exact Match) | $0.90$ (Probationary Boundary) | Verbatim DOM Substring Verification |
-| **Token Headroom Safety** | $\ge 30\%$ Reserved Headroom | $15\%$ (Emergency Throttle Ceiling) | `QUOTA_PRESERVED` Circuit Breaker |
-| **Consensus Quorum** | $N \ge 13$ Nodes ($f=4$) | $3f+1$ Byzantine Cartel Resilience | Weighted Bayesian Consensus Medians |
-
-```python
-# Programmatic verification of subsystem integrity
-from credence.pipeline.scoring import evaluate_grounding_exactness
-
-is_grounded = evaluate_grounding_exactness(
-    source_dom=normalized_html,
-    extracted_quotes=evidence_cards
-)
-assert is_grounded is True
-```
+where $\bar{D}$ is mean suspicion density and $\bar{R}_{\text{byline}}$ is the domain's average byline attribution ratio.

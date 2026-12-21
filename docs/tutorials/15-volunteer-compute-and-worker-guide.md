@@ -2,8 +2,9 @@
 title: "Tutorial 15: Volunteer Compute & Worker Fleet Guide"
 description: "How to contribute spare compute to the open epistemic mempool, climb the volunteer leaderboard, and earn cryptographic achievement badges."
 since_version: "v2.22.0"
-verified_version: v2.33.1
+verified_version: v2.34.1
 last_verified: 2026-12-20
+last_edited: 2026-12-20
 ---
 
 # Tutorial 15: Volunteer Compute & Worker Fleet Guide
@@ -45,7 +46,7 @@ You do not need to clone the repository or manually manage virtual environments.
 ```bash
 # Launch a volunteer worker using Google Gemini
 export GEMINI_API_KEY="<your-gemini-api-key>"
-uvx --from git+https://github.com/artibyrd/credence credence worker --model google/gemini-3.8-flash --continuous
+uvx --from git+https://github.com/artibyrd/credence credence worker --model google/gemini-4-hydrogen --continuous
 ```
 
 Upon launching, the worker outputs a terminal odometer and begins polling the coordinator:
@@ -53,7 +54,7 @@ Upon launching, the worker outputs a terminal odometer and begins polling the co
 ```bash
 # Terminal execution output
 # Worker Pubkey:   9f486ba6241d6961e8c40b9132a4f570d8b2a6c4e1f9b3a70562d8e4733db917
-# Model Slug:      google/gemini-3.8-flash
+# Model Slug:      google/gemini-4-hydrogen
 # Model Family:    google/gemini
 # Client Affinity: all (general mempool)
 # Coordinator:     https://credence.run
@@ -69,13 +70,13 @@ Credence supports diverse model families to prevent single-vendor monoculture an
 ### Google Gemini
 ```bash
 export GEMINI_API_KEY="<your-gemini-api-key>"
-uvx --from git+https://github.com/artibyrd/credence credence worker --model google/gemini-3.8-flash
+uvx --from git+https://github.com/artibyrd/credence credence worker --model google/gemini-4-hydrogen
 ```
 
 ### Anthropic Claude
 ```bash
 export ANTHROPIC_API_KEY="<your-anthropic-api-key>"
-uvx --from git+https://github.com/artibyrd/credence credence worker --model anthropic/claude-3-7-sonnet
+uvx --from git+https://github.com/artibyrd/credence credence worker --model anthropic/claude-sonnet-5-5
 ```
 
 ### OpenAI GPT-4o
@@ -122,7 +123,7 @@ When using the FastMCP extension in Claude Desktop or Cursor, evaluation request
 
 ```bash
 # In your terminal:
-uvx --from git+https://github.com/artibyrd/credence credence worker --affinity fastmcp-ide-session --model google/gemini-3.8-flash
+uvx --from git+https://github.com/artibyrd/credence credence worker --affinity fastmcp-ide-session --model google/gemini-4-hydrogen
 ```
 
 When an audit is triggered inside Cursor or Claude on a hosted coordinator, your worker immediately claims the priority-1 (15s) lease, executes the evaluation, and unblocks your in-chat FastMCP Epistemic Brake.
@@ -132,8 +133,8 @@ When an audit is triggered inside Cursor or Claude on a hosted coordinator, your
 ## 5. Contributor Telemetry, Leaderboards & Badges
 
 As your worker daemon clears bounties, the coordinator continuously tracks your contributions:
-- **Quality Score ($Q_w$)**: Computed in `[0.10, 1.00]` based on bounty volume, grounding accuracy ratio $A_{\text{ground}} = \frac{N_{\text{completed}}}{N_{\text{completed}} + R_{\text{reject}}}$, worker longevity, and `-0.15` slashing per ungrounded rejection (displayed scaled `× 10` as `0.0–10.0` on `credence.nexus`):
-  $$Q_w = \text{clamp}\!\left(0.50 + 0.25 \cdot \min\!\left(1, \frac{N_{\text{bounties}}}{50}\right) + 0.15 \cdot A_{\text{ground}} + 0.10 \cdot \min\!\left(1, \frac{T_{\text{days}}}{14}\right) - 0.15 \cdot R_{\text{reject}},\ 0.10,\ 1.00\right)$$
+- **Quality Score ($Q_w$)**: Computed in `[0.10, 1.00]` from bounty volume, grounding accuracy ratio $A_{\text{ground}} = \frac{N_{\text{completed}}}{N_{\text{completed}} + R_{\text{reject}}}$, worker longevity, grounding-rejection slashing (`-0.15` each, capped at `-0.60`), and divergence slashing (`-0.20` each, capped at `-0.50`), displayed scaled × 10 as 0.0–10.0 on `credence.nexus`:
+  $$Q_w = \text{clamp}\!\left(0.50 + 0.25 \cdot \min\!\left(1, \frac{N_{\text{bounties}}}{50}\right) + 0.15 \cdot A_{\text{ground}} + 0.10 \cdot \min\!\left(1, \frac{T_{\text{days}}}{14}\right) - \min(0.60, 0.15 R_{\text{reject}}) - \min(0.50, 0.20 D_{\text{slash}}),\ 0.10,\ 1.00\right)$$
 - **Tokens Donated**: Authentic LLM prompt, completion, and thinking tokens reported by the worker's inference provider (clamped per submission to prevent wash-farming).
 - **Estimated Value Saved ($)**: Network savings calculated using blended baseline API rates ($0.34 per 1M tokens).
 

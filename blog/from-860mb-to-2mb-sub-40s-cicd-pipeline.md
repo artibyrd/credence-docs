@@ -4,8 +4,9 @@ description: How we eliminated unmocked socket timeouts, slashed build context u
   bloat by 99.7%, parallelized 200+ tests across cores, and achieved sub-40s pre-commit
   verification.
 since_version: v1.14.1
-verified_version: v2.33.1
+verified_version: v2.34.1
 last_verified: 2026-12-20
+last_edited: 2026-12-20
 ---
 
 # From 860MB to 2MB: Engineering a Sub-40-Second Multi-Plane CI/CD Pipeline
@@ -33,7 +34,9 @@ Here is the technical forensic teardown of how we identified three hidden bottle
 
 When we profiled our pipeline runtime, we discovered that drag was accumulating across three decoupled planes:
 
-![Figure 1.1: Multi-stage container build optimization and keyless WIF CI/CD staging pipeline](assets/illustrations/from-860mb-to-2mb-sub-40s-cicd-pipeline.svg)---
+![Figure 1.1: Multi-stage container build optimization and keyless WIF CI/CD staging pipeline](assets/illustrations/from-860mb-to-2mb-sub-40s-cicd-pipeline.svg)
+
+---
 
 ## 2. Bottleneck 1: The 10.7-Second Ghost in the Test Suite
 
@@ -174,7 +177,7 @@ steps:
     args: ['build', '-t', 'gcr.io/$PROJECT_ID/credence-server:latest', '.']
 ```
 
-Furthermore, in `Dockerfile`, we ensured production images build with `poetry install --without dev` and BuildKit cache mounts (`--mount=type=cache,target=/root/.cache/pypoetry`) so development tools (`pytest`, `mypy`, `ruff`) are never shipped to production Cloud Run containers.
+Furthermore, in `Dockerfile`, we ensured production images build with `poetry install --without dev` and BuildKit cache mounts (`--mount=type=cache,target=/root/.cache/pypoetry`) so development tools (pytest, mypy, and ruff) are never shipped to production Cloud Run containers.
 
 ---
 

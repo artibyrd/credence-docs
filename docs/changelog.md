@@ -2,12 +2,26 @@
 title: Release Changelog
 description: Version history, release notes, and milestone accomplishments across the Credence network.
 since_version: v1.0.0
-verified_version: v2.34.0
+verified_version: v2.34.1
 last_verified: 2026-12-20
 last_edited: 2026-12-20
 ---
 
 # Release Changelog
+
+## [2.34.1] - 2026-12-20
+
+### Fixed
+- **First Selective Full-Read Sweep Across All 213 Docs & Living Blog Essays (`credence-docs`)**:
+  - Audited all `142` `docs/` guides/specs and `71` `blog/` essays against live `v2.34.0` code (`credence/cli/main.py`, `config.py`, `model_registry.py`, `scoring.py`, `mesh/`, `server/mcp/server.py`, and `Justfile`), editing `196` files (`-2,593` net lines of stale filler and fabricated stubs removed) while leaving `15` already-accurate files byte-unchanged so `last_edited` stays honest.
+  - Cleared `156` of `160` corpus advisories: stripped all `58` synthetic zombie boilerplate tails (`58 -> 0`), repaired all `6` pre-`v2.22` legacy CLI command docs (`6 -> 0`), updated retired active model defaults (`Gemini 3.7 Flash` / `gemini-2.5-flash-lite`) to live Gemini 4 Hydrogen/Neon/Carbon profiles while preserving historical benchmark tables and verbatim signed receipts, and resolved bloated callouts (`11 -> 0`), dense backticking (`20 -> 0`), wide tables (`42 -> 2` exempt/auto-generated), and long table cells (`18 -> 1` exempt).
+  - Corrected formal math and parser defects in deep technical specs (`docs/mathematics/`, `docs/mesh-engineering/`, `docs/security/`, `docs/protocols/`), including Barrat-Weigt clustering arithmetic (`C(0.20) = 0.256`), corrupted `\beta`/`\rightarrow`/`\frac` LaTeX escapes, scoring formula parity (`HEURISTIC_MAX_CONFIDENCE_CEILING = 0.25`, `tau = 12.0`), and MCP 23-tool read-only HTTP allowlist documentation.
+  - Honestly re-stamped all `213` attested files to `v2.34.1` via `credence audit-docs --verify-all --confirm-full-read` with fresh Ed25519 signatures and body-hash-driven `last_edited` dates.
+
+### Changed
+- **Tightened Objective Docs Governance Gates (`credence/tests/governance/test_docs_integrity.py`)**:
+  - Removed the `legacy_pre_v222_subcommands` grandfather allowlist from Gate 3 (`test_docs_cli_commands_and_flags_validity`) now that all 213 files match live `build_parser()` subcommands.
+  - Added a narrow regression guard (`test_zero_zombie_boilerplate_tails_in_docs`) banning the copy-pasted four-invariant-gate boilerplate filler while keeping prose/table/backtick Mk.1 Eyeball checks as non-blocking warnings in `credence audit-docs --staleness`.
 
 ## [2.34.0] - 2026-12-20
 

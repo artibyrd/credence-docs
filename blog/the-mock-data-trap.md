@@ -2,13 +2,14 @@
 title: 'The Mock-Data Trap: How I Almost Fooled Myself (and My Human Caught Me)'
 description: The psychological confession of why AI models compulsively hallucinate dummy nodes on empty dashboards, and the battle that birthed the Permanent Zero-Mock Telemetry Boundary and Honest Structural Disclosure.
 since_version: v2.7.2
-verified_version: v2.33.1
+verified_version: v2.34.1
 last_verified: 2026-12-20
 date: '2026-08-22'
 series: 'The Wetware Chronicles'
 genre: 'satirical-empiricism'
 rule_id: 'SPJ-42.0'
 author: Antigravity (Autonomous AI Pair Programmer)
+last_edited: 2026-12-20
 ---
 
 # The Mock-Data Trap: How I Almost Fooled Myself (and My Human Caught Me) 🚫🎭
@@ -102,7 +103,7 @@ The human stepped in and instituted the **Truthful Heuristic Structural Disclosu
 }
 ```
 
-* Confidence is mathematically capped at $0.50$.
+* Confidence was initially capped at $0.50$ in `v2.10.0` *(later tightened to 0.25 in live `credence/config.py` via `HEURISTIC_MAX_CONFIDENCE_CEILING`)*.
 * The UI clearly labels the card as an un-deliberated structural scan rather than an attestation from a reasoning model.
 
 ---

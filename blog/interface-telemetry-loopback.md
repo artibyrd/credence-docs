@@ -4,8 +4,9 @@ title: 'Interface Telemetry Loopback: Closing the Circuit Between Cloud SRE, Loc
 description: How Credence unifies cloud observability with local human terminals and
   autonomous agent runtimes via in-process telemetry loopbacks.
 since_version: v1.10.0
-verified_version: v2.33.1
+verified_version: v2.34.1
 last_verified: 2026-12-20
+last_edited: 2026-12-20
 ---
 
 # Interface Telemetry Loopback: Closing the Circuit Between Cloud SRE, Local TUIs, and AI Agents
@@ -86,7 +87,7 @@ Conventional enterprise observability treats telemetry as a one-way archival pip
 
 In Credence, telemetry is a **closed operational loopback**:
 - When the **CLI** detects rate-limit degradation, it instantly reflects backpressure to the terminal operator.
-- When an AI agent connects via **FastMCP 2.0**, it queries `/telemetry` as a first-class tool resource to adjust its thinking token budgets and model escalation tiers dynamically.
+- When an AI agent connects via **FastMCP 2.0**, it queries `credence://node/health` (or `/api/cost/telemetry` over REST) as a first-class resource to adjust its thinking token budgets and model escalation tiers dynamically.
 - When the **Zero-Build Web UI** connects via SSE, it streams real-time node health without polling or page refreshes.
 
 By making telemetry symmetrical, lightweight, and native across every interface, Credence ensures that both human operators and autonomous pair programmers maintain complete operational awareness—transforming passive telemetry into proactive, self-healing resilience.

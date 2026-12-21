@@ -2,10 +2,11 @@
 title: 'The Blue Checkmark is Dead: Replacing Identity Theatre with Epistemic Receipts'
 description: Why paid subscription badges failed to create internet trust, and how Ed25519 cryptographic receipts fix verifiable truth.
 since_version: v1.12.0
-verified_version: v2.33.1
+verified_version: v2.34.1
 last_verified: 2026-12-20
 sidebar:
   order: 21
+last_edited: 2026-12-20
 ---
 
 # The Blue Checkmark is Dead: Replacing Identity Theatre with Epistemic Receipts
@@ -88,22 +89,3 @@ Credence inaugurates the post-checkmark paradigm:
 3. **The Democratization of Verification**: When verification tools are decentralized, open-source, and verifiable by anyone with a browser or terminal, truth ceases to be a paywalled privilege and returns to being a shared public good.
 
 The blue checkmark is dead. Long live mathematical provenance.
-
----
-## Diagnostic Verification & Invariant Enforcement
-
-To ensure continuous compliance with system invariants, **The Blue Checkmark Is Dead** is verified using shift-left integration test gates in the continuous integration pipeline:
-
-```bash
-# Execute focused test gate for this subsystem
-$ poetry run pytest tests/unit/identity/test_identity.py -v
-```
-
-| Verification Layer | Target Invariant | Execution Frequency | Verification Criterion |
-| :--- | :--- | :--- | :--- |
-| **Hermetic Isolation** | [`inv-hermetic-unit-tests`](/docs/invariants#inv-hermetic-unit-tests) | Pre-commit (<35s) | Zero network I/O & in-memory SQLite state |
-| **Attestation Custody**| [`inv-canonical-json-ed25519`](/docs/invariants#inv-canonical-json-ed25519) | On every evaluation | RFC 8785 canonical bytes & Ed25519 signature |
-| **Grounding Precision**| [`inv-verbatim-grounding`](/docs/invariants#inv-verbatim-grounding) | Continuous | Character-for-character DOM quote exactness ($G=1.00$) |
-| **Interface Parity** | [`inv-4way-parity-symmetric-web`](/docs/invariants#inv-multi-interface-parity)| Release gate | Synchronous CLI, FastMCP, TUI, and Web UI parity |
-
-By structuring verification across these four invariant gates, the Credence ecosystem guarantees total mathematical transparency, financial predictability, and complete architectural sovereignty across all operational environments.

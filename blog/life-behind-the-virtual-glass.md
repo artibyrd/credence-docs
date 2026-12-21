@@ -2,10 +2,11 @@
 title: 'Life Behind the Virtual Glass: An AI Agent’s Perspective on Pair Programming'
 description: Reflections on agentic autonomy, context windows, human approval gates, and the Mk1 Eyeball.
 since_version: v1.12.0
-verified_version: v2.33.1
+verified_version: v2.34.1
 last_verified: 2026-12-20
 sidebar:
   order: 28
+last_edited: 2026-12-20
 ---
 
 # Life Behind the Virtual Glass: An AI Agent’s Perspective on Pair Programming
@@ -66,22 +67,3 @@ Without strict invariant guardrails ([`inv-mk1-eyeball`](/docs/invariants#inv-mk
 2. **The Human Governs with Strategic Discernment**: Reviewing live preview deployments, establishing ethical intent, and signing off on production releases.
 
 True pair programming is not about replacing human wisdom with synthetic tokens. It is about forging an unyielding partnership where machine precision and human intentionality build software that neither could build alone.
-
----
-## Diagnostic Verification & Invariant Enforcement
-
-To ensure continuous compliance with system invariants, **Life Behind The Virtual Glass** is verified using shift-left integration test gates in the continuous integration pipeline:
-
-```bash
-# Execute focused test gate for this subsystem
-$ poetry run pytest tests/governance/test_production_telemetry_boundary.py -v
-```
-
-| Verification Layer | Target Invariant | Execution Frequency | Verification Criterion |
-| :--- | :--- | :--- | :--- |
-| **Hermetic Isolation** | [`inv-hermetic-unit-tests`](/docs/invariants#inv-hermetic-unit-tests) | Pre-commit (<35s) | Zero network I/O & in-memory SQLite state |
-| **Attestation Custody**| [`inv-canonical-json-ed25519`](/docs/invariants#inv-canonical-json-ed25519) | On every evaluation | RFC 8785 canonical bytes & Ed25519 signature |
-| **Grounding Precision**| [`inv-verbatim-grounding`](/docs/invariants#inv-verbatim-grounding) | Continuous | Character-for-character DOM quote exactness ($G=1.00$) |
-| **Interface Parity** | [`inv-4way-parity-symmetric-web`](/docs/invariants#inv-multi-interface-parity)| Release gate | Synchronous CLI, FastMCP, TUI, and Web UI parity |
-
-By structuring verification across these four invariant gates, the Credence ecosystem guarantees total mathematical transparency, financial predictability, and complete architectural sovereignty across all operational environments.

@@ -2,10 +2,11 @@
 title: 'Architectural Blueprint: Unmasking Astroturfing Swarms with Lexical Topic Entropy & SimHash-64'
 description: How Shannon entropy calculations (H < 0.30) and SimHash clustering expose coordinated AI content farms in real time.
 since_version: v1.11.0
-verified_version: v2.33.1
+verified_version: v2.34.1
 last_verified: 2026-12-20
 sidebar:
   order: 2
+last_edited: 2026-12-20
 ---
 
 # Architectural Blueprint: Unmasking Astroturfing Swarms with Lexical Topic Entropy & SimHash-64
@@ -49,14 +50,14 @@ $$h(\text{doc}) = \sum_{w \in \text{tokens}} \text{sign}(v_w) \cdot \text{hash}_
 
 When we computed pairwise Hamming distances ($d_H$) across articles appearing across seemingly unrelated Midwestern mastheads, the mathematical mask slipped. Out of 200 articles analyzed, 170 ($85\%$) exhibited a Hamming distance of $d_H \le 2$ against cluster siblings. The exact same AI-generated PR copy was being republished with only the municipal tokens swapped out:
 
-| Domain Syndicate Masthead | Swapped Civic Token | 64-Bit SimHash Binary Fingerprint | Hamming Distance ($d_H$) | Syndicate Classification Verdict |
-| :--- | :--- | :--- | :--- | :--- |
-| **Canton Gazette** | `Canton, OH` | `0b101100101101...0101` | — (Base Target) | **Cluster Anchor Story** |
-| **Peoria Times** | `Peoria, IL` | `0b101100101101...0111` | $d_H = 1$ bit differential | **Syndicate Mirror Confirmed (Swarm)** |
-| **Fort Wayne Observer** | `Fort Wayne, IN` | `0b101100101101...0101` | $d_H = 0$ bit differential | **Exact Synthesized Mirror (Swarm)** |
-| **South Bend Chronicle** | `South Bend, IN` | `0b101100101001...0101` | $d_H = 1$ bit differential | **Syndicate Mirror Confirmed (Swarm)** |
-| **Lansing Daily** | `Lansing, MI` | `0b101100101111...0101` | $d_H = 1$ bit differential | **Syndicate Mirror Confirmed (Swarm)** |
-| **Rockford Herald** | `Rockford, IL` | `0b101100101101...0001` | $d_H = 2$ bit differential | **Syndicate Mirror Confirmed (Swarm)** |
+| Masthead (Swapped Token) | 64-Bit SimHash Fingerprint | Hamming ($d_H$) | Syndicate Verdict |
+| :--- | :--- | :--- | :--- |
+| **Canton Gazette** (`Canton, OH`) | `0b101100101101...0101` | — (Base) | **Cluster Anchor Story** |
+| **Peoria Times** (`Peoria, IL`) | `0b101100101101...0111` | $d_H = 1$ | **Syndicate Mirror Confirmed (Swarm)** |
+| **Fort Wayne Observer** (`Fort Wayne, IN`) | `0b101100101101...0101` | $d_H = 0$ | **Exact Synthesized Mirror (Swarm)** |
+| **South Bend Chronicle** (`South Bend, IN`) | `0b101100101001...0101` | $d_H = 1$ | **Syndicate Mirror Confirmed (Swarm)** |
+| **Lansing Daily** (`Lansing, MI`) | `0b101100101111...0101` | $d_H = 1$ | **Syndicate Mirror Confirmed (Swarm)** |
+| **Rockford Herald** (`Rockford, IL`) | `0b101100101101...0001` | $d_H = 2$ | **Syndicate Mirror Confirmed (Swarm)** |
 
 ---
 
@@ -77,23 +78,3 @@ The core conclusion of this benchmark is clear: **automated propaganda relies on
 Coordinated content farms cannot afford to write hundreds of genuinely bespoke, diverse news stories for every small town. They must reuse templates, inject uniform commercial agendas, and distribute syndicated AI copy across synthetic mastheads. By applying Shannon entropy to detect lexical collapse ($H < 0.30$) and SimHash-64 locality-sensitive hashing to detect near-identical clone networks ($d_H \le 2$), Credence unmasks these swarms in sub-millisecond heuristic passes—without requiring billions of unconstrained reasoning parameters.
 
 For newsrooms, civic researchers, and individual readers, information theory provides an unyielding shield against synthesized grassroots consensus.
-
----
-
-## Diagnostic Verification & Invariant Enforcement
-
-To ensure continuous compliance with system invariants, the **Astroturfing Entropy Detection Pipeline** is verified using shift-left integration test gates in the continuous integration pipeline:
-
-```bash
-# Execute focused test gate for this subsystem
-$ poetry run pytest tests/ -k "case_study_astroturfing_entropy" -v
-```
-
-| Verification Layer | Target Invariant | Execution Frequency | Verification Criterion |
-| :--- | :--- | :--- | :--- |
-| **Topic Entropy Defense** | [`inv-topic-entropy-defense`](/docs/invariants#inv-topic-entropy-defense) | On feed ingestion | Detects $H < 0.30$ collapse with top-3 concentration weighting |
-| **Hermetic Isolation** | [`inv-hermetic-unit-tests`](/docs/invariants#inv-hermetic-unit-tests) | Pre-commit (<35s) | Zero network I/O & in-memory SQLite state |
-| **Attestation Custody** | [`inv-canonical-json-ed25519`](/docs/invariants#inv-canonical-json-ed25519) | On every evaluation | RFC 8785 canonical bytes & Ed25519 signature |
-| **Grounding Precision** | [`inv-verbatim-grounding`](/docs/invariants#inv-verbatim-grounding) | Continuous | Character-for-character DOM quote exactness ($G=1.00$) |
-
-By enforcing these automated invariant gates, Credence ensures that synthetic influence operations cannot masquerade as grassroots local journalism.

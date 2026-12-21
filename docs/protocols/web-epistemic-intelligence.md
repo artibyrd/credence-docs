@@ -2,10 +2,11 @@
 title: Global Web Intelligence, DCI & Epistemic Weather
 description: Real-time epistemic intelligence protocol, publisher domain trust indices, and network weather forecasting.
 since_version: v1.12.0
-verified_version: v2.33.1
+verified_version: v2.34.1
 last_verified: 2026-12-20
 sidebar:
   order: 6
+last_edited: 2026-12-20
 ---
 
 # Global Web Intelligence, DCI & Epistemic Weather
@@ -42,12 +43,12 @@ The network computes four core macro-telemetry indices to describe the informati
 
 ### 2.2 Epistemic Weather Classification Bands
 
-| Weather Status | DCI Range | Grounding (G) | Topic Entropy (H) | Network Condition |
-| :--- | :---: | :---: | :---: | :--- |
-| ☀️ **Pristine Sunlight** | $\ge 85.0$ | $\ge 0.95$ | $\ge 0.75$ | High-veracity journalism, diverse sourcing, zero coordinated slop. |
-| ⛅ **Scattered Fog** | $65.0 - 84.9$ | $0.80 - 0.94$ | $0.55 - 0.74$ | Occasional ungrounded claims, clickbait framing, or editorial bias. |
-| 🌧️ **Heavy Smog** | $40.0 - 64.9$ | $0.60 - 0.79$ | $0.35 - 0.54$ | Widespread anonymous assertions, promotional advertorials, and PR repackaging. |
-| ⛈️ **Toxic Superstorm** | $< 40.0$ | $< 0.60$ | $< 0.35$ | Coordinated astroturfing swarms, synthetic AI slop farms, or viral disinformation campaigns. |
+| Weather Status | DCI Range | G & H Floors | Network Condition |
+| :--- | :---: | :---: | :--- |
+| ☀️ **Pristine Sunlight** | $\ge 85.0$ | $G \ge 0.95,\; H \ge 0.75$ | High-veracity journalism, diverse sourcing, zero coordinated slop. |
+| ⛅ **Scattered Fog** | $65.0 - 84.9$ | $G \ge 0.80,\; H \ge 0.55$ | Occasional ungrounded claims, clickbait framing, or editorial bias. |
+| 🌧️ **Heavy Smog** | $40.0 - 64.9$ | $G \ge 0.60,\; H \ge 0.35$ | Widespread anonymous assertions, advertorials, and PR repackaging. |
+| ⛈️ **Toxic Superstorm** | $< 40.0$ | $G < 0.60$ or $H < 0.35$ | Coordinated astroturfing swarms, slop farms, or viral disinformation. |
 
 ---
 
@@ -62,10 +63,10 @@ Client applications, browser extensions, and autonomous agents query DCI records
 $ credence domain intel reuters.com
 
 # Or via FastMCP 2.0 Resource URI:
-credence://intelligence/domains/reuters.com
+credence://domain/reuters.com/reputation
 
 # Or via REST API:
-GET https://credence.report/api/v1/domain/reuters.com
+GET https://credence.run/api/domain/reputation/reuters.com
 ```
 
 ### JSON Response Schema
@@ -106,37 +107,9 @@ The ingestion engine transforms raw, messy HTML into clean, normalized DOM trees
 | **Metadata Extraction** | Extracts OpenGraph, Schema.org, Dublin Core | Captures author attribution and publication dates |
 
 ```python
-from credence.ingestion.extractor import extract_clean_dom_text
+from credence.ingestion.extractor import extract_clean_content
 
-# Normalize raw HTML into structured DOM text
-dom_text = extract_clean_dom_text(raw_html, allow_local=False)
-assert "<script>" not in dom_text
-```
-
----
-## Robust HTML Sanitization and Entity Decoding
-
-Semantic text extraction strips scripts and styles while preserving verbatim character exactness for grounding.
-
----
-## Formal Subsystem Specification & Verification Matrix
-
-The technical architecture for **Web Epistemic Intelligence** operates according to strict operational parameters and deterministic boundaries:
-
-| Specification Parameter | Nominal Baseline | Peak / Adversarial Threshold | Enforcement Mechanism |
-| :--- | :--- | :--- | :--- |
-| **Evaluation Latency** | `< 15ms` (Cached Attestation) | `< 2.5s` (Cold-Start Flash Reasoning) | Scale-to-Zero Container Optimization |
-| **Grounding Precision ($G$)** | $1.00$ (Character-Exact Match) | $0.90$ (Probationary Boundary) | Verbatim DOM Substring Verification |
-| **Token Headroom Safety** | $\ge 30\%$ Reserved Headroom | $15\%$ (Emergency Throttle Ceiling) | `QUOTA_PRESERVED` Circuit Breaker |
-| **Consensus Quorum** | $N \ge 13$ Nodes ($f=4$) | $3f+1$ Byzantine Cartel Resilience | Weighted Bayesian Consensus Medians |
-
-```python
-# Programmatic verification of subsystem integrity
-from credence.pipeline.scoring import evaluate_grounding_exactness
-
-is_grounded = evaluate_grounding_exactness(
-    source_dom=normalized_html,
-    extracted_quotes=evidence_cards
-)
-assert is_grounded is True
+# Normalize raw HTML into structured ExtractedContent text
+extracted = extract_clean_content(raw_html, url="https://example.com/article")
+assert "<script>" not in extracted.clean_text
 ```

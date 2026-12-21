@@ -5,10 +5,11 @@ description: Why static domain whitelists create dangerous single points of epis
   failure, and how Shannon Topic Entropy and dynamic quality scoring autonomously
   protect decentralized swarms.
 since_version: v1.0.0
-verified_version: v2.33.1
+verified_version: v2.34.1
 last_verified: 2026-12-20
 date: '2026-08-18'
 author: The Credence Network Engineering Group
+last_edited: 2026-12-20
 ---
 
 # The Pizza Hut Problem: Why Whitelists Fail and How Entropy Detects Covert Media Takeovers
@@ -32,7 +33,7 @@ $$\text{Trust}(\text{Domain}) \neq \text{Static Constant}$$
 In the real world:
 1. **Domains change ownership**: Private equity acquisitions, holding company consolidations, and offshore shell purchases happen without public DNS changes.
 2. **Mastheads degrade**: Seasoned editorial standards can be replaced with AI-generated SEO content farms overnight.
-3. **Native advertising cloaking**: Sponsored advertorials (`SPJ-1.6`) increasingly mimic investigative journalism layouts.
+3. **Native advertising cloaking**: Sponsored advertorials (`SPJ-3.2`) increasingly mimic investigative journalism layouts.
 
 If an epistemic network relies on hardcoded seeds, the network is trivially vulnerable to **Covert Ingestion Capture**.
 
@@ -53,7 +54,7 @@ Where:
 
 In a healthy newsroom covering world events, economics, science, and culture, token frequency is widely distributed across thousands of distinct concepts. **Topic entropy is high ($H \ge 0.70$)**.
 
-When an outlet pivots to commercial promotion, sponsored native ads, or astroturfing, specific branded keywords (e.g., *"pizza"*, *"order"*, *"coupon"*, *"discount"*) consume 30% to 50% of the total token distribution. **Topic entropy collapses ($H < 0.30$)**.
+When an outlet pivots to commercial promotion, sponsored native ads, or astroturfing, specific branded keywords (e.g., *"pizza"*, *"order"*, *"coupon"*, *"discount"*) consume 30% to 50% of the total token distribution. **Topic entropy collapses ($H < 0.30$)**. *(In live `credence/pipeline/entropy.py`, Credence further multiplies normalized entropy by $(1 - C_{\text{top3}})$ and a length-invariant MATTR factor.)*
 
 ### Topic Entropy ($H$) & Concentration ($C_{\text{top3}}$) Thresholds
 
@@ -139,7 +140,7 @@ $$F_j = 0.35 (1.0 - \bar{S}_j/100) + 0.25 G_j + 0.20 H_{\text{topic}} + 0.20 T_{
 
 What happens when a compromised feed is encountered by a 13-node P2P mesh cluster?
 
-1. **Node 1** polls the feed, runs Gemini 3.7 Flash, and detects collapsed entropy ($H=0.22$) and high suspicion ($\bar{S} = 78.5$).
+1. **Node 1** polls the feed, runs Gemini 4 Hydrogen, and detects collapsed entropy ($H=0.22$) and high suspicion ($\bar{S} = 78.5$).
 2. **Node 1 signs a RFC 8785 `FEED_HEALTH_RECORD`** and gossips it across the small-world lattice.
 3. **Nodes 2..13 verify the grounded quotes in 0 LLM tokens ($0.00 cost)**.
 4. **Bayesian consensus triggers an automatic eviction across the entire mesh in seconds**.
@@ -159,11 +160,11 @@ credence feed discover https://arstechnica.com
 # Pre-flight forensic inspection (calculates H_topic and F_j)
 credence feed inspect https://example.com/rss.xml
 
-# View live dynamic quality rankings
-credence feed health
+# View live dynamic feed subscriptions & status
+credence feed status
 
 # Generate daily morning epistemic digest
-credence digest --format terminal
+credence digest --hours 24
 ```
 
 Or explore the interactive in-browser simulator on the 🎮 **[Credence Playground](https://docs.credence.run/#docs/playground)**.

@@ -4,8 +4,9 @@ title: 'Taming the 10-Second Cold Start: How We Cut Python Cloud Run Startup by 
 description: Forensic teardown of Python serverless boot bottlenecks, unmasking the
   silent Poetry tax, and unlocking sub-2.5s scale-to-zero cold starts.
 since_version: v1.15.0
-verified_version: v2.33.1
+verified_version: v2.34.1
 last_verified: 2026-12-20
+last_edited: 2026-12-20
 ---
 
 # Taming the 10-Second Cold Start: How We Cut Python Cloud Run Startup by 80% at $0.00 Idle Cost
@@ -112,7 +113,7 @@ RUN python -m compileall -q /app/.venv /app/credence
 All `.py` files across our application and `site-packages` are now baked into the container image as optimized `.pyc` bytecode files. At runtime, CPython maps them directly from disk memory pages without parsing source code.
 
 ### 4. Lazy Dependency Graph Deferral
-In `credence/server/app.py`, we audited all top-level imports. Heavy scraping engines like `trafilatura` and `playwright` were moved inside the tool handlers where they are actually used:
+In `credence/server/app.py` (and the modular `credence/server/mcp/eval_tools.py` handlers), we audited all top-level imports. Heavy scraping engines like `trafilatura` and `playwright` were moved inside the tool handlers where they are actually used:
 
 ```python
 # Before (Top-Level - 2,860ms import penalty):
@@ -131,10 +132,10 @@ This dropped `import credence.server.app` latency from **2,860ms down to 1,460ms
 We replaced the loose 10-second TCP probe with an aggressive 2-second HTTP probe against our ultra-lean `/health` endpoint:
 ```hcl
 startup_probe {
-  initial_delay_seconds = 1
+  initial_delay_seconds = 0
   period_seconds        = 2
   timeout_seconds       = 2
-  failure_threshold     = 5
+  failure_threshold     = 30
   http_get {
     path = "/health"
     port = 8000

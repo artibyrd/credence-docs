@@ -2,13 +2,14 @@
 title: 'Poe’s Law and the Satire Cloak: Teaching an AI When NOT to Be a Pedant'
 description: The comedy and mathematics of detecting satire without letting malicious actors hide factual defamation and commercial astroturfing behind 'it’s just a joke.'
 since_version: v1.0.0
-verified_version: v2.33.1
+verified_version: v2.34.1
 last_verified: 2026-12-20
 date: '2026-08-19'
 series: 'The Wetware Chronicles'
 genre: 'satirical-empiricism'
 rule_id: 'SPJ-42.0'
 author: The Credence Epistemic Security Group
+last_edited: 2026-12-20
 ---
 
 # Poe’s Law and the Satire Cloak: Teaching an AI When NOT to Be a Pedant 🎭
@@ -30,7 +31,9 @@ Conversely, if a bad actor publishes a defamatory smear alleging a political can
 
 In Credence, we solved this dual challenge with **The Satire Cloaking Invariant**.
 
-![Figure 1.1: Poe's law satire safeguard vs SPJ-1.6 mandatory factual allegation override decision tree](assets/illustrations/poes-law-and-the-satire-cloak.svg)---
+![Figure 1.1: Poe's law satire safeguard vs SPJ-1.6 mandatory factual allegation override decision tree](assets/illustrations/poes-law-and-the-satire-cloak.svg)
+
+---
 
 ## 🛑 The "It's Just a Prank, Bro" Attack Vector
 

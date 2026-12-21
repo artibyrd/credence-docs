@@ -1,11 +1,12 @@
 ---
 title: 'The Art of Not Over-Engineering AI Trust: Why Simple Heuristics Beat Complex Moats'
-description: Why combining 46 regex heuristics with calibrated reasoning models outperforms fragile, bloated AI architectures.
+description: Why combining deterministic regex heuristics with calibrated reasoning models outperforms fragile, bloated AI architectures.
 since_version: v1.12.0
-verified_version: v2.33.1
+verified_version: v2.34.1
 last_verified: 2026-12-20
 sidebar:
   order: 20
+last_edited: 2026-12-20
 ---
 
 # The Art of Not Over-Engineering AI Trust: Why Simple Heuristics Beat Complex Moats
@@ -26,11 +27,11 @@ Rather than throwing expensive LLMs at every string of text, Credence processes 
 
 Inbound Web Article
 Tier 1: Offline Regex Heuristics (0 tokens, <2ms)
-- 46 deterministic patterns (clickbait, superlatives)
+- Deterministic patterns (clickbait, superlatives, ethics cues)
 - Instantly filters obvious spam & pristine wire news
 (Boundary Score: 15 < S < 65)
 Tier 2: Calibrated Thinking Engine (`gemini-4-hydrogen`, `low` thinking)
-- `$0.1357 / 1k` commercial API equivalent (`$0.00` via Antigravity harness)
+- $0.1357 / 1k commercial API equivalent ($0.00 via Antigravity harness)
 - Extracts syllogistic premises & verifies DOM quotes ($G=1.0000$)
 (High-Stakes / Medical / SEC)
 Tier 3: Escalation Forensic Gauntlet (4,096 Tokens)
@@ -53,7 +54,7 @@ Running regex evaluations takes $<2\text{ms}$. By the time a traditional multi-a
 
 ## The Pareto Frontier of Truth
 
-By pairing ultra-fast deterministic heuristics with calibrated `thinkingLevel` reasoning on demand, Credence achieves **`1.0000` (100%) precision** and **`G = 1.0000` verbatim DOM grounding** on the `v2.26.0` synthetic calibration sweep (`data/benchmarks/tournament_v2_26_results.json`) at `$0.1357 / 1k` commercial API equivalent. True engineering elegance is not about how many moving parts you can add—it is about how many you can remove while making the system unbreakable.
+By pairing ultra-fast deterministic heuristics with calibrated `thinkingLevel` reasoning on demand, Credence achieves **1.0000 (100%) precision** and **G = 1.0000 verbatim DOM grounding** on the v2.26.0 synthetic calibration sweep (`data/benchmarks/tournament_v2_26_results.json`) at $0.1357 / 1k commercial API equivalent. True engineering elegance is not about how many moving parts you can add—it is about how many you can remove while making the system unbreakable.
 
 ---
 ## Simplicity as an Epistemic Defense

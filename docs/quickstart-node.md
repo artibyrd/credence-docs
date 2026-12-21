@@ -2,8 +2,9 @@
 title: "Quickstart: Sovereign Node & Coordinator (Full-Stack Hosting)"
 description: "Host a sovereign Credence node, manage mempool queues, germinate cryptographic keys, and unlock the browser Admin Command Deck in under 5 minutes."
 since_version: v2.22.0
-verified_version: v2.33.1
+verified_version: v2.34.1
 last_verified: 2026-12-20
+last_edited: 2026-12-20
 ---
 
 # Quickstart: Sovereign Node & Coordinator (Full-Stack Hosting) 🏛️
@@ -19,10 +20,10 @@ A **Sovereign Node** is a self-hosted, independent coordinator where you own you
 When you host a node:
 
 1. **Hosts the Open Mempool Queue**: Exposes `/api/queue/*` REST endpoints allowing local or remote volunteer workers to claim bounties and submit signed evaluations.
-2. **Maintains the Verification Store**: Persists audits, signed receipts (**attestations**), and worker stats/quality scores in a local SQLite database using WAL (Write-Ahead Logging for concurrent reads/writes) at `data/credence.db` (override via `DB_PATH`, which automatically updates `DATABASE_URL` unless `DATABASE_URL` is set explicitly), or managed PostgreSQL via `DATABASE_URL` (see [PostgreSQL Cloud Scaling](operations/postgresql-cloud-scaling.md)).
-3. **P2P Mesh Peering & Gossip**: By default, `credence serve` stays single-port HTTP (`:8000`). When you want multi-node federation (independent nodes sharing verified receipts without a central authority), run a separate `credence mesh start --port 8765` process for peer-to-peer **gossip** (sharing signed receipts with neighboring nodes) over a Watts-Strogatz small-world graph (a sparse peer network connecting nodes in a few hops).
-4. **Hosts the Admin Command Deck**: Serves a local browser dashboard (`http://localhost:8000/credence.nexus/#admin` — `/credence.nexus/` is the embedded local UI route — or your own domain) to inspect token burn rates, adjust daily spending circuit breakers, view peer topologies, and manage RSS feeds.
-5. **Runs Autonomous Feed Sifting & Curiosity Loop**: Enabled by default (`CREDENCE_SIFTER_ENABLED=true`, `CREDENCE_BOREDOM_ENABLED=true` — opt out with `=false`), background loops sift monitored RSS/Atom feeds against promotional **astroturfing** (fake grassroots marketing) and **topic entropy collapse** (when a publication narrows into repetitive promotional topics). When idle, a bounded curiosity loop ("boredom engine") explores linked topics (see [Boredom & Root Expansion Protocol](protocols/boredom-and-root-expansion.md)); both respect your daily [Token Governor](protocols/token-governor.md) cap (`$0.15/day` on default `ECONOMY`, pausing autonomous LLM calls at `$0.105` spent).
+2. **Maintains the Verification Store**: Persists audits, signed receipts (**attestations**), and worker stats/quality scores in local SQLite WAL at `data/credence.db` (override via `DB_PATH`, which derives `DATABASE_URL` unless set explicitly), or PostgreSQL via `DATABASE_URL` (see [PostgreSQL Cloud Scaling](operations/postgresql-cloud-scaling.md)).
+3. **P2P Mesh Peering & Gossip**: By default, `credence serve` stays single-port HTTP (port 8000). For multi-node federation, run a separate `credence mesh start --port 8765` process for peer-to-peer **gossip** over a Watts-Strogatz small-world graph.
+4. **Hosts the Admin Command Deck**: Serves a local browser dashboard (`http://localhost:8000/credence.nexus/#admin`) to inspect token burn rates, adjust daily spend circuit breakers, view peer topologies, and manage RSS feeds.
+5. **Runs Autonomous Feed Sifting & Curiosity Loop**: Enabled by default (`CREDENCE_SIFTER_ENABLED=true`, `CREDENCE_BOREDOM_ENABLED=true`), background loops sift RSS/Atom feeds against astroturfing and topic entropy collapse. Both respect the daily [Token Governor](protocols/token-governor.md) cap ($0.15/day on default `ECONOMY`, pausing autonomous LLM calls at $0.105 spent).
 
 ---
 
@@ -31,7 +32,7 @@ When you host a node:
 Credence coordinator nodes are lightweight (with a zero-build static Web UI), running on anything from a $35 Raspberry Pi to serverless cloud infrastructure.
 
 > [!NOTE]
-> **Prerequisites:** Option A (Linux/macOS; on Windows use WSL2 [Windows Subsystem for Linux] or Option B Docker) requires `git`, Python 3.12+, [`poetry`](https://python-poetry.org/) (Python dependency manager), and [`just`](https://github.com/casey/just) (command runner like `make`) — Tiers 1–2 use `uv` for zero-install CLI runs, while running from a cloned repo uses `poetry` + `just`. Option B requires only [Docker](https://docs.docker.com/get-docker/). Option C requires `git`, the [`gcloud` CLI](https://cloud.google.com/sdk/docs/install), and [Terraform](https://developer.hashicorp.com/terraform/install) (Infrastructure-as-Code tool).
+> **Prerequisites:** **Option A** (Linux/macOS; WSL2 on Windows) needs `git`, Python 3.12+, [`poetry`](https://python-poetry.org/), and [`just`](https://github.com/casey/just). **Option B** needs only [Docker](https://docs.docker.com/get-docker/). **Option C** needs `git`, [`gcloud`](https://cloud.google.com/sdk/docs/install), and [Terraform](https://developer.hashicorp.com/terraform/install).
 
 :::tabs
 === Option A: Local Source Ignite (Linux & macOS)
@@ -59,7 +60,7 @@ just dev
 
 * **Optional LLM keys & `.env` tuning (at repo root — restart server after editing):**
   - **Zero LLM spend (default):** Leave LLM keys unset (and unset shell keys), or set `CREDENCE_PROFILE=offline` for `$0.00` local rule-based heuristics (note: `CREDENCE_PROFILE=offline` alone does **not** block outbound URL/RSS/seed traffic — see [Strictly Air-Gapped Boot](#strictly-air-gapped-boot) below).
-  - **Valid `CREDENCE_PROFILE` presets:** `offline` (`$0`), `free` (Gemini free-tier 250k tokens/day — does not stop billing on paid keys), `economy` (`$0.15/day`, default), `balanced` (`$0.50/day`), and `ultra` (`$5.00/day`).
+  - **Valid `CREDENCE_PROFILE` presets:** `offline` ($0), `free` (Gemini free-tier 250k tokens/day — does not stop billing on paid keys), `economy` ($0.15/day, default), `balanced` ($0.50/day), and `ultra` ($5.00/day).
   - **Disable background loops:** Add `CREDENCE_SIFTER_ENABLED=false` and `CREDENCE_BOREDOM_ENABLED=false` to `.env` to turn off the background RSS sifter and curiosity loops (otherwise they run up to the 70% spend stop / 30% headroom breaker — `$0.105/day` on `ECONOMY`).
   - **Cloud LLM (`.env`):** Add `GEMINI_API_KEY="<your-gemini-api-key>"` (or another supported provider key).
   - **Local Ollama (`.env`, `$0.00` API spend; install [Ollama](https://ollama.com/) and run `ollama pull llama3.1:8b` first):** Add each variable on its own line:
@@ -121,7 +122,10 @@ terraform apply
 
 ### Verify Your Node Is Healthy & Run a Test Audit
 
-Once your node is running (for Option A, open a second terminal inside the `credence/` repo folder if running `just dev` in the foreground; for Option B Docker's first boot, wait ~5–10 seconds for auto-germination or watch `docker logs -f credence-node`; for Option C Cloud Run, replace `http://localhost:8000` with your deployed Cloud Run URL printed in Terraform's outputs after `terraform apply`), verify `/health` (on Windows PowerShell, use `curl.exe -fsS` or open the URL in a browser):
+Once your node is running, verify `/health` (replace `http://localhost:8000` with your Cloud Run URL for Option C; on Windows PowerShell use `curl.exe -fsS` or open the URL in a browser):
+
+- **Option A:** Open a second terminal inside `credence/` while `just dev` stays in the foreground.
+- **Option B:** Wait ~5–10 seconds on first boot for auto-germination, or watch `docker logs -f credence-node`.
 
 ```bash
 curl -fsS http://localhost:8000/health
@@ -162,16 +166,25 @@ docker exec credence-node credence germinate --no-mesh
 In under 5 seconds, germination automatically:
 1. **Mints an Ed25519 Cryptographic Identity**: Creates your node's sovereign public/private signing keypair at `data/node_identity.key` (configurable via `NODE_KEY_PATH` or `CREDENCE_NODE_KEY_PEM`).
 2. **Seeds Bundled Genesis Attestations ($0.00 Spend)**: Loads 50+ pre-evaluated canonical articles and ethical taxonomy rubrics directly into `data/credence.db` with zero API token spend (passing `--no-mesh` keeps local bundled starter audits while skipping external public seed sync).
-3. **Adds 24 Starter Feeds**: Populates initial RSS/Atom feeds across technology, civic policy, and science journals (inspect feeds via `poetry run credence feeds list` or `docker exec credence-node credence feeds list`; manage custom feeds in [Zero-Trust Feed Sifting Walkthrough](walkthroughs/02-zero-trust-feed-sifting.md) and customize ethics YAML rules via the [Taxonomy Engineering Cookbook](cookbooks/taxonomy-engineering.md)).
+3. **Adds 26 Starter Feeds**: Populates initial RSS/Atom feeds across technology, civic policy, and science journals (inspect feeds via `poetry run credence feeds list` or `docker exec credence-node credence feeds list`; manage custom feeds in [Zero-Trust Feed Sifting Walkthrough](walkthroughs/02-zero-trust-feed-sifting.md) and customize ethics YAML rules via the [Taxonomy Engineering Cookbook](cookbooks/taxonomy-engineering.md)).
 
 ---
 
 ## 🔐 Operator Security & Unlocking the Browser Admin Deck
 
-To protect your node from unauthorized mutation, Credence defaults to fail-closed production mode (`ENV=production`, with zero hardcoded dev keys) and enforces **Bearer token** authentication (`CREDENCE_ADMIN_API_KEY`) or cryptographically verified Cloudflare Access RS256 JWTs (`Cf-Access-Jwt-Assertion` verified against `CREDENCE_CF_ACCESS_TEAM_DOMAIN` and `CREDENCE_CF_ACCESS_AUD`) on all administrative endpoints. Local loopback requests are **not** implicitly trusted unless you explicitly opt in with both `ENV=development` and `CREDENCE_TRUST_LOOPBACK=1`.
+To protect your node from unauthorized mutation, Credence defaults to fail-closed production mode (`ENV=production`, with zero hardcoded dev keys). Admin endpoints require either a Bearer token (`CREDENCE_ADMIN_API_KEY`) or a verified Cloudflare Access RS256 JWT (`Cf-Access-Jwt-Assertion`).
+
+Loopback requests are **not** implicitly trusted unless you explicitly set both `ENV=development` and `CREDENCE_TRUST_LOOPBACK=1`. *(Cloudflare Access JWTs validate against `CREDENCE_CF_ACCESS_TEAM_DOMAIN` and `CREDENCE_CF_ACCESS_AUD`.)*
 
 > [!IMPORTANT]
-> **Network Exposure Boundary:** `CREDENCE_ADMIN_API_KEY` (or verified Cloudflare Access JWTs) gates administrative routes (`/api/admin/*`, `/api/db/*`, budget/feed mutators) and operator-only actions. Over HTTP, `/mcp` and `/sse` expose **only** the public read-only and mempool allowlist: anonymous callers can query cached receipts, enqueue rate-limited Mempool Audit Jobs (`credence_check_url` returns `queued` if no volunteer worker finishes in time — never triggering paid coordinator LLM fallback), run unsigned `$0.00` offline heuristics (`credence_evaluate_text`), or submit caller-signed attestations over server-captured snapshots (`credence_verify_and_anchor`). Administrative, cost, feed, and mesh-submission MCP tools are disabled on HTTP/SSE (available only in local `stdio` mode). For private team nodes, bind `--host 127.0.0.1` (or Docker `-p 127.0.0.1:8000:8000`) or place your node behind a reverse proxy (a gateway server adding HTTPS and auth, like Nginx/Caddy), VPN/Tailscale, or private cloud firewall — and keep `MAX_DAILY_BUDGET_USD` set as a quota safety net.
+> **Network Exposure Boundary:** `CREDENCE_ADMIN_API_KEY` (or verified Cloudflare Access JWTs) gates administrative routes (`/api/admin/*`, `/api/db/*`, budget/feed mutators). Over HTTP, `/mcp` and `/sse` expose only the public read-only and mempool allowlist — bind `--host 127.0.0.1` for private team nodes or place behind a reverse proxy, VPN, or firewall.
+
+<details>
+<summary>Details: Public HTTP MCP allowlist vs. local <code>stdio</code></summary>
+
+Anonymous HTTP/SSE callers can query cached receipts, enqueue rate-limited Mempool Audit Jobs (`credence_check_url` returns `queued` if no worker finishes in time — never triggering paid coordinator LLM fallback), run unsigned $0.00 offline heuristics (`credence_evaluate_text`), or submit caller-signed attestations (`credence_verify_and_anchor`). Admin, cost, feed, and mesh-submission MCP tools are disabled on HTTP/SSE and available only in local `stdio` mode.
+
+</details>
 
 ### 1. Locate Your Operator Admin Token
 
@@ -238,7 +251,14 @@ Your team's audits stay in your node's own database (`data/credence.db`). Runnin
 
 ### Strictly Air-Gapped Boot
 
-Completely offline (zero outbound traffic): while `credence serve` never opens persistent P2P gossip WebSockets, its startup hook on an empty DB still performs a one-time HTTPS genesis seed sync and starts background RSS/curiosity loops unless disabled (`MESH_ENABLED=false` and `--no-mesh` disable that startup HTTPS seed-node sync as well as mesh discovery). Pre-install while online, disconnect, then configure all 4 offline environment variables (`CREDENCE_PROFILE=offline`, `MESH_ENABLED=false`, `CREDENCE_SIFTER_ENABLED=false`, `CREDENCE_BOREDOM_ENABLED=false`) **before** starting the server (see [Air-Gapped & Ad-Hoc Mesh Tutorial](tutorials/07-air-gapped-and-adhoc-mesh.md)):
+To run completely offline with zero outbound traffic, disable the startup HTTPS seed sync and background RSS/curiosity loops before starting `credence serve` (see [Air-Gapped & Ad-Hoc Mesh Tutorial](tutorials/07-air-gapped-and-adhoc-mesh.md)).
+
+Pre-install while online, disconnect, then set all four offline variables before booting (pair with `--no-mesh` on `credence germinate`):
+
+- `CREDENCE_PROFILE=offline`
+- `MESH_ENABLED=false`
+- `CREDENCE_SIFTER_ENABLED=false`
+- `CREDENCE_BOREDOM_ENABLED=false`
 
 **Air-Gapped Option A (Source):**
 ```bash
@@ -271,7 +291,7 @@ docker run -d --name credence-node -p 127.0.0.1:8000:8000 -v ~/.credence-node:/a
 * **Volunteer Workers:** Attach local or team workers directly to your coordinator's mempool (from a cloned repo you can use `poetry run credence worker`; Docker-only users without `uv` can install `uv` or run the containerized worker shown in the [Worker Quickstart](quickstart-worker.md) — inside Docker on macOS/Windows Desktop, pass `--node http://host.docker.internal:8000` literally instead of `localhost`, or see the [Docker Guide](operations/vendor-agnostic-self-hosting-and-docker.md) for Linux host networking):
 
 ```bash
-# Requires Ollama running locally with `ollama pull llama3.1:8b` (or use --model google/gemini-3.8-flash with GEMINI_API_KEY + --max-jobs 10); use localhost for a local node
+# Requires Ollama running locally with `ollama pull llama3.1:8b` (or use --model google/gemini-4-hydrogen with GEMINI_API_KEY + --max-jobs 10); use localhost for a local node
 uvx --from git+https://github.com/artibyrd/credence credence worker --node http://<your-node-host>:8000 --model ollama/llama3.1:8b --key-file ~/.credence/worker.key
 ```
 

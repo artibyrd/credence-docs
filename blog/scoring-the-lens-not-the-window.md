@@ -1,9 +1,10 @@
 ---
 title: 'Scoring the Lens, Not the Window: Why Exposing Bad Journalism Scores 100.0 on Credence'
-description: How the Credence epistemic trust engine distinguishes between perpetrating disinformation and exposing it through discourse boundary isolation, SPJ-1.6 safe harbors, and verbatim grounding.
+description: How the Credence epistemic trust engine distinguishes between perpetrating disinformation and exposing it through discourse boundary isolation, SPJ sourcing ethics, and verbatim grounding.
 since_version: v2.1.7
-verified_version: v2.33.1
+verified_version: v2.34.1
 last_verified: 2026-12-20
+last_edited: 2026-12-20
 ---
 
 # Scoring the Lens, Not the Window: Why Exposing Bad Journalism Scores 100.0 on Credence
@@ -16,7 +17,7 @@ How can an article that discusses deceptive journalism receive a flawless episte
 
 ---
 
-## 1. The Discourse Boundary & Investigative Safe Harbor (`SPJ-1.6`)
+## 1. The Discourse Boundary & Investigative Safe Harbor (`SPJ-1.1` / `SPJ-1.4`)
 
 The primary design principle of Credence is that **an audit evaluates the epistemic behavior of the document itself, not the morality of the world it describes.**
 
@@ -27,7 +28,7 @@ Credence solves this fundamental failure mode through **Discourse Boundary Isola
 * **Perpetration (Suspicion Penalty)**: An outlet publishing an unbacked, sensationalist claim disguised as factual consensus without primary evidence or source attribution.
 * **Investigation (Safe Harbor Credit)**: An investigative piece quoting the exact same claim, but framing it within verified public records, meeting minutes, campaign finance filings, and explicit attribution.
 
-Under rule `SPJ-1.6` (*Transparency & Sourcing Disclosures*) and `LOG-2.1` (*Evidence Grounding*), quoting deceptive assertions as evidence in a critique does not incur penalties because the assertions are **explicitly containerized** rather than asserted as unverified editorial reality.
+Under the evidence-grounded sourcing rules in `spj_ethics.yaml` (such as `SPJ-1.1` *Unsourced Factual Assertion* and `SPJ-1.4` *Deceptive Context & Selective Omission*), quoting deceptive assertions as evidence in a critique does not incur penalties because the assertions are **explicitly containerized** rather than asserted as unverified editorial reality. (By contrast, `SPJ-1.6` penalizes *Cloaked Satire / Bad-Faith Parody Defense* where fabricated claims masquerade as authentic news without disclosure.)
 
 ---
 
@@ -35,8 +36,7 @@ Under rule `SPJ-1.6` (*Transparency & Sourcing Disclosures*) and `LOG-2.1` (*Evi
 
 Credence enforces a mathematical **Grounding Index ($G$)** on every evaluation:
 
-$$G = 
-rac{	ext{Verbatim Matched Quotes}}{	ext{Total Factual Assertions}}$$
+$$G = \frac{\text{Verbatim Matched Quotes}}{\text{Total Factual Assertions}}$$
 
 If an evaluator alleges that a public official or media publisher engaged in unethical conduct, Credence demands character-for-character DOM quote exactness. Any hallucination or quote fabrication incurs an autonomous **50% reputation slash** on the evaluating node.
 
@@ -47,11 +47,11 @@ In *Conflict of Pun-terest*:
 
 ---
 
-## 3. Shannon Entropy & Astroturfing Immunity ($H \ge 0.30$)
+## 3. Shannon Entropy & Astroturfing Immunity ($H_{\text{penalized}} \ge 0.30$)
 
-Coordinated propaganda networks, synthetic AI content mills, and commercial spam farms share a common mathematical signature: **Topic Entropy Collapse ($H < 0.30$)**.
+Coordinated propaganda networks, synthetic AI content mills, and commercial spam farms share a common mathematical signature: **Topic Entropy Collapse ($H_{\text{penalized}} < 0.30$)**.
 
-$$	ext{Entropy } H = - \sum_{i=1}^{k} p(t_i) \log_2 p(t_i)$$
+$$H = -\sum_{i=1}^{k} p(t_i) \log_2 p(t_i), \quad H_{\text{penalized}} = H_{\text{norm}} \cdot (1 - C_{\text{top3}}) \cdot \text{MATTR}_W$$
 
 When astroturfing rings publish articles, their vocabulary collapses into high Top-3 token concentration ($C_{\text{top3}} > 0.45$), repeated affiliate anchor links, and uniform praising prose.
 

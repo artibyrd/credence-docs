@@ -3,20 +3,21 @@ title: Introduction & Overview
 description: 'Welcome to Credence: the open epistemic trust engine for AI and the
   web.'
 since_version: v1.0.0
-verified_version: v2.33.1
+verified_version: v2.34.1
 last_verified: 2026-12-20
+last_edited: 2026-12-20
 ---
 
 # Welcome to Credence 🛡️
 
 AI assistants can accidentally trust clickbait articles, repeat promotional hype, or invent fake citations. **Credence** is an open-source **epistemic** (truth-verification) engine that plugs directly into your AI assistant (like Google Antigravity, Claude Desktop, Cursor, or Cline) — auditing web articles, news stories, and research claims for **clickbait, logical fallacies, and deceptive tactics**, and backing every warning with **100% exact verbatim quotes from the original text** so there are zero fabricated citations.
 
-*How it feels in practice:* Paste a news link into Google Antigravity and ask *"Is this article trustworthy?"* — Credence returns a `0–100` suspicion score along with the exact quoted sentences showing any unnamed sources, logical fallacies, or clickbait tactics.
+*How it feels in practice:* Paste a news link into Google Antigravity and ask *"Is this article trustworthy?"* — Credence returns a 0–100 suspicion score with the exact quoted sentences showing unnamed sources, fallacies, or clickbait.
 
-Credence produces **transparent, verifiable receipts** anyone can inspect and connects via **MCP** (Model Context Protocol — an open plugin standard letting AI assistants call external tools). It starts completely free with no account or paid AI **API key** (a developer key for cloud models like Gemini or Claude): connect to our free hosted cloud server, run `$0.00` offline built-in pattern-matching rules (**heuristics**), or optionally plug in your own cloud AI model (**LLM**) or local [Ollama](https://ollama.com/) (free software for running AI models on your computer).
+Credence produces **transparent, verifiable receipts** anyone can inspect and connects via **MCP** (Model Context Protocol, an open plugin standard letting AI apps call external tools). It starts free with no account or paid AI **API key** (developer key for cloud models): use our free hosted server, run $0.00 offline built-in pattern-matching rules (**heuristics**), or plug in your own cloud AI model (**LLM**) or local [Ollama](https://ollama.com/) (free local AI software).
 
 > [!NOTE]
-> 🎮 **New here? Start in 60 seconds (no coding required):** Connect your AI assistant with one link in the **[MCP Quickstart](quickstart-mcp.md)** *(zero downloads in Google Antigravity, Cursor, Cline, and paid Claude Desktop plans; free Claude Desktop plans need a quick free Node.js helper install)*, or try Credence right in your web browser with our **[12 Interactive Playgrounds](playground.md)** (visual demos showing how Credence spots copied articles, caps AI spending, and coordinates a shared network of independent computers) and the **[Conflict of Pun-terest Forensic Case Study Workbench](../blog/conflict-of-pun-terest.md)** — a real local-news audit of *InMaricopa* with live clickable quote evidence and policy reform simulation.
+> 🎮 **Start in 60 seconds (no coding):** Paste one link in the **[MCP Quickstart](quickstart-mcp.md)** *(free Claude Desktop plans need a quick Node.js helper)*. Or explore **[14 Interactive Playgrounds](playground.md)** and the **[Conflict of Pun-terest Case Study](../blog/conflict-of-pun-terest.md)** in your browser.
 
 ---
 
@@ -51,7 +52,7 @@ Credence produces **transparent, verifiable receipts** anyone can inspect and co
 | Website / Server Link | Role |
 | :--- | :--- |
 | **[`credence.run`](https://credence.run)** | Main project hub and public server that shares past fact-checks and coordinates volunteer audits |
-| **`https://mcp.credence.run/mcp`** | Hosted MCP server link you paste into your AI app's settings — don't open in a web browser (only try `https://mcp.credence.run/sse` if an older AI app shows an error) |
+| **`https://mcp.credence.run/mcp`** | Hosted MCP link for AI app settings (legacy fallback: `/sse`) |
 | **[`credence.nexus`](https://credence.nexus)** | Public peer-to-peer mesh map, contributor leaderboard, and admin-only (access-key protected) hosted Admin Deck |
 | **[`credence.report`](https://credence.report/viewer.html)** | Browser receipt viewer for inspecting and verifying signed receipts |
 | **[`docs.credence.run`](https://docs.credence.run)** | This interactive documentation portal and live playgrounds |
@@ -72,7 +73,14 @@ Audits are evaluated against established, public **taxonomy** (categorized ruleb
 * **Deceptive UI Patterns**: Fake countdown urgency, confirmshaming (guilt-tripping opt-out buttons), hidden costs.
 
 ### 3. 🎭 Smart Satire Awareness (Poe's Law)
-Under *Poe's Law* (the internet rule that parody is easily mistaken for sincerity), suspicion scores run on a `0.0` (Clean) to `100.0` (Deceptive) scale (`0.0–15.0` `CLEAN`, `>15.0–40.0` `LOW_SUSPICION`, `>40.0–70.0` `SUSPICIOUS`, `>70.0–100.0` `DECEPTIVE`). Legitimate humor and parody (*The Onion, The Babylon Bee*) are tagged with the explicit `SATIRE_PARODY` classification and scored neutrally (`0.0 / 100.0`), preventing false alarms while signaling downstream AI agents not to treat hyperbole as literal fact. However, bad-faith disinformation attempting to cloak defamatory allegations as "humor" is strictly intercepted.
+Under *Poe's Law* (the internet rule that parody is easily mistaken for sincerity), suspicion scores run from 0.0 (Clean) to 100.0 (Deceptive):
+* `CLEAN`: 0.0–15.0
+* `LOW_SUSPICION`: >15.0–40.0
+* `SUSPICIOUS`: >40.0–70.0
+* `DECEPTIVE`: >70.0–100.0
+* `SATIRE_PARODY`: 0.0 (neutralized for legitimate humor like *The Onion* or *The Babylon Bee*)
+
+Neutralizing real parody prevents false alarms while signaling AI agents not to treat humor as literal fact. Bad-faith disinformation trying to disguise defamatory claims as "humor" is still flagged.
 
 ### 4. 🔏 Tamper-Proof Cryptographic Receipts
 Every evaluation produces a cryptographically signed receipt (also called an **attestation** across these docs), saved in your local database — or in the hosted coordinator's shared **cache** (saved past results) when using our free cloud server — and exportable (via CLI or local mode) as a downloadable `.credence.json` data file signed with **Ed25519** (a digital signature algorithm). Browse public catalog receipts or drag-and-drop your own exported files into [`credence.report/viewer.html`](https://credence.report/viewer.html) (see the [Auditing Walkthrough](walkthroughs/01-auditing-webpages-and-text.md)). Anyone can verify that the score and quoted evidence haven't been altered by anyone who shares it.

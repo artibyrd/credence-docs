@@ -2,10 +2,11 @@
 title: 'Technical Blueprint: Zero-Build Edge Routing and Subdomain Dispatch'
 description: Technical architecture of Cloudflare Anycast edge routing, multi-domain dispatching, and cache tiering across production and dev subdomains.
 since_version: v1.18.0
-verified_version: v2.33.1
+verified_version: v2.34.1
 last_verified: 2026-12-20
 sidebar:
   order: 1
+last_edited: 2026-12-20
 ---
 
 # Technical Blueprint: Zero-Build Edge Routing and Subdomain Dispatch
@@ -62,14 +63,17 @@ All HTML, CSS, and ES Modules are served directly from Cloudflare Pages and KV s
 To maximize edge performance while ensuring documentation changes propagate instantly:
 
 ```javascript
-// Static vector assets and immutable fonts (1 month edge cache)
-if (url.pathname.startsWith('/assets/illustrations/') || url.pathname.endsWith('.svg')) {
-  response.headers.set('Cache-Control', 'public, max-age=86400, s-maxage=2592000, immutable');
-  response.headers.set('CDN-Cache-Control', 'public, s-maxage=2592000');
-} 
-// Dynamic markdown documentation and API endpoints (Zero-cache revalidation)
-else if (url.pathname.endsWith('.md') || url.pathname.startsWith('/api/')) {
-  response.headers.set('Cache-Control', 'public, max-age=0, must-revalidate');
+// Static media assets (non-JSON /assets/*, .svg, .png, .woff2)
+if (isStaticMedia) {
+  resHeaders.set(
+    'Cache-Control',
+    isDev
+      ? 'public, max-age=300'
+      : 'public, max-age=604800, s-maxage=2592000, stale-while-revalidate=86400'
+  );
+} else {
+  // Dynamic docs, HTML, and JSON (always revalidate)
+  resHeaders.set('Cache-Control', 'no-cache, no-store, must-revalidate');
 }
 ```
 
@@ -111,29 +115,3 @@ $ pytest tests/governance/test_docs_integrity.py -k test_edge_wrangler_routes_an
 * 📘 [The Invariant Bible](../invariants.md) — Zero-Build Static Assets & Edge Canonicalization
 * 🏛️ [The 3-Plane Architecture Essay](../../blog/the-three-plane-architecture.md)
 * 🛠️ [Cloud Run Deployment Runbook](../deployment-cloudrun.md)
-
----
-## Zero-Build Edge Routing & Subdomain Dispatch Architecture
-
-The Cloudflare Workers edge router (`_worker.js`) dispatches requests across apex, documentation, report, and organization subdomains without build steps:
-
-| Inbound Domain | Edge Dispatch Destination | Content-Type & Caching Policy |
-| :--- | :--- | :--- |
-| `credence.run` | `web/index.html` | `text/html; max-age=300` |
-| `docs.credence.run` | `credence-docs/index.html` | `text/html; max-age=3600` |
-| `credence.report` | Dynamic attestation viewer | `application/json; max-age=86400` |
-| `*.trust.credence.run` | Multi-tenant organization portal | `text/html; max-age=60` |
-
-```javascript
-// Edge router subdomain extraction in pure ES Module
-export default {
-  async fetch(request, env) {
-    const url = new URL(request.url);
-    const hostname = url.hostname;
-    if (hostname.startsWith("docs.")) {
-      return env.ASSETS.fetch(new Request(`${url.origin}/credence-docs/index.html`));
-    }
-    return env.ASSETS.fetch(request);
-  }
-};
-```

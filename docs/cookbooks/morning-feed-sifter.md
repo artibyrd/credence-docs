@@ -3,8 +3,9 @@ title: Automated Morning Feed Sifter & Epistemic Digest
 description: Setting up zero-trust feed autodiscovery, dynamic quality governance,
   background sifting daemons, and automated executive intelligence briefings.
 since_version: v1.0.0
-verified_version: v2.33.1
+verified_version: v2.34.1
 last_verified: 2026-12-20
+last_edited: 2026-12-20
 ---
 
 # Automated Morning Feed Sifter & Epistemic Digest
@@ -27,42 +28,38 @@ This cookbook shows how to set up an autonomous, zero-trust **Credence Morning F
 Avoid static whitelists. Autodiscover feed endpoints dynamically and verify their topic entropy and editorial grounding before adding them to active ingestion:
 
 ```bash
-# 1. Autodiscover feed candidate endpoints from any target website
-credence feed discover "https://arstechnica.com"
-credence feed discover "https://apnews.com"
+# 1. List subscribed feeds and Sentinel status
+credence feeds list
 
-# 2. Run a pre-flight forensic audit (evaluates topic diversity H_topic and SPJ ethics)
-credence feed inspect "https://arstechnica.com/feed"
-
-# 3. Bootstrap diverse categorized presets (investigative tech, science preprints, regional)
-credence feed bootstrap-presets --category investigative-tech
-credence feed bootstrap-presets --category science-preprints
-
-# 4. Or ignite all 24 presets with 0-token mesh peer adoption in 1 command:
+# 2. Ignite all 26 preset feeds with 0-token mesh peer adoption in 1 command
 credence germinate
 ```
 
+For dynamic endpoint discovery (`credence_discover_feeds`) and pre-flight topic-entropy inspection (`credence_inspect_feed_health`), use the local `stdio` FastMCP tools in Section 7.
+
 ---
 
-## 3. Dynamic Feed Health Governance (\(F_j\))
+## 3. Dynamic Feed Health Governance ($F_j$)
 
 Every subscribed feed is continuously evaluated. Outlets that experience corporate acquisitions, undisclosed commercial astroturfing, or drops in verifiable grounding are autonomously demoted:
 
 $$F_j = 0.35 (1.0 - \bar{S}_j/100) + 0.25 G_j + 0.20 H_{\text{topic}} + 0.20 T_{\text{freshness}}$$
 
-View dynamic feed health rankings at any time:
+View subscribed feed status in the CLI (or inspect pre-flight health via MCP `credence_inspect_feed_health`):
 
 ```bash
-credence feed health
+credence feeds status
 ```
 
-| Feed Title / Channel | Quality (F) | Avg Suspicion | Grounding (G) | Entropy (H) | Status |
-| :--- | :--- | :--- | :--- | :--- | :--- |
-| **ProPublica: Main Feeds** | `0.89` | `4.2` | `100%` | `0.88` | `ACTIVE` |
-| **The Markup: Investigations** | `0.87` | `6.1` | `100%` | `0.84` | `ACTIVE` |
-| **Ars Technica: Lab** | `0.84` | `8.5` | `95%` | `0.81` | `ACTIVE` |
-| **Krebs on Security** | `0.85` | `5.0` | `100%` | `0.82` | `ACTIVE` |
-| **404 Media** | `0.82` | `9.0` | `92%` | `0.79` | `ACTIVE` |
+| Feed Title / Channel | Quality ($F_j$) | Avg Suspicion / Grounding | Entropy ($H$) |
+| :--- | :--- | :--- | :--- |
+| **ProPublica: Main Feeds** | 0.89 | 4.2 / 100% | 0.88 |
+| **The Markup: Investigations** | 0.87 | 6.1 / 100% | 0.84 |
+| **Ars Technica: Lab** | 0.84 | 8.5 / 95% | 0.81 |
+| **Krebs on Security** | 0.85 | 5.0 / 100% | 0.82 |
+| **404 Media** | 0.82 | 9.0 / 92% | 0.79 |
+
+All five outlets above hold `ACTIVE` status ($F_j \ge 0.70$).
 
 ---
 
@@ -80,7 +77,7 @@ credence feeds sentinel list
 credence feeds sentinel enable https://inmaricopa.com/feed/
 
 # 3. Configure custom high-frequency polling interval (e.g. 120 seconds)
-credence feeds sentinel set-interval https://inmaricopa.com/feed/ 120
+credence feeds sentinel set-interval https://inmaricopa.com/feed/ --interval 120
 
 # 4. Disable Sentinel Mode when the intensive observation window concludes
 credence feeds sentinel disable https://inmaricopa.com/feed/
@@ -98,31 +95,27 @@ To ensure Sentinel Mode cannot be exploited by bad actors to bypass organic germ
 
 ---
 
-## 5. Running the Background Sifter Daemon
+## 5. Running the Background Sifter
 
-Launch the real-time sifter daemon as a background systemd service or long-running worker. The daemon uses **Rendezvous Hashing (HRW)** to divide scraping duties across peer nodes, adopting attestations from peer nodes in **0 LLM tokens ($0.00 cost)**:
+Continuous background polling runs inside `credence serve` (enabled unless `CREDENCE_SIFTER_ENABLED=false`). Trigger an on-demand pass anytime, using **Rendezvous Hashing (HRW)** to partition feed work across peers:
 
 ```bash
-# Run sifter daemon with 5-minute polling cycles
-credence sifter --interval 300 --profile balanced
+# Run an immediate sifter cycle (add --burst for aggressive discovery)
+credence sifter --burst
 ```
 
 ---
 
 ## 6. Generating Daily Morning Epistemic Briefings
 
-Generate executive intelligence summaries across 4 categories (Clean Journalism, Rhetorical Fallacies, Deceptive Flags, Satire Alerts, and Compute Savings):
+Generate the terminal briefing covering clean journalism, deceptive flags, satire alerts, and mesh compute savings:
 
 ```bash
-# Display high-contrast terminal briefing
-credence digest --format terminal
-
-# Export to Markdown document for newsletters or static sites
-credence digest --format markdown --output morning_brief.md --hours 24
-
-# Export to JSON for downstream agent workflows
-credence digest --format json --output digest.json
+# Display the 24-hour Morning Epistemic Digest in the terminal
+credence digest --hours 24
 ```
+
+For structured JSON output, call the FastMCP `credence_generate_digest(hours=24)` tool (`stdio`) or read `credence://digest/morning`.
 
 ### Morning Briefing Structure & Sections
 
@@ -162,12 +155,12 @@ credence digest --format json --output digest.json
 
 ## 7. Automating via FastMCP & AI Agents
 
-If you use Claude, Cursor, or autonomous AI agents, you can manage Sentinel sources and generate digests directly through FastMCP 2.0:
+If you use Claude, Cursor, or autonomous AI agents over local `stdio` MCP, manage Sentinel sources and generate digests directly (feed/digest mutators are disabled on public HTTP/SSE):
 
-* **Tool**: `credence_set_feed_sentinel_mode(feed_url="https://inmaricopa.com/feed/", enabled=True, interval_seconds=300)`
+* **Tool**: `credence_set_feed_sentinel_mode(target="https://inmaricopa.com/feed/", enabled=True, interval_seconds=300)`
 * **Tool**: `credence_list_sentinel_sources()`
 * **Tool**: `credence_discover_feeds(target_url="https://apnews.com")`
 * **Tool**: `credence_inspect_feed_health(feed_url="https://example.com/feed.xml")`
 * **Tool**: `credence_generate_digest(hours=24)`
 * **Resource**: `credence://digest/morning`
-* **Resource**: `credence://feeds/sentinels`
+* **Resource**: `credence://feeds/status`

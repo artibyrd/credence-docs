@@ -2,8 +2,9 @@
 title: Defining & Adopting Custom Standards in Credence
 description: Complete operator and researcher handbook for authoring epistemic rule catalogs, executing the synthetic benchmark gauntlet, and achieving autonomous decentralized mesh adoption.
 since_version: v2.16.0
-verified_version: v2.33.1
+verified_version: v2.34.1
 last_verified: 2026-12-20
+last_edited: 2026-12-20
 ---
 
 # Defining & Adopting Custom Standards in Credence
@@ -139,14 +140,14 @@ credence rfc benchmark taxonomies/financial_disclosures.yaml --fixtures fixtures
 ```
 
 Scorecard:
-╭---------------------------- Synthetic Benchmark Gauntlet Scorecard ----------------------------╮
-Metric                | Observed Value | Required Threshold | Status
-F1 Score              | 1.0000         | >= 0.8700          | PASS
-Precision             | 1.0000         | >= 0.9000          | PASS
-Recall                | 1.0000         | >= 0.8500          | PASS
-Golden Control FPR    | 0.0000         | == 0.0000          | PASS
-Verbatim Grounding (G)| 1.00           | == 1.00            | PASS
-✓ Standard Passed Synthetic Benchmark Gauntlet
+
+| Metric | Observed Value | Required Threshold | Status |
+| :--- | :---: | :---: | :---: |
+| F1 Score | 1.0000 | >= 0.8700 | PASS |
+| Precision | 1.0000 | >= 0.9000 | PASS |
+| Recall | 1.0000 | >= 0.8500 | PASS |
+| Golden Control FPR | 0.0000 | == 0.0000 | PASS |
+| Verbatim Grounding (G) | 1.00 | == 1.00 | PASS |
 
 ---
 
@@ -165,7 +166,7 @@ credence rfc vote RFC-001 --approve
 ```
 
 ### FastMCP 2.0 Interface
-AI agents can interact with governance directly through MCP:
+AI agents can inspect RFCs over HTTP/SSE or `stdio`. The authoring tools (`credence_validate_standard`, `credence_benchmark_standard`) are restricted to local `stdio` operator sessions:
 ```python
 # FastMCP Tools
 await mcp.call_tool("credence_list_rfcs", {"tier": "specialist"})

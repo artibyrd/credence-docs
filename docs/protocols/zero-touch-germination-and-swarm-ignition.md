@@ -2,10 +2,11 @@
 title: Zero-Touch Node Germination & Swarm Ignition
 description: 4-stage automated node bootstrap, Ed25519 identity generation, seed sync, and miracle-gro ignition.
 since_version: v1.13.0
-verified_version: v2.33.1
+verified_version: v2.34.1
 last_verified: 2026-12-20
 sidebar:
   order: 7
+last_edited: 2026-12-20
 ---
 
 # Zero-Touch Node Germination & Swarm Ignition
@@ -59,8 +60,8 @@ $ just ignite
 ### Manual CLI Germination
 
 ```bash
-# Execute germination with custom burst audit depth
-$ credence germinate --burst 3 --alias "my-sovereign-node"
+# Execute germination with custom burst audit depth (add --no-mesh for offline isolation)
+$ credence germinate --burst 3 --profile free
 
 # Inspect active node identity and earned reputation
 $ credence identity show
@@ -93,8 +94,14 @@ $ credence identity show
 To launch a distributed multi-node cluster across multiple servers in a single command:
 
 ```bash
-# Initialize and ignite a 5-node local testing swarm
-$ credence ignite --nodes 5 --burst 3
+# Initialize and launch a local multi-node testing swarm (defaults to 13 nodes)
+$ just mesh-up 5
+
+# Run a local germination burst against the node
+$ just germinate 3
+
+# Execute the Sentinel germination integration gauntlet
+$ poetry run pytest tests/integration/test_sentinel_germination_gauntlet.py -v
 ```
 
 | Swarm Ignition Step | Target Duration | Resource Consumption | Operational Status |
@@ -103,50 +110,3 @@ $ credence ignite --nodes 5 --burst 3
 | **2. WebSocket Mesh** | `<500ms` | Form Watts-Strogatz lattice topology | Mesh connected |
 | **3. Miracle-Gro Burst**| `<2.0s` | Audits 3 novel feed items concurrently | Attestations minted |
 | **4. Telemetry Sync** | `<100ms` | Syncs `reports.json` for Web UI | Ready for inspection |
-
----
-## One-Command Swarm Bootstrapping and Ignition
-
-Ignition scripts automate the deployment and peering of multi-node testing clusters in under two seconds.
-
----
-## Formal Subsystem Specification & Verification Matrix
-
-The technical architecture for **Zero Touch Germination And Swarm Ignition** operates according to strict operational parameters and deterministic boundaries:
-
-| Specification Parameter | Nominal Baseline | Peak / Adversarial Threshold | Enforcement Mechanism |
-| :--- | :--- | :--- | :--- |
-| **Evaluation Latency** | `< 15ms` (Cached Attestation) | `< 2.5s` (Cold-Start Flash Reasoning) | Scale-to-Zero Container Optimization |
-| **Grounding Precision ($G$)** | $1.00$ (Character-Exact Match) | $0.90$ (Probationary Boundary) | Verbatim DOM Substring Verification |
-| **Token Headroom Safety** | $\ge 30\%$ Reserved Headroom | $15\%$ (Emergency Throttle Ceiling) | `QUOTA_PRESERVED` Circuit Breaker |
-| **Consensus Quorum** | $N \ge 13$ Nodes ($f=4$) | $3f+1$ Byzantine Cartel Resilience | Weighted Bayesian Consensus Medians |
-
-```python
-# Programmatic verification of subsystem integrity
-from credence.pipeline.scoring import evaluate_grounding_exactness
-
-is_grounded = evaluate_grounding_exactness(
-    source_dom=normalized_html,
-    extracted_quotes=evidence_cards
-)
-assert is_grounded is True
-```
-
----
-## Diagnostic Verification & Invariant Enforcement
-
-To ensure continuous compliance with system invariants, **Zero Touch Germination And Swarm Ignition** is verified using shift-left integration test gates in the continuous integration pipeline:
-
-```bash
-# Execute focused test gate for this subsystem
-$ poetry run pytest tests/integration/test_sentinel_germination_gauntlet.py -v
-```
-
-| Verification Layer | Target Invariant | Execution Frequency | Verification Criterion |
-| :--- | :--- | :--- | :--- |
-| **Hermetic Isolation** | [`inv-hermetic-unit-tests`](/docs/invariants#inv-hermetic-unit-tests) | Pre-commit (<35s) | Zero network I/O & in-memory SQLite state |
-| **Attestation Custody**| [`inv-canonical-json-ed25519`](/docs/invariants#inv-canonical-json-ed25519) | On every evaluation | RFC 8785 canonical bytes & Ed25519 signature |
-| **Grounding Precision**| [`inv-verbatim-grounding`](/docs/invariants#inv-verbatim-grounding) | Continuous | Character-for-character DOM quote exactness ($G=1.00$) |
-| **Interface Parity** | [`inv-4way-parity-symmetric-web`](/docs/invariants#inv-multi-interface-parity)| Release gate | Synchronous CLI, FastMCP, TUI, and Web UI parity |
-
-By structuring verification across these four invariant gates, the Credence ecosystem guarantees total mathematical transparency, financial predictability, and complete architectural sovereignty across all operational environments.

@@ -2,10 +2,11 @@
 title: 'The Galileo Rule: Why Grounded Truth Must Always Defeat Consensus Swarms'
 description: How a single specialist with verbatim DOM citations overrides a 100-node Sybil cartel in Bayesian consensus.
 since_version: v1.12.0
-verified_version: v2.33.1
+verified_version: v2.34.1
 last_verified: 2026-12-20
 sidebar:
   order: 22
+last_edited: 2026-12-20
 ---
 
 # The Galileo Rule: Why Grounded Truth Must Always Defeat Consensus Swarms
@@ -42,7 +43,7 @@ $$\text{Final Verdict} = \max\left(\bar{S}_{\text{consensus}}, S_k \times G_k\ri
 
 Where:
 - $\bar{S}_{\text{consensus}}$ is the expertise-weighted Bayesian median across all peers.
-- $S_k$ is the suspicion score evaluated by specialist node $k$ ($E_k \ge 0.90$).
+- $S_k$ is the suspicion score evaluated by specialist node $k$ (domain authority $E_k \ge 0.70$ in live `credence/mesh/consensus.py`).
 - $G_k \in [0.0, 1.0]$ is the specialist's **verifiable citation grounding ratio**.
 
 | Swarm Consensus Voter | Voter Expertise & Grounding | Submitted Score | Galileo Rule Resolution |
@@ -62,16 +63,14 @@ The Galileo Rule cannot be abused by rogue actors because the override is gated 
 Truth is not a popularity contest. By codifying The Galileo Rule into our mathematical consensus, Credence ensures that evidence always triumphs over noise.
 
 ---
-## Mathematical Formulation of the Galileo Rule
+## Live Consensus Enforcement (Outlier Immunity & Dampening)
 
-The Galileo Rule ensures that an expert node with verified character-for-character citations cannot be outvoted by a majority of ungrounded or compromised generalist nodes:
+In production (`credence/mesh/consensus.py`), the Galileo Rule is implemented as verified-authority outlier immunity over the domain-authority weighted median rather than a raw `max()` override:
 
-$$\text{Consensus} = \begin{cases} 
-S_{\text{expert}} & \text{if } \exists i : (E_i \ge 0.90 \land G_i = 1.00 \land |S_i - \bar{S}| > 30) \\
-\text{WeightedMedian}(S) & \text{otherwise}
-\end{cases}$$
+- A node qualifies as a verified authority when it clears history gates (25+ evaluations, 5+ domains, 14+ days active) and meets `domain_exp >= 0.70`.
+- When that authority submits grounded violations (`grounded_ratio >= 0.80`), the outlier filter shields its score from majority trimming unless divergence-acceleration dampening drops below 0.50 (guarding against a sudden pivot or compromised key).
 
-| Consensus Scenario | Swarm Node Composition | Raw Majority Score | Galileo Rule Final Verdict |
+| Consensus Scenario | Swarm Node Composition | Raw Majority Score | Galileo Rule Outcome |
 | :--- | :--- | :--- | :--- |
-| **Coordinated Smear** | 10 Cartel Nodes ($S=95.0, G=0.0$), 1 Expert ($S=12.0, G=1.00$) | $S=95.0$ (Fake Violation) | **$S=12.0$ (PRISTINE Grounded Pass)** |
-| **Complex Science Claim**| 8 Generalist Nodes ($S=50.0, G=0.3$), 1 Specialist ($S=88.0, G=1.00$)| $S=50.0$ (Ambiguous Pass) | **$S=88.0$ (Definitive Violation Overrule)**|
+| **Coordinated Smear** | 10 Cartel Nodes ($S=95.0, G=0.0$), 1 Expert ($S=12.0, G=1.00$) | $S=95.0$ (Fake Violation) | Expert retained; ungrounded smear fails override |
+| **Complex Science Claim**| 8 Generalist Nodes ($S=50.0, G=0.3$), 1 Specialist ($S=88.0, G=1.00$)| $S=50.0$ (Ambiguous Pass) | Verified grounded specialist shields evidence from trimming |

@@ -2,10 +2,11 @@
 title: Medical & Health Claim Auditing Blueprint
 description: Threat model, PubMed grounding verification, clinical trial taxonomy, and specialist evaluation rubrics for biomedical prose.
 since_version: v1.10.0
-verified_version: v2.33.1
+verified_version: v2.34.1
 last_verified: 2026-12-20
 sidebar:
   order: 2
+last_edited: 2026-12-20
 ---
 
 # Medical & Health Claim Auditing Blueprint
@@ -52,8 +53,8 @@ Medical evaluations enforce strict domain-specific rules from the Institute for 
 ## 3. Example CLI Audit & FastMCP Invocation
 
 ```bash
-# Audit an online health article with clinical specialist profile
-$ credence audit https://example-health-blog.com/miracle-compound-cure --profile ultra --thinking-budget 4096
+# Audit an online health article with the ultra reasoning profile
+$ credence audit https://example-health-blog.com/miracle-compound-cure --profile ultra
 
 # Output:
 # [SUSPICIOUS] Suspicion Score: 78.4 / 100
@@ -88,43 +89,4 @@ Medical disinformation and ungrounded health assertions pose immediate real-worl
 | **Level 3: Observational** | Cohort and case-control studies | $0.60$ | Confounder disclosure & statistical power |
 | **Level 4: Anecdotal** | Testimonials, influencer marketing, preprints | $0.10$ | **Flagged as ungrounded medical claim** |
 
-```python
-from credence.subjects.taxonomy import MedicalTaxonomy
-
-# Inspect clinical claims against the WHO and Cochrane taxonomy registry
-tax = MedicalTaxonomy()
-violations = tax.evaluate_claims(
-    claims=["New berry extract cures diabetes in 48 hours"],
-    verbatim_text=raw_dom_text
-)
-assert len(violations) > 0
-assert violations[0].rule_id == "MED-UNSUBSTANTIATED-CURE"
-```
-
----
-## Biomedical Evidence Grounding and Clinical Trial Verification
-
-Evaluating medical prose requires validating clinical trial identifiers against PubMed and ClinicalTrials.gov registries with $G=1.00$ verbatim citations.
-
----
-## Formal Subsystem Specification & Verification Matrix
-
-The technical architecture for **Health Medical Claims** operates according to strict operational parameters and deterministic boundaries:
-
-| Specification Parameter | Nominal Baseline | Peak / Adversarial Threshold | Enforcement Mechanism |
-| :--- | :--- | :--- | :--- |
-| **Evaluation Latency** | `< 15ms` (Cached Attestation) | `< 2.5s` (Cold-Start Flash Reasoning) | Scale-to-Zero Container Optimization |
-| **Grounding Precision ($G$)** | $1.00$ (Character-Exact Match) | $0.90$ (Probationary Boundary) | Verbatim DOM Substring Verification |
-| **Token Headroom Safety** | $\ge 30\%$ Reserved Headroom | $15\%$ (Emergency Throttle Ceiling) | `QUOTA_PRESERVED` Circuit Breaker |
-| **Consensus Quorum** | $N \ge 13$ Nodes ($f=4$) | $3f+1$ Byzantine Cartel Resilience | Weighted Bayesian Consensus Medians |
-
-```python
-# Programmatic verification of subsystem integrity
-from credence.pipeline.scoring import evaluate_grounding_exactness
-
-is_grounded = evaluate_grounding_exactness(
-    source_dom=normalized_html,
-    extracted_quotes=evidence_cards
-)
-assert is_grounded is True
-```
+Evaluating medical prose validates clinical trial identifiers against PubMed and ClinicalTrials.gov registries with $G=1.00$ verbatim citations. The active YAML catalog lives in `credence/subjects/catalogs/scientific_clinical.yaml`.

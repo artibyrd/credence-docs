@@ -3,8 +3,9 @@ title: Universal Agent Interoperability (Claude, Cursor, Cline, Windsurf)
 description: Connecting Credence FastMCP 2.0 to Claude Desktop, Cursor, Windsurf,
   Cline, LangGraph, and CrewAI without vendor lock-in.
 since_version: v1.0.0
-verified_version: v2.33.1
+verified_version: v2.34.1
 last_verified: 2026-12-20
+last_edited: 2026-12-20
 ---
 
 # Universal Agent Interoperability (Claude, Cursor, Cline, Windsurf)
@@ -79,13 +80,16 @@ In VS Code with the Cline/Roo Code extension:
 Connect autonomous multi-agent pipelines to Credence via the standard MCP SSE transport:
 
 ```python
-from langgraph.prebuilt import ToolNode
+import os
 import httpx
+from langgraph.prebuilt import ToolNode
 
 def credence_audit_tool(url: str) -> dict:
     """Audits a URL against journalistic ethics and logical fallacies."""
+    headers = {"Authorization": f"Bearer {os.environ['CREDENCE_ADMIN_API_KEY']}"}
     with httpx.Client() as client:
-        res = client.post("http://localhost:8000/api/audit", json={"url": url})
+        res = client.post("http://localhost:8000/api/audit", json={"url": url}, headers=headers)
+        res.raise_for_status()
         return res.json()
 
 # Attach tool to LangGraph agent

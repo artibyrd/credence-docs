@@ -2,10 +2,11 @@
 title: 'Launch Parity: The Death of "It Worked in Staging"'
 description: How keyless WIF, identical OCI container images, and 6-phase release gates eliminate staging drift forever.
 since_version: v1.18.0
-verified_version: v2.33.1
+verified_version: v2.34.1
 last_verified: 2026-12-20
 sidebar:
   order: 17
+last_edited: 2026-12-20
 ---
 
 # Launch Parity: The Death of "It Worked in Staging"
@@ -43,7 +44,7 @@ Both environments authenticate via Google Cloud IAM Workload Identity Federation
 - Because there are zero static JSON service account keys, credential leakage between environments is physically impossible.
 
 ### 3. Ephemeral State Parity
-Both Dev and Prod use the exact same async SQLAlchemy 2.0 engine and run identical migration head checks during container startup (`/healthz`). If a migration fails in Dev, deployment halts before touching Prod.
+Both Dev and Prod use the exact same async SQLAlchemy 2.0 engine and run identical migration head checks during container startup (`/health`). If a migration fails in Dev, deployment halts before touching Prod.
 
 ---
 
@@ -61,7 +62,7 @@ The recipe enforces:
 2. Hermetic pre-commit checks pass (`just check`).
 3. Deploys to Dev Cloud Run and runs automated smoke probes (`just deploy-dev`).
 4. Requires human review (the "Mk1 Eyeball").
-5. Deploys to Prod, updates DNS edge routing, and runs `credence doctor`.
+5. Deploys to Prod, updates DNS edge routing, and runs `just doctor`.
 
 By eliminating environment discrepancies at the architectural level, we guarantee that if it works in Dev, it works in Production.
 
@@ -77,22 +78,3 @@ Credence enforces **absolute environment parity**:
 3. **The Human Review Gate ([`inv-mk1-eyeball`](/docs/invariants#inv-mk1-eyeball))**: Every deployment to production requires explicit operator sign-off with verified live preview URLs.
 
 When your deployment pipeline enforces total topological fidelity between staging and production, deployment anxiety disappears. Software that works in Dev works in Prod—every single time.
-
----
-## Diagnostic Verification & Invariant Enforcement
-
-To ensure continuous compliance with system invariants, **Launch Parity The Death Of It Worked In Staging** is verified using shift-left integration test gates in the continuous integration pipeline:
-
-```bash
-# Execute focused test gate for this subsystem
-$ poetry run pytest tests/integration/test_interfaces_isolation.py -v
-```
-
-| Verification Layer | Target Invariant | Execution Frequency | Verification Criterion |
-| :--- | :--- | :--- | :--- |
-| **Hermetic Isolation** | [`inv-hermetic-unit-tests`](/docs/invariants#inv-hermetic-unit-tests) | Pre-commit (<35s) | Zero network I/O & in-memory SQLite state |
-| **Attestation Custody**| [`inv-canonical-json-ed25519`](/docs/invariants#inv-canonical-json-ed25519) | On every evaluation | RFC 8785 canonical bytes & Ed25519 signature |
-| **Grounding Precision**| [`inv-verbatim-grounding`](/docs/invariants#inv-verbatim-grounding) | Continuous | Character-for-character DOM quote exactness ($G=1.00$) |
-| **Interface Parity** | [`inv-4way-parity-symmetric-web`](/docs/invariants#inv-multi-interface-parity)| Release gate | Synchronous CLI, FastMCP, TUI, and Web UI parity |
-
-By structuring verification across these four invariant gates, the Credence ecosystem guarantees total mathematical transparency, financial predictability, and complete architectural sovereignty across all operational environments.

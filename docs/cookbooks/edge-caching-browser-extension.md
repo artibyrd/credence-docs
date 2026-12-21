@@ -2,10 +2,11 @@
 title: 'Cookbook: Browser Extension MV3 Zero-Hop Edge Verification'
 description: Building a Manifest V3 browser extension with IndexedDB local caching, sub-10ms edge verification, and WebCrypto.
 since_version: v1.11.0
-verified_version: v2.33.1
+verified_version: v2.34.1
 last_verified: 2026-12-20
 sidebar:
   order: 5
+last_edited: 2026-12-20
 ---
 
 # Cookbook: Browser Extension MV3 Zero-Hop Edge Verification
@@ -67,8 +68,8 @@ async function verifyActivePage() {
     return;
   }
 
-  // Query Cloudflare Edge
-  const res = await fetch(`https://credence.report/api/v1/receipt/${hashHex}`);
+  // Query Cloudflare Edge read-only badge endpoint (content_sha256 uses sha256: prefix)
+  const res = await fetch(`https://credence.report/api/v1/badge/sha256:${hashHex}`);
   if (res.ok) {
     const receipt = await res.json();
     await chrome.storage.local.set({ [hashHex]: receipt });
@@ -77,48 +78,11 @@ async function verifyActivePage() {
 }
 ```
 
+Edge caching headers are verified by `tests/governance/test_edge_cache_headers.py`.
+
 ---
 
 ## 4. Related Guides
 
-* 🔌 [Building a Zero-Build Browser Extension Guide](../integrations/browser-extension-mv3.md)
-* 📘 [The Invariant Bible](../invariants.md) — Universal 4-Way Feature Parity
-
----
-## Edge Caching and Browser Extension Integration
-
-The browser extension checks local IndexedDB and Cloudflare CDN caches to render credibility badges in under 15 milliseconds.
-
----
-## Technical Reference & Deployment Matrix
-
-| Parameter / Dimension | Configuration Value | Architectural Purpose |
-| :--- | :--- | :--- |
-| **Runtime Environment** | Python 3.12+ (Linux / macOS) | Core epistemic execution kernel |
-| **Transport Protocols** | stdio (Local) & SSE (Remote) | FastMCP 2.0 dual-transport substrate |
-| **State Storage Engine** | SQLAlchemy 2.0 Async (SQLite / Postgres) | Verifiable attestation and snapshot persistence |
-| **Frontend Standard** | Vanilla HTML5 / Native ES Modules | Zero-npm, zero-build client presentation |
-
-```bash
-# Verify system configuration
-$ credence stats
-```
-
----
-## Diagnostic Verification & Invariant Enforcement
-
-To ensure continuous compliance with system invariants, **Edge Caching Browser Extension** is verified using shift-left integration test gates in the continuous integration pipeline:
-
-```bash
-# Execute focused test gate for this subsystem
-$ poetry run pytest tests/governance/test_edge_cache_headers.py -v
-```
-
-| Verification Layer | Target Invariant | Execution Frequency | Verification Criterion |
-| :--- | :--- | :--- | :--- |
-| **Hermetic Isolation** | [`inv-hermetic-unit-tests`](/docs/invariants#inv-hermetic-unit-tests) | Pre-commit (<35s) | Zero network I/O & in-memory SQLite state |
-| **Attestation Custody**| [`inv-canonical-json-ed25519`](/docs/invariants#inv-canonical-json-ed25519) | On every evaluation | RFC 8785 canonical bytes & Ed25519 signature |
-| **Grounding Precision**| [`inv-verbatim-grounding`](/docs/invariants#inv-verbatim-grounding) | Continuous | Character-for-character DOM quote exactness ($G=1.00$) |
-| **Interface Parity** | [`inv-4way-parity-symmetric-web`](/docs/invariants#inv-multi-interface-parity)| Release gate | Synchronous CLI, FastMCP, TUI, and Web UI parity |
-
-By structuring verification across these four invariant gates, the Credence ecosystem guarantees total mathematical transparency, financial predictability, and complete architectural sovereignty across all operational environments.
+* [Building a Zero-Build Browser Extension Guide](../integrations/browser-extension-mv3.md)
+* [The Invariant Bible](../invariants.md) — Universal 4-Way Feature Parity

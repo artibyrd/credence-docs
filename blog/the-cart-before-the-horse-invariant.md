@@ -2,10 +2,11 @@
 title: 'The Cart-Before-the-Horse Invariant: Prerequisite Order of Operations'
 description: Why data models and cryptographic primitives must always precede APIs, UIs, and marketing documentation.
 since_version: v1.13.0
-verified_version: v2.33.1
+verified_version: v2.34.1
 last_verified: 2026-12-20
 sidebar:
   order: 25
+last_edited: 2026-12-20
 ---
 
 # The Cart-Before-the-Horse Invariant: Prerequisite Order of Operations
@@ -83,22 +84,3 @@ In Credence, [`inv-cart-before-horse`](/docs/invariants#inv-cart-before-horse) i
 3. **Shift-Left Reality Testing**: When tests pass on real in-memory data models before the API route is even registered, bugs are snuffed out at the root rather than discovered by baffled users in the browser.
 
 By subordinating cosmetic polish to foundational data integrity, the Cart-Before-the-Horse invariant guarantees that Credence systems are structurally sound from the inside out. Polish is cheap; correct foundation is permanent.
-
----
-## Diagnostic Verification & Invariant Enforcement
-
-To ensure continuous compliance with system invariants, **The Cart Before The Horse Invariant** is verified using shift-left integration test gates in the continuous integration pipeline:
-
-```bash
-# Execute focused test gate for this subsystem
-$ poetry run pytest tests/governance/test_docs_integrity.py -k "test_invariants_registry_and_slug_integrity" -v
-```
-
-| Verification Layer | Target Invariant | Execution Frequency | Verification Criterion |
-| :--- | :--- | :--- | :--- |
-| **Hermetic Isolation** | [`inv-hermetic-unit-tests`](/docs/invariants#inv-hermetic-unit-tests) | Pre-commit (<35s) | Zero network I/O & in-memory SQLite state |
-| **Attestation Custody**| [`inv-canonical-json-ed25519`](/docs/invariants#inv-canonical-json-ed25519) | On every evaluation | RFC 8785 canonical bytes & Ed25519 signature |
-| **Grounding Precision**| [`inv-verbatim-grounding`](/docs/invariants#inv-verbatim-grounding) | Continuous | Character-for-character DOM quote exactness ($G=1.00$) |
-| **Interface Parity** | [`inv-4way-parity-symmetric-web`](/docs/invariants#inv-multi-interface-parity)| Release gate | Synchronous CLI, FastMCP, TUI, and Web UI parity |
-
-By structuring verification across these four invariant gates, the Credence ecosystem guarantees total mathematical transparency, financial predictability, and complete architectural sovereignty across all operational environments.

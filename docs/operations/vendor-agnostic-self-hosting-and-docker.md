@@ -3,8 +3,9 @@ title: 'Operational Guide: Vendor-Agnostic Self-Hosting and Docker'
 description: Comprehensive operational guide for running sovereign Credence nodes
   across Docker Compose, Bare-Metal Linux, VPS, Kubernetes, and non-GCP clouds.
 since_version: v1.18.0
-verified_version: v2.33.1
+verified_version: v2.34.1
 last_verified: 2026-12-20
+last_edited: 2026-12-20
 ---
 
 # Operational Guide: Vendor-Agnostic Self-Hosting and Docker
@@ -19,7 +20,7 @@ Credence requires zero proprietary cloud services. All subsystems interact throu
 
 1. **Database Contract**: Standard async SQLAlchemy 2.0 (`DATABASE_URL`). Seamlessly supports embedded SQLite WAL, PostgreSQL 14+, Neon, AWS Aurora, or Supabase.
 2. **CAS Blob Storage Contract**: Standard S3-compatible API (`S3_ENDPOINT_URL`, `S3_BUCKET_NAME`, `S3_ACCESS_KEY_ID`, `S3_SECRET_ACCESS_KEY`). Works with Cloudflare R2, MinIO, Wasabi, AWS S3, or local POSIX disk storage (`STORAGE_BACKEND=local`).
-3. **Distributed State Contract**: Standard Redis RESP Protocol (`VALKEY_URL` / `REDIS_URL`). Works with Valkey 7+, Redis 7+, Dragonfly, Upstash, or in-memory Python fallback.
+3. **Distributed State Contract**: Standard Redis RESP Protocol (`REDIS_URL`). Works with Valkey 7+, Redis 7+, Dragonfly, Upstash, or in-memory Python fallback.
 
 ---
 
@@ -32,7 +33,8 @@ Ideal for individual researchers, local agents, and air-gapped homelabs:
 # docker-compose.yml
 services:
   credence:
-    image: ghcr.io/artibyrd/credence:latest
+    build: .
+    image: gcr.io/credence-prod-505902/credence-server:latest
     container_name: credence-node
     restart: unless-stopped
     ports:
@@ -41,7 +43,7 @@ services:
     environment:
       - ENV=production
       - CREDENCE_PROFILE=economy
-      - GEMINI_API_KEY=${GEMINI_API_KEY}
+      - CREDENCE_GEMINI_API_KEY=${CREDENCE_GEMINI_API_KEY:-}
       - STORAGE_BACKEND=local
       - SNAPSHOT_DIR=/app/data/snapshots
     volumes:

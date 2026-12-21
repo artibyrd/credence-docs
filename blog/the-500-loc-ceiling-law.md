@@ -2,10 +2,11 @@
 title: 'The 500 LOC Ceiling Law: Why Modularity is the Ultimate Antidote to Complexity'
 description: How enforcing a strict 500 LOC ceiling across Python files, Justfiles, and components prevents technical debt.
 since_version: v1.13.0
-verified_version: v2.33.1
+verified_version: v2.34.1
 last_verified: 2026-12-20
 sidebar:
   order: 24
+last_edited: 2026-12-20
 ---
 
 # The 500 LOC Ceiling Law: Why Modularity is the Ultimate Antidote to Complexity
@@ -23,8 +24,8 @@ To permanently prevent monolith creep, Credence established **The 500 LOC Ceilin
 
 ## The Core Rule of 500 Lines
 
-The invariant is brutally simple:
-> **No single Python source file, Justfile, or UI component script may exceed 500 lines of code (including comments and docstrings).**
+The guideline is brutally simple:
+> **Keep Python source files, Justfiles, and UI component scripts around ~500 lines of code or fewer (soft modularization trigger), backed by a hard 1,000-LOC anti-god-file safety rail in CI.**
 
 | Subsystem Layer | Target File Ceiling | Decoupling Strategy | Architectural Invariant |
 | :--- | :--- | :--- | :--- |
@@ -45,15 +46,16 @@ The invariant is brutally simple:
 
 ## Decoupling in Action: From Monolith to Subpackage
 
-When `credence.pipeline` grew to 850 lines in v1.x, we did not raise the ceiling—we decomposed it into four focused modules:
+When `credence.pipeline` grew to 850 lines in v1.x, we did not raise the ceiling—we decomposed it into focused modules (now evolved into `credence/pipeline/heuristics/` and companion modules):
 
-credence/pipeline/
+`credence/pipeline/`
+
 | Modular Subpackage File | Functional Responsibility | Max Permitted Lines |
 | :--- | :--- | :---: |
 | `__init__.py` | Unified public facade & clean exports | `< 50 LOC` |
-| `scrubber.py` | DOM normalization & entity stripping | `< 250 LOC` |
-| `heuristics.py` | 46 offline regex rules & entropy filters | `< 300 LOC` |
-| `llm_adapter.py` | Frontier reasoning engine bridge | `< 350 LOC` |
+| `scrubber.py` *(now `ingestion/extractor.py`)* | DOM normalization & entity stripping | `< 250 LOC` |
+| `heuristics.py` *(now `heuristics/` package)* | Offline regex heuristics & entropy filters | `< 300 LOC` |
+| `llm_adapter.py` *(now `adapters*.py`)* | Frontier reasoning engine bridge | `< 350 LOC` |
 | `evaluator.py` | Calibrated scoring & saturation metrics | `< 280 LOC` |
 
 Each module has a single responsibility, clear type hints, and independent unit tests.
@@ -62,13 +64,14 @@ Each module has a single responsibility, clear type hints, and independent unit 
 
 ## Enforcing the Ceiling in CI
 
-We codified this law into an automated governance test gate in `tests/governance/test_docs_integrity.py`:
+We codified the hard anti-god-file rail into an automated governance test gate in `tests/governance/test_architecture_governance.py` (`MAX_ANTI_GOD_FILE_LOC = 1000`, while `~500 LOC` serves as our soft internal decomposition trigger):
 
 ```python
-def test_python_and_justfile_500_loc_ceiling():
-    for py_file in Path("credence").rglob("*.py"):
-        lines = len(py_file.read_text().splitlines())
-        assert lines <= 500, f"Violation: {py_file} has {lines} LOC (exceeds 500 LOC ceiling)"
+def test_1000_loc_anti_god_file_safety_rail():
+    for py_file in SRC_ROOT.rglob("*.py"):
+        line_count = len(py_file.read_text(encoding="utf-8").splitlines())
+        if line_count > MAX_ANTI_GOD_FILE_LOC:
+            violating_files.append((f"credence/{rel}", line_count))
 ```
 
 By enforcing modularity as an automated test invariant rather than a polite suggestion, Credence remains clean, maintainable, and agile across generations of contributors.
@@ -96,7 +99,7 @@ $ poetry run pytest tests/governance/test_architecture_governance.py -k "test_10
 
 The 500 LOC Ceiling Law is not a petty formatting style preference; it is a structural architectural immune system. Without a hard ceiling on file length, codebase files inevitably obey the entropy of least resistance: developers append helper functions, extra routes, and ad-hoc mutations until clean single-responsibility files devolve into thousand-line unmaintainable "God Objects".
 
-By establishing a static test gate that hard-fails builds when any Python or Justfile exceeds 500 lines:
+By treating ~500 lines as our decomposition trigger and hard-failing CI above the 1,000-LOC anti-god-file rail:
 1. **Forced Modularization**: Growing files are compelled to split into cleanly decoupled subpackages (`models.py`, `engine.py`, `dispatch.py`) long before complexity becomes unmanageable.
 2. **Cognitive Ergonomics**: Every file fits comfortably inside human short-term memory and inside AI agent context windows without truncation or loss of precision.
 3. **Focused Testability**: Modular subcomponents can be tested in complete isolation, accelerating unit test runs and preventing hidden regressions.

@@ -4,8 +4,9 @@ title: 'The 3-Plane Architecture: Zero-npm Edge, Scale-to-Zero Compute, and Sove
 description: How Credence decouples global Edge delivery, compute inference, and declarative
   infrastructure to achieve $0.00 idle costs and zero supply-chain risk.
 since_version: v1.14.1
-verified_version: v2.33.1
+verified_version: v2.34.1
 last_verified: 2026-12-20
+last_edited: 2026-12-20
 ---
 
 # The 3-Plane Architecture: Zero-npm Edge, Scale-to-Zero Compute, and Sovereign Infra
@@ -22,7 +23,9 @@ When designing **Credence**, we took a radically different architectural path dr
 
 To fulfill these requirements without sacrificing latency, cryptographic verifiability, or multi-cloud portability, we organized the entire ecosystem into **The 3-Plane Architecture**.
 
-![Figure 1.1: 3-Plane decoupled deployment governance across Edge, Compute, and Infrastructure planes](assets/illustrations/the-three-plane-architecture.svg)---
+![Figure 1.1: 3-Plane decoupled deployment governance across Edge, Compute, and Infrastructure planes](assets/illustrations/the-three-plane-architecture.svg)
+
+---
 
 ## Plane 1: The Edge Plane (Cloudflare Workers & Zero-Build Assets)
 
@@ -45,14 +48,14 @@ Because Google Cloud Run requires native `.run.app` Host headers for backend tra
 ```javascript
 // Edge Origin Header Translation
 const backendUrl = new URL(request.url);
-backendUrl.hostname = "credence-server-663899237633.us-central1.run.app";
+backendUrl.hostname = "credence-server-psgqr4nwoq-uc.a.run.app";
 
 const modifiedRequest = new Request(backendUrl.toString(), {
   method: request.method,
   headers: new Headers(request.headers),
   body: request.body
 });
-modifiedRequest.headers.set("Host", "credence-server-663899237633.us-central1.run.app");
+modifiedRequest.headers.set("Host", "credence-server-psgqr4nwoq-uc.a.run.app");
 return fetch(modifiedRequest);
 ```
 
@@ -95,6 +98,7 @@ just tf plan
 | **Protocol Extensibility** | Tied to browser runtime | **Clean FastMCP 2.0 / CLI / REST separation** |
 
 By strictly decoupling the Edge, Compute, and Infrastructure planes, Credence delivers lightning-fast global performance with rock-solid security and minimal operational overhead.
+
 ---
 
 ## 4. The Push-and-Delegate Doctrine & CI/CD Verification Loop
@@ -103,4 +107,4 @@ One of the greatest operational hazards in modern cloud deployment is **dual dep
 
 Under Credence's **Push-and-Delegate Doctrine**:
 1. **Authoritative CI/CD Hand-off**: All multi-plane deployments are delegated strictly to GitHub Actions using keyless Workload Identity Federation (WIF).
-2. **The Verification Gate**: The agent does not declare victory upon `git-sync push`. Instead, it actively monitors remote workflow telemetry (`gh run watch` / `just pipeline watch`) until the deployment run completes with conclusion `success`.
+2. **The Verification Gate**: The agent does not declare victory upon `git push`. Instead, it actively monitors remote workflow telemetry (`gh run watch` / `just ci-watch`) until the deployment run completes with conclusion `success`.

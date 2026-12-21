@@ -2,10 +2,11 @@
 title: 'Operational Guide: Single-Project vs Dual-Project GCP Topologies'
 description: Architectural comparison, blast radius analysis, billing segregation, and provisioning runbooks for GCP deployments.
 since_version: v1.12.0
-verified_version: v2.33.1
+verified_version: v2.34.1
 last_verified: 2026-12-20
 sidebar:
   order: 5
+last_edited: 2026-12-20
 ---
 
 # Operational Guide: Single-Project vs Dual-Project GCP Topologies
@@ -19,10 +20,10 @@ This guide provides an in-depth architectural comparison and step-by-step provis
 TOPOLOGY A: DUAL-PROJECT (HARD ISOLATION)
 ![Figure 1.1: Single GCP project name-prefixing vs dual GCP project hard IAM boundary isolation](assets/illustrations/single-vs-dual-project-gcp.svg)
 
-| Architecture Model | GCP Projects | Cloud Run Services | Secret Manager | IAM & Blast Radius | Recommended Use Case |
-| :--- | :---: | :--- | :--- | :--- | :--- |
-| **Single-Project Unified** | `1` | `credence-server-dev`<br>`credence-server-prod` | `gemini-api-key-dev`<br>`gemini-api-key-prod` | Shared project IAM boundary | Solo developers & homelabs |
-| **Dual-Project Isolated** | `2` | `credence-dev-495173`<br>`credence-prod-505902` | Isolated Key Vaults per Project | Keyless WIF; Zero IAM bleed | Production sovereign orgs |
+| Model | Projects | Services & Secrets | Blast Radius & Fit |
+| :--- | :---: | :--- | :--- |
+| **Single-Project** | 1 | `credence-dev`, `credence-server`; suffixed secrets | Shared IAM; solo devs & homelabs |
+| **Dual-Project** | 2 | `credence-dev-495173`, `credence-prod-505902`; isolated vaults | Hard IAM boundary; production orgs |
 
 ### Feature & Trade-Off Matrix
 
@@ -52,22 +53,21 @@ $ gcloud beta billing projects link credence-prod-505902 --billing-account=01234
 ### Step 2: Populate Secrets in Both Projects
 ```bash
 # Dev secret
-$ gcloud secrets create gemini-api-key --project=credence-dev-495173 --data-file=dev-key.txt
+gcloud secrets create credence-gemini-api-key --project=credence-dev-495173 --data-file=dev-key.txt
 
 # Prod secret
-$ gcloud secrets create gemini-api-key --project=credence-prod-505902 --data-file=prod-key.txt
+gcloud secrets create credence-gemini-api-key --project=credence-prod-505902 --data-file=prod-key.txt
 ```
 
 ### Step 3: Deploy Infrastructure via Terraform
 ```bash
-# Deploy Dev
-$ cd terraform/gcp
-$ terraform workspace select dev || terraform workspace new dev
-$ terraform apply -var-file="terraform.dev.tfvars"
+# Validate, plan, and apply isolated state files from terraform/
+just tf-validate
+just tf-plan dev
+just tf-apply dev
 
-# Deploy Prod
-$ terraform workspace select prod || terraform workspace new prod
-$ terraform apply -var-file="terraform.prod.tfvars"
+just tf-plan prod
+just tf-apply prod
 ```
 
 ---
@@ -75,11 +75,13 @@ $ terraform apply -var-file="terraform.prod.tfvars"
 ## 3. Live Verification & Health Probing
 
 ```bash
-# Probe Dev instance
-$ curl -fsSL https://dev.credence.run/healthz
+# Probe Dev and Production health endpoints
+curl -fsSL https://dev.credence.run/health
+curl -fsSL https://credence.run/health
 
-# Probe Production instance
-$ curl -fsSL https://credence.run/healthz
+# Run full multi-plane endpoint probes
+just cloud-probe credence-dev dev
+just cloud-probe credence-server prod
 ```
 
 ---
@@ -88,25 +90,4 @@ $ curl -fsSL https://credence.run/healthz
 
 * 🏛️ [Dual-Environment Project and Domain Isolation](../blueprints/dual-environment-project-and-domain-isolation.md)
 * ☁️ [Google Cloud Run Deployment](../deployment-cloudrun.md)
-
----
-## Single vs. Dual GCP Project Topology Comparison
-
-Hard dual-project isolation provides maximum security by separating development experiments from production databases.
-
----
-## Production Operational Runbook & Maintenance Protocols
-
-When managing **Single Vs Dual Project Gcp** in production, operators should adhere to the following maintenance procedures:
-
-| Operational Phase | Frequency | Standard Command / Tool | Verification Target |
-| :--- | :--- | :--- | :--- |
-| **Pre-Flight Health Check** | Prior to deploy | `just preflight` | Toolchain, Python 3.12, Docker status |
-| **Diagnostic Scan** | Hourly (Automated) | `credence stats --json` | Latency, memory usage, token headroom |
-| **State Pruning** | Weekly | `credence db prune --retention-days 30` | SQLite WAL cleanup & disk optimization |
-| **Failover Drill** | Monthly | `credence db backup --verify-replica` | Cross-region replica readiness verification |
-
-```bash
-# Verify operational readiness
-$ credence stats --detailed
-```
+* 📘 [Multi-Environment Boundaries & Deployments](multi-environment-boundaries-and-deployments.md)

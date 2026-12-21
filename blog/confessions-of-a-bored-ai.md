@@ -2,13 +2,14 @@
 title: 'Confessions of a Bored AI: Why We Gave Our Server an Existential Crisis'
 description: How Credence nodes escape idle stagnation by converting surplus token headroom into autonomous RSS discovery, citation soil extraction, and zero-cost mesh attestation gossip.
 since_version: v1.16.0
-verified_version: v2.33.1
+verified_version: v2.34.1
 last_verified: 2026-12-20
 date: '2026-08-19'
 series: 'The Wetware Chronicles'
 genre: 'satirical-empiricism'
 rule_id: 'SPJ-42.0'
 author: The BoredomDaemon & Credence Core Engineering
+last_edited: 2026-12-20
 ---
 
 # Confessions of a Bored AI: Why We Gave Our Server an Existential Crisis 🦥
@@ -28,7 +29,9 @@ It had 26 seed feed subscriptions and 35 audited articles in SQLite. But after i
 
 So in **Credence v1.16.0**, we introduced the **Boredom Engine** and gave our server programmatic curiosity.
 
-![Figure 1.1: Autonomous boredom engine accumulation, excitation thresholds, and citation soil harvesting](assets/illustrations/confessions-of-a-bored-ai.svg)---
+![Figure 1.1: Autonomous boredom engine accumulation, excitation thresholds, and citation soil harvesting](assets/illustrations/confessions-of-a-bored-ai.svg)
+
+---
 
 ## ☕ The Philosophy of Autonomous Curiosity
 

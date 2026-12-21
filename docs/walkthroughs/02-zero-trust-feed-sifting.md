@@ -3,10 +3,11 @@ title: 'Feature Walkthrough: Zero-Trust Feed Autodiscovery & Sifting'
 description: End-to-end multi-interface walkthrough for dynamic RSS/Atom autodiscovery,
   pre-flight forensic audits, and real-time sifting daemons.
 since_version: v1.0.0
-verified_version: v2.33.1
+verified_version: v2.34.1
 last_verified: 2026-12-20
 sidebar:
   order: 2
+last_edited: 2026-12-20
 ---
 
 # Feature Walkthrough: Zero-Trust Feed Autodiscovery & Sifting
@@ -25,11 +26,11 @@ Discover syndicated RSS, Atom, and JSON feed endpoints dynamically from any doma
 :::tabs
 === CLI
 ```bash
-# Autodiscover feeds from tech, news, or scientific outlets
-credence feed discover "https://arstechnica.com"
-credence feed discover "https://apnews.com"
-credence feed discover "https://www.nature.com"
+# List registered RSS/Atom feed subscriptions
+credence feeds list
 ```
+
+Autodiscovery runs over local `stdio` FastMCP (`credence_discover_feeds`) or the Python SDK below.
 
 === FastMCP 2.0 (Claude / Cursor)
 ```json
@@ -69,9 +70,11 @@ Audit a candidate feed's semantic topic entropy ($H_{\text{topic}}$) and SPJ eth
 :::tabs
 === CLI
 ```bash
-# Pre-flight forensic audit on a candidate feed URL
-credence feed inspect "https://arstechnica.com/feed"
+# Trigger a sifter ingestion pass (or --burst for aggressive discovery)
+credence sifter --burst
 ```
+
+Pre-flight topic entropy and quality inspection runs over local `stdio` FastMCP (`credence_inspect_feed_health`) or the Python SDK below.
 
 === FastMCP 2.0 (Claude / Cursor)
 ```json
@@ -89,12 +92,14 @@ credence feed inspect "https://arstechnica.com/feed"
 
 === Python SDK
 ```python
-from credence.feeds.inspector import inspect_feed_preflight
+from credence.db import get_async_session
+from credence.feeds.health import run_preflight_feed_audit
 
-report = await inspect_feed_preflight("https://arstechnica.com/feed")
-print(f"Composite Score (F_j): {report['composite_score']}")
-print(f"Topic Entropy (H): {report['topic_entropy']}")
-print(f"Status: {report['status']}")
+async with get_async_session() as session:
+    report = await run_preflight_feed_audit("https://arstechnica.com/feed", session=session)
+    print(f"Composite Score (F_j): {report.metrics.composite_score}")
+    print(f"Topic Entropy (H): {report.metrics.topic_entropy}")
+    print(f"Status: {report.recommended_status}")
 ```
 
 === 📟 Textual TUI Workstation
@@ -104,8 +109,6 @@ print(f"Status: {report['status']}")
 
 ![Credence TUI Feeds Stream](../../assets/tui/07-feeds-stream.svg)
 :::
-
----
 
 ---
 
@@ -137,7 +140,7 @@ credence feeds sentinel disable "https://inmaricopa.com/feed/"
   "params": {
     "name": "credence_set_feed_sentinel_mode",
     "arguments": {
-      "feed_url": "https://inmaricopa.com/feed/",
+      "target": "https://inmaricopa.com/feed/",
       "enabled": true,
       "interval_seconds": 300
     }
@@ -179,46 +182,40 @@ async with get_async_session() as session:
 Run the continuous background sifting worker with Rendezvous Hashing (HRW) work partitioning.
 
 :::tabs
-=== CLI Daemon
+=== CLI Pass
 ```bash
-# Run background sifter with 5-minute polling cycles
-credence sifter --interval 300 --profile balanced
+# Run a single sifter pass (schedule via cron or systemd timer for continuous polling)
+credence sifter
+credence sifter --burst
 ```
 
 === Systemd Service
 ```ini
 # /etc/systemd/system/credence-sifter.service
 [Unit]
-Description=Credence Real-Time Epistemic Sifter Daemon
+Description=Credence Epistemic Sifter Pass
 After=network.target
 
 [Service]
-Type=simple
+Type=oneshot
 User=credence
-ExecStart=/usr/local/bin/credence sifter --interval 300 --profile balanced
-Restart=always
-RestartSec=10
-
-[Install]
-WantedBy=multi-user.target
+ExecStart=/usr/local/bin/credence sifter
 ```
 
 === Docker Compose
 ```yaml
-version: '3.8'
 services:
   sifter:
     image: ghcr.io/artibyrd/credence:latest
-    command: ["sifter", "--interval", "300", "--profile", "balanced"]
+    command: ["sifter", "--burst"]
     environment:
       - CREDENCE_GEMINI_API_KEY=${CREDENCE_GEMINI_API_KEY}
-    restart: always
 ```
 
-=== 📟 Textual TUI Workstation
-1. In `credence tui`, press `s` to trigger background sifting on demand.
-2. Watch status notifications report newly discovered articles vs items adopted from the mesh at $0.00 token cost.
-3. Switch to Tab `7` (`Morning Digest`) to review accumulated swarm compute savings.
+=== Textual TUI Workstation
+1. In `credence tui`, press `4` to open the **Feeds** pane and press `t` to toggle Sentinel mode on a selected feed.
+2. Press `6` to check **Quota** headroom and verify token savings.
+3. Run `credence digest --hours 24` in your shell to inspect the compiled briefing.
 :::
 
 ---

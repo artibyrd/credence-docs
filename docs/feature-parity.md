@@ -3,8 +3,9 @@ title: Universal Feature Parity Matrix
 description: Synchronous capability matrix across CLI, FastMCP 2.0, Textual TUI, and
   Zero-Build Web portals.
 since_version: v1.0.0
-verified_version: v2.33.1
+verified_version: v2.34.1
 last_verified: 2026-12-20
+last_edited: 2026-12-20
 ---
 
 # Universal Feature Parity Matrix
@@ -20,7 +21,9 @@ In accordance with **[The Invariant Bible](invariants.md#invariant-24) (Universa
 
 ## 🏛️ Interface Architecture
 
-![Figure 1.1: Universal 4-way feature parity across CLI, FastMCP, TUI, and Zero-Build Web UI](assets/illustrations/feature-parity.svg)---
+![Figure 1.1: Universal 4-way feature parity across CLI, FastMCP, TUI, and Zero-Build Web UI](assets/illustrations/feature-parity.svg)
+
+---
 
 ## 1. Interface Capability Matrix
 
@@ -41,7 +44,7 @@ In accordance with **[The Invariant Bible](invariants.md#invariant-24) (Universa
 | :--- | :--- | :--- | :--- |
 | **Dynamic Feed Discovery** | `credence feed discover <url>`<br/>Tool: `credence_discover_feeds` | Feed Autodiscovery Bar<br/>Feed Discovery Widget | **Full Parity** |
 | **Pre-Flight Feed Inspection** | `credence feed inspect <url>`<br/>Tool: `credence_inspect_feed_health` | 1-Click Pre-Flight Modal<br/>Interactive Pre-Flight Modal | **Full Parity** |
-| **Dynamic Quality Scoring ($F_j$)** | `credence feed status`<br/>Resource: `credence://feeds/status` | Tab 4: `📡 Feeds & Dedup`<br/>Feed Status Dashboard | **Full Parity** |
+| **Dynamic Quality Scoring ($F_j$)** | `credence feeds status`<br/>Resource: `credence://feeds/status` | Tab 4: `📡 Feeds & Dedup`<br/>Feed Status Dashboard | **Full Parity** |
 | **Real-Time Sifter Daemon** | `credence sifter`<br/>FastMCP Sifter Task | Sifter Status Indicator<br/>Web Status Indicator | **Full Parity** |
 | **Morning Epistemic Digest** | `credence digest`<br/>Resource: `credence://digest/morning` | Tab 4: `📡 Feeds Stream`<br/>Morning Briefing Card | **Full Parity** |
 
@@ -52,10 +55,10 @@ In accordance with **[The Invariant Bible](invariants.md#invariant-24) (Universa
 | **Node & Mesh Health Dashboard** | `credence stats`<br/>Tool: `credence_get_mesh_stats` | Tab 8: `🛠️ Ops Telemetry`<br/>`credence.nexus` (Node Vitals) | **Full Parity** |
 | **Whole-Mesh Network Topology** | `credence stats --mesh`<br/>Tool: `credence_get_mesh_network_health`<br/>Resource: `credence://mesh/network-health` | Tab 9: `🕸️ P2P Mesh`<br/>`credence.nexus` (Mesh Canvas) | **Full Parity** |
 | **Token Headroom Governor** | `credence quota`<br/>Tool: `credence_get_quota_status` | Tab 6: `⚡ Quota`<br/>Status Badge at `credence.run` | **Full Parity** |
-| **Cost Profiles** | `credence profile list`<br/>Resource: `credence://profiles` | Profile Badge `[FREE/BALANCED]`<br/>Cost Tier Grid | **Full Parity** |
+| **Cost Profiles** | `credence quota list`<br/>Resource: `credence://profiles` | Profile Badge `[FREE/BALANCED]`<br/>Cost Tier Grid | **Full Parity** |
 | **Cryptographic Identity & Key Custody** | `credence key show`, `credence key export`<br/>`credence identity show`<br/>Resource: `credence://node/identity` | Tab 7: `🔑 Node Identity`<br/>`keys.credence.foundation` | **Full Parity** |
-| **Open Epistemic Mempool Queue** | `credence queue`<br/>REST: `/api/queue/*` | Queue Vitals Card<br/>`credence.nexus` Queue Status | **Full Parity** |
-| **P2P Mesh Seeds & Ranking** | `credence seeds`, `rank`<br/>Resource: `credence://mesh/seeds` | Peer Status Indicators<br/>`seeds.credence.nexus/peers.json` | **Full Parity** |
+| **Open Epistemic Mempool Queue** | REST: `/api/queue/*` | Queue Vitals Card<br/>`credence.nexus` Queue Status | REST + Web |
+| **P2P Mesh Seeds & Ranking** | `credence seeds`, `credence rankings`<br/>Resource: `credence://mesh/seeds` | Peer Status Indicators<br/>`seeds.credence.nexus/peers.json` | **Full Parity** |
 | **Hierarchical Subjects** | `credence subjects list`<br/>Resource: `credence://subjects/registry` | Tab 3: `🧠 Domain Subjects`<br/>Subject Explorer | **Full Parity** |
 | **White-Label Org Generator** | `credence init-org`<br/>*Intentionally CLI-Only* | *Intentionally CLI-Only*<br/>*Intentionally CLI-Only* | OS Scaffolding |
 | **P2P Relay Daemon** | `credence mesh`<br/>*Intentionally CLI-Only* | *Intentionally CLI-Only*<br/>*Intentionally CLI-Only* | OS Daemon |
@@ -65,13 +68,13 @@ In accordance with **[The Invariant Bible](invariants.md#invariant-24) (Universa
 
 | Feature Area | 🖥️ CLI & ⚡ FastMCP 2.0 | 📟 Textual TUI & 🌐 Web UI | Status |
 | :--- | :--- | :--- | :--- |
-| **Epistemic Leaderboards (Nodes & Workers)** | `credence rankings --type <nodes\|workers>`<br/>Tool: `credence_get_leaderboard` | Tab 5: `🏛️ Dossiers & Rankings`<br/>`credence.nexus` Leaderboards | **Full Parity** |
-| **Worker Contributor Dossiers** | `credence worker show <pubkey>`<br/>Endpoint: `/api/workers/{pubkey}` | Contributor Telemetry Deck<br/>`credence.nexus#worker/{pubkey}` Modal | **Full Parity** |
+| **Epistemic Leaderboards (Nodes & Workers)** | `credence merit --category quality`<br/>Tool: `credence_get_leaderboard` | Tab 5: `🏛️ Dossiers & Rankings`<br/>`credence.nexus` Leaderboards | **Full Parity** |
+| **Worker Contributor Dossiers** | REST: `/api/workers/{pubkey}` | Contributor Telemetry Deck<br/>`credence.nexus#worker/{pubkey}` Modal | REST + Web |
 | **Sovereign Node Merit** | `credence merit --mesh`<br/>Tool: `credence_get_node_merit` | Tab 5: Split Merit Card<br/>`credence.nexus` Merit Matrix | **Full Parity** |
 | **Live Vector SVG & Web Component Badges** | `credence badge export --modality <m> --format <f>`<br/>Tool: `credence_generate_badge`<br/>Resource: `credence://merit/badges` | Merit Matrix & Studio<br/>`credence.nexus` Badge Studio (Node / Publisher / Attestation / Worker) | **Full Parity** |
-| **Domain Credence Index (DCI)** | `credence rankings`<br/>Tool: `credence_get_domain_rankings` | DCI Honor Roll Table<br/>`credence.report` Honor Roll / Shame | **Full Parity** |
-| **Top Violated Rules** | `credence rankings --type rules`<br/>Tool: `credence_get_taxonomy_analytics` | Rules Breakdown View<br/>`credence.report` Rules Aggregator | **Full Parity** |
-| **Epistemic Weather Barometer** | `credence rankings --type weather`<br/>Tool: `credence_get_epistemic_weather` | Global Climate Widget<br/>`credence.report` Weather Barometer | **Full Parity** |
+| **Domain Credence Index (DCI)** | `credence rankings [best|worst]`<br/>Tool: `credence_get_domain_rankings` | DCI Honor Roll Table<br/>`credence.report` Honor Roll / Shame | **Full Parity** |
+| **Top Violated Rules** | Tool: `credence_get_taxonomy_analytics`<br/>Resource: `credence://rankings/rules` | Rules Breakdown View<br/>`credence.report` Rules Aggregator | MCP + Web |
+| **Epistemic Weather Barometer** | Tool: `credence_get_epistemic_weather`<br/>Resource: `credence://weather/global` | Global Climate Widget<br/>`credence.report` Weather Barometer | MCP + Web |
 | **Community Bounties** | `credence bounties`<br/>Tool: `credence_get_bounties` | Open Quests List<br/>`credence.nexus` Bounties Board | **Full Parity** |
 
 ### E. Decentralized Evaluation, Model Comparison & Heuristic Calibration
@@ -81,7 +84,7 @@ In accordance with **[The Invariant Bible](invariants.md#invariant-24) (Universa
 | **Egalitarian Mesh Submission** | `credence mesh submit <url>`<br/>Tool: `credence_submit_mesh_attestation` | Ephemeral Submission Handler<br/>`credence.report` Ingestion Gate | **Full Parity** |
 | **Multi-Model Comparison Matrix** | `credence compare <url>`<br/>Tool: `credence_compare_models` | Revision Diff Matrix Widget<br/>`credence.report/viewer.html` Model Diff Matrix | **Full Parity** |
 | **Empirical Heuristic Calibration** | `credence heuristics benchmark`<br/>Tool: `credence_run_heuristics_benchmark` | Heuristic Calibration View<br/>`admin.credence.run` Calibration HUD | **Full Parity** |
-| **Node Operational Roles** | `credence node role/rescore`<br/>REST: `/api/admin/node-role` | Node Role Status Indicators<br/>`admin.credence.run` Station 1 Cockpit | **Full Parity** |
+| **Node Operational Roles** | `credence node role --role <r>` / `rescore`<br/>REST: `/api/admin/node-role` | Node Role Status Indicators<br/>`admin.credence.run` Station 1 Cockpit | **Full Parity** |
 
 ---
 
@@ -99,9 +102,9 @@ Navigate to **`credence.report`** for a zero-build client-side cryptographic vie
 
 === 🖥️ Rich CLI
 ```bash
-$ credence audit https://arstechnica.com/science/2026/08/fusion-breakthrough
+$ credence check https://arstechnica.com/science/2026/08/fusion-breakthrough
 🛡️ Credence Audit Report
-+- Verdict: FACTUAL_REPORTING (Score: 8.5 / 100.0)
++- Verdict: CLEAN (Score: 8.5 / 100.0)
 +- Density: 0.0 violations / 1k words  |  Confidence: 98%
 +- Content SHA-256: 1a2b3c4d5e6f7a8b...
 +- Attestation: ✓ Signed (Ed25519: 7a4c9f...)
@@ -115,7 +118,7 @@ $ credence audit https://arstechnica.com/science/2026/08/fusion-breakthrough
   "suspicion_score": 8.5,
   "suspicion_density": 0.0,
   "confidence_score": 0.98,
-  "classification": "FACTUAL_REPORTING",
+  "classification": "CLEAN",
   "is_satire": false,
   "node_signature": "ed25519:sig:clean123456789",
   "violations": []

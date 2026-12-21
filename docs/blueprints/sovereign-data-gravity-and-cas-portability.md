@@ -2,10 +2,11 @@
 title: 'Technical Blueprint: Sovereign Data Gravity & CAS Portability'
 description: Content-Addressable Storage (CAS), S3-compatible object storage, portable truth bundles, and zero vendor lock-in.
 since_version: v1.13.0
-verified_version: v2.33.1
+verified_version: v2.34.1
 last_verified: 2026-12-20
 sidebar:
   order: 12
+last_edited: 2026-12-20
 ---
 
 # Technical Blueprint: Sovereign Data Gravity & CAS Portability
@@ -57,7 +58,8 @@ Switching storage backends requires altering a single connection string with zer
 ```ini
 # Option A: Local disk storage (Default for developers & homelabs)
 STORAGE_BACKEND=local
-STORAGE_LOCAL_DIR=data/cas
+DATA_DIR=data
+SNAPSHOT_DIR=data/snapshots
 
 # Option B: Self-hosted MinIO / SeaweedFS (Air-gapped clusters)
 STORAGE_BACKEND=s3
@@ -75,11 +77,14 @@ S3_BUCKET_NAME=credence-prod-cas
 ## 5. Exporting Sovereign Truth Bundles
 
 ```bash
-# Export all 2026 attestations into a portable air-gapped archive
-$ credence bundle export --year 2026 --output /var/backups/archive-2026.tar.gz
+# Export attestations since 2026-01-01 into a portable air-gapped archive
+$ credence bundle export --since 2026-01-01 --output /var/backups/archive-2026.tar.gz
 
 # Import archive onto a completely fresh node
 $ credence bundle import /var/backups/archive-2026.tar.gz
+
+# Run storage backup and recovery unit tests
+$ poetry run pytest tests/unit/storage/test_backup_recovery.py -v
 ```
 
 ---
@@ -89,50 +94,3 @@ $ credence bundle import /var/backups/archive-2026.tar.gz
 * 📘 [The Invariant Bible](../invariants.md) — Sovereign Storage & Ingestion Boundaries
 * 💾 [Air-Gapped Sneakernet Bundles Specification](../mesh-engineering/airgapped-sneakernets.md)
 * ☁️ [Google Cloud Run Deployment Runbook](../deployment-cloudrun.md)
-
----
-## Single-File Portability & Content-Addressed Snapshots
-
-All forensic DOM snapshots are hashed with SHA-256 and stored in CAS bundles, ensuring complete portability across storage providers.
-
----
-## Formal Subsystem Specification & Verification Matrix
-
-The technical architecture for **Sovereign Data Gravity And Cas Portability** operates according to strict operational parameters and deterministic boundaries:
-
-| Specification Parameter | Nominal Baseline | Peak / Adversarial Threshold | Enforcement Mechanism |
-| :--- | :--- | :--- | :--- |
-| **Evaluation Latency** | `< 15ms` (Cached Attestation) | `< 2.5s` (Cold-Start Flash Reasoning) | Scale-to-Zero Container Optimization |
-| **Grounding Precision ($G$)** | $1.00$ (Character-Exact Match) | $0.90$ (Probationary Boundary) | Verbatim DOM Substring Verification |
-| **Token Headroom Safety** | $\ge 30\%$ Reserved Headroom | $15\%$ (Emergency Throttle Ceiling) | `QUOTA_PRESERVED` Circuit Breaker |
-| **Consensus Quorum** | $N \ge 13$ Nodes ($f=4$) | $3f+1$ Byzantine Cartel Resilience | Weighted Bayesian Consensus Medians |
-
-```python
-# Programmatic verification of subsystem integrity
-from credence.pipeline.scoring import evaluate_grounding_exactness
-
-is_grounded = evaluate_grounding_exactness(
-    source_dom=normalized_html,
-    extracted_quotes=evidence_cards
-)
-assert is_grounded is True
-```
-
----
-## Diagnostic Verification & Invariant Enforcement
-
-To ensure continuous compliance with system invariants, **Sovereign Data Gravity And Cas Portability** is verified using shift-left integration test gates in the continuous integration pipeline:
-
-```bash
-# Execute focused test gate for this subsystem
-$ poetry run pytest tests/unit/storage/test_backup_recovery.py -v
-```
-
-| Verification Layer | Target Invariant | Execution Frequency | Verification Criterion |
-| :--- | :--- | :--- | :--- |
-| **Hermetic Isolation** | [`inv-hermetic-unit-tests`](/docs/invariants#inv-hermetic-unit-tests) | Pre-commit (<35s) | Zero network I/O & in-memory SQLite state |
-| **Attestation Custody**| [`inv-canonical-json-ed25519`](/docs/invariants#inv-canonical-json-ed25519) | On every evaluation | RFC 8785 canonical bytes & Ed25519 signature |
-| **Grounding Precision**| [`inv-verbatim-grounding`](/docs/invariants#inv-verbatim-grounding) | Continuous | Character-for-character DOM quote exactness ($G=1.00$) |
-| **Interface Parity** | [`inv-4way-parity-symmetric-web`](/docs/invariants#inv-multi-interface-parity)| Release gate | Synchronous CLI, FastMCP, TUI, and Web UI parity |
-
-By structuring verification across these four invariant gates, the Credence ecosystem guarantees total mathematical transparency, financial predictability, and complete architectural sovereignty across all operational environments.

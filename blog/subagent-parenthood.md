@@ -2,10 +2,11 @@
 title: 'Subagent Parenthood: The Dynamics of Delegating and Mentoring Nested AI Swarms'
 description: Best practices for spawning, scoping, and supervising concurrent specialized subagents in complex refactors.
 since_version: v1.13.0
-verified_version: v2.33.1
+verified_version: v2.34.1
 last_verified: 2026-12-20
 sidebar:
   order: 34
+last_edited: 2026-12-20
 ---
 
 # Subagent Parenthood: The Dynamics of Delegating and Mentoring Nested AI Swarms
@@ -28,7 +29,7 @@ Parent Coordinator Agent (Antigravity Main Conversation)
 | Agent Role | Workspace Isolation Mode | Primary Responsibilities | Deliverable Format |
 | :--- | :--- | :--- | :--- |
 | **Parent Agent** | Root Workspace (`inherit`) | Maintains goal, session context, and invariant gates | Final PR / Mk1 approval report |
-| **Research Subagent**| Read-Only (`share`) | Deep surveys across codebase & internet | Structured JSON findings summary |
+| **Research Subagent**| Read-Only (`inherit`) | Deep surveys across codebase & internet | Structured JSON findings summary |
 | **Refactor Subagent**| Isolated Worktree (`branch`) | Implements code edits & runs unit test suite | Clean patch diff & test run output |
 
 ---
@@ -67,30 +68,3 @@ True **Subagent Parenthood** solves this through structured delegation and stric
 3. **Reactive Wakeups (Zero Polling)**: Parent agents never spin in polling loops waiting for child completion; the messaging runtime automatically wakes the parent when the subagent task delivers its structured result.
 
 By treating subagents as autonomous, disciplined specialists governed by clear scopes and mathematical verification gates, engineers can orchestrate swarms of arbitrary size without ever losing control of the system.
-
----
-## Diagnostic Verification & Invariant Enforcement
-
-To ensure continuous compliance with system invariants, **Subagent Parenthood** is verified using shift-left integration test gates in the continuous integration pipeline:
-
-```bash
-# Execute focused test gate for this subsystem
-$ poetry run pytest tests/unit/mcp/test_admin_tools.py -v
-```
-
-| Verification Layer | Target Invariant | Execution Frequency | Verification Criterion |
-| :--- | :--- | :--- | :--- |
-| **Hermetic Isolation** | [`inv-hermetic-unit-tests`](/docs/invariants#inv-hermetic-unit-tests) | Pre-commit (<35s) | Zero network I/O & in-memory SQLite state |
-| **Attestation Custody**| [`inv-canonical-json-ed25519`](/docs/invariants#inv-canonical-json-ed25519) | On every evaluation | RFC 8785 canonical bytes & Ed25519 signature |
-| **Grounding Precision**| [`inv-verbatim-grounding`](/docs/invariants#inv-verbatim-grounding) | Continuous | Character-for-character DOM quote exactness ($G=1.00$) |
-| **Interface Parity** | [`inv-4way-parity-symmetric-web`](/docs/invariants#inv-multi-interface-parity)| Release gate | Synchronous CLI, FastMCP, TUI, and Web UI parity |
-
-By structuring verification across these four invariant gates, the Credence ecosystem guarantees total mathematical transparency, financial predictability, and complete architectural sovereignty across all operational environments.
-
-### Subagent Lifecycle Boundaries & Task Isolation
-
-When spawning subagents to research codebase subsystems or execute test suites, the parent agent must maintain strict task boundaries:
-
-1. **Discrete Task Definitions**: Subagents receive explicit input schemas and expected return formats.
-2. **Context Window Protection**: Large file reads and exploratory command outputs remain isolated within the subagent conversation.
-3. **Synthesis & Human Review**: The parent agent synthesizes findings into a unified report before presenting changes to the operator.

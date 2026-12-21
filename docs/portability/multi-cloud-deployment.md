@@ -3,8 +3,9 @@ title: 'Multi-Cloud Deployment: AWS, Azure, Hetzner & K8s'
 description: Deploying the Credence FastMCP server and mesh relays to AWS ECS Fargate,
   Azure Container Apps, Hetzner, and Kubernetes.
 since_version: v1.0.0
-verified_version: v2.33.1
+verified_version: v2.34.1
 last_verified: 2026-12-20
+last_edited: 2026-12-20
 ---
 
 # Multi-Cloud Deployment: AWS, Azure, Hetzner & K8s
@@ -13,13 +14,13 @@ While our reference Terraform infrastructure targets **Google Cloud Platform (Cl
 
 ### Multi-Cloud Provider Matrix
 
-| Platform | Recommended Target | Monthly Cost | Scale-to-Zero | Sovereignty Level |
-| :--- | :--- | :--- | :--- | :--- |
-| **GCP Cloud Run v2** | Reference FastMCP SSE deployment | $0.00 – $5.00 | ✅ Yes | Commercial Cloud |
-| **AWS ECS Fargate** | Enterprise AWS environments | $8.00 – $15.00 | ⚠️ Minimum 1 task | Commercial Cloud |
-| **Azure Container Apps** | Microsoft Azure stacks | $0.00 – $5.00 | ✅ Yes | Commercial Cloud |
-| **Hetzner Cloud (CAX11)** | Dedicated sovereign nodes | **$4.00 fixed** | ❌ Always-on | **100% Sovereign EU** |
-| **Bare-Metal / k3s** | Air-gapped newsrooms | **$0.00 (Self-hosted)** | ❌ Always-on | **100% Air-Gapped** |
+| Platform | Target | Est. Monthly Cost | Scale-to-Zero & Sovereignty |
+| :--- | :--- | :--- | :--- |
+| **GCP Cloud Run v2** | Reference FastMCP SSE | $0.00–$5.00 | Yes; commercial cloud |
+| **AWS ECS Fargate** | Enterprise AWS | $8.00–$15.00 | Min 1 task; commercial cloud |
+| **Azure Container Apps** | Microsoft Azure | $0.00–$5.00 | Yes; commercial cloud |
+| **Hetzner (CAX11)** | Sovereign VPS | $4.00 fixed | Always-on; EU sovereign |
+| **Bare-Metal / k3s** | Air-gapped newsrooms | $0.00 (self-hosted) | Always-on; air-gapped |
 
 ---
 
@@ -49,7 +50,7 @@ resource "aws_ecs_task_definition" "credence" {
       hostPort      = 8000
     }]
     environment = [
-      { name = "CREDENCE_PROFILE", value = "BALANCED" }
+      { name = "CREDENCE_PROFILE", value = "balanced" }
     ]
     secrets = [
       { name = "CREDENCE_GEMINI_API_KEY", valueFrom = aws_secretsmanager_secret.gemini_key.arn }
@@ -76,7 +77,7 @@ az containerapp create \
   --min-replicas 0 \
   --max-replicas 3 \
   --secrets gemini-key=YOUR_API_KEY \
-  --env-vars CREDENCE_GEMINI_API_KEY=secretref:gemini-key CREDENCE_PROFILE=BALANCED
+  --env-vars CREDENCE_GEMINI_API_KEY=secretref:gemini-key CREDENCE_PROFILE=balanced
 ```
 
 ---
@@ -98,7 +99,7 @@ services:
       - "8765:8765"
     environment:
       - CREDENCE_GEMINI_API_KEY=${CREDENCE_GEMINI_API_KEY}
-      - CREDENCE_PROFILE=BALANCED
+      - CREDENCE_PROFILE=balanced
     volumes:
       - ./data:/app/data
 ```
@@ -109,16 +110,16 @@ docker compose up -d
 
 ---
 
-## 4. Kubernetes / k3s Sovereign Newsroom Helm Deployment
+## 4. Kubernetes / k3s Declarative Deployment
 
-Deploy on sovereign Kubernetes clusters (`k3s` / `RKE2`):
+No official hosted Helm chart repository is published yet. Deploy directly using the repository manifest (`k8s/deployment.yaml`):
 
 ```bash
-helm repo add credence https://charts.credence.nexus
-helm install credence-node credence/credence-node \
-  --set profile=BALANCED \
-  --set persistence.size=10Gi \
-  --set apiKeySecret=credence-secrets
+kubectl create namespace credence
+kubectl create secret generic credence-secrets \
+  --namespace=credence \
+  --from-literal=gemini-api-key="YOUR_API_KEY"
+kubectl apply -f k8s/deployment.yaml -n credence
 ```
 
 ---
@@ -129,31 +130,29 @@ Credence is completely self-contained and does not require Google Cloud Platform
 
 ### Running 100% Locally
 
-1. **Bootstrap Feed Subscriptions & Run Single Pass**:
+1. **Run Feed Sifter & Export Signed Pack**:
 ```bash
-   just seed-reports
-   # Equivalent to:
-   # poetry run credence feeds bootstrap-presets
-   # poetry run credence sifter --once
-   # poetry run credence export-catalog
+   poetry run credence feeds list
+   poetry run credence sifter
+   poetry run credence export-pack
 ```
 
-2. **Launch Unified Server (FastMCP SSE + REST Gateway + Feed Sifter)**:
+2. **Launch Unified Server (FastMCP SSE + REST Gateway + Background Sifter)**:
 ```bash
-   just serve-sifter
+   CREDENCE_SIFTER_ENABLED=true poetry run credence serve --transport sse --port 8000
    # Launches Starlette server on http://localhost:8000
    # Exposes /sse (FastMCP 2.0), /api/reports, /api/audit, and background sifter
 ```
 
 3. **Explore Locally in Web UI**:
 ```bash
-   just serve-web
-   # Open http://localhost:8080/viewer.html
-   # Web UI automatically detects local REST API on port 8000 and displays live audits
+   just preview
+   # Open http://localhost:8080/credence.report/
+   # Web UI connects to local REST API on port 8000
 ```
 
 > [!TIP]
-> All audit snapshots, attestation records, and token consumption ledgers are stored in local SQLite WAL (`credence.db`) with zero network dependencies. Signed Ed25519 attestations are produced with your node's local keypair (`node_identity.json`).
+> All audit snapshots, attestation records, and token ledgers stay in local SQLite WAL (`data/credence.db`) with signed Ed25519 receipts from `data/node_identity.key`.
 
 ---
 
@@ -174,8 +173,9 @@ Credence strictly isolates deployment concerns into three independent operationa
 | **Infra Plane** | DNS Zones, SSL strict mode, IAM roles, GCS storage buckets | `just tf-apply` (executed only when cloud resource topologies change) |
 
 ```bash
-# Deploy full stack atomically across Edge and Compute:
-just deploy all
+# Deploy Compute and Edge sequentially:
+just deploy-prod
+just deploy-edge
 ```
 
 ---

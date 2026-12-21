@@ -4,10 +4,11 @@ description: How Credence solves the Cold-Start Ghost Town problem in decentrali
   verification through 5-phase botanical germination, HRW Rendezvous Hashing, and
   zero-token mesh adoption.
 since_version: v1.6.0
-verified_version: v2.33.1
+verified_version: v2.34.1
 last_verified: 2026-12-20
 date: '2026-08-18'
 author: Credence Core Architecture Team
+last_edited: 2026-12-20
 ---
 
 # Miracle-Gro for Truth Nodes: Zero-Touch Germination and Swarm Ignition
@@ -36,7 +37,7 @@ To achieve genuine zero-touch autonomy, a fresh node must solve four distinct ch
 | **1. Epistemic Genesis** | Generates Ed25519 node identity (`9580dc9160...`) | `<50ms` | Identity Active |
 | **2. Peer Inoculation** | Adopts 5 cached peer attestations from mesh | 0 tokens ($0.00) | Instant Mesh Sync |
 | **3. Epistemic Soil** | Registers 26 categorized RSS/Atom feeds | Hermetic SQLite WAL | Feeds Active |
-| **4. Miracle-Gro Burst** | Audits 3 novel un-evaluated feed items | Gemini 3.7 Flash Thinking | Receipts Minted |
+| **4. Miracle-Gro Burst** | Audits 3 novel un-evaluated feed items | Gemini 4 Hydrogen (originally 3.7 Flash) | Receipts Minted |
 | **5. Catalog Export** | Syncs `reports.json` for zero-build web viewer | Static JSON artifact | Web Ready |
 | **6. Doctor Diagnostic** | Asserts database, governor, and MCP health | `<10ms` check | **100% Operational** |
 
@@ -63,12 +64,12 @@ When Node 1 audits a ProPublica investigation, it signs an RFC 8785 Ed25519 atte
 
 ## The Economics of Swarm Ignition
 
-| Deployment Size | Naive Burst Audits | Rendezvous Swarm Audits | Collective Reports Ready | Effective Compute Savings |
-| :--- | :--- | :--- | :--- | :--- |
-| **1 Node** | 3 articles | 3 articles | 3 articles | Baseline ($0.003 spend) |
-| **3 Nodes** | 9 (redundant) | 9 (orthogonal) | 9 articles | **66.7%** savings |
-| **7 Nodes** | 21 (redundant) | 21 (orthogonal) | 21 articles | **85.7%** savings |
-| **13 Nodes** | 39 (redundant) | 39 (orthogonal) | 39 articles | **92.3%** theoretical ceiling ($1 - 1/13$) |
+| Size | Naive vs. Swarm Audits | Reports Ready | Compute Savings |
+| :--- | :--- | :--- | :--- |
+| **1 Node** | 3 vs. 3 articles | 3 articles | Baseline ($0.003 spend) |
+| **3 Nodes** | 9 redundant vs. 9 orthogonal | 9 articles | **66.7%** savings |
+| **7 Nodes** | 21 redundant vs. 21 orthogonal | 21 articles | **85.7%** savings |
+| **13 Nodes** | 39 redundant vs. 39 orthogonal | 39 articles | **92.3%** ceiling ($1 - 1/13$) |
 
 By turning competitive compute waste into cooperative peer adoption, a 13-node newsroom mesh spends less than **$0.04 total** across all nodes to populate a comprehensive multi-category verification catalog in under 15 seconds.
 

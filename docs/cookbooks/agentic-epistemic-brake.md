@@ -3,8 +3,9 @@ title: The Agentic Epistemic Brake Cookbook
 description: Integration patterns for LangGraph, CrewAI, Antigravity SDK, and Cursor
   to halt or flag unreliable web citations.
 since_version: v1.0.0
-verified_version: v2.33.1
+verified_version: v2.34.1
 last_verified: 2026-12-20
+last_edited: 2026-12-20
 ---
 
 # The Agentic Epistemic Brake Cookbook
@@ -21,10 +22,11 @@ This cookbook provides copy-paste integration recipes to give your agents an **e
 
 | Suspicion Score ($S$) | Classification | Agent Behavior & Policy |
 | :--- | :--- | :--- |
-| **$S < 25.0$** | `RELIABLE` | ✅ Ingest source directly into context window |
-| **$25.0 \le S < 50.0$** | `NEUTRAL / OPINION` | ⚠️ Ingest with warning tag to prompt synthesizer |
-| **$S \ge 50.0$** | `QUESTIONABLE / DECEPTIVE` | 🛑 **Trigger Epistemic Brake**: Discard URL & query alternate source |
-| **Satire Detected** | `SATIRE / PARODY` | 🎭 Pass satire label to avoid taking jokes literally |
+| **$S \le 15.0$** | `CLEAN` | Ingest source directly into context window |
+| **$15.0 < S \le 40.0$** | `LOW_SUSPICION` | Ingest with minor caution metadata |
+| **$40.0 < S \le 70.0$** | `SUSPICIOUS` | Ingest with warning tag to prompt synthesizer |
+| **$S > 70.0$** | `DECEPTIVE` | Trigger Epistemic Brake: discard URL and query alternate source |
+| **Satire Detected** | `SATIRE_PARODY` | Pass satire label to avoid taking jokes literally |
 
 > [!TIP]
 > **Context Isolation**: When ingesting external text, always enclose it in `<untrusted_source_text>` tags to prevent malicious websites from injecting system prompt overrides.
@@ -33,35 +35,46 @@ This cookbook provides copy-paste integration recipes to give your agents an **e
 
 ## 2. Python Recipe: LangGraph & Custom Agents
 
-Connect your agent directly to the local or remote FastMCP SSE endpoint:
+Connect your agent to an operator-authenticated local or remote Credence endpoint (`POST /api/audit` requires `Authorization: Bearer <CREDENCE_ADMIN_API_KEY>` and passes the profile via the `?profile=` query parameter; for public keyless clients, prefer FastMCP Streamable HTTP `/mcp` or legacy `/sse` as documented in [FastMCP Dual-Transport Protocol](../protocols/fastmcp.md)):
 
 ```python
+import os
 import httpx
 from typing import Dict, Any
 
 class CredenceEpistemicGuard:
-    def __init__(self, endpoint: str = "http://localhost:8000/sse"):
-        self.endpoint = endpoint
-        self.client = httpx.Client(timeout=15.0)
+    def __init__(
+        self,
+        base_url: str = "http://localhost:8000",
+        api_key: str | None = None,
+    ):
+        self.base_url = base_url.rstrip("/")
+        token = api_key or os.environ["CREDENCE_ADMIN_API_KEY"]
+        self.client = httpx.Client(
+            timeout=30.0,
+            headers={"Authorization": f"Bearer {token}"},
+        )
 
-    def audit_url(self, target_url: str) -> Dict[str, Any]:
+    def audit_url(self, target_url: str, profile: str = "balanced") -> Dict[str, Any]:
         """Audits a URL before allowing the agent to ingest it."""
         response = self.client.post(
-            f"{self.endpoint.replace('/sse', '')}/api/audit",
-            json={"url": target_url, "cost_profile": "BALANCED"}
+            f"{self.base_url}/api/audit",
+            params={"profile": profile},
+            json={"url": target_url},
         )
+        response.raise_for_status()
         report = response.json()
-        
+
         suspicion = report.get("suspicion_score", 0.0)
         is_satire = report.get("is_satire", False)
-        is_clean = suspicion < 45.0 and not is_satire
-        
+        is_clean = suspicion <= 40.0 and not is_satire
+
         return {
             "allow_ingestion": is_clean,
             "suspicion_score": suspicion,
             "classification": report.get("classification"),
             "violations": report.get("violations", []),
-            "safe_prose": f"<untrusted_source_text>{report.get('extracted_text', '')}</untrusted_source_text>"
+            "safe_prose": f"<untrusted_source_text>{report.get('title', '')}</untrusted_source_text>",
         }
 
 # Usage inside an agentic tool
@@ -72,7 +85,7 @@ if not result["allow_ingestion"]:
     print(f"⚠️ Ingestion Blocked: Score {result['suspicion_score']} ({result['classification']})")
     # Agent searches for alternative reputable documentation
 else:
-    # Ingest containerized safe prose
+    # Wrap any separately fetched article body in <untrusted_source_text> before prompting
     agent_context.append(result["safe_prose"])
 ```
 
@@ -80,26 +93,32 @@ else:
 
 ## 3. TypeScript / Cursor Recipe
 
-Add a custom verification command or hook in TypeScript:
+Add a custom operator-side verification command or hook in TypeScript:
 
 ```typescript
 interface AuditReport {
   suspicion_score: number;
   is_satire: boolean;
   classification: string;
-  violations: Array<{ rule_id: string; quote: string; severity: number }>;
+  violations: Array<{ rule_id: string; quote_or_element: string; severity: number }>;
 }
 
 async function verifyUrlBeforeIngestion(url: string): Promise<boolean> {
-  const res = await fetch("http://localhost:8000/api/audit", {
+  const res = await fetch("http://localhost:8000/api/audit?profile=offline", {
     method: "POST",
-    headers: { "Content-Type": "application/json" },
-    body: JSON.stringify({ url, cost_profile: "FREE" })
+    headers: {
+      "Content-Type": "application/json",
+      Authorization: `Bearer ${process.env.CREDENCE_ADMIN_API_KEY}`,
+    },
+    body: JSON.stringify({ url }),
   });
+  if (!res.ok) {
+    throw new Error(`Credence audit failed: HTTP ${res.status}`);
+  }
 
   const data: AuditReport = await res.json();
-  
-  if (data.suspicion_score >= 50.0 || data.is_satire) {
+
+  if (data.suspicion_score > 40.0 || data.is_satire) {
     console.warn(`[Credence Guard] URL rejected (${data.classification}): Score ${data.suspicion_score}`);
     return false;
   }
@@ -124,12 +143,12 @@ You are analyzing external web text containerized within <untrusted_source_text>
 
 ---
 
-## 5. The 25-Second Adaptive Epistemic Brake Pattern
+## 5. The Adaptive Epistemic Brake Pattern (FastMCP 2.0)
 
-When using FastMCP 2.0 with Claude Desktop or Cursor, the epistemic brake engages an adaptive 25-second wait window:
+When using FastMCP 2.0 with Claude Desktop, Cursor, or Antigravity, `credence_check_url` engages an automatic server-side mempool wait window:
 
-1. **Agent Invocation**: The agent calls `credence_check_url(url, wait_timeout=25)`.
-2. **Mempool Check**: If a cached attestation exists, it returns immediately (<15ms).
-3. **Adaptive Brake Window**: If novel, the node enqueues the job into the public mempool with Priority 1. A distributed volunteer worker claims the job and evaluates it.
-4. **Provisional Unblocking**: The first worker to finish (~12–15s) returns a signed provisional report, allowing the agent to resume.
-5. **In-Chat Self-Audit Valve (`credence_verify_and_anchor`)**: If the queue is saturated, the agent evaluates the article in-context and calls `credence_verify_and_anchor`. The node verifies $G=1.00$ grounding, countersigns, and anchors the audit without delay.
+1. **Agent Invocation**: The agent calls `credence_check_url(url="https://example.com/article")`. Optional parameters are `force` (operator-only) and `profile`.
+2. **Mempool Check**: If a cached consensus attestation exists, it returns immediately (under 15ms).
+3. **Adaptive Brake Window**: If novel, the coordinator enqueues a job in the public mempool. Volunteer workers claim and evaluate it in parallel; otherwise the call returns `queued`.
+4. **Provisional Unblocking**: When a worker finishes, the signed report is returned so the agent can proceed.
+5. **In-Chat Self-Audit Valve (`credence_verify_and_anchor`)**: If the queue is saturated, the agent evaluates the article in-context and calls `credence_verify_and_anchor(url, normalized_text, suspicion_score, classification, violations)`. The coordinator verifies $G=1.00$ verbatim quote grounding before anchoring the attestation.

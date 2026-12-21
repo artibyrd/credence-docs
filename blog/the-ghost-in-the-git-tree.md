@@ -2,10 +2,11 @@
 title: 'The Ghost in the Git Tree: Finding and Banishing Stale Artifacts in Agentic Workflows'
 description: How autonomous agents can leave invisible technical debt in repositories, and how shift-left governance keeps trees immaculate.
 since_version: v1.13.0
-verified_version: v2.33.1
+verified_version: v2.34.1
 last_verified: 2026-12-20
 sidebar:
   order: 31
+last_edited: 2026-12-20
 ---
 
 # The Ghost in the Git Tree: Finding and Banishing Stale Artifacts in Agentic Workflows
@@ -22,7 +23,7 @@ To keep our git tree immaculate, Credence codified **The Commit-Before-Deploy & 
 
 ## The Anatomy of Repository Ghosts
 
-* 📁 **`credence/`**: Canonical production source code obeying the 500 LOC Ceiling Law
+* 📁 **`credence/`**: Canonical production source code (~500 LOC soft trigger; 1,000-LOC hard CI rail)
 * 📁 **`tests/`**: Shift-left hermetic unit and governance integrity test suites
 * 📁 **`credence-docs/`**: Zero-build vanilla Web UI and Living Invariant Canon
 * 📁 **`credence-agent/`**: Progressive subsystem skills and subagent configurations
@@ -56,9 +57,9 @@ During fast-paced autonomous development, subtle regressions can enter the git t
 
 | Regression Class | Root Cause | Silent Impact | Automated Shift-Left Prevention |
 | :--- | :--- | :--- | :--- |
-| **CSS Truncation Bleed** | Adding `-webkit-line-clamp` for visual neatness | Distorts forensic quotes ($G < 1.00$) | `test_web_component_zero_clone` |
-| **Monolithic File Growth** | Accumulating helper functions in one file | Violates 500 LOC law | `test_architecture_governance` |
-| **Hardcoded Invariant Counts**| Hardcoding "Invariant 34" in markdown | Stales when canon evolves | `test_zero_hardcoded_invariant_counts` |
+| **CSS Truncation Bleed** | Adding `-webkit-line-clamp` for visual neatness | Distorts forensic quotes ($G < 1.00$) | `test_web_component_zero_clone_and_defensive_events` |
+| **Monolithic File Growth** | Accumulating helper functions in one file | Exceeds 500-LOC trigger / 1,000-LOC rail | `test_architecture_governance.py` |
+| **Hardcoded Invariant Counts**| Hardcoding "Invariant 34" in markdown | Stales when canon evolves | `test_zero_hardcoded_invariant_counts_in_docs` |
 | **Mock Telemetry Mirage** | Adding dummy data to empty dashboards | Deceives human operator | `test_zero_mock_production_boundary` |
 
 ```bash
@@ -79,6 +80,6 @@ These ghosts take many forms:
 4. **The Hardcoded Invariant Drift**: Hardcoding static numbers like "Invariant 42" instead of referencing the dynamic Living Canon.
 
 In Credence, we do not rely on vigilance or wishful thinking to catch these phantoms. We rely on **Shift-Left Automated Static Analysis (`just check`)**:
-- 57 automated integrity gates statically parse markdown frontmatter, verify Ed25519 attestations over RFC 8785 canonical bytes, check CLI flags, assert sitemap link validity, and enforce the 500 LOC ceiling.
+- Automated integrity gates statically parse markdown frontmatter, verify Ed25519 attestations over RFC 8785 canonical bytes, check CLI flags, assert sitemap link validity, and enforce the 1,000-LOC anti-god-file safety rail.
 
 When automated gates ruthlessly reject every phantom footprint before a commit can even be created, the git tree remains immaculate. True AI partnership does not fear strict boundaries; it flourishes within them.

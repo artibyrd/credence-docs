@@ -1,10 +1,11 @@
 ---
 title: Textual TUI Terminal Workstation Deep Dive
-description: Mastering the interactive terminal user interface, keybindings, 7 core
-  panes, 3 multi-display view modes, and real-time epistemic inspection.
+description: Mastering the interactive terminal user interface, keybindings, 9 core
+  panes, 3 epistemic lens modes, and real-time inspection.
 since_version: v1.7.0
-verified_version: v2.33.1
+verified_version: v2.34.1
 last_verified: 2026-12-20
+last_edited: 2026-12-20
 ---
 
 # Textual TUI Terminal Workstation Deep Dive
@@ -29,42 +30,31 @@ The workstation is entirely keyboard-driven with single-key shortcuts:
 |:---|:---|:---|
 | `/` | **Audit URL** | Open modal dialog to submit a live URL for multi-agent evaluation. |
 | `1` | **🛡️ Inspector** | Switch to the active epistemic audit & 3-tier violation inspector. |
-| `2` | **📚 Taxonomies** | Switch to the registered taxonomy catalog hierarchy tree (36 canonical rules). |
-| `3` | **🧠 Subjects** | Switch to the hierarchical subject classification registry. |
-| `4` | **📡 Feeds** | Switch to syndicated feeds table with dynamic quality scores ($F_j$). |
+| `2` | **📚 Taxonomies** | Switch to the registered taxonomy catalog tree (42 active rules; UI header still reads 36). |
+| `3` | **🧠 Subjects** | Switch to the hierarchical subject classification registry (alias: `s`). |
+| `4` | **📡 Feeds** | Switch to syndicated feeds table with dynamic quality scores ($F_j$; alias: `f`). |
 | `5` | **🏛️ Dossiers** | Switch to domain leaderboards and longitudinal publisher dossiers. |
-| `6` | **⚡ Quota** | Switch to real-time token governor & 30% headroom circuit breaker monitor. |
-| `7` | **🔑 Identity** | Switch to local cryptographic Ed25519 node identity & public keys. |
-| `8` | **🛠️ Ops** | Switch to SRE telemetry, scale-to-zero vitals, and container health. |
-| `9` | **🕸️ Mesh** | Switch to decentralized P2P mesh cluster reality & Byzantine quorum ($3f+1$). |
-| `l` | **Cycle Lens** | Cycle through 3-tier epistemic lenses: **1. Surface (Glance)** $\to$ **2. Focus (Evidence)** $\to$ **3. Deep Forensic**. |
-| `f` | **Filter Findings** | Focus the real-time search bar to filter violations (e.g. `SPJ`, `IEP`, `fallacy`). |
+| `6` | **⚡ Quota** | Switch to real-time token governor and 30% headroom circuit breaker monitor. |
+| `7` | **🔑 Identity** | Switch to local cryptographic Ed25519 node identity and public keys. |
+| `8` | **🛠️ Ops** | Switch to SRE telemetry, scale-to-zero vitals, and container health (alias: `o`). |
+| `9` | **🕸️ Mesh** | Switch to P2P mesh cluster reality and Byzantine quorum ($3f+1$; alias: `m`). |
+| `v` | **Cycle Lens** | Cycle 3-tier epistemic lenses: **Surface** $\to$ **Focus** $\to$ **Deep Forensic**. |
+| `t` | **Toggle Sentinel** | Toggle Sentinel Mode on the selected feed row in Tab 4. |
 | `r` | **Surprise Me** | Select and inspect a random audit from local history. |
-| `i` | **Info Modal** | Open the Invariant Bible & Epistemic Lexicon modal dialog. |
+| `i` / `?` | **Info Modal** | Open the Invariant Bible and Epistemic Lexicon modal dialog. |
+| `e` | **Evaluator** | Jump back to Tab 1 Inspector. |
 | `q` | **Quit** | Exit the workstation cleanly. |
 
 ---
 
 ## 2. Workstation Layout Anatomy
 
-### Textual TUI Terminal Workstation Architecture
-
-----------------
-| 1. HEADER: Live UTC Clock • Model Profile Badge [ECONOMY / BALANCED / ULTRA] • Version     |
-----------------
-| 2. STATUS PILL: Headroom Headroom % • Grounding Active ($G=1.00$) • Scale-to-Zero State    |
-----------------
-| 3. 9-TAB NAVIGATION SUITE:                                                                 |
-|    [1] Inspector  [2] Taxonomies  [3] Subjects  [4] Feeds  [5] Dossiers                    |
-|    [6] Quota      [7] Identity    [8] Ops       [9] Mesh                                   |
-------------------------------------------------+
-| 4. DUAL-PANE CONTEXT VIEW                                 | 5. EPISTEMIC LENSING PANE      |
-| • Active Audit Feed / Publisher Dossier Tree              | • Surface (Score Gauge)        |
-| • Real-Time SQLite WAL Log Stream                         | • Focus (Grounded Evidence)    |
-| • Fail-Closed Dynamic Mesh Telemetry                      | • Deep Forensic (Ed25519 Sig)  |
-------------------------------------------------+
-| 6. FOOTER: Interactive Keybinding Action Bar (`/` Audit, `l` Lens, `f` Filter, `q` Quit)   |
-----------------
+| Layout Region | Contents |
+| :--- | :--- |
+| **Header & Status Pill** | Live UTC clock, active model profile badge, headroom %, and $G=1.00$ status |
+| **9-Tab Bar** | `[1] Inspector` through `[9] Mesh` |
+| **Dual-Pane View** | Left: audit/feed/dossier table; Right: evidence, lens, or telemetry detail |
+| **Footer** | Active single-key binding bar (`/` Audit, `v` Lens, `t` Sentinel, `q` Quit) |
 
 ---
 
@@ -93,7 +83,9 @@ Explore the subject taxonomy used for domain-weighted consensus and specialist r
 ---
 
 ### Tab 4 (`4`): 📡 Syndicated Feeds Stream
-Monitor RSS, Atom, and JSON syndicated feeds partitioned across the swarm via Highest Random Weight (HRW) Rendezvous Hashing.
+Monitor RSS, Atom, and JSON syndicated feeds partitioned across the swarm via Highest Random Weight (HRW) Rendezvous Hashing. Press `t` on a selected feed row to toggle Sentinel Mode.
+
+![Morning Digest](../../assets/tui/08-morning-digest.svg)
 
 ---
 
@@ -105,10 +97,17 @@ Inspect longitudinal reputation records, Bayesian DCI scores, and trust band tra
 ### Tab 6 (`6`): ⚡ Quota & Headroom Governor
 Real-time token spend gauges, cost ceiling alerts, and 30% headroom circuit breakers across configured LLM adapters.
 
+![Token Quota](../../assets/tui/09-token-quota.svg)
+
+* **Hourly & Daily Headroom**: Remaining percentage and token counts against configured ceilings.
+* **Circuit Breaker Status**: Falls back to offline heuristics when limits are approached.
+
 ---
 
 ### Tab 7 (`7`): 🔑 Cryptographic Node Identity
 Inspect local Ed25519 public key pinning, RFC 8785 envelope signing status, and root key provenance.
+
+![Node Identity](../../assets/tui/10-node-identity.svg)
 
 ---
 
@@ -119,39 +118,7 @@ Real-time node performance, scale-to-zero idle optimization ($0.00 cost), and co
 
 ### Tab 9 (`9`): 🕸️ P2P Mesh Consensus & Byzantine Quorum
 Live network topology reporting active node count ($N \ge 1$), Byzantine fault tolerance ($f = \lfloor (N-1)/3 \rfloor$), and peer gossip health. In standalone mode, explicitly reports `STANDALONE` in adherence with the **[Production Telemetry Boundary Invariant](../invariants.md#invariant-25)**.
-* Real-time composite quality metric ($F_j = 0.35 S + 0.25 G + 0.20 H + 0.20 T$).
-* Press `s` to execute instant background feed synchronization and check mesh effort avoidance.
-
----
-
-### Tab 5 (`5`): ⚡ Token Safety Governor & Quota
-Real-time monitoring of LLM token consumption and automatic circuit breakers.
-
-![Token Quota](../../assets/tui/09-token-quota.svg)
-
-* **Hourly & Daily Headroom**: Percentage remaining and exact token counts.
-* **Spend Budget**: Estimated 24-hour spend in USD against daily ceilings.
-* **Circuit Breaker Status**: Reports `🟢 HEALTHY`, `⚠️ THROTTLED`, or `🚨 TRIPPED (QUOTA_PRESERVED)`. Automatically falls back to offline heuristics when limits are approached.
-
----
-
-### Tab 6 (`6`): 🔑 Cryptographic Node Identity (Ed25519)
-Inspect your node's cryptographic keypair used to sign and verify attestations across the P2P mesh.
-
-![Node Identity](../../assets/tui/10-node-identity.svg)
-
-* Displays public key hex, private keyfile location, and verification readiness.
-* Guarantees 100% tamper-evident envelopes in compliance with RFC 8785.
-
----
-
-### Tab 7: 🌅 Morning Epistemic Briefing & Mesh Savings
-Review the automated 24-hour executive summary compiling articles sifted across all syndicated feeds.
-
-![Morning Digest](../../assets/tui/08-morning-digest.svg)
-
-* Breakdown of total articles evaluated, clean verified coverage, flagged deceptions, and verified satire.
-* **Mesh Compute Savings**: Displays exact tokens and USD saved through zero-token peer attestation adoptions.
+* Feed quality metric: $F_j = 0.35 (1.0 - \bar{S}_j/100) + 0.25 G_j + 0.20 H_{\text{topic}} + 0.20 T_{\text{freshness}}$.
 
 ---
 
@@ -188,8 +155,8 @@ Pressing `/` opens an interactive modal to submit any public URL or local fixtur
 
 ![Audit URL Modal](../../assets/tui/11-audit-modal.svg)
 
-### Real-Time Finding Filter (`f`)
-Pressing `f` focuses the filter input bar above the violations table. As you type, the table immediately filters findings across rule IDs, taxonomy domains, reasoning, and quoted excerpts:
+### Finding Filter Input (Tab 1)
+Click the filter input bar above the violations table in Tab 1 (pressing `f` jumps directly to Tab 4 Feeds). As you type, the table filters findings across rule IDs, taxonomy domains, reasoning, and quoted excerpts:
 
 ```text
 🔍 Filter: MED

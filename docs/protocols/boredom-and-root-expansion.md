@@ -2,10 +2,11 @@
 title: 'Epistemic Protocol Specification: Boredom Engine & Root Expansion (EPEP-16)'
 description: Opportunistic token consumption, idle headroom exploration, citation crawl graph expansion, and candidate seed discovery.
 since_version: v1.13.0
-verified_version: v2.33.1
+verified_version: v2.34.1
 last_verified: 2026-12-20
 sidebar:
   order: 9
+last_edited: 2026-12-20
 ---
 
 # Epistemic Protocol Specification: Boredom Engine & Root Expansion (EPEP-16)
@@ -70,17 +71,22 @@ A candidate domain is promoted to `ROOT_SEED_CANDIDATE` when:
 ## 4. REST API & FastMCP 2.0 Endpoints
 
 ```
-GET  /api/v1/boredom/status       # Returns active headroom, state, and crawl queue
-POST /api/v1/boredom/trigger      # Triggers single exploratory crawl cycle (if headroom permits)
-GET  /api/v1/boredom/candidates   # Lists active root seed candidate domains
+GET  /api/boredom/status          # Returns active headroom, state, and crawl queue
+POST /api/boredom/cycle           # Triggers single exploratory crawl cycle (admin-gated)
+POST /cron/boredom                # Scheduled Cloud Scheduler boredom heartbeat
+GET  /api/roots/candidates        # Lists active root seed candidate domains
+GET  /api/roots/tree              # Returns trust anchor root hierarchy
+POST /api/roots/expand            # Triggers root expansion from high-grounding audits
 ```
 
-### FastMCP 2.0 Tool Invocation
+### FastMCP 2.0 Resource & Privileged Tool
 
 ```python
-# Autonomous agent inspecting boredom discovery queue
-result = await client.call_tool("credence_get_boredom_status", {})
-print(f"Boredom State: {result['state']}, Candidates: {len(result['candidates'])}")
+# Read boredom state via FastMCP resource (public or stdio)
+status = await client.read_resource("credence://boredom/status")
+
+# Trigger a boredom cycle (stdio transport only)
+result = await client.call_tool("credence_trigger_boredom_cycle", {"boredom_ratio": 0.60})
 ```
 
 ---
@@ -103,34 +109,7 @@ When a Credence node has excess token headroom and zero active user queries, the
 | **Root Expansion** | Discovers novel outbound source link | Registers source domain for tracking | Updates Domain Credence Index |
 
 ```bash
-# Trigger an immediate manual boredom crawl cycle
-$ credence sifter run --once --verbose
-```
-
----
-## Autonomous Sifting and Continuous Web Exploration
-
-When idle, nodes proactively explore syndicated feeds to build a comprehensive historical record of breaking news stories.
-
----
-## Formal Subsystem Specification & Verification Matrix
-
-The technical architecture for **Boredom And Root Expansion** operates according to strict operational parameters and deterministic boundaries:
-
-| Specification Parameter | Nominal Baseline | Peak / Adversarial Threshold | Enforcement Mechanism |
-| :--- | :--- | :--- | :--- |
-| **Evaluation Latency** | `< 15ms` (Cached Attestation) | `< 2.5s` (Cold-Start Flash Reasoning) | Scale-to-Zero Container Optimization |
-| **Grounding Precision ($G$)** | $1.00$ (Character-Exact Match) | $0.90$ (Probationary Boundary) | Verbatim DOM Substring Verification |
-| **Token Headroom Safety** | $\ge 30\%$ Reserved Headroom | $15\%$ (Emergency Throttle Ceiling) | `QUOTA_PRESERVED` Circuit Breaker |
-| **Consensus Quorum** | $N \ge 13$ Nodes ($f=4$) | $3f+1$ Byzantine Cartel Resilience | Weighted Bayesian Consensus Medians |
-
-```python
-# Programmatic verification of subsystem integrity
-from credence.pipeline.scoring import evaluate_grounding_exactness
-
-is_grounded = evaluate_grounding_exactness(
-    source_dom=normalized_html,
-    extracted_quotes=evidence_cards
-)
-assert is_grounded is True
+# Trigger an immediate manual boredom or sifter cycle
+$ credence boredom
+$ credence sifter
 ```

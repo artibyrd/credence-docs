@@ -2,7 +2,7 @@
 title: 'Escaping the Synthetic Slop Singularity: Model Collapse and Epistemic Grounding'
 description: The mathematical dynamics of recursive model collapse when LLMs ingest synthetic web corpora, and how Credence's G=1.00 verbatim grounding invariant anchors truth back to empirical reality.
 since_version: v2.15.0
-verified_version: v2.33.1
+verified_version: v2.34.1
 last_verified: 2026-12-20
 slug: escaping-the-synthetic-slop-singularity
 date: '2026-08-23'
@@ -11,6 +11,7 @@ category: 'Dead Internet & Agentic Citizenship'
 author: Credence Research & Architecture Team
 read_time: 8 min read
 summary: A mathematical analysis of recursive model collapse, probability mass truncation, and how Credence prevents epistemic degradation using character-offset DOM verification and 50% hallucination slashing.
+last_edited: 2026-12-20
 ---
 
 # Escaping the Synthetic Slop Singularity: Model Collapse and Epistemic Grounding 🧬
@@ -42,7 +43,7 @@ In a Dead Internet world where autonomous crawlers scrape synthetic articles gen
 
 How do you prevent an autonomous verification node from drifting into synthetic hallucination loops?
 
-Credence establishes a mathematical anchor through **Epistemic Verbatim Grounding** ([`inv-verbatim-grounding`](#docs/invariants)):
+Credence establishes a mathematical anchor through **Epistemic Verbatim Grounding** ([`inv-verbatim-grounding`](/docs/invariants#inv-verbatim-grounding)):
 
 1. **Whitespace Normalization**: `s/\s+/ /g` executed across both source DOM text and extracted citation candidate.
 2. **Exact Offset Substring Matching**: `sourceText.indexOf(citationText) !== -1`.
@@ -55,7 +56,7 @@ In Credence, an LLM finding is not accepted on "vibes" or semantic similarity em
 
 If the quote fails exact character matching:
 * The attestation is rejected.
-* The auditing node's Empirical Expertise score ($E_i$) suffers an immediate **50% slash penalty** ([`inv-empirical-expertise`](#docs/invariants)).
+* The auditing node's Empirical Expertise score ($E_i$) suffers an immediate **50% slash penalty** ([`inv-empirical-expertise`](/docs/invariants#inv-empirical-expertise)).
 * The node is demoted from consensus voting pools until it completes $k=5$ consecutive pristine audits.
 
 ---
@@ -64,14 +65,14 @@ If the quote fails exact character matching:
 
 Another primary driver of model collapse is **architectural monoculture**—when every agent in an ecosystem relies on the same proprietary API provider, inheriting the same alignment biases and blind spots.
 
-Credence enforces **Multi-Model Sovereignty** ([`inv-multi-model-sovereignty`](#docs/invariants)) across 5 decoupled inference adapters:
-- **Google Gemini 3.7 Flash** (Default 4k Thinking Tokens)
+Credence enforces **Multi-Model Sovereignty** ([`inv-multi-model-sovereignty`](/docs/invariants#inv-multi-model-sovereignty)) across 5 decoupled inference adapters:
+- **Google Gemini 4 Hydrogen** (Default `ECONOMY`/`BALANCED`, qualitative `thinkingLevel`; `Neon`/`Carbon` escalation)
 - **Anthropic Claude 3.7 Sonnet** (High-Nuance Epistemic Reasoning)
 - **OpenAI GPT-4o** (Deterministic Structured Outputs)
 - **DeepSeek R1** (Open Weights Multi-Step Mathematical Verification)
 - **Local Ollama / vLLM** (Llama 3.3 70B - 100% Air-Gapped Sovereign Hardware)
 
-By decoupling evaluation across different model architectures and verifying them against offline Golden 12 benchmark fixtures (`test_golden12_suite.py`), Credence ensures that synthetic blind spots in one model are caught by diverse architectures and local air-gapped models.
+By decoupling evaluation across different model architectures and verifying them against offline benchmark fixtures (`tests/integration/test_benchmark.py` / `credence benchmark`), Credence ensures that synthetic blind spots in one model are caught by diverse architectures and local air-gapped models.
 
 ---
 
