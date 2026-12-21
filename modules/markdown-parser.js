@@ -451,6 +451,10 @@ export function parseMarkdown(md) {
       metaBadges.push(`<span class="meta-badge ${isCurrent ? 'verified-latest' : 'verified-older'}" title="${escapeHtml(tooltip)}">${isCurrent ? '✓' : '🕒'} Verified for ${escapeHtml(ver)}</span>`);
     }
 
+    if (frontmatter.since_version) {
+      metaBadges.push(`<span class="meta-badge since-version" title="Originally introduced in ${escapeHtml(frontmatter.since_version)}">📦 Added in ${escapeHtml(frontmatter.since_version)}</span>`);
+    }
+
     const postedDate = frontmatter.originally_posted || frontmatter.date;
     if (postedDate) {
       metaBadges.push(`<span class="meta-badge originally-posted" title="Originally posted on ${escapeHtml(postedDate)}">📅 Originally posted ${escapeHtml(postedDate)}</span>`);
@@ -458,10 +462,6 @@ export function parseMarkdown(md) {
 
     if (frontmatter.last_edited && String(frontmatter.last_edited).trim() !== String(postedDate || '').trim()) {
       metaBadges.push(`<span class="meta-badge last-edited" title="Body last edited on ${escapeHtml(frontmatter.last_edited)}">✏️ Last edited ${escapeHtml(frontmatter.last_edited)}</span>`);
-    }
-
-    if (frontmatter.since_version) {
-      metaBadges.push(`<span class="meta-badge since-version" title="Originally introduced in ${escapeHtml(frontmatter.since_version)}">📦 Added in ${escapeHtml(frontmatter.since_version)}</span>`);
     }
 
     if (frontmatter.difficulty) {
