@@ -5,8 +5,8 @@ description: 'An in-depth post-mortem and architectural essay on building Creden
   with Google Antigravity: Planning mode, zero-npm longevity, multi-model Pareto optimization,
   and continuous /learn invariant synthesis.'
 since_version: v1.0.0
-verified_version: v2.34.1
-last_verified: 2026-12-20
+verified_version: v2.34.3
+last_verified: 2026-12-21
 tags:
 - antigravity
 - agentic-workflow
@@ -35,7 +35,7 @@ invariants:
 - 36
 difficulty: Advanced
 read_time: 11 min
-last_edited: 2026-12-20
+last_edited: 2026-12-21
 ---
 
 # Architecting Sovereign AI with Google Antigravity: Multi-Agent Workflows, Hermetic Guardrails, and Continuous /learn Evolution
@@ -68,7 +68,7 @@ The single most powerful mechanism in long-horizon software engineering is **con
 
 ### Key Invariants Crystallized Through `/learn`:
 - **[The Invariant Bible: Universal Mermaid Syntax Guardrail](../docs/invariants.md#invariant-34)**: Standardizing on quoted graph syntax (`id["Label (Details)"]`) to prevent diagram rendering crashes across IDE viewers.
-- **[The Invariant Bible: Visual Density & Anti-Wall-of-Text Invariant](../docs/invariants.md#invariant-35)**: Requiring $\ge 2.0$ visual elements per 500 words across all documentation to eradicate prose fatigue.
+- **[The Invariant Bible: Visual Density & Anti-Wall-of-Text Invariant](../docs/invariants.md#invariant-35)**: Requiring ≥ 2.0 visual elements per 500 words across all documentation to eradicate prose fatigue.
 - **[The Invariant Bible: Ecosystem Version Parity](../docs/invariants.md#invariant-3)**: Automated test asserting that all 7 manifests and web badges match the canonical semantic version string.
 
 ---
@@ -88,7 +88,7 @@ To ensure Credence documentation and sovereign blogs remain readable and functio
 
 In evaluating inference engines across our **Golden 12 Epistemic Benchmark Suite**, we discovered a remarkable Pareto frontier:
 
-**[The Invariant Bible](../docs/invariants.md#invariant-15)** originally codified a 4,096 thinking token budget on historical `gemini-3.7-flash` (now deprecated) as the best precision-to-cost ratio, eliminating Poe's Law satire ambiguity and hallucinated findings without the 30x cost penalty of flagship Pro models. Live `v2.34.0` profiles migrate that sweet spot to `gemini-4-hydrogen` (with `gemini-4-neon` escalation in `BALANCED`) using qualitative `thinkingLevel` settings.
+**[The Invariant Bible](../docs/invariants.md#invariant-15)** originally codified a 4,096 thinking token budget on historical gemini-3.7-flash (now deprecated) as the best precision-to-cost ratio, eliminating Poe's Law satire ambiguity and hallucinated findings without the 30x cost penalty of flagship Pro models. Live v2.34.0 profiles migrate that sweet spot to gemini-4-hydrogen (with gemini-4-neon escalation in BALANCED) using qualitative `thinkingLevel` settings.
 
 ---
 

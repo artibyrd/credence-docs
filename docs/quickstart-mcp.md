@@ -2,9 +2,9 @@
 title: "Quickstart: Connect Credence to Your AI Assistant (Antigravity, Claude, Cursor & Cline)"
 description: "Equip Google Antigravity, Claude Desktop, Cursor IDE, Cline, and AI swarms with Credence real-time fact checking and the Epistemic Brake in under 60 seconds."
 since_version: v2.22.0
-verified_version: v2.34.1
-last_verified: 2026-12-20
-last_edited: 2026-12-20
+verified_version: v2.34.3
+last_verified: 2026-12-21
+last_edited: 2026-12-21
 ---
 
 # Quickstart: Connect Credence to Your AI Assistant (Antigravity, Claude, Cursor & Cline) ⚡
@@ -19,8 +19,8 @@ AI assistants are great at writing and research, but they can invent plausible-s
 
 **MCP (Model Context Protocol)** is an open plugin standard letting AI apps like Google Antigravity, Claude Desktop, Cursor, and Cline call external tools (under the hood, Credence's server uses the **FastMCP 2.0** framework — you don't need to install any FastMCP plugin). Once connected, your assistant gets two simple fact-checking tools (which you can also pair with an optional automatic **Epistemic Brake** rule below):
 
-1. **`credence_check_url`**: Checks any public web link against journalism ethics (**SPJ** — Society of Professional Journalists), logical fallacies (**IEP** — Internet Encyclopedia of Philosophy), and deceptive page patterns — backing every single warning with an **exact word-for-word quote** from the article (100% exact-quote grounding, $G=1.00$). *(Checks standard webpages automatically; advanced self-hosted setups also inspect JavaScript-rendered interactive widgets.)*
-2. **`credence_evaluate_text`**: Fact-checks any text you paste straight into chat for logical fallacies, clickbait, and deceptive framing — no web link needed.
+1. **Check web links:** Checks any public web link against journalism ethics (**SPJ** — Society of Professional Journalists), logical fallacies (**IEP** — Internet Encyclopedia of Philosophy), and deceptive page patterns — backing every single warning with an **exact word-for-word quote** from the article ([100% exact-quote grounding](/docs/mathematics/formula-reference#formula-grounding-ratio)). *(Checks standard webpages automatically; advanced self-hosted setups also inspect JavaScript-rendered interactive widgets.)*
+2. **Evaluate pasted text:** Fact-checks any text you paste straight into chat for logical fallacies, clickbait, and deceptive framing — no web link needed (tool: `credence_evaluate_text`, alongside `credence_check_url` above).
 
 * **Bonus — Instant Cached Results:** If someone already audited a link recently, Credence returns the saved signed receipt in milliseconds with zero AI wait time or token (AI usage credit) cost. *(Advanced local-mode & volunteer-worker users also have a third tool, `credence_verify_and_anchor`, covered in the Optional Local Mode section below.)*
 
@@ -37,7 +37,7 @@ AI assistants are great at writing and research, but they can invent plausible-s
 No Python, terminal commands, or accounts needed *(zero downloads in Antigravity, Cursor, Cline, and paid Claude Desktop plans; free Claude Desktop plans use a quick free Node.js helper install)*. You'll connect to this behind-the-scenes server address inside your AI app below (do **not** open this link in Chrome/Safari — it is not a normal webpage):
 
 * **Server URL (Recommended):** `https://mcp.credence.run/mcp` *(only if an older AI app shows a connection error, try `https://mcp.credence.run/sse` instead)*
-* **How it works:** On a cache miss (a fresh link not audited yet), the public coordinator enqueues a rate-limited **Mempool Audit Job** (an unpaid volunteer task, $0.00 cost to you) and waits up to 25 seconds for a signed **Worker Verdict**. If none arrives in time, `credence_check_url` returns `{"status": "queued", "job_id": "..."}` so you can poll `credence_get_audit` later — anonymous remote calls never trigger paid coordinator LLM fallback. Unauthenticated remote `credence_evaluate_text` runs fast $0.00 **offline heuristics** without a coordinator signature or public catalog persistence.
+* **How it works:** On a cache miss (a fresh link not audited yet), the public coordinator enqueues a rate-limited **Mempool Audit Job** (an unpaid volunteer task, $0.00 cost to you) and waits up to 25 seconds for a signed **Worker Verdict**. If none arrives in time, `credence_check_url` returns a queued status with a job ID so you can poll `credence_get_audit` later — anonymous remote calls never trigger paid coordinator LLM fallback. Unauthenticated remote text checks run fast $0.00 **offline heuristics** without a coordinator signature or public catalog persistence.
 * **Privacy note:** Public cloud mode sends checked URLs and pasted text to the public server and saves URL receipts in the shared public catalog. For private/confidential text, use **Option B (Private Local Mode — requires installing terminal tools)** or host your own Sovereign Node.
 * → **Ready?** Jump straight to **Connect Your AI App** below!
 
@@ -49,7 +49,8 @@ Runs privately on your own computer (`stdio` = your AI app launches Credence in 
   - Windows PowerShell: `irm https://astral.sh/uv/install.ps1 | iex`
   - Restart your terminal after installing `uv`. In `uvx --from git+.../credence credence serve --mcp`, `--from` names the GitHub repo and the second `credence` is the CLI command name (not a typo).
 * **Pre-warm once before restarting your AI app:** Run `uvx --from git+https://github.com/artibyrd/credence credence --help` once in a terminal so `uvx` finishes downloading Credence from GitHub before your AI app's startup timer expires.
-* **Do not run `credence serve --mcp` directly in a terminal** (it waits for JSON-RPC input and appears to hang) — paste the Local Stdio JSON snippet into your AI app below. Audits save to your own SQLite database (`DB_PATH` or `DATABASE_URL`, default `sqlite+aiosqlite:///data/credence.db`) and auto-generated **Ed25519** (tamper-proof digital signature) key (`NODE_KEY_PATH`, default `data/node_identity.key`).
+* **Do not run `credence serve --mcp` directly in a terminal** (it waits for JSON-RPC input and appears to hang) — paste the Local Stdio JSON snippet into your AI app below.
+* **Local storage:** Audits save to your own SQLite database (configurable via `DB_PATH` or `DATABASE_URL`, defaulting to data/credence.db) and an auto-generated **Ed25519** digital signature key (via `NODE_KEY_PATH`, defaulting to data/node_identity.key).
 * **IDE Command:** `uvx --from git+https://github.com/artibyrd/credence credence serve --mcp`
 
 === Option C: Installed Credence CLI (Terminal Users)
@@ -70,17 +71,17 @@ In any Local Stdio snippet below, change `"command"` to `"credence"` and `"args"
 
 In **Google Antigravity**, **Claude Desktop** (paid plans with **Settings → Connectors**), and **Cursor**, you don't need to touch any config files at all — just follow the first bullet under your AI app below!
 
-* **If you paste into a settings file manually:** Your AI app stores its tool list in a plain-text **JSON** file (a structured text format using `{ }` curly braces and straight `" "` double quotes). If the file is empty (or only has `{}` / `{"mcpServers": {}}`), select all (`Cmd+A` / `Ctrl+A`) and replace it with the snippet below. If other servers are already listed, don't overwrite them — paste the Credence snippet into your AI chat and ask: *"Add this Credence MCP server to my existing MCP config file without deleting my other servers."* *(In Claude Desktop, paste your existing file into chat too, then copy the merged result back into your config file.)*
+* **If you paste into a settings file manually:** Your AI app stores its tool list in a plain-text **JSON** file (using curly braces `{ }` and straight double quotes). If the file is empty or only contains `{"mcpServers": {}}`, select all (Cmd+A / Ctrl+A) and replace it with the snippet below. If other servers are already listed, don't overwrite them — paste the Credence snippet into your AI chat and ask: *"Add this Credence MCP server to my existing MCP config file without deleting my other servers."* *(In Claude Desktop, paste your existing file into chat too, then copy the merged result back into your config file.)*
 
 ### 1. Google Antigravity *(AI Coding App / IDE)*
 
 * **Way 1 (Easiest — Ask Antigravity in chat):** Open a chat in Google Antigravity and paste this prompt word-for-word (works as-is on Mac, Windows, and Linux — Antigravity knows its own settings folder, and `"serverUrl"` tells it the exact setting name):
   > *"Add the Credence MCP server `https://mcp.credence.run/mcp` (using `"serverUrl"`) to my Antigravity MCP config (`mcp_config.json`) without deleting my other servers."*
-  - Click **Allow / Accept** if Antigravity asks permission to edit a file inside `.gemini` (that's Antigravity's own settings folder — completely normal!), then **fully quit and reopen Google Antigravity** (`Cmd+Q` on Mac, or **File → Exit** on Windows/Linux; or click **Refresh** in the MCP Servers panel) and start a new chat — **you're done!** Jump straight to **Testing Your First Audit** below (skip Way 2 and the JSON box).
+  - Click **Allow / Accept** if Antigravity asks permission to edit a file inside .gemini (that's Antigravity's own settings folder — completely normal!), then **fully quit and reopen Google Antigravity** (Cmd+Q on Mac, or **File → Exit** on Windows/Linux; or click **Refresh** in the MCP Servers panel) and start a new chat — **you're done!** Jump straight to **Testing Your First Audit** below (skip Way 2 and the JSON box).
 * **Way 2 (Paste into `mcp_config.json` manually):**
-  1. In **Google Antigravity**, open the **MCP Servers** panel and open its raw JSON config (`mcp_config.json`) directly inside Antigravity (so you don't have to hunt for hidden folders).
-  2. Paste the **Remote Hosted Endpoint** snippet below (select all & replace if the file is empty or only has `{}` / `{"mcpServers": {}}`; if other servers are already listed, use Way 1 above so Antigravity merges them safely).
-  3. Save (`Cmd+S` on Mac / `Ctrl+S` on Windows), then click **Refresh** in the MCP panel (or quit and reopen Antigravity).
+  1. In **Google Antigravity**, open the **MCP Servers** panel and open its raw JSON config directly inside Antigravity (so you don't have to hunt for hidden folders).
+  2. Paste the **Remote Hosted Endpoint** snippet below (select all & replace if the file is empty or only has an empty mcpServers object; if other servers are already listed, use Way 1 above so Antigravity merges them safely).
+  3. Save (Cmd+S on Mac / Ctrl+S on Windows), then click **Refresh** in the MCP panel (or quit and reopen Antigravity).
 
 :::tabs
 === Antigravity Remote Hosted Endpoint (Recommended — Zero Install)
@@ -115,9 +116,9 @@ In **Google Antigravity**, **Claude Desktop** (paid plans with **Settings → Co
 :::
 
 * **Fallback — finding `mcp_config.json` manually** *(if the file doesn't exist yet, use Way 1 above so Antigravity creates it for you)*:
-  - **macOS / Linux:** `~/.gemini/antigravity/mcp_config.json` (`~` = your Home folder; in Mac Finder click **Go → Home** or press `Cmd+Shift+H` first, then press `Cmd+Shift+.` to reveal hidden `.gemini` folders).
+  - **macOS / Linux:** `~/.gemini/antigravity/mcp_config.json` (in Mac Finder click **Go → Home** or press Cmd+Shift+H first, then press Cmd+Shift+. to reveal hidden .gemini folders).
   - **Windows:** Paste `%USERPROFILE%\.gemini\antigravity` into File Explorer's address bar and press Enter.
-  - **Tip:** Drag the `.json` file onto Antigravity or edit it in plain-text Notepad — avoid Word, and in Mac TextEdit click **Edit → Substitutions → uncheck Smart Quotes** so straight `"` quotes aren't turned into curly `“` quotes!
+  - **Tip:** Drag the .json file onto Antigravity or edit it in plain-text Notepad — avoid Word, and in Mac TextEdit click **Edit → Substitutions → uncheck Smart Quotes** so straight quotes aren't turned into curly quotes!
 
 ### 2. Claude Desktop Setup
 
@@ -128,8 +129,8 @@ Open **Settings** in Claude Desktop — if you see **Connectors** and can add a 
 * **Path A (Paid Claude plans — point-and-click in Settings, zero downloads):** Add `https://mcp.credence.run/mcp` under **Settings → Connectors** (if asked for a name, type `credence`) — you're done!
 * **Path B (Free Claude plans without Settings → Connectors — quick free Node.js helper install, ~3 min):**
   1. Download and run the **LTS (Recommended)** installer from [Node.js](https://nodejs.org/) (adds a small free background helper called `npx` that connects Claude Desktop to Credence's cloud server). **Restart your computer** if you just installed Node.js for the first time.
-  2. In Claude Desktop, click **Settings → Developer → Edit Config** to reveal `claude_desktop_config.json` (right-click it → **Open With** → plain-text **Notepad** on Windows, or **TextEdit** on Mac and click **Edit → Substitutions → uncheck Smart Quotes** so straight `"` quotes aren't turned into curly `“` quotes!).
-  3. If the file is empty (or only has `{}` / `{"mcpServers": {}}`), select all (`Cmd+A` / `Ctrl+A`) and replace it with the JSON below; if other servers are already listed, paste your existing file and the snippet below into Claude chat, ask Claude to merge them without deleting your other servers, and paste the merged result back into `claude_desktop_config.json`. *(Only change `https://mcp.credence.run/mcp` to `https://mcp.credence.run/sse` if Claude shows a connection error.)*
+  2. In Claude Desktop, click **Settings → Developer → Edit Config** to reveal `claude_desktop_config.json` (right-click it → **Open With** → plain-text **Notepad** on Windows, or **TextEdit** on Mac and click **Edit → Substitutions → uncheck Smart Quotes** so straight quotes aren't turned into curly quotes!).
+  3. If the file is empty (or only has an empty mcpServers block), select all (Cmd+A / Ctrl+A) and replace it with the JSON below; if other servers are already listed, paste your existing file and the snippet below into Claude chat, ask Claude to merge them without deleting your other servers, and paste the merged result back. *(Only change the URL to https://mcp.credence.run/sse if Claude shows a connection error.)*
 ```json
 {
   "mcpServers": {
@@ -161,12 +162,12 @@ Open **Settings** in Claude Desktop — if you see **Connectors** and can add a 
 *(Replace `<your-home>` with your absolute home path — see [Local Stdio Path & Cost Details](#local-stdio-path-privacy-security-rules) below for macOS, Linux, and Windows examples.)*
 :::
 
-* **Fallback — finding `claude_desktop_config.json` manually:** macOS: `~/Library/Application Support/Claude/claude_desktop_config.json` (`~` = your Home folder); Linux: `~/.config/Claude/claude_desktop_config.json`; Windows: paste `%APPDATA%\Claude` into File Explorer's address bar.
+* **Fallback — finding `claude_desktop_config.json` manually:** macOS: `~/Library/Application Support/Claude/claude_desktop_config.json`; Linux: `~/.config/Claude/claude_desktop_config.json`; Windows: paste `%APPDATA%\Claude` into File Explorer's address bar.
 
 ### 3. Cursor & Cline (Visual Studio Code) Setup
 
-* **Cursor (Click-only UI):** Open **Settings → Features → MCP Servers → + Add New MCP Server**, enter Name `credence`, and enter URL `https://mcp.credence.run/mcp`. *(Or edit your global `~/.cursor/mcp.json` [applies to every project — Windows: `%USERPROFILE%\.cursor\mcp.json`] or project `.cursor/mcp.json` [just one folder] directly with the JSON below.)*
-* **Cline (inside Visual Studio Code):** Open the Cline sidebar → **MCP Servers** → **Configure MCP Servers** (`cline_mcp_settings.json`). If the file is empty (or only has `{}` / `{"mcpServers": {}}`), select all (`Cmd+A` / `Ctrl+A`) and replace it with the **Remote Hosted Endpoint** JSON block below (if other servers are already listed, ask Cline in chat to merge it without deleting them), then save (`Cmd+S` on Mac / `Ctrl+S` on Windows).
+* **Cursor (Click-only UI):** Open **Settings → Features → MCP Servers → + Add New MCP Server**, enter Name credence, and enter URL https://mcp.credence.run/mcp. *(Or edit your global `~/.cursor/mcp.json` [Windows: `%USERPROFILE%\.cursor\mcp.json`] or project `.cursor/mcp.json` directly with the JSON below.)*
+* **Cline (inside Visual Studio Code):** Open the Cline sidebar → **MCP Servers** → **Configure MCP Servers** (`cline_mcp_settings.json`). If the file is empty or only has an empty mcpServers block, select all (Cmd+A / Ctrl+A) and replace it with the **Remote Hosted Endpoint** JSON block below (if other servers are already listed, ask Cline in chat to merge it without deleting them), then save (Cmd+S / Ctrl+S).
 
 :::tabs
 === Remote Hosted Endpoint (Recommended — Zero Install)
@@ -213,10 +214,10 @@ If you edited a config file, restart your AI app (or click Refresh in its MCP Se
 If it says yes (`credence_check_url` and `credence_evaluate_text`), you're ready!
 
 * **Not working / tools not appearing?**
-  - **Free Cloud (Option A) users:** Make sure you fully quit (`Cmd+Q` on Mac; **File → Exit** on Windows/Linux, or for Claude Desktop right-click its icon in the Windows taskbar tray near the clock → **Quit**), reopened the app, and started a **brand-new chat**. If editing JSON manually, verify Antigravity uses `"serverUrl"` while Cursor/Cline uses `"url"`. If your app shows a connection error, try `https://mcp.credence.run/sse` instead.
+  - **Free Cloud (Option A) users:** Make sure you fully quit (Cmd+Q on Mac; **File → Exit** on Windows/Linux, or for Claude Desktop right-click its icon in the Windows taskbar tray near the clock → **Quit**), reopened the app, and started a **brand-new chat**. If editing JSON manually, verify Antigravity uses `"serverUrl"` while Cursor/Cline uses `"url"`. If your app shows a connection error, try https://mcp.credence.run/sse instead.
   - **JSON formatting mistakes:** Paste your config file into your AI chat and ask: *"Fix any JSON formatting mistakes in this file."* (Windows users: always use forward slashes `/`, never backslashes `\`, in JSON.)
-  - **Claude Desktop Path B (`npx` not found — often shown as `ENOENT`):** Open **Terminal** (`Cmd+Space` → type `Terminal` on Mac) or **PowerShell** (Start menu → type `PowerShell` on Windows), type `which npx` (Mac/Linux) or `where.exe npx` (Windows), press Enter, and replace `"npx"` in `"command": "npx"` with that printed path (e.g., `"command": "/usr/local/bin/npx"` on Mac or `"command": "C:/Program Files/nodejs/npx.cmd"` on Windows — pick the `.cmd` line if multiple appear, and change every `\` to `/`).
-  - **Local `stdio` users only:** Confirm you pre-warmed `uvx --from git+https://github.com/artibyrd/credence credence --help` once in a terminal. If your AI app says `uvx` or `credence` wasn't found (`ENOENT`), run `which uvx` (Mac/Linux) or `where.exe uvx` (Windows) in Terminal/PowerShell and replace `"command"` with the full printed path (on Windows, replace every `\` with `/` in JSON; never use `~`).
+  - **Claude Desktop Path B (npx not found — often shown as `ENOENT`):** Open Terminal (Cmd+Space on Mac) or PowerShell (Start menu on Windows), run `which npx` (Mac/Linux) or `where.exe npx` (Windows), and replace npx in `"command": "npx"` with the printed path (for example, /usr/local/bin/npx on Mac or C:/Program Files/nodejs/npx.cmd on Windows — pick the .cmd entry if multiple appear, using forward slashes).
+  - **Local stdio users only:** Confirm you pre-warmed `uvx --from git+https://github.com/artibyrd/credence credence --help` once in a terminal. If your AI app reports `ENOENT` (uvx or credence not found), run `which uvx` (Mac/Linux) or `where.exe uvx` (Windows) and replace the command value with the full printed path using forward slashes.
 
 ### Prompt Your Assistant
 
@@ -240,11 +241,11 @@ Once your first test works, you can tell your AI app to automatically run Creden
 ### What You Will Receive Back
 
 Your AI assistant will summarize the result in plain English. If you click to expand the tool-call output in chat, you'll see the raw structured data behind it (like the example below):
-* **`status`**: `"cached"` (returned instantly from saved past results), `"completed"` (fresh signed **Worker Verdict** from volunteer workers in the mempool [shared job queue]), `"queued"` (the Mempool Audit Job is waiting for a volunteer worker — poll `credence_get_audit` with the returned `job_id`), `"rate_limited"` (too many uncached URL submissions from your IP in one minute), `"rejected"` (blocked by the SSRF security check for private, loopback, metadata, or unresolvable addresses), or omitted in local `stdio` mode when checking a link directly.
-* **`confidence_score`**: How sure the checker is (`0.0` = low certainty to `1.0` = very certain — separate from the `0–100` suspicion score below).
+* **`status`**: cached (returned instantly from saved past results), completed (fresh signed **Worker Verdict** from volunteer workers), queued (waiting in the mempool — poll `credence_get_audit` with the returned `job_id`), rate_limited (too many uncached URL submissions in one minute), rejected (blocked by the SSRF security check for private, loopback, or metadata addresses), or omitted in local stdio mode.
+* **`confidence_score`**: How sure the checker is (0.0 = low certainty to 1.0 = very certain — separate from the 0–100 suspicion score below).
 
 > [!NOTE]
-> **Free Cloud vs. Local Offline Output:** The free Remote Hosted setup (Option A) or a configured AI model produces deep journalism & logic checks like `SPJ-1.3` below. In default $0.00 zero-key Local `stdio` mode, offline heuristics check surface clickbait/urgency signals capped at `confidence_score <= 0.25`.
+> **Free Cloud vs. Local Offline Output:** The free Remote Hosted setup (Option A) or a configured AI model produces deep journalism & logic checks like SPJ-1.3 below. In default $0.00 zero-key local stdio mode, offline heuristics check surface clickbait/urgency signals capped at confidence <= 0.25.
 
 ```json
 {
@@ -264,14 +265,14 @@ Your AI assistant will summarize the result in plain English. If you click to ex
 }
 ```
 
-* **Classification & Score Thresholds (`0.0–100.0`)**:
-  - `CLEAN` (`0.0–15.0`)
-  - `LOW_SUSPICION` (`>15.0–40.0`)
-  - `SUSPICIOUS` (`>40.0–70.0`)
-  - `DECEPTIVE` (`>70.0–100.0`)
-  - `SATIRE_PARODY` (`0.0` neutralized for verified humor/parody)
-* **Grounding Evidence (100% Exact-Quote Grounding, $G=1.00$)**: Exact word-for-word quotes extracted from the original text showing where bias, unnamed sources, or fallacies occurred.
-* **Tamper-Proof Receipt (Cryptographic Attestation)**: Cached URL receipts, volunteer **Worker Verdicts**, and local `stdio` audits carry a tamper-proof **Ed25519** digital stamp (`node_pubkey` and `node_signature` in the data above) in standardized RFC 8785 formatting so anyone can verify them offline. Unauthenticated remote `credence_evaluate_text` calls return **unsigned** `$0.00` offline heuristic results (no coordinator signature and no public catalog persistence). Browse archived public URL receipts anytime in your browser at [`https://credence.report/viewer.html`](https://credence.report/viewer.html) and search by your article's link *(see [FastMCP 2.0 Protocol Specification](protocols/fastmcp.md) for full schemas)*.
+* **Classification & Score Thresholds (0.0–100.0)**:
+  - CLEAN (0.0–15.0)
+  - LOW_SUSPICION (>15.0–40.0)
+  - SUSPICIOUS (>40.0–70.0)
+  - DECEPTIVE (>70.0–100.0)
+  - SATIRE_PARODY (0.0 neutralized for verified humor/parody)
+* **Grounding Evidence ([100% Exact-Quote Grounding](/docs/mathematics/formula-reference#formula-grounding-ratio))**: Exact word-for-word quotes extracted from the original text showing where bias, unnamed sources, or fallacies occurred.
+* **Tamper-Proof Receipt (Cryptographic Attestation)**: Cached URL receipts, volunteer **Worker Verdicts**, and local stdio audits carry a tamper-proof **Ed25519** digital stamp (`node_pubkey` and `node_signature`) in standardized RFC 8785 formatting so anyone can verify them offline. Unauthenticated remote `credence_evaluate_text` calls return unsigned $0.00 offline heuristic results. Browse archived public URL receipts anytime in the [Web Report Viewer](https://credence.report/viewer.html) *(see [FastMCP 2.0 Protocol Specification](protocols/fastmcp.md) for full schemas)*.
 
 ---
 
@@ -307,13 +308,13 @@ Connecting over MCP is the easiest way to consume verified truth. As your needs 
 
 ### Local Stdio Path, Privacy & Security Rules
 
-* **How to find your `<your-home>` path:** On Mac/Linux open Terminal and type `echo $HOME` (prints e.g. `/Users/alice` or `/home/alice`, starting with `/`); on Windows open PowerShell, type `$HOME`, and change every `\` to `/` (e.g. `C:/Users/alice`).
-* **Replace `<your-home>`** in `DATABASE_URL` and `NODE_KEY_PATH` with that exact path (explicit paths prevent GUI apps launched from `/` from hitting a read-only folder; never use `~` in JSON, and always use forward slashes `/` on Windows; Credence auto-creates missing folders). `sqlite+aiosqlite:///` is the bundled SQLite URL (its 3 slashes plus a leading Unix `/` yield 4 slashes on macOS/Linux):
+* **How to find your `<your-home>` path:** On Mac/Linux open Terminal and run `echo $HOME` (prints a path like /Users/alice or /home/alice); on Windows open PowerShell, type `$HOME`, and change backslashes to forward slashes (for example, C:/Users/alice).
+* **Replace `<your-home>`** in `DATABASE_URL` and `NODE_KEY_PATH` with that exact path (never use tilde ~ in JSON, and always use forward slashes on Windows; Credence auto-creates missing folders). Note that the `sqlite+aiosqlite:///` prefix adds 3 slashes, so macOS/Linux paths start with 4 slashes total:
   - macOS / Linux: `"DATABASE_URL": "sqlite+aiosqlite:////Users/alice/.credence/credence.db"`, `"NODE_KEY_PATH": "/Users/alice/.credence/node_identity.key"`
   - Windows: `"DATABASE_URL": "sqlite+aiosqlite:///C:/Users/alice/.credence/credence.db"`, `"NODE_KEY_PATH": "C:/Users/alice/.credence/node_identity.key"`
-* **Extraction mode:** Local `stdio` fetches URLs over standard HTTP(S) HTML parsing by default (no headless Chromium needed); Docker/source Sovereign Nodes with Playwright headless Chromium also inspect JavaScript-rendered UI widgets.
-* **Privacy guarantee (`credence_evaluate_text`):** In local `stdio` + offline heuristics or local `localhost` Ollama mode, zero pasted text leaves your computer (in hosted remote or cloud-LLM mode, text is sent to that coordinator or AI provider).
-* **Advanced tool — `credence_verify_and_anchor`:** Lets an AI assistant that has *already read* a page verify its own findings against $G=1.00$ verbatim quotes and sign/save an Ed25519 receipt. Works out-of-the-box in local `stdio` mode; over public remote MCP, callers must supply their own Ed25519 worker signature against a server-captured snapshot, so interactive remote users should stick to `credence_check_url` and `credence_evaluate_text` (see [FastMCP 2.0 Protocol Specification](protocols/fastmcp.md)).
+* **Extraction mode:** Local stdio fetches URLs over standard HTTP(S) HTML parsing by default (no headless Chromium needed); Docker/source Sovereign Nodes with Playwright headless Chromium also inspect JavaScript-rendered UI widgets.
+* **Privacy guarantee (`credence_evaluate_text`):** In local stdio + offline heuristics or localhost Ollama mode, zero pasted text leaves your computer (in hosted remote or cloud-LLM mode, text is sent to that coordinator or AI provider).
+* **Advanced tool — `credence_verify_and_anchor`:** Lets an AI assistant that has *already read* a page verify its own findings against [100% verbatim quotes](/docs/mathematics/formula-reference#formula-grounding-ratio) and sign/save an Ed25519 receipt. Works out-of-the-box in local stdio mode; over public remote MCP, callers must supply their own Ed25519 worker signature against a server-captured snapshot, so interactive remote users should stick to `credence_check_url` and `credence_evaluate_text` (see [FastMCP 2.0 Protocol Specification](protocols/fastmcp.md)).
 
 > [!WARNING]
 > **API Key Safety (Git users):** Never commit API keys to a repo-tracked project config like `.cursor/mcp.json`. Put keys in your global user config (`~/.cursor/mcp.json`, Claude Desktop config, or `~/.gemini/antigravity/mcp_config.json`), or add `.cursor/mcp.json` to `.gitignore`.
@@ -323,13 +324,14 @@ Connecting over MCP is the easiest way to consume verified truth. As your needs 
 With no LLM key configured, every Local Stdio config runs in $0.00 offline rule-based heuristic mode. Add `"CREDENCE_PROFILE": "offline"` inside the `env` block to guarantee zero API calls even if your shell exports keys.
 
 To enable full LLM audits locally, add the matching keys inside `env`:
-* **JSON string quoting & caps:** Always quote `env` values as JSON strings (for example, `"MAX_DAILY_BUDGET_USD": "1.00"`). Cloud keys default to `economy` ($0.15/day).
-* **Valid `CREDENCE_PROFILE` presets:** `offline` ($0), `free` (Gemini free-tier 250k tokens/day — does not stop billing on paid keys), `economy` ($0.15/day), `balanced` ($0.50/day), and `ultra` ($5.00/day) — see [FastMCP 2.0 Protocol](protocols/fastmcp.md) and [Token Governor](protocols/token-governor.md).
+* **JSON string quoting & caps:** Always quote env values as JSON strings (for example, `"MAX_DAILY_BUDGET_USD": "1.00"`). Cloud keys default to economy ($0.15/day).
+* **Valid `CREDENCE_PROFILE` presets:** offline ($0), free (Gemini free-tier 250k tokens/day — does not stop billing on paid keys), economy ($0.15/day), balanced ($0.50/day), and ultra ($5.00/day) — see [FastMCP 2.0 Protocol](protocols/fastmcp.md) and [Token Governor](protocols/token-governor.md).
 
-**Provider options (add inside `env`):**
-* **Cloud APIs:** Set `GEMINI_API_KEY`, `ANTHROPIC_API_KEY`, `OPENAI_API_KEY`, or `DEEPSEEK_API_KEY` (uses your active profile's default model; see [FastMCP 2.0 Protocol](protocols/fastmcp.md)). If multiple keys exist in your shell (or using `CREDENCE_MODEL_API_KEY`), also set `CREDENCE_LLM_PROVIDER` (`gemini`, `anthropic`, `openai`, or `deepseek`).
-* **Local Ollama ($0.00 API spend):** Install [Ollama](https://ollama.com/), run `ollama pull llama3.1:8b`, and set `CREDENCE_LLM_PROVIDER` to `ollama`, `OLLAMA_HOST` to `http://localhost:11434`, and `OLLAMA_MODEL` to `llama3.1:8b` (raw tag without `ollama/`).
-* **OpenAI-Compatible (vLLM / LM Studio):** Set `CREDENCE_LLM_PROVIDER` to `openai_compatible`, plus `OPENAI_COMPATIBLE_BASE_URL` (e.g. `http://localhost:8001/v1`) and `OPENAI_COMPATIBLE_MODEL` (plus optional `OPENAI_COMPATIBLE_API_KEY`).
+**Provider options (add inside env):**
+* **Cloud APIs:** Set `GEMINI_API_KEY`, `ANTHROPIC_API_KEY`, `OPENAI_API_KEY`, or `DEEPSEEK_API_KEY` (uses your active profile's default model; see [FastMCP 2.0 Protocol](protocols/fastmcp.md)).
+* **Multiple keys in shell:** If multiple provider keys exist (or you use `CREDENCE_MODEL_API_KEY`), also set `CREDENCE_LLM_PROVIDER` to gemini, anthropic, openai, or deepseek.
+* **Local Ollama ($0.00 API spend):** Install [Ollama](https://ollama.com/), run `ollama pull llama3.1:8b`, and set `CREDENCE_LLM_PROVIDER` to ollama, `OLLAMA_HOST` to http://localhost:11434, and `OLLAMA_MODEL` to llama3.1:8b (raw tag without the ollama/ prefix).
+* **OpenAI-Compatible (vLLM / LM Studio):** Set `CREDENCE_LLM_PROVIDER` to openai_compatible, plus `OPENAI_COMPATIBLE_BASE_URL` (e.g. http://localhost:8001/v1) and `OPENAI_COMPATIBLE_MODEL` (plus optional `OPENAI_COMPATIBLE_API_KEY`).
 
 Example: replace the `env` block inside any **Local Stdio Runner** snippet above for local Ollama ($0.00 API spend):
 
@@ -367,4 +369,4 @@ uvx --from git+https://github.com/artibyrd/credence credence verify report.crede
 * 🤖 [FastMCP 2.0 Protocol Specification](protocols/fastmcp.md): Technical server reference, streaming endpoints, and tool schemas.
 * 🧩 [Antigravity Pair-Programming Paradigm](agentic/01-antigravity-pair-programming-paradigm.md): Optional guide for developers building Python SDK agent swarms in Antigravity.
 * 🛡️ [System Invariant: Untrusted Ingestion](invariants.md#inv-untrusted-ingestion): Core security guarantee blocking private/internal network addresses.
-* 👁️ [System Invariant: Verbatim Anti-Truncation](invariants.md#inv-verbatim-anti-truncation): Core exact-quote guarantee requiring 100% word-for-word citations ($G=1.00$).
+* 👁️ [System Invariant: Verbatim Anti-Truncation](invariants.md#inv-verbatim-anti-truncation): Core exact-quote guarantee requiring [100% word-for-word citations](/docs/mathematics/formula-reference#formula-grounding-ratio).

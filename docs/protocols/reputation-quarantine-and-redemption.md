@@ -2,11 +2,11 @@
 title: 'Epistemic Protocol Specification: Domain Reputation, Soft Quarantine & Redemption (EPEP-17)'
 description: State machine transitions, half-life decay, exponential backoff, and evidentiary redemption for flagged publisher domains.
 since_version: v1.13.0
-verified_version: v2.34.1
-last_verified: 2026-12-20
+verified_version: v2.34.3
+last_verified: 2026-12-21
 sidebar:
   order: 8
-last_edited: 2026-12-20
+last_edited: 2026-12-21
 ---
 
 # Epistemic Protocol Specification: Domain Reputation, Soft Quarantine & Redemption (EPEP-17)
@@ -31,27 +31,27 @@ Every tracked Fully Qualified Domain Name (FQDN) exists in one of four formal st
 
 | Reputation State | Entry Threshold | Feed Impact | Redemption Protocol |
 | :--- | :--- | :--- | :--- |
-| **1. PRISTINE** | Suspicion $<20.0$, Grounding $G=1.00$ | Top feed ranking | Normal baseline |
-| **2. NOTABLE_FLAGS** | Suspicion $>35.0$ on 3 audits | Warning badge attached | Self-correction on subsequent audits |
-| **3. SOFT_QUARANTINE** | Uncorrected high-severity flags | Downranked in feeds | 14-day probation with $G=1.00$ grounding |
+| **1. PRISTINE** | Suspicion < 20.0, [G = 1.00](/docs/mathematics/formula-reference#formula-grounding-ratio) | Top feed ranking | Normal baseline |
+| **2. NOTABLE_FLAGS** | Suspicion > 35.0 on 3 audits | Warning badge attached | Self-correction on subsequent audits |
+| **3. SOFT_QUARANTINE** | Uncorrected high-severity flags | Downranked in feeds | 14-day probation with [G = 1.00](/docs/mathematics/formula-reference#formula-grounding-ratio) |
 | **4. HARD_QUARANTINE** | Coordinated Sybil cartel / malware | Circuit breaker rejection | Manual cryptographic appeal or re-keying |
 
 ### 2.1 State Definitions
 
-* **State 1: `PRISTINE`**: DCI $\ge 75.0$, rolling suspicion $\le 20.0$. Syndicated articles receive normal priority in peer gossips and feed digests.
-* **State 2: `NOTABLE_FLAGS`**: Rolling suspicion between $20.1$ and $49.9$. Web widgets display cautionary advisories; peer nodes verify groundings before adopting attestations.
-* **State 3: `SOFT_QUARANTINE`**: Rolling suspicion $\ge 50.0$ or astroturfing entropy $H < 0.30$. The domain is isolated: its articles are omitted from automated morning briefings, and downstream consumers receive prominent forensic warnings. However, the domain is **never deleted or blocked from ingestion**.
-* **State 4: `PROBATION_REVIEW`**: Initiated when an operator or autonomous sifter logs consecutive clean audits on a quarantined domain. The domain enters a 50-article evaluation window.
+* **State 1: PRISTINE**: [Domain Credence Index (DCI)](/docs/mathematics/formula-reference#formula-dci) >= 75.0, rolling suspicion <= 20.0. Syndicated articles receive normal priority in peer gossips and feed digests.
+* **State 2: NOTABLE_FLAGS**: Rolling suspicion between 20.1 and 49.9. Web widgets display cautionary advisories; peer nodes verify groundings before adopting attestations.
+* **State 3: SOFT_QUARANTINE**: Rolling suspicion >= 50.0 or [Penalized Topic Entropy](/docs/mathematics/formula-reference#formula-penalized-entropy) < 0.30. The domain is isolated: its articles are omitted from automated morning briefings, and downstream consumers receive prominent forensic warnings. However, the domain is **never deleted or blocked from ingestion**.
+* **State 4: PROBATION_REVIEW**: Initiated when an operator or autonomous sifter logs consecutive clean audits on a quarantined domain. The domain enters a 50-article evaluation window.
 
 ---
 
 ## 3. Exponential Polling Backoff & Half-Life Decay
 
-When a domain enters `SOFT_QUARANTINE`, automated background sifters do not abandon it. Instead, they apply exponential backoff to polling frequency to preserve LLM token budgets while monitoring for editorial improvement:
+When a domain enters SOFT_QUARANTINE, automated background sifters do not abandon it. Instead, they apply exponential backoff to polling frequency to preserve LLM token budgets while monitoring for editorial improvement:
 
 $$T_{\text{poll}} = T_{\text{base}} \times 2^{\min(k, 6)}$$
 
-Where $T_{\text{base}} = 1\text{ hour}$, scaling up to a maximum of 64 hours between exploratory checks.
+Where base polling interval is 1 hour, scaling up to a maximum of 64 hours between exploratory checks.
 
 ### Half-Life Reputation Decay
 
@@ -65,21 +65,21 @@ This ensures that historical editorial errors do not permanently condemn a refor
 
 ## 4. The BuzzFeed News Doctrine & Redemption Rules
 
-A quarantined domain achieves full redemption to `PRISTINE` status only by meeting four strict empirical gates:
-1. **Sample Depth**: Must publish $\ge 50$ consecutive articles evaluated across $\ge 30$ calendar days.
-2. **Grounding Floor**: $100\%$ of factual assertions must achieve verbatim grounding ($G \ge 0.90$).
-3. **Calibrated Suspicion**: Rolling average suspicion must remain $\le 15.0$.
+A quarantined domain achieves full redemption to PRISTINE status only by meeting four strict empirical gates:
+1. **Sample Depth**: Must publish >= 50 consecutive articles evaluated across >= 30 calendar days.
+2. **Grounding Floor**: 100% of factual assertions must achieve verbatim grounding ([G >= 0.90](/docs/mathematics/formula-reference#formula-grounding-ratio)).
+3. **Calibrated Suspicion**: Rolling average [Calibrated Suspicion Score](/docs/mathematics/formula-reference#formula-calibrated-suspicion) must remain <= 15.0.
 4. **Correction Transparency**: Any factual retractions must feature transparent `<del>` or `[Correction]` markup rather than unannounced stealth edits.
 
 ---
 
 ## 5. Sentinel Mode Interaction & Quarantine Invariants
 
-When conducting focused investigations, node operators can place specific domains into **Sentinel Mode** (`credence feeds sentinel enable <url>`). 
+When conducting focused investigations, node operators can place specific domains into **Sentinel Mode** (`credence feeds sentinel enable <url>`).
 
 The interaction between Sentinel Mode and Domain Reputation is strictly governed by three invariants:
 
-1. **Orthogonal Ingestion Priority vs. Epistemic Classification**: Sentinel Mode accelerates polling frequency ($\Delta t = 300\text{s}$) and ingestion queue priority, but has **zero impact** on domain trust classification.
+1. **Orthogonal Ingestion Priority vs. Epistemic Classification**: Sentinel Mode accelerates polling frequency (300 s interval) and ingestion queue priority, but has **zero impact** on domain trust classification.
 2. **Zero Quarantine Bypass**: Placing a `SOFT_QUARANTINE` or `PROBATION_REVIEW` domain into Sentinel Mode **never** lifts its quarantine, alters its DCI score, or bypasses the BuzzFeed News Doctrine.
 3. **Probationary Sampling Budget**: Quarantined Sentinel feeds remain subject to the probationary sampling ratio (Lazarus probing) during boredom cycles, ensuring that node operators cannot force unearned clean-soil fast-tracking.
 
@@ -120,12 +120,12 @@ $$\Delta C_i = \begin{cases}
 -0.50 \cdot C_i & \text{if ungrounded smear } (G=0.0 \land S_i > 80)
 \end{cases}$$
 
-| Reputation Tier | Concordance ($C_i$) | Quality ($Q_i$) | Network Privileges |
+| Reputation Tier | Concordance | [Node Quality](/docs/mathematics/formula-reference#formula-node-quality) | Network Privileges |
 | :--- | :---: | :---: | :--- |
-| **👑 Sovereign Arbiter** | $\ge 0.950$ | $\ge 0.950$ | Global trust anchor signing |
-| **🛡️ Verified Auditor** | $\ge 0.850$ | $\ge 0.900$ | High-priority gossip relay |
-| **🌱 Sprout Node** | $\ge 0.700$ | $\ge 0.700$ | Standard peer gossiping |
-| **🚫 Quarantined Node** | $< 0.500$ | $< 0.500$ | Filtered from consensus medians |
+| **👑 Sovereign Arbiter** | >= 0.950 | >= 0.950 | Global trust anchor signing |
+| **🛡️ Verified Auditor** | >= 0.850 | >= 0.900 | High-priority gossip relay |
+| **🌱 Sprout Node** | >= 0.700 | >= 0.700 | Standard peer gossiping |
+| **🚫 Quarantined Node** | < 0.500 | < 0.500 | Filtered from consensus medians |
 
 ```bash
 # Query local node and peer mesh telemetry

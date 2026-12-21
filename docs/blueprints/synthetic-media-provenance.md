@@ -2,11 +2,11 @@
 title: Synthetic AI Content & Media Provenance Blueprint
 description: Shannon topic entropy collapse, C2PA cryptographic provenance, top-token concentration, and AI content farm detection.
 since_version: v1.11.0
-verified_version: v2.34.1
-last_verified: 2026-12-20
+verified_version: v2.34.3
+last_verified: 2026-12-21
 sidebar:
   order: 4
-last_edited: 2026-12-20
+last_edited: 2026-12-21
 ---
 
 # Synthetic AI Content & Media Provenance Blueprint
@@ -35,33 +35,33 @@ Automated Astroturfing Quarantine & Score Penalty
 
 ## 2. Mathematical Detection Formulation
 
-### 2.1 Canonical Penalized MATTR Topic Entropy ($H_{\text{penalized}}$)
-Implemented in `credence/pipeline/entropy.py`, Credence tokenizes stop-word-filtered alphabetic content tokens (length `3–15`), computes normalized Shannon entropy $H_{\text{norm}} = -\frac{1}{\log_2 V} \sum_{i=1}^{V} p_i \log_2(p_i)$ (`0.0` if $V \le 1$), and multiplies by $(1.0 - C_{\text{top3}})$ and a scaled length-invariant Moving-Average Type-Token Ratio ($\text{MATTR}_{W}$ over a sliding window of $W = 50$ content tokens):
+### 2.1 Canonical [Penalized Topic Entropy](/docs/mathematics/formula-reference#formula-penalized-entropy)
+Implemented in `credence/pipeline/entropy.py`, Credence tokenizes stop-word-filtered alphabetic content tokens (length 3–15), computes normalized Shannon entropy (0.0 if unique token count <= 1), and multiplies by the complement of top-3 token concentration and the scaled [Moving-Average Type-Token Ratio (MATTR)](/docs/mathematics/formula-reference#formula-mattr) over a 50-token sliding window:
 
 $$H_{\text{penalized}} = \min\!\left(1.0,\; \max\!\left(0.0,\; H_{\text{norm}} \times (1.0 - C_{\text{top3}}) \times \min(1.0,\; \text{MATTR}_{W=50} \times 1.1)\right)\right)$$
 
 Short-corpus edge cases in `entropy.py`:
-- When total content tokens $N < 20$ (`_MATTR_MIN_TOKENS = 20`), $\text{MATTR}_{W}$ returns `1.0` and $H_{\text{penalized}}$ returns the neutral fallback `0.5` (`default_below_min_tokens = 0.5`).
-- When $20 \le N < 50$ (`total < window_size`), $\text{MATTR}_{W}$ uses scaled global TTR $\min(1.0,\; (V / N) \times 1.1)$.
-- **Authentic Editorial Newsrooms**: $H_{\text{penalized}} \ge 0.75$ (rich lexical variation, e.g., `0.871–0.891` across real newsrooms in `v2.27.0` replay).
-- **Synthetic Content Farms / Bot Swarms**: $H_{\text{penalized}} < 0.30$ (`ASTROTURF_ENTROPY_THRESHOLD = 0.30`, with `min_articles = 5` in `is_astroturf_flagged`).
+- When total content tokens N < 20 (`_MATTR_MIN_TOKENS = 20`), MATTR returns 1.0 and penalized entropy returns the neutral fallback 0.5 (`default_below_min_tokens = 0.5`).
+- When 20 <= N < 50 (below `window_size`), MATTR uses scaled global type-token ratio.
+- **Authentic Editorial Newsrooms**: [Penalized Topic Entropy](/docs/mathematics/formula-reference#formula-penalized-entropy) >= 0.75 (rich lexical variation, e.g., 0.871–0.891 across real newsrooms in v2.27.0 replay).
+- **Synthetic Content Farms / Bot Swarms**: [Penalized Topic Entropy](/docs/mathematics/formula-reference#formula-penalized-entropy) < 0.30 (`ASTROTURF_ENTROPY_THRESHOLD = 0.30`, with `min_articles = 5` in `is_astroturf_flagged`).
 
-### 2.2 Top-3 Token Concentration ($C_{\text{top3}}$)
+### 2.2 Top-3 Token Concentration
 Measures the proportion of total content tokens occupied by the top 3 most frequent non-stopword tokens:
 
 $$C_{\text{top3}} = \frac{\sum_{j=1}^{3} f_{\text{top}_j}}{\sum_{k=1}^{V} f_k}$$
 
-High $C_{\text{top3}}$ directly attenuates $H_{\text{penalized}}$ via $(1.0 - C_{\text{top3}})$. When $H_{\text{penalized}} < 0.30$ across at least `5` articles (`min_articles = 5`), `is_astroturf_flagged` triggers an autonomous **Astroturfing Quarantine Alert**.
+High top-3 concentration directly attenuates [Penalized Topic Entropy](/docs/mathematics/formula-reference#formula-penalized-entropy). When entropy stays below 0.30 across at least 5 articles (`min_articles = 5`), `is_astroturf_flagged` triggers an autonomous **Astroturfing Quarantine Alert**.
 
 ---
 
 ## 3. SimHash-64 Mirror Network Detection
 
-To detect syndicate networks republishing identical AI-generated slop across multiple throwaway domains, Credence calculates a 64-bit SimHash fingerprint for every article:
+To detect syndicate networks republishing identical AI-generated slop across multiple throwaway domains, Credence calculates a 64-bit [SimHash-64 fingerprint](/docs/mathematics/formula-reference#formula-simhash-hamming) for every article:
 
 $$h(\text{doc}) = \sum_{w \in \text{tokens}} \text{sign}(v_w) \cdot \text{hash}_i(w)$$
 
-If the bitwise Hamming distance $d_H(h_A, h_B) \le 3$ between articles on distinct domains, both domains are linked in the **Syndicate Mirror DAG** (`credence.report/#mirrors`).
+If the bitwise [Hamming distance](/docs/mathematics/formula-reference#formula-simhash-hamming) is at most 3 between articles on distinct domains, both domains are linked in the **Syndicate Mirror DAG** (`credence.report/#mirrors`).
 
 ---
 

@@ -2,9 +2,9 @@
 title: 'Zero-Cloud Sovereign Operations: Local LLMs'
 description: Running a 100% private, air-gapped Credence node using calibrated local open-weights reasoning models with Ollama.
 since_version: v1.0.0
-verified_version: v2.34.1
-last_verified: 2026-12-20
-last_edited: 2026-12-20
+verified_version: v2.34.3
+last_verified: 2026-12-21
+last_edited: 2026-12-21
 ---
 
 # Zero-Cloud Sovereign Operations: Local LLMs
@@ -16,9 +16,9 @@ Credence supports **100% Zero-Cloud, Air-Gapped Local Inference** using open-wei
 > [!IMPORTANT]
 > **Use Reasoning Models (and Keep Human Review):** In our v2.32.0 6-model benchmark, every non-reasoning model (8B–70B) falsely flagged 5/6 to 6/6 investigative controls above 40.0. Reasoning-distilled `deepseek-r1:14b` dropped false flags to 2/6 (versus 0/6 for `gemini-4-hydrogen`). Treat it as a human-reviewed baseline, not an unsupervised replacement.
 
-Credence scores articles on a 0.0–100.0 suspicion scale (up to 15.0 `CLEAN`, 40.0 `LOW_SUSPICION`, 70.0 `SUSPICIOUS`, above 70.0 `DECEPTIVE`).
+Credence scores articles on a 0.0–100.0 suspicion scale (up to 15.0 CLEAN, 40.0 LOW_SUSPICION, 70.0 SUSPICIOUS, above 70.0 DECEPTIVE).
 
-In [tournament_v2_32_open_weights.json](https://github.com/artibyrd/credence/blob/main/data/benchmarks/tournament_v2_32_open_weights.json), `deepseek-r1:14b` scored NPR 0.0 CLEAN and The Markup 11.0 CLEAN (Spearman $\rho = 0.5552$ vs. `gemini-4-hydrogen`), though it flagged ProPublica (75.1) and one Markup article (71.9). See [The Grounding Paradox](/blog/the-grounding-paradox-open-weights-on-real-news) for the full breakdown.
+In [tournament_v2_32_open_weights.json](https://github.com/artibyrd/credence/blob/main/data/benchmarks/tournament_v2_32_open_weights.json), `deepseek-r1:14b` scored NPR 0.0 CLEAN and The Markup 11.0 CLEAN (Spearman ρ = 0.5552 vs. `gemini-4-hydrogen`), though it flagged ProPublica (75.1) and one Markup article (71.9). See [The Grounding Paradox](/blog/the-grounding-paradox-open-weights-on-real-news) for the full breakdown.
 
 ---
 
@@ -61,11 +61,11 @@ curl -fsSL https://ollama.com/install.sh | sh
 brew install ollama
 ```
 
-*(For strictly air-gapped Linux hosts, transfer the official Ollama Linux `.tgz` release archive—which bundles both the `ollama` binary and GPU runner libraries under `/usr/local/lib/ollama/`—extract it with `sudo tar -C /usr/local -xzf ollama-linux-amd64.tgz`, and copy the pulled model directory from your staging host to `~/.ollama/models/` [or `/usr/share/ollama/.ollama/models/` if you create a `systemd` unit]. Because the `.tgz` archive does not install `ollama.service`, launch it using the foreground `ollama serve` command below.)*
+*(For strictly air-gapped Linux hosts, transfer the official Ollama Linux .tgz release archive—which bundles the binary and GPU runner libraries under `/usr/local/lib/ollama/`—and extract it with `sudo tar -C /usr/local -xzf ollama-linux-amd64.tgz`. Copy the pulled model directory from your staging host to `~/.ollama/models/` (or `/usr/share/ollama/.ollama/models/` if creating a systemd unit). Because the archive does not install a service unit, start Ollama in the foreground with `ollama serve` below.)*
 
 ### Step 2b: Configure Parallelism, Flash Attention & Quantized KV Cache
 
-**Linux (`systemd` via `install.sh`):** The Linux installer auto-starts `ollama.service` on port 11434. Run `sudo systemctl edit ollama`, add a `[Service]` override block, and run `sudo systemctl restart ollama`:
+**Linux (systemd via install.sh):** The Linux installer auto-starts ollama.service on port 11434. Run `sudo systemctl edit ollama`, add a `[Service]` override block, and restart the service with `sudo systemctl restart ollama`:
 
 ```ini
 [Service]
@@ -76,7 +76,7 @@ Environment="OLLAMA_KV_CACHE_TYPE=q8_0"
 Environment="OLLAMA_CONTEXT_LENGTH=12288"
 ```
 
-**macOS / Air-Gapped `.tgz` / Containers (manual foreground server):** Quit any running Ollama app or daemon so port 11434 is free, then run `ollama serve` in Terminal 1 (run Step 2c and Section 3 in Terminal 2):
+**macOS / Air-Gapped .tgz / Containers (manual foreground server):** Quit any running Ollama app or daemon so port 11434 is free, then run `ollama serve` in Terminal 1 (run Step 2c and Section 3 in Terminal 2):
 
 ```bash
 OLLAMA_HOST=127.0.0.1:11434 \
@@ -101,7 +101,7 @@ ollama pull deepseek-r1:14b
 
 Export `CREDENCE_LLM_PROVIDER`, `OLLAMA_BASE_URL`, and `OLLAMA_MODEL`, or place them in `.env`.
 
-Using `http://127.0.0.1:11434` avoids colliding with Ollama's bare `OLLAMA_HOST` and prevents IPv4/IPv6 mismatches.
+Using http://127.0.0.1:11434 avoids colliding with Ollama's bare `OLLAMA_HOST` and prevents IPv4/IPv6 mismatches.
 
 If running from a Poetry source checkout instead of a global install, prefix commands with `poetry run`.
 
@@ -120,7 +120,7 @@ credence profile list
 credence key show
 ```
 
-*(Note: `credence profile list` currently displays the active profile's quota headroom panel. When `CREDENCE_LLM_PROVIDER=ollama` and `OLLAMA_MODEL` are set, `resolve_compatible_model_id` prevents Gemini model IDs from leaking to Ollama.)*
+*(Note: `credence profile list` currently displays the active profile's quota headroom panel. When Ollama provider mode and model are set, `resolve_compatible_model_id` prevents Gemini model IDs from leaking to Ollama.)*
 
 Choose the subcommand that matches your source:
 - Use **`credence evaluate`** for **100% air-gapped local text**—passing a raw text string or `"$(cat sensitive-draft.txt)"` as the positional argument (zero outbound network calls).
@@ -145,10 +145,10 @@ credence audit https://example.com/article --profile balanced
 ollama ps
 ```
 
-Verify the `PROCESSOR` column reports 100% GPU. If it shows partial CPU offload (for example, 70%/30% CPU/GPU), lower `OLLAMA_CONTEXT_LENGTH` to 8192 and restart Ollama rather than reducing `OLLAMA_NUM_PARALLEL` below 2.
+Verify the PROCESSOR column reports 100% GPU. If it shows partial CPU offload (for example, 70%/30% CPU/GPU), lower `OLLAMA_CONTEXT_LENGTH` to 8192 and restart Ollama rather than reducing `OLLAMA_NUM_PARALLEL` below 2.
 
 > [!TIP]
-> **What `--profile` controls locally:** With Ollama pinned via `OLLAMA_MODEL`, `--profile balanced` vs. `--profile ultra` controls token-governor ceilings and whether deep verification triggers a second escalation pass (`enable_deep_verification=True` on `ultra`). Prefer `--profile balanced` on local GPUs to avoid doubling per-article inference time (or use `--profile offline` to bypass Ollama entirely).
+> **What `--profile` controls locally:** With Ollama pinned via `OLLAMA_MODEL`, balanced vs. ultra profiles control token-governor ceilings and whether deep verification triggers a second escalation pass (enabled on ultra). Prefer balanced on local GPUs to avoid doubling per-article inference time, or use offline to bypass Ollama entirely.
 
 ---
 
@@ -157,7 +157,7 @@ Verify the `PROCESSOR` column reports 100% GPU. If it shows partial CPU offload 
 When configured for local Ollama inference:
 - **Zero Outbound LLM API Calls:** All tokenization, reasoning, and rule evaluation stay strictly inside local VRAM or Apple Unified Memory.
 - **Local Ed25519 Custody:** Private keys stay on disk at `data/node_identity.key` (relative to your working directory) or in memory via `CREDENCE_NODE_KEY_PEM` (raw multi-line PEM content; see [Worker Key Custody](/docs/cookbooks/worker-key-custody-and-migration)). Every audit produces an RFC 8785 canonical JSON receipt verifiable offline via `credence verify <receipt.json>`.
-- **Strict Verbatim Grounding ($G_{\text{emitted}} = 1.0000$):** Every cited violation quote is verified character-for-character against the captured source text before emission ([`inv-verbatim-grounding`](/docs/invariants#inv-verbatim-grounding)), and defensive JSON parsing drops malformed or null citations from quantized weights without crashing the audit pass.
+- **Strict [Verbatim Grounding Ratio (G = 1.0000)](/docs/mathematics/formula-reference#formula-grounding-ratio):** Every cited violation quote is verified character-for-character against the captured source text before emission ([inv-verbatim-grounding](/docs/invariants#inv-verbatim-grounding)), and defensive JSON parsing drops malformed or null citations from quantized weights without crashing the audit pass.
 
 ---
 

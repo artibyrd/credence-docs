@@ -3,9 +3,9 @@ title: 'Folding@home for Truth: Gamification Without the Casino'
 description: Why epistemic trust requires scientific peer prestige rather than mobile
   game mechanics, microtransactions, or financialized speculation.
 since_version: v1.0.0
-verified_version: v2.34.1
-last_verified: 2026-12-20
-last_edited: 2026-12-20
+verified_version: v2.34.3
+last_verified: 2026-12-21
+last_edited: 2026-12-21
 ---
 
 # Folding@home for Truth: Gamification Without the Casino
@@ -33,15 +33,15 @@ Credence adopts this exact ethos. Prestige in the Credence mesh is earned throug
 
 ## The 5 Epistemic Tiers
 
-In Credence, nodes do not "level up" by spending money. They ascend through **5 Epistemic Tiers** rooted in unforgeable mathematical proofs and observable performance:
+In Credence, nodes do not "level up" by spending money. They ascend through **5 Epistemic Tiers** rooted in [5-Factor Composite Node Quality](/docs/mathematics/formula-reference#formula-node-quality) and [Empirical Bayes Domain Expertise](/docs/mathematics/formula-reference#formula-empirical-bayes-expertise):
 
 | Tier & Badge | Name | Key Qualification Criteria | Network Capability |
 | :--- | :--- | :--- | :--- |
 | **Tier I** 🌱 | **Sprout** | Ed25519 identity initialized; subscribed to syndicated feeds | Peer message relay, local feed ingestion |
-| **Tier II** 📡 | **Sifter** | $\ge 10$ evaluations, Quality $Q_i \ge 0.60$ | Distributed HRW feed rendezvous partitioning |
-| **Tier III** 🛡️ | **Auditor** | $\ge 50$ evaluations, $Q_i \ge 0.75$, Grounding $G_i \ge 0.85$ | Consensus voting weight, attestation seeding |
-| **Tier IV** 🏛️ | **Specialist** | Empirical Authority $E_i \ge 0.80$ across $\ge 5$ distinct FQDNs | Domain Authority weighted medians (Galileo Rule) |
-| **Tier V** 💎 | **Root Anchor** | $Q_i \ge 0.85$, $U_i \ge 0.80$, $>30$ days active longevity | Inclusion in canonical `peers.json` bootstrap seed |
+| **Tier II** 📡 | **Sifter** | ≥ 10 evaluations, Quality ≥ 0.60 | Distributed HRW feed rendezvous partitioning |
+| **Tier III** 🛡️ | **Auditor** | ≥ 50 evaluations, Quality ≥ 0.75, Grounding ≥ 0.85 | Consensus voting weight, attestation seeding |
+| **Tier IV** 🏛️ | **Specialist** | Empirical Authority ≥ 0.80 across ≥ 5 distinct FQDNs | Domain Authority weighted medians (Galileo Rule) |
+| **Tier V** 💎 | **Root Anchor** | Quality ≥ 0.85, Uptime ≥ 0.80, >30 days active longevity | Inclusion in canonical `peers.json` bootstrap seed |
 
 ---
 
@@ -56,26 +56,28 @@ Your node tracks its cumulative contributions:
 - **Swarm Compute Value ($USD)**: The estimated dollar savings delivered to the decentralized network based on frontier inference rates ($0.34 per million tokens).
 - **Galileo Discoveries**: Instances where your node discovered verified, grounded high-severity violations that shifted consensus across the mesh.
 
-$ credence merit
-╭---------------------- 🛡️ Credence Epistemic Merit Card ----------------------╮
-Node Alias:       sifter-node-us-east1 (8f7e2a1b9c...)
-Epistemic Tier:   AUDITOR (Rank #4 of 84 nodes)
-Traffic Status:   FAST_LANE (500 msgs/s)
-5-Factor Quality: 0.9124 (Uptime: 99.4%, Grounding: 98.2%)
-Active Longevity: 42.6 days
-⚡ Compute Philanthropy Odometer:
-- Tokens Donated to Peers: 1,420,500 tokens
-- Swarm Compute Value:     $0.4830 USD
-- Attestations Seeded:     384 audits
-- Galileo Discoveries:     2 findings
-Unlocked Epistemic Badges (5):
-- 🌱 Sprout Node: Initialized Ed25519 cryptographic identity
-- 📡 Sifter Pioneer: Sifted >100 syndicated feeds via HRW rendezvous
-- 🛡️ Verified Auditor: Q_i >= 0.70 with 98% verbatim grounding
-- ⚡ Philanthropic Relay: Seeded >1,000,000 tokens to mesh peers
-- 💎 Root Seed Candidate: Qualified for canonical peers.json manifest
-Next Tier Milestone (SPECIALIST): ██████████████░░░░░░ (70%)
-╰------------------------------------------------------------------------------╯
+```bash
+credence merit
+```
+
+**Sample Credence Epistemic Merit Card:**
+
+| Metric | Live Sample Value |
+| :--- | :--- |
+| **Node Alias** | sifter-node-us-east1 (8f7e2a1b9c...) |
+| **Epistemic Tier** | AUDITOR (Rank #4 of 84 nodes) |
+| **Traffic Status** | `FAST_LANE` (500 msgs/s) |
+| **5-Factor Quality** | 0.9124 (Uptime 99.4%, Grounding 98.2%) |
+| **Active Longevity** | 42.6 days |
+| **Compute Philanthropy** | 1,420,500 tokens (USD 0.4830 value, 384 audits, 2 Galileo findings) |
+| **Next Milestone** | SPECIALIST (70% complete) |
+
+**Unlocked Epistemic Badges (5):**
+- 🌱 **Sprout Node**: Initialized Ed25519 cryptographic identity
+- 📡 **Sifter Pioneer**: Sifted >100 syndicated feeds via HRW rendezvous
+- 🛡️ **Verified Auditor**: [5-Factor Composite Node Quality](/docs/mathematics/formula-reference#formula-node-quality) ≥ 0.70 with 98% verbatim grounding
+- ⚡ **Philanthropic Relay**: Seeded >1,000,000 tokens to mesh peers
+- 💎 **Root Seed Candidate**: Qualified for canonical `peers.json` manifest
 
 ---
 
@@ -100,15 +102,15 @@ The P2P relay dynamically assigns connected peers to **4 Traffic Shaping Classes
 
 ![Figure 1.1: 4-tier peer quality traffic shaping classes and bandwidth allocation](assets/illustrations/gamifying-truth-without-the-casino.svg)
 
-| Class & Quality Band ($Q_i$) | Bandwidth & Rate Limit | Consensus Weight | Network Role |
+| Class & [Node Quality](/docs/mathematics/formula-reference#formula-node-quality) Band | Bandwidth & Rate Limit | Consensus Weight | Network Role |
 | :--- | :--- | :---: | :--- |
-| **FAST_LANE (Beacon)** · $Q_i \ge 0.85$ | Unthrottled ($500\text{ msgs/sec}$) | $1.00$ | Preferred seed relay & attestation hub |
-| **STANDARD (Validator)** · $0.50 \le Q_i < 0.85$ | Standard ($50\text{ msgs/sec}$) | $0.70$ | Standard gossip relay & validator |
-| **CHOKED (Candidate)** · $0.25 \le Q_i < 0.50$ | Throttled ($1\text{ msg/sec}$) | $0.30$ | Restricted queue & probe candidate |
-| **QUARANTINED (Slashed)** · $Q_i < 0.25$ | Severed ($0\text{ msgs/sec}$) | $0.00$ | Quarantined Sybil / cartel node |
+| **FAST_LANE (Beacon)** · ≥ 0.85 | Unthrottled (500 msgs/sec) | 1.00 | Preferred seed relay & attestation hub |
+| **STANDARD (Validator)** · 0.50 to < 0.85 | Standard (50 msgs/sec) | 0.70 | Standard gossip relay & validator |
+| **CHOKED (Candidate)** · 0.25 to < 0.50 | Throttled (1 msg/sec) | 0.30 | Restricted queue & probe candidate |
+| **QUARANTINED (Slashed)** · < 0.25 | Severed (0 msgs/sec) | 0.00 | Quarantined Sybil / cartel node |
 
 
-If a node submits ungrounded citations or attempts to spam false consensus, its Quality Score ($Q_i$) is slashed. The routing engine automatically demotes its connection from `FAST_LANE` to `CHOKED` (1 msg/s) or `QUARANTINED` (0 msg/s). Good actors receive high-bandwidth fast lanes; adversaries are mathematically throttled out of existence.
+If a node submits ungrounded citations or attempts to spam false consensus, its [5-Factor Composite Node Quality](/docs/mathematics/formula-reference#formula-node-quality) is slashed. The routing engine automatically demotes its connection from `FAST_LANE` to `CHOKED` (1 msg/s) or `QUARANTINED` (0 msg/s). Good actors receive high-bandwidth fast lanes; adversaries are mathematically throttled out of existence.
 
 ---
 

@@ -2,11 +2,11 @@
 title: Global Web Intelligence, DCI & Epistemic Weather
 description: Real-time epistemic intelligence protocol, publisher domain trust indices, and network weather forecasting.
 since_version: v1.12.0
-verified_version: v2.34.1
-last_verified: 2026-12-20
+verified_version: v2.34.3
+last_verified: 2026-12-21
 sidebar:
   order: 6
-last_edited: 2026-12-20
+last_edited: 2026-12-21
 ---
 
 # Global Web Intelligence, DCI & Epistemic Weather
@@ -22,9 +22,9 @@ The **Domain Credence Index (DCI)** is a rolling, evidence-grounded trust metric
 $$\text{DCI}(d) = 100 \times \left(1.0 - \bar{S}_d\right) \times \left(1.0 - P_{\text{astro}}\right) \times G_d$$
 
 Where:
-- $\bar{S}_d \in [0.0, 1.0]$: Rolling 30-day mean suspicion score for domain $d$.
-- $P_{\text{astro}} \in [0.0, 1.0]$: Coordinated astroturfing penalty (triggered when topic entropy $H < 0.30$).
-- $G_d \in [0.0, 1.0]$: Citation grounding ratio across all audited articles on domain $d$.
+- Mean suspicion score (0.0 to 1.0): Rolling 30-day mean [Calibrated Suspicion Score](/docs/mathematics/formula-reference#formula-calibrated-suspicion) for domain d.
+- Astroturfing penalty (0.0 to 1.0): Coordinated astroturfing penalty (triggered when [Penalized Topic Entropy](/docs/mathematics/formula-reference#formula-penalized-entropy) < 0.30).
+- Grounding ratio (0.0 to 1.0): Citation [Verbatim Grounding Ratio](/docs/mathematics/formula-reference#formula-grounding-ratio) across all audited articles on domain d.
 
 ---
 
@@ -34,21 +34,21 @@ The network computes four core macro-telemetry indices to describe the informati
 
 ### 2.1 Metric Definitions
 
-1. **Global Grounding Index ($G_{\text{global}}$)**: The network-wide percentage of factual claims backed by exact, verbatim DOM citations ($G=1.00$).
-2. **Penalized MATTR Topic Entropy ($H_{\text{penalized}}$)**: Canonical lexical diversity score implemented in `credence/pipeline/entropy.py`, combining normalized Shannon entropy ($H_{\text{norm}} = -\frac{1}{\log_2 V}\sum_{i=1}^{V} p_i \log_2(p_i)$ over stop-word-filtered 3–15 char tokens), Top-3 token concentration ($C_{\text{top3}}$), and scaled Moving-Average Type-Token Ratio ($\text{MATTR}_{W} = \min(1.0,\; \text{MATTR}_{\text{raw}}(W=50) \times 1.1)$, returning `1.0` if $N < 20$ or scaled global TTR if $20 \le N < 50$, with `0.5` fallback for $H_{\text{penalized}}$ when $N < 20$):
+1. **Global Grounding Index**: The network-wide percentage of factual claims backed by exact, verbatim DOM citations ([G = 1.00](/docs/mathematics/formula-reference#formula-grounding-ratio)).
+2. **[Penalized Topic Entropy](/docs/mathematics/formula-reference#formula-penalized-entropy)**: Canonical lexical diversity score implemented in `credence/pipeline/entropy.py`, combining normalized Shannon entropy (over stop-word-filtered 3–15 char tokens), Top-3 token concentration, and scaled [Moving-Average Type-Token Ratio (MATTR)](/docs/mathematics/formula-reference#formula-mattr) over a 50-token window (returning 1.0 if token count N < 20, scaled global TTR if 20 <= N < 50, and 0.5 fallback below 20 tokens):
    $$H_{\text{penalized}} = \min\!\left(1.0,\; \max\!\left(0.0,\; H_{\text{norm}} \times (1.0 - C_{\text{top3}}) \times \text{MATTR}_{W}\right)\right)$$
-   Astroturfing quarantine triggers when $H_{\text{penalized}} < 0.30$ (`ASTROTURF_ENTROPY_THRESHOLD`, `min_articles = 5`).
-3. **Astroturfing Velocity ($V_{\text{astro}}$)**: Rate of near-duplicate article propagation across distinct domains measured via SimHash-64 Hamming distances ($d_H \le 3$).
-4. **Stealth Mutation Frequency ($M_{\text{stealth}}$)**: The frequency with which publisher domains perform unacknowledged substantive edits to live articles after initial indexing.
+   Astroturfing quarantine triggers when penalized entropy drops below 0.30 (`ASTROTURF_ENTROPY_THRESHOLD`, `min_articles = 5`).
+3. **Astroturfing Velocity**: Rate of near-duplicate article propagation across distinct domains measured via [SimHash-64 Hamming Distance](/docs/mathematics/formula-reference#formula-simhash-hamming) (d_H <= 3).
+4. **Stealth Mutation Frequency**: The frequency with which publisher domains perform unacknowledged substantive edits to live articles after initial indexing.
 
 ### 2.2 Epistemic Weather Classification Bands
 
 | Weather Status | DCI Range | G & H Floors | Network Condition |
 | :--- | :---: | :---: | :--- |
-| ☀️ **Pristine Sunlight** | $\ge 85.0$ | $G \ge 0.95,\; H \ge 0.75$ | High-veracity journalism, diverse sourcing, zero coordinated slop. |
-| ⛅ **Scattered Fog** | $65.0 - 84.9$ | $G \ge 0.80,\; H \ge 0.55$ | Occasional ungrounded claims, clickbait framing, or editorial bias. |
-| 🌧️ **Heavy Smog** | $40.0 - 64.9$ | $G \ge 0.60,\; H \ge 0.35$ | Widespread anonymous assertions, advertorials, and PR repackaging. |
-| ⛈️ **Toxic Superstorm** | $< 40.0$ | $G < 0.60$ or $H < 0.35$ | Coordinated astroturfing swarms, slop farms, or viral disinformation. |
+| ☀️ **Pristine Sunlight** | >= 85.0 | G >= 0.95, H >= 0.75 | High-veracity journalism, diverse sourcing, zero coordinated slop. |
+| ⛅ **Scattered Fog** | 65.0–84.9 | G >= 0.80, H >= 0.55 | Occasional ungrounded claims, clickbait framing, or editorial bias. |
+| 🌧️ **Heavy Smog** | 40.0–64.9 | G >= 0.60, H >= 0.35 | Widespread anonymous assertions, advertorials, and PR repackaging. |
+| ⛈️ **Toxic Superstorm** | < 40.0 | G < 0.60 or H < 0.35 | Coordinated astroturfing swarms, slop farms, or viral disinformation. |
 
 ---
 

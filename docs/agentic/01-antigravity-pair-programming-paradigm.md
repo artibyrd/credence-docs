@@ -4,8 +4,8 @@ description: How human-agent pair programming with Google Antigravity accelerate
   complex software engineering through planning mode, asynchronous background tasks,
   and human gating.
 since_version: v1.0.0
-verified_version: v2.34.1
-last_verified: 2026-12-20
+verified_version: v2.34.3
+last_verified: 2026-12-21
 tags:
 - antigravity
 - pair-programming
@@ -23,7 +23,7 @@ invariants:
 - inv-progressive-disclosure
 difficulty: Intermediate
 read_time: 7 min
-last_edited: 2026-12-20
+last_edited: 2026-12-21
 ---
 
 # Antigravity Pair-Programming: Planning Mode, Background Tasks, & Mk1 Eyeball
@@ -93,9 +93,9 @@ For multi-agent workflows, Credence declares specialized subagents configured wi
 
 | Subagent Role | Mode | Focus & Key Directives |
 | :--- | :--- | :--- |
-| **`epistemic-auditor`** | `inherit` (Read-only) | Validates $G=1.00$ verbatim grounding, Ed25519 canonical JSON signatures, and SPJ scoring. |
-| **`refactor-sentinel`** | `branch` (Worktree) | Enforces Ousterhout Deep Modules (`~500 LOC` soft trigger, 1,000-LOC anti-god-file rail) and `compute_*` naming standards. |
-| **`docs-sync-agent`** | `inherit` (Read/Write) | Synchronizes `DOCS_REGISTRY` (`app.js`), `sitemap.md`, and changelogs. |
+| **`epistemic-auditor`** | Read-only (inherit) | Validates [G = 1.00](/docs/mathematics/formula-reference#formula-grounding-ratio) grounding, Ed25519 signatures, and SPJ scoring. |
+| **`refactor-sentinel`** | Worktree (branch) | Enforces Ousterhout Deep Modules (~500 LOC soft trigger, 1,000-LOC anti-god-file rail) and `compute_*` naming standards. |
+| **`docs-sync-agent`** | Read/Write (inherit) | Synchronizes `DOCS_REGISTRY` (`app.js`), `sitemap.md`, and changelogs. |
 
 ---
 
@@ -115,25 +115,25 @@ To prevent high-risk monolithic commits and ensure verifiable step-by-step progr
 
 | Stage 1: Feature Branch | Stage 2: Pull Request & Dev Deploy | Stage 3: Main Merge & Prod Release |
 | :--- | :--- | :--- |
-| Create isolated branch (`just branch feat/...`) | Open staged PR (`just pr-create`) | Mk1 Human PR Approval Gate ([`inv-mk1-eyeball`](/docs/invariants#inv-mk1-eyeball)) |
-| Atomic milestone commits (`just commit`) | GitHub Actions CI validation | Merge to `main` (`just pr-merge`) |
-| Fast local QA (`just check`, `<20s`) | Auto-deploy to Cloud Run DEV (`credence-dev-495173`) | Auto-deploy Cloud Run PROD (`credence-prod-505902`) |
+| Create isolated branch (`just branch feat/...`) | Open staged PR (`just pr-create`) | Mk1 Human PR Approval Gate ([inv-mk1-eyeball](/docs/invariants#inv-mk1-eyeball)) |
+| Atomic milestone commits (`just commit`) | GitHub Actions CI validation | Merge to main (`just pr-merge`) |
+| Fast local QA (`just check`, <20 s) | Auto-deploy to Cloud Run DEV (credence-dev-495173) | Auto-deploy Cloud Run PROD (credence-prod-505902) |
 | Zero-mock verified state | Live preview verification | Auto-deploy Cloudflare Edge & Pages |
 
 ### Core Release Rules:
 1. **Commit-as-You-Go**: Changes are committed as discrete, tested units (`just commit "<message>"`) throughout the session after each test gate passes, rather than batched into one massive release commit.
 2. **Feature Branch Isolation**: Active development occurs on dedicated feature branches (`just branch <name>`) across all ecosystem repositories.
-3. **Automated Dev Cloud Staging**: Opening a Pull Request or pushing new commits automatically triggers `deploy-dev.yml` to deploy live previews to `credence-dev-495173`.
-4. **Automated Production Release on Merge**: Merging the PR into `main` automatically triggers `deploy-backend.yml` and `deploy-edge.yml` to deploy to `credence-prod-505902` and Cloudflare Pages.
+3. **Automated Dev Cloud Staging**: Opening a Pull Request or pushing new commits automatically triggers `deploy-dev.yml` to deploy live previews to credence-dev-495173.
+4. **Automated Production Release on Merge**: Merging the PR into main automatically triggers `deploy-backend.yml` and `deploy-edge.yml` to deploy to credence-prod-505902 and Cloudflare Pages.
 
 ## 6. Dynamic Approval Priming, Hooks & Off-Repo Scratch Scripts
 
 To maximize autonomous pair-programming velocity while safeguarding sovereign user authorization:
 
-1. **Dynamic Approval Priming (`bootstrap-approvals` + `.agents/overrides/bootstrap-approvals.md`)**:
-   - Instead of static wrapper scripts (which break IDE command-prefix caching), the optional [`bootstrap-approvals`](08-antigravity-customizations-and-skill-overlays.md) plugin dynamically discovers safe read-only commands, consults `.agents/overrides/bootstrap-approvals.md` for Credence's `core` vs. `hosted` `Justfile` groupings, and runs discrete top-level read passes under the strict **No-Spicy-Prefixes** boundary law.
-   - Optional native Antigravity hook plugins (`git-guardrails` and `workspace-hygiene-hooks`) complement Credence's harness-agnostic git `commit-msg` hook (`credence-agent/scripts/install_hooks.py`) by hard-blocking destructive git operations and auto-formatting edited files.
-2. **Harness-Neutral Off-Repo Scratch Scripts ([`inv-clean-scratch-scripts`](/docs/invariants#inv-clean-scratch-scripts))**: Ad-hoc exploratory scripts are never executed as inline shell blobs (`python -c`, `bash -c`) and never placed inside tracked repository directories. Write standalone files outside the git working tree—in your agent harness's session scratch directory (e.g., Antigravity's `<appDataDir>/brain/<conversation-id>/scratch/<name>.py`) or `/tmp/<name>.py`—so operators can review and approve once cleanly.
+1. **Dynamic Approval Priming (bootstrap-approvals + `.agents/overrides/bootstrap-approvals.md`)**:
+   - The optional [bootstrap-approvals](08-antigravity-customizations-and-skill-overlays.md) plugin dynamically discovers safe read-only commands instead of using static wrapper scripts that break IDE command-prefix caching. It consults `.agents/overrides/bootstrap-approvals.md` for Credence's core vs. hosted Justfile groupings and runs discrete top-level read passes under the strict **No-Spicy-Prefixes** boundary law.
+   - Optional native Antigravity hook plugins (git-guardrails and workspace-hygiene-hooks) complement Credence's harness-agnostic Git commit-message hook (`credence-agent/scripts/install_hooks.py`) by hard-blocking destructive Git operations and auto-formatting edited files.
+2. **Harness-Neutral Off-Repo Scratch Scripts ([inv-clean-scratch-scripts](/docs/invariants#inv-clean-scratch-scripts))**: Ad-hoc exploratory scripts are never executed as inline shell blobs (such as `python -c` or `bash -c`) and never placed inside tracked repository directories. Write standalone files outside the Git working tree—in your agent harness's session scratch directory (for example, Antigravity's `<appDataDir>/brain/<conversation-id>/scratch/<name>.py`) or `/tmp/<name>.py`—so operators can review and approve once cleanly.
 
 > [!TIP]
 > Use read-only `epistemic-auditor` subagents when auditing large codebases to prevent polluting the main agent's working context memory, and read **[08. Antigravity Customizations & Skill Overlays](08-antigravity-customizations-and-skill-overlays.md)** to configure optional companion plugins and `.agents/overrides/` overlays.

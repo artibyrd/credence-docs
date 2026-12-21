@@ -2,11 +2,11 @@
 title: 'Tutorial 04: Scaffolding a Sovereign Organization in 60 Seconds'
 description: Scaffold independent sovereign federation organizations (credence init-org), configure root keys, and deploy multi-cloud Terraform.
 since_version: v1.11.0
-verified_version: v2.34.1
-last_verified: 2026-12-20
+verified_version: v2.34.3
+last_verified: 2026-12-21
 sidebar:
   order: 4
-last_edited: 2026-12-20
+last_edited: 2026-12-21
 ---
 
 # Tutorial 04: Scaffolding a Sovereign Organization in 60 Seconds
@@ -34,15 +34,15 @@ credence init-org "Cascade Investigative Bureau" "cascade.org" \
 | `keys/root.pub` | Placeholder file for your organization's root public key |
 
 For a fuller scaffold, call `generate_mesh_org()` in `credence/mesh/org.py`:
-- Generates a fresh Ed25519 keypair under `keys/`.
-- Writes `terraform.tfvars` and static JSON taxonomy mirrors under `static/taxonomies/v1/`.
-- Creates branded starter web files (`index.html` and `install.sh`) under `web/`.
+- Generates a fresh Ed25519 keypair under keys/.
+- Writes terraform.tfvars and static JSON taxonomy mirrors under static/taxonomies/v1/.
+- Creates branded starter web files (index.html and install.sh) under web/.
 
 ---
 
 ## 2. Generating Your Root Ed25519 Keypair
 
-Because the CLI scaffold writes a placeholder `keys/root.pub`, generate a real Ed25519 keypair using `credence key generate` (which creates a private key with restricted POSIX permissions):
+Because the CLI scaffold writes a placeholder public key file, generate a real Ed25519 keypair using `credence key generate` (which creates a private key with restricted POSIX permissions):
 
 ```bash
 cd cascade-sovereign-mesh
@@ -60,7 +60,7 @@ Store `keys/root.key` securely offline and never commit private keys to Git.
 
 ## 3. Validating and Deploying Infrastructure
 
-Credence keeps its Terraform modules in a single flat `terraform/` directory inside the `credence` repository. Use the Justfile wrappers to validate and plan changes before applying:
+Credence keeps its Terraform modules in a single flat terraform/ directory inside the Credence repository. Use the Justfile wrappers to validate and plan changes before applying:
 
 ```bash
 # Format-check and validate Terraform modules (safe, offline)

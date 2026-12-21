@@ -2,11 +2,11 @@
 title: FastMCP 2.0 Integration Specification
 description: Model Context Protocol (MCP) tool definitions, dual stdio/SSE transports, and autonomous agent contracts.
 since_version: v1.0.0
-verified_version: v2.34.1
-last_verified: 2026-12-20
+verified_version: v2.34.3
+last_verified: 2026-12-21
 sidebar:
   order: 3
-last_edited: 2026-12-20
+last_edited: 2026-12-21
 ---
 
 # FastMCP 2.0 Integration Specification
@@ -18,8 +18,8 @@ last_edited: 2026-12-20
 ## 1. Dual Transport Architecture
 
 Credence exposes FastMCP 2.0 across two transport profiles, enforced by `create_mcp_server(transport_mode)` in `credence/server/mcp/server.py`:
-1. **Standard I/O (`stdio`)**: Zero-network local process execution for desktop IDEs (Claude Desktop, Cursor, Antigravity), registering both public tools and privileged operator modules (`mesh_tools`, `feed_tools`, `admin_tools`, cost/governance/benchmark mutators).
-2. **Streamable HTTP (`/mcp`) & Legacy SSE (`/sse`, `/messages/`)**: Remote HTTP/TLS endpoints exposing strictly the 23-tool `PUBLIC_HTTP_MCP_TOOLS` allowlist with SSRF local-IP blocking (`allow_local=False`). Unauthenticated callers cannot force cache-busting (`force=False`).
+1. **Standard I/O (stdio)**: Zero-network local process execution for desktop IDEs (Claude Desktop, Cursor, Antigravity), registering both public tools and privileged operator modules (mesh, feed, admin, cost, governance, and benchmark mutators).
+2. **Streamable HTTP (/mcp) & Legacy SSE (/sse, /messages/)**: Remote HTTP/TLS endpoints exposing strictly the 23-tool `PUBLIC_HTTP_MCP_TOOLS` allowlist with SSRF local-IP blocking (`allow_local=False`). Unauthenticated callers cannot force cache-busting (`force=False`).
 
 See [FastMCP Dual Transports & 4-Way Parity](../agentic/05-fastmcp-dual-transport-and-four-way-parity.md) for the full trust-boundary split.
 
@@ -27,7 +27,7 @@ See [FastMCP Dual Transports & 4-Way Parity](../agentic/05-fastmcp-dual-transpor
 | :--- | :--- | :--- | :--- |
 | **IDE Host** | Claude Desktop / Cursor | `stdio` / HTTP+SSE | Direct pair programming prompts |
 | **FastMCP Substrate**| FastMCP 2.0 Engine | MCP JSON-RPC | `credence_evaluate_text`, `credence_get_quota_status` |
-| **Execution Kernel** | Pure Python Subsystem | Hermetic In-Memory Pipeline | Verbatim source grounding ($G=1.00$) |
+| **Execution Kernel** | Pure Python Subsystem | Hermetic In-Memory Pipeline | [Verbatim Grounding Ratio (G = 1.00)](/docs/mathematics/formula-reference#formula-grounding-ratio) |
 
 ---
 
@@ -62,7 +62,7 @@ Cryptographically verifies an Ed25519 audit receipt against the publisher's publ
 Returns real-time token governor budget status, active hourly spend, and circuit breaker tripwire headroom.
 
 ### 2.5 `credence_verify_and_anchor`
-Allows in-chat agents (Claude Desktop, Cursor, Antigravity) to submit self-evaluated audit findings directly to the node. The node deterministically verifies $G=1.00$ verbatim grounding against the raw page text, validates taxonomy rule IDs, countersigns with its Ed25519 key, and anchors the attestation to the public ledger:
+Allows in-chat agents (Claude Desktop, Cursor, Antigravity) to submit self-evaluated audit findings directly to the node. The node deterministically verifies [Verbatim Grounding Ratio (G = 1.00)](/docs/mathematics/formula-reference#formula-grounding-ratio) against the raw page text, validates taxonomy rule IDs, countersigns with its Ed25519 key, and anchors the attestation to the public ledger:
 
 ```json
 {

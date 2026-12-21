@@ -4,9 +4,9 @@ title: 'Taming the 10-Second Cold Start: How We Cut Python Cloud Run Startup by 
 description: Forensic teardown of Python serverless boot bottlenecks, unmasking the
   silent Poetry tax, and unlocking sub-2.5s scale-to-zero cold starts.
 since_version: v1.15.0
-verified_version: v2.34.1
-last_verified: 2026-12-20
-last_edited: 2026-12-20
+verified_version: v2.34.3
+last_verified: 2026-12-21
+last_edited: 2026-12-21
 ---
 
 # Taming the 10-Second Cold Start: How We Cut Python Cloud Run Startup by 80% at $0.00 Idle Cost
@@ -51,7 +51,7 @@ It looks harmless. But `poetry run` does not simply `exec` Python. It launches P
 Running `python -X importtime -c "import credence.server.app"` revealed that top-level module imports consumed **2,860ms**.
 
 Digging into the cumulative import tree:
-- `trafilatura` $\rightarrow$ `htmldate` $\rightarrow$ `dateparser.timezone_parser` consumed **1,185ms** alone!
+- `trafilatura` → `htmldate` → `dateparser.timezone_parser` consumed **1,185ms** alone!
 - `dateparser` was loading massive regex tables and timezone localization rules during module import time, even though `credence_check_url` hadn't even been called yet.
 
 ### Culprit #3: `PYTHONDONTWRITEBYTECODE=1` AST Compilation (~600ms)
@@ -142,7 +142,7 @@ startup_probe {
   }
 }
 ```
-The `/health` endpoint responds with in-memory telemetry in $<5\text{ms}$ without querying SQLite. Cloud Run detects container readiness on the very first probe check (1.5–2.0s after boot).
+The `/health` endpoint responds with in-memory telemetry in <5 ms without querying SQLite. Cloud Run detects container readiness on the very first probe check (1.5–2.0s after boot).
 
 ---
 

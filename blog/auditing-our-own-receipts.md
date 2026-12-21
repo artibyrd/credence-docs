@@ -2,11 +2,11 @@
 title: "Auditing Our Own Receipts: How Cold-Start Adversarial Verification Caught What 560 Unit Tests Missed"
 description: How turning Credence's own skepticism inward—through a baseline reality check and a cold-start adversarial review—exposed overwritten benchmarks, a cross-vendor routing bug, and a test that couldn't fail.
 since_version: v2.33.0
-verified_version: v2.34.1
-last_verified: 2026-12-20
+verified_version: v2.34.3
+last_verified: 2026-12-21
 date: '2026-12-20'
 author: Credence Research & Engineering
-last_edited: 2026-12-20
+last_edited: 2026-12-21
 ---
 
 # Auditing Our Own Receipts: How Cold-Start Adversarial Verification Caught What 560 Unit Tests Missed
@@ -38,7 +38,9 @@ We took the only honest path: we **retracted and relabeled** the projection file
 Apologies do not prevent regressions; automated tests do. Alongside existing gates that verify verbatim quotes and working links, we added two new **Shift-Left** checks (automated checks that fail early in local QA and CI before code ever merges) to `credence/tests/governance/test_docs_integrity.py`:
 
 - **Benchmark Write-Sink Guard (`test_zero_test_files_write_into_data_benchmarks`):** Parses every test file's Python Abstract Syntax Tree (AST—Python's parsed code structure) and fails CI if it detects direct file-write, copy, or move calls targeting `data/benchmarks/` inside `tests/`. Committed benchmark artifacts stay read-only.
-- **Entropy Formula Parity Check (`test_entropy_formula_constants_parity_with_invariants_doc`):** Credence's feed sifter tracks lexical entropy to catch coordinated promotional "astroturfing" floods where an outlet repeats the same pitch across articles. This gate imports **7 live constants and parameter defaults** directly from `credence/pipeline/entropy.py`—including the `0.30` topic-collapse threshold (`ASTROTURF_ENTROPY_THRESHOLD`), the `1.1` lexical-diversity scaling factor (`_MATTR_SCALE_FACTOR`), and the `20`-content-token minimum article guard (`_MATTR_MIN_TOKENS` / `min_tokens`)—and verifies across **10 anchored assertions** that [`docs/invariants.md`](/docs/invariants) documents the exact running numbers.
+- **Entropy Formula Parity Check (`test_entropy_formula_constants_parity_with_invariants_doc`):** Credence's feed sifter tracks [Penalized Topic Entropy](/docs/mathematics/formula-reference#formula-penalized-entropy) to catch coordinated promotional "astroturfing" floods where an outlet repeats the same pitch across articles.
+  - Imports **7 live constants and parameter defaults** directly from `credence/pipeline/entropy.py`, including the 0.30 topic-collapse threshold (`ASTROTURF_ENTROPY_THRESHOLD`) and 1.1 [Scaled MATTR](/docs/mathematics/formula-reference#formula-mattr) scale (`_MATTR_SCALE_FACTOR`).
+  - Also locks the 20-content-token minimum article guard (`_MATTR_MIN_TOKENS` / `min_tokens`) across **10 anchored assertions** in [`docs/invariants.md`](/docs/invariants).
 
 With **560 unit tests** and **62 documentation integrity checks** all green, we thought we were ready to open our release Pull Requests across the three repositories.
 

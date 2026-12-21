@@ -2,12 +2,32 @@
 title: Release Changelog
 description: Version history, release notes, and milestone accomplishments across the Credence network.
 since_version: v1.0.0
-verified_version: v2.34.2
-last_verified: 2026-12-20
-last_edited: 2026-12-20
+verified_version: v2.34.3
+last_verified: 2026-12-21
+last_edited: 2026-12-21
 ---
 
 # Release Changelog
+
+## [2.34.3] - 2026-12-21
+
+### Added
+- **Documentation Homepage Hub (`credence-docs/modules/homepage.js`)**:
+  - Dedicated full-width landing hub at `docs.credence.run/` (`dev.credence.run/docs`) featuring a blueprint-mesh Split Evidence Hero with an interactive 3-tab Credence Audit Receipt preview, illustrated Playgrounds & Featured Case Study spotlight banners, a full-width 4-tab Interactive Launchpad with copyable role snippets, a filterable full-width ruled editorial Explore by Section directory (with one-sentence document summaries and zero hardcoded doc counts), and a Quick Reference strip. `docs/intro.md` remains an intact Ed25519-attested article at `/intro`.
+- **Canonical Credence Formula Reference (`docs/mathematics/formula-reference.md`)**:
+  - Authoritative 20-formula catalog (`#formula-raw-suspicion` through `#formula-bittorrent-savings`) verified 1-to-1 against live Python source modules with display equations, variable tables, and stable heading anchors (`{#formula-...}`).
+- **Mechanized Density-Aware Read-Time Engine (`modules/read-time.js`, `credence/cli/commands/docs_impact.py`)**:
+  - Live-computes honest `⏱️ X min read` pills on every non-exempt doc and essay from body structure (prose words calibrated to 4-tier `reader_level` WPM, fenced code words, display/inline equations, table rows, and illustrations), ignoring stale manual `frontmatter.read_time` and enforced by a Python ↔ Node cross-language parity gate.
+- **Native `<dialog>` Command Palette Search (`modules/search.js`)**:
+  - Replaces sidebar DOM hiding with a keyboard-driven (`⌘K` / `/`) modal searching all 214 docs and essays across Docs and Blog, with scope filter chips and direct `#inv-*` / `#formula-*` anchor jumping.
+
+### Changed
+- **5-Section Top Navigation, Scoped Sidebar & 2-Column Balanced Layout (`index.html`, `404.html`, `modules/nav.js`, `styles.css`)**:
+  - Replaced the overloaded 15-category, 3-Tier `340px` sidebar and competing right-hand `.toc-sidebar` (3 simultaneous scrollbars) with a compact top section switcher (`Home`, `Start`, `Guides`, `Specs`, `Ops`, `Blog`), a streamlined `310px` active-section sidebar (freely collapsible and drag-resizable on desktop; off-canvas drawer at `<=960px`), and an expanded-by-default collapsible in-page `h2` outline (`<details class="page-outline" open>`) placed after the opening intro paragraph.
+  - Unified `.markdown-body` into a balanced `820px` column edge-to-edge (removing mismatched `72ch` inner prose caps), softened inline `<code>` to a borderless surface, switched `.math-inline` to a serif/math font stack, and repaired 4 dead legacy footer routes.
+- **Upgraded Mk.1 Eyeball Heuristics & Targeted Cleanup Sweep (`docs_impact.py`, `docs-verification/SKILL.md`, `credence-docs`)**:
+  - Expanded non-blocking `backtick-heavy` advisories to cover bullet lists and whole-doc inline-code density (`>= 12%`) and added `inline-formula-clutter` advisories.
+  - Cleaned 117 flagged docs and essays in a targeted Phase B sweep (`backtick-heavy` 56 → 0, `inline-formula-clutter` 80 → 1 protected HTML cards, 361 verified `/docs/mathematics/formula-reference#formula-*` links added, 0 broken anchors) while leaving 97 already-clean docs untouched at their prior `verified_version`.
 
 ## [2.34.2] - 2026-12-20
 

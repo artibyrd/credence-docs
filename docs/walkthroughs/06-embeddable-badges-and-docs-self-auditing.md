@@ -2,11 +2,11 @@
 title: 'Walkthrough 06: Embeddable Badges & Honest Docs Self-Auditing'
 description: Embed the fail-closed <credence-badge> Web Component and run change-scoped documentation verification, staleness advisories, and selective Full-Read sweeps.
 since_version: v1.11.0
-verified_version: v2.34.1
-last_verified: 2026-12-20
+verified_version: v2.34.3
+last_verified: 2026-12-21
 sidebar:
   order: 6
-last_edited: 2026-12-20
+last_edited: 2026-12-21
 ---
 
 # Walkthrough 06: Embeddable Badges & Honest Docs Self-Auditing
@@ -20,7 +20,7 @@ A Credence **receipt** (or **attestation**) is a signed JSON record proving a pa
 
 ## 1. Embed the `<credence-badge>` Web Component
 
-Credence separates three public hosts: `credence.run` serves the widget script, `credence.report` serves public audit receipts, and `docs.credence.run` hosts this documentation portal.
+Credence separates three public hosts: credence.run serves the widget script, credence.report serves public audit receipts, and docs.credence.run hosts this documentation portal.
 
 Load the zero-build (no npm or bundler) module script in your page `<head>`:
 
@@ -38,15 +38,15 @@ Place the badge element on your page, pointing `src` at a signed receipt URL fro
 </credence-badge>
 ```
 
-- **Theme and layout:** Defaults to `theme="dark"` (or `light`) and `layout="pill"` (compact pill, or `card` for an expanded summary).
+- **Theme and layout:** Defaults to dark theme (or light) and pill layout (compact pill, or card for an expanded summary).
 - **Local receipt hashes:** Run `poetry run credence audit <url>` or `poetry run credence report <url>` to inspect a locally audited URL's receipt hash (see the [Quickstart Guide](/docs/quickstart) for local CLI setup).
-- **Self-hosted servers:** `<credence-badge>` displays `UNTRUSTED_SIGNER` for self-hosted keys until you pin your own public key. See the [Embeddable Attestation Badges Blueprint](/docs/blueprints/embeddable-attestation-badges-and-anti-tamper) for receipt JSON schema, browser CORS setup, and key pinning.
+- **Self-hosted servers:** The badge displays UNTRUSTED_SIGNER for self-hosted keys until you pin your own public key. See the [Embeddable Attestation Badges Blueprint](/docs/blueprints/embeddable-attestation-badges-and-anti-tamper) for receipt JSON schema, browser CORS setup, and key pinning.
 
 ### How Client-Side Verification Works
 
-`<credence-badge>` is **fail-closed**: it starts as `UNVERIFIED` and stays `UNVERIFIED` if a browser lacks WebCrypto (`crypto.subtle`) Ed25519 support or if fetching the receipt fails. Clicking the badge opens a details panel showing the signer key, content hashes, and optional documentation version stamp.
+`<credence-badge>` is **fail-closed**: it starts as UNVERIFIED and stays UNVERIFIED if a browser lacks WebCrypto (crypto.subtle) Ed25519 support or if fetching the receipt fails. Clicking the badge opens a details panel showing the signer key, content hashes, and optional documentation version stamp.
 
-Before showing `VERIFIED`, the browser runs four checks:
+Before showing VERIFIED, the browser runs four checks:
 
 1. **Canonical serialization:** Formats receipt JSON into deterministic RFC 8785 bytes (sorted keys so hashes match across languages).
 2. **Ed25519 signature and key trust:** Verifies the signature with `crypto.subtle.verify`, then compares `node_pubkey` against Credence's official pinned Genesis root key (`root.pub`).
@@ -82,16 +82,16 @@ last_verified: 2026-12-20
 ---
 ```
 
-`verified_version` and `last_verified` (ISO `YYYY-MM-DD`) record when a reviewer last confirmed a page against live code. `since_version` stays fixed at the release that added the page, and untouched pages keep their prior stamps across releases instead of churning on every merge.
+`verified_version` and `last_verified` (ISO YYYY-MM-DD) record when a reviewer last confirmed a page against live code. `since_version` stays fixed at the release that added the page, and untouched pages keep their prior stamps across releases instead of churning on every merge.
 
 ### Prerequisites
 
-Clone the `credence` and `credence-docs` repositories side by side, then run `poetry install` inside `credence/`. Run all commands below from that repository root:
+Clone the credence and credence-docs repositories side by side, then run `poetry install` inside credence/. Run all commands below from that repository root:
 
-- **Tools:** Python 3.12+, Poetry, and `just` (a command runner similar to `make`).
+- **Tools:** Python 3.12+, Poetry, and `just` (a command runner similar to make).
 - **Local signing key:** Local runs sign receipts with a gitignored Ed25519 key at `data/node_identity.key` (auto-created on first run; inspect with `poetry run credence key show`).
-- **PR vs. release trust:** Contributors commit updated markdown and `../credence-docs/assets/attestations.json` on their `credence-docs` PR branch. `--check` validates mathematical signatures against each receipt's embedded key offline, and maintainers re-sign branch-changed receipts with the Genesis key before merging/releasing so production badges show `VERIFIED`.
-- **Path convention:** File paths passed to `--files` or `just docs-verify` are space-separated and relative to `credence-docs/` (such as `docs/protocols/fastmcp.md`).
+- **PR vs. release trust:** Contributors commit updated markdown and `../credence-docs/assets/attestations.json` on their PR branch. `--check` validates mathematical signatures against each receipt's embedded key offline, and maintainers re-sign branch-changed receipts with the Genesis key before merging/releasing so production badges show VERIFIED.
+- **Path convention:** File paths passed to `--files` or `just docs-verify` are space-separated and relative to credence-docs/ (such as docs/protocols/fastmcp.md).
 
 ### Step 1: Discover Docs Impacted by Your Branch
 
@@ -110,8 +110,8 @@ Target File                                                      | Target Person
 docs/walkthroughs/06-embeddable-badges-and-docs-self-auditing.md | junior-engineer | routing-map:credence/cli/commands/docs_audit.py
 ```
 
-- **Match Reasons:** Shows whether a file matched via the subsystem routing map (`routing-map:...`) or a direct code mention (`code-ref:...`).
-- **Target Persona (`reader_level`):** Sets the audience level for Credence's cold-start documentation review checklist (`fresh-reader`). Optional frontmatter values are `domain-expert`, `senior-engineer`, `junior-engineer`, or `vibe-coder` (non-programmers using AI tools). When omitted, `docs_impact.py` assigns a default by folder.
+- **Match Reasons:** Shows whether a file matched via the subsystem routing map (routing-map) or a direct code mention (code-ref).
+- **Target Persona (`reader_level`):** Sets the audience level for Credence's cold-start documentation review checklist (fresh-reader). Optional frontmatter values are domain-expert, senior-engineer, junior-engineer, or vibe-coder (non-programmers using AI tools). When omitted, `docs_impact.py` assigns a default by folder.
 
 ### Step 2: Update, Review, and Stamp Only Relevant Files
 
@@ -129,15 +129,15 @@ just docs-verify docs/protocols/fastmcp.md docs/quickstart-mcp.md
 poetry run credence audit-docs --verify --files docs/protocols/fastmcp.md docs/quickstart-mcp.md
 ```
 
-What `--verify-changed` updates on disk (check `git status` inside `../credence-docs/` before committing your docs PR):
+What `--verify-changed` updates on disk (check `git status` inside credence-docs/ before committing your docs PR):
 
 - **Included files:** Committed branch diffs against `--base`, staged or unstaged edits, untracked files, and any file with a drifted body hash, frontmatter-to-receipt version mismatch, or missing receipt in `../credence-docs/assets/attestations.json`.
-- **Written changes:** Stamps each included file's frontmatter with `v<version>` from `pyproject.toml` and merges updated receipts into `../credence-docs/assets/attestations.json`.
+- **Written changes:** Stamps each included file's frontmatter with the version from pyproject.toml and merges updated receipts into the attestations manifest.
 - **Untouched files:** Remain byte-for-byte unchanged, even if `--impact` flagged them for review.
-- **Maintainer releases:** `just sync-version <X.Y.Z>` bumps `pyproject.toml` first and runs `--verify-changed --base main` automatically.
+- **Maintainer releases:** `just sync-version <X.Y.Z>` bumps pyproject.toml first and runs `--verify-changed --base main` automatically.
 
 > [!NOTE]
-> **Honest `last_edited` tracking:** `credence audit-docs` writes `last_edited` (`YYYY-MM-DD`) in frontmatter only when a file's markdown body hash differs from its prior signed receipt. Confirming an unchanged page advances `verified_version` and `last_verified` without fabricating an edit date.
+> **Honest `last_edited` tracking:** The audit-docs command writes `last_edited` (YYYY-MM-DD) in frontmatter only when a file's markdown body hash differs from its prior signed receipt. Confirming an unchanged page advances `verified_version` and `last_verified` without fabricating an edit date.
 
 ### Step 3: Run Read-Only CI Parity Checks
 
@@ -149,11 +149,11 @@ poetry run credence audit-docs --check
 
 `--check` exits with code 1 if any file fails:
 
-- **Body drift:** Markdown body hash does not match `../credence-docs/assets/attestations.json`.
-- **Version drift:** Frontmatter `verified_version` disagrees with the receipt, or exceeds `pyproject.toml`.
-- **Invalid metadata:** Malformed `last_verified` date (`YYYY-MM-DD`) or unrecognized `reader_level`.
+- **Body drift:** Markdown body hash does not match the attestations manifest.
+- **Version drift:** Frontmatter `verified_version` disagrees with the receipt, or exceeds pyproject.toml.
+- **Invalid metadata:** Malformed `last_verified` date (YYYY-MM-DD) or unrecognized `reader_level`.
 - **Signature or manifest error:** Invalid Ed25519 signature, missing receipt, or orphaned receipt (a manifest entry whose markdown file was deleted).
-- **Stub body:** Fewer than 150 words for `docs/` or 200 words for `blog/`.
+- **Stub body:** Fewer than 150 words for docs/ or 200 words for blog/.
 
 Untouched pages holding an older valid `verified_version` pass cleanly.
 

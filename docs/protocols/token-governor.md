@@ -2,11 +2,11 @@
 title: Token Safety Governor
 description: In-database token buckets, spending ceilings, thinking token accounting, and automated circuit breakers.
 since_version: v1.0.0
-verified_version: v2.34.1
-last_verified: 2026-12-20
+verified_version: v2.34.3
+last_verified: 2026-12-21
 sidebar:
   order: 1
-last_edited: 2026-12-20
+last_edited: 2026-12-21
 ---
 
 # Token Safety Governor Specification
@@ -37,11 +37,11 @@ The Token Safety Governor operates as a hierarchical 5-layer defensive funnel:
 | **Layer 3: ECONOMY / BALANCED** | `gemini-4-hydrogen` (`low` / `medium`) + `gemini-4-neon` escalation | $0.15–$0.50/day cap | Normal audit execution |
 | **Layer 4: Circuit Breaker** | `QUOTA_PRESERVED` trips below 30% headroom | Blocks background spend | Preserves interactive quota |
 
-1. **Layer 1 (P2P Work-Sharing)**: When an article URL or content SHA-256 is received, the node checks its local cache and queries peer nodes. If a valid Ed25519 attestation exists from a peer with $Q_i \ge 0.70$, it adopts the signed result directly—**saving 100% of LLM inference tokens**.
+1. **Layer 1 (P2P Work-Sharing)**: When an article URL or content SHA-256 is received, the node checks its local cache and queries peer nodes. If a valid Ed25519 attestation exists from a peer with [5-Factor Node Quality](/docs/mathematics/formula-reference#formula-node-quality) >= 0.70, it adopts the signed result directly—**saving 100% of LLM inference tokens**.
 2. **Layer 2 (Offline Heuristic Pre-Filter)**: If no attestation exists, the document is evaluated against offline structural heuristic rules (clickbait, superlative density, promotional links). If clearly clean or spam, it terminates without calling frontier models (confidence capped at 0.25 per `HEURISTIC_MAX_CONFIDENCE_CEILING`).
-3. **Layer 3 (30% Headroom Tripwire)**: Before invoking external inference, the governor checks the rolling token bucket. If current usage exceeds 70% of the hourly ceiling (`QUOTA_PRESERVED` state), background batch jobs pause and yield to interactive requests.
+3. **Layer 3 (30% Headroom Tripwire)**: Before invoking external inference, the governor checks the rolling token bucket ([Token Headroom](/docs/mathematics/formula-reference#formula-token-headroom)). If current usage exceeds 70% of the hourly ceiling (QUOTA_PRESERVED state), background batch jobs pause and yield to interactive requests.
 4. **Layer 4 (DOM Scrubber)**: HTML boilerplate, navbars, ads, and tracking scripts are stripped before LLM ingestion, reducing raw context size.
-5. **Layer 5 (Calibrated Thinking Engine)**: Active Gemini 4 models use discrete `thinkingLevel` calibration (`minimal`, `low`, `medium`, `high`), mutually exclusive with legacy `thinkingBudget` parameters (see [`inv-4k-thinking-budget`](../invariants.md#inv-4k-thinking-budget)).
+5. **Layer 5 (Calibrated Thinking Engine)**: Active Gemini 4 models use discrete `thinkingLevel` calibration (minimal, low, medium, or high), mutually exclusive with legacy `thinkingBudget` parameters (see [inv-4k-thinking-budget](../invariants.md#inv-4k-thinking-budget)).
 
 ---
 

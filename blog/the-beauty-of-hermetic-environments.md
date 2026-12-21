@@ -2,11 +2,11 @@
 title: 'The Beauty of Hermetic Environments: Why Lean Dev Saves Planetary Production'
 description: Why zero-browser unit tests, in-memory SQLite WAL, and sub-35s test suites build resilient software.
 since_version: v1.18.0
-verified_version: v2.34.1
-last_verified: 2026-12-20
+verified_version: v2.34.3
+last_verified: 2026-12-21
 sidebar:
   order: 16
-last_edited: 2026-12-20
+last_edited: 2026-12-21
 ---
 
 # The Beauty of Hermetic Environments: Why Lean Dev Saves Planetary Production
@@ -34,7 +34,7 @@ A test suite is truly *hermetic* only when it adheres to four strict physical bo
 
 1. **Zero External Network Calls**: Unit tests (`@pytest.mark.unit`) never execute outbound HTTP requests. Network responses are provided by deterministic local fixtures or in-memory mock adapters.
 2. **Zero Browser Runtimes in Fast Pre-Commit Gates**: Full browser Playwright tests belong strictly in Tier 5 integration gauntlets. Pre-commit QA gates evaluate UI DOM trees, CSS tokens, and JavaScript ASTs statically.
-3. **Sub-35 Second Execution Ceiling**: The entire test suite across unit tests, governance checks, and mathematical proofs must execute in $<35\text{ seconds}$ across CPU cores.
+3. **Sub-35 Second Execution Ceiling**: The entire test suite across unit tests, governance checks, and mathematical proofs must execute in <35 seconds across CPU cores.
 4. **Deterministic In-Memory State**: Tests run against isolated in-memory SQLite databases (`:memory:`) and ephemeral keypairs, guaranteeing zero test order dependency.
 
 ---
@@ -61,7 +61,7 @@ Because verification is instantaneous, developers (and autonomous coding agents 
 
 Hermetic testing is not just an ergonomic luxury—it directly protects planetary production:
 - **Zero Flakiness in CI**: Tests never fail due to third-party API rate limits, DNS hiccups, or browser rendering race conditions.
-- **Extreme Compute Efficiency**: Running tests in memory uses $<150\text{MB}$ of RAM, allowing complete 13-node P2P mesh chaos simulations to run effortlessly on a budget workstation or Raspberry Pi.
+- **Extreme Compute Efficiency**: Running tests in memory uses <150 MB of RAM, allowing complete 13-node P2P mesh chaos simulations to run effortlessly on a budget workstation or Raspberry Pi.
 - **Confident Autonomous Pairing**: When an autonomous agent refactors a subsystem, it can verify hundreds of invariant proofs in seconds, ensuring zero silent breakage.
 
 By building hermetic discipline into our foundations, we ensure that Credence remains fast, deterministic, and dependable.
@@ -74,5 +74,5 @@ To guarantee that tests pass identically across macOS, Linux, and air-gapped CI 
 | Hermetic Boundary | Isolation Guarantee | Failure Action |
 | :--- | :--- | :--- |
 | **Zero Network I/O** | Outbound sockets disabled | Socket interceptor fails test immediately |
-| **Zero Browser Daemons** | Static DOM AST parsing | In-memory execution in $<35\text{s}$ |
+| **Zero Browser Daemons** | Static DOM AST parsing | In-memory execution in <35 s |
 | **Ephemeral SQLite WAL** | In-memory or `/tmp` temporary storage | Clean state on every test invocation |

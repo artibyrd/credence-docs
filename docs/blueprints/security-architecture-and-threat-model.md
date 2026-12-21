@@ -2,11 +2,11 @@
 title: 'Technical Blueprint: Security Architecture & Threat Model'
 description: STRIDE threat model, Ed25519 key custody, SSRF defense, prompt injection boundaries, and keyless WIF CI/CD.
 since_version: v1.14.0
-verified_version: v2.34.1
-last_verified: 2026-12-20
+verified_version: v2.34.3
+last_verified: 2026-12-21
 sidebar:
   order: 6
-last_edited: 2026-12-20
+last_edited: 2026-12-21
 ---
 
 # Technical Blueprint: Security Architecture & Threat Model
@@ -33,8 +33,8 @@ This document outlines the holistic **Security Architecture & STRIDE Threat Mode
 
 ## 2. Cryptographic Custody Architecture
 
-1. **Network Root Authority Public Key (`root.pub`)**: Single unified Ed25519 trust anchor (`9580dc91601992b33e3fd76718fcf94a69c76bf233b634221a9ae2ee59974cd0`), pinned identically at repository `root.pub` and `https://keys.credence.foundation/root.pub`, used to sign canonical governance catalogs, standard schemas, and `peers.json` bootstrap seed manifests.
-2. **Node Identity Keypairs (`node.key`)**: Per-node Ed25519 keypairs stored locally with POSIX `0600` permissions that sign individual `AuditReport` attestations. Architecturally distinct from the Network Root Authority key (`GENESIS_NODE_PUBLIC_KEY_HEX` vs. `NETWORK_ROOT_PUBLIC_KEY_HEX`; co-custodied during initial genesis bootstrap until air-gapped HSM rotation splits root vs. node custody).
+1. **Network Root Authority Public Key (`root.pub`)**: Single unified Ed25519 trust anchor (pinned identically at repository `root.pub` and `https://keys.credence.foundation/root.pub`, fingerprint 9580dc91601992b33e3fd76718fcf94a69c76bf233b634221a9ae2ee59974cd0), used to sign canonical governance catalogs, standard schemas, and `peers.json` bootstrap seed manifests.
+2. **Node Identity Keypairs (`node.key`)**: Per-node Ed25519 keypairs stored locally with POSIX 0600 permissions that sign individual AuditReport attestations. Architecturally distinct from the Network Root Authority key (`GENESIS_NODE_PUBLIC_KEY_HEX` vs. `NETWORK_ROOT_PUBLIC_KEY_HEX`; co-custodied during initial genesis bootstrap until air-gapped HSM rotation splits root vs. node custody).
 3. **Keyless CI/CD Authentication**: Workload Identity Federation (WIF) eliminates static private keys in CI pipelines.
 
 ---
@@ -74,7 +74,7 @@ Credence is engineered to withstand adversarial attacks across network, parsing,
 | **XML Bomb / DoS** | Deeply nested DTD entity expansions | Reject `<!DOCTYPE` / `<!ENTITY>` | Fast HTML parser sanitization |
 | **Prompt Injection Smuggling** | Hidden instructions in HTML comments | Wrap inputs in XML wrappers | `<untrusted_source_text>` isolation |
 | **Bait-and-Switch Tampering**| Modifying article text post-audit | [`inv-canonical-json-ed25519`](/docs/invariants#inv-canonical-json-ed25519) | SHA-256 CAS digest validation |
-| **Sybil Cartel Smears** | Colluding nodes submitting fake 0.0 scores| Weighted Bayesian Medians | $3f+1$ Byzantine isolation |
+| **Sybil Cartel Smears** | Colluding nodes submitting fake 0.0 scores| Weighted Bayesian Medians | [Byzantine Quorum (3f + 1)](/docs/mathematics/formula-reference#formula-byzantine-quorum) isolation |
 
 ```bash
 # Execute widget security red-team tests

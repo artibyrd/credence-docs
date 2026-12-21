@@ -3,9 +3,9 @@ title: The Multi-Model Provider Architecture
 description: Configuring Credence with Gemini 4, Anthropic Claude, OpenAI GPT-4o,
   DeepSeek-R1, and local Ollama / OpenAI-compatible endpoints.
 since_version: v1.0.0
-verified_version: v2.34.1
-last_verified: 2026-12-20
-last_edited: 2026-12-20
+verified_version: v2.34.3
+last_verified: 2026-12-21
+last_edited: 2026-12-21
 ---
 
 # Multi-Model Provider Architecture
@@ -95,11 +95,13 @@ credence audit https://example.com/article
 
 Credence supports an open, two-tier URI namespace for cognitive models rather than a closed, hardcoded enum:
 
-$$\text{Model Identifier} = \langle\text{namespace}\rangle / \langle\text{model\_id}\rangle$$
+```text
+<namespace>/<model_id>
+```
 
 | Namespace Type | Example Slugs | Epistemic Role |
 | :--- | :--- | :--- |
-| **Frontier Commercial** | `google/gemini-4-neon`, `anthropic/claude-sonnet-5-5`, `openai/gpt-4o` | High-accuracy reference anchors ($Q_{\text{model}} \approx 0.95$) |
+| **Frontier Commercial** | `google/gemini-4-neon`, `anthropic/claude-sonnet-5-5`, `openai/gpt-4o` | High-accuracy reference anchors (model quality ~0.95) |
 | **Open-Weights Ecosystem** | `alibaba/qwen2.5-72b`, `deepseek/deepseek-r1-14b`, `meta/llama-3.3-70b` | Diverse independent perspectives & sovereign audits |
 | **Academic & Research** | `allenai/tulu-3-70b`, `stanford-nlp/epistemic-70b`, `moonshot/kimi-k1.5` | Specialized reasoning and domain evaluations |
 | **Custom & Homelab** | `local/my-fine-tune-mlx`, `acme-corp/financial-auditor-v2` | Proprietary fine-tunes and organizational models |
@@ -149,9 +151,9 @@ uvx --from git+https://github.com/artibyrd/credence credence worker \
 
 ---
 
-## 6. Zero-Trust Epistemic Verification ($G=1.00$)
+## 6. Zero-Trust Epistemic Verification ([G = 1.00](/docs/mathematics/formula-reference#formula-grounding-ratio))
 
 Credence safely accepts evaluations from **any custom, unvetted, or experimental model** because all findings must satisfy **verbatim DOM grounding**:
-1. **Deterministic Grounding Gate**: Every rule citation must contain an exact character-offset substring from the raw webpage DOM ($G=1.00$). Any hallucinated quote causes instant `HTTP 422` rejection.
+1. **Deterministic Grounding Gate**: Every rule citation must contain an exact character-offset substring from the raw webpage DOM ([Verbatim Grounding Ratio (G = 1.00)](/docs/mathematics/formula-reference#formula-grounding-ratio)). Any hallucinated quote causes instant HTTP 422 rejection.
 2. **Taxonomy Adherence**: Rule IDs must map to official catalog standards (SPJ Journalistic Ethics, IEP Fallacies, Deceptive Patterns).
 3. **Cryptographic Accountability**: Workers sign reports with Ed25519 keys, anchoring reputation to verifiable accuracy.

@@ -3,9 +3,9 @@ title: Multi-Plane Pipeline & Build Optimization Handbook
 description: Operational engineering reference for developer workstation tuning, multi-core
   pytest parallelization, lean container builds, and sub-40s QA gates.
 since_version: v1.14.1
-verified_version: v2.34.1
-last_verified: 2026-12-20
-last_edited: 2026-12-20
+verified_version: v2.34.3
+last_verified: 2026-12-21
+last_edited: 2026-12-21
 ---
 
 # Multi-Plane Pipeline & Build Optimization Handbook
@@ -17,9 +17,9 @@ This guide details the architectural optimizations, local tooling configurations
 ## 1. The 6-Gate Verification Architecture (`just check`)
 
 Every pull request and pre-commit check runs through a parallel 6-gate verification recipe defined in `just/quality.just`:
-- `lint` and `test-unit`
-- `test-docs` and `test-web-crypto`
-- `tf-validate` and `agent-check`
+- Lint and unit tests
+- Docs integrity and WebCrypto tests
+- Terraform validation and agent checks
 
 To execute the entire gate locally:
 ```bash
@@ -30,8 +30,8 @@ just check
 
 ## 2. Test Suite Optimization & Parallelization
 
-### Multi-Core Parallelization (`pytest-xdist`)
-The default unit test suite (`tests/`) is configured to run across all available CPU cores using `pytest-xdist`:
+### Multi-Core Parallelization (pytest-xdist)
+The default unit test suite runs across all available CPU cores using pytest-xdist:
 
 ```bash
 # Run hermetic unit tests across all CPU cores
@@ -39,12 +39,12 @@ poetry run pytest tests/ -m "not integration and not e2e" -n auto --durations=10
 ```
 
 ### Hermetic Socket Mocking Invariant
-All unit tests in `tests/` must remain **100% network-free** and execute against in-memory SQLite fixtures (`sqlite+aiosqlite:///:memory:`):
-- Never issue live HTTP requests inside `tests/` unless executing the live rotating suite (`tests/e2e/test_live_rotating_suite.py`).
-- Mock network entrypoints such as `fetch_and_parse_feed` and `httpx.AsyncClient` with `AsyncMock` to avoid unmocked network socket timeouts (10+ seconds per call).
+All unit tests must remain **100% network-free** and execute against in-memory SQLite fixtures (`sqlite+aiosqlite:///:memory:`):
+- Never issue live HTTP requests inside unit tests unless executing the live rotating suite (`tests/e2e/test_live_rotating_suite.py`).
+- Mock network entrypoints such as fetch_and_parse_feed and httpx.AsyncClient with AsyncMock to avoid unmocked network socket timeouts (10+ seconds per call).
 
 ### Concurrent Async Sockets in Swarm Simulations
-When testing multi-node WebSocket networks (`MeshGossipRelay`), avoid serial loops during startup and teardown:
+When testing multi-node WebSocket networks (MeshGossipRelay), avoid serial loops during startup and teardown:
 
 ```python
 # Startup
@@ -94,7 +94,7 @@ tar --exclude-from=.gcloudignore -czf - . | wc -c
 ## 4. Lean Container Builds & BuildKit Caching
 
 ### Production Dependency Pruning (`--without dev`)
-Production `Dockerfile` builds exclude development tools (pytest, mypy, ruff, pytest-cov, pytest-xdist) to minimize attack surface and image size:
+Production Dockerfile builds exclude development tools (pytest, mypy, ruff, pytest-cov, pytest-xdist) to minimize attack surface and image size:
 
 ```dockerfile
 # Install production python dependencies only
@@ -141,8 +141,8 @@ steps:
 
 ## 6. Shell Pipefail Stream Safety
 
-When writing shell automation in `Justfile` or scripts with `set -euo pipefail`:
-- Avoid `head -n 1` on command pipelines that output multiple lines. If the upstream command produces more output after `head` closes standard input, `SIGPIPE` (exit code 141) is triggered.
+When writing shell automation in Justfile recipes or scripts with `set -euo pipefail`:
+- Avoid `head -n 1` on command pipelines that output multiple lines. If the upstream command produces more output after head closes standard input, SIGPIPE (exit code 141) is triggered.
 - Use `sed -n '1p'` or pipe-draining constructs to safely extract the first line with exit code 0:
 
 ```bash

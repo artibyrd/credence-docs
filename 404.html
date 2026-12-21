@@ -41,14 +41,14 @@
   <!-- Invariant 20: Strict CSP & Zero Supply-Chain Security -->
   <meta http-equiv="Content-Security-Policy" content="default-src 'self' https://credence.run; style-src 'self' 'unsafe-inline' https://credence.run; script-src 'self' 'unsafe-inline' https://static.cloudflareinsights.com; img-src 'self' data: https://credence.run; connect-src 'self' https://credence.run https://cloudflareinsights.com;">
   
-  <link rel="stylesheet" href="styles.css?v=2.16.7">
-  <script type="module" src="assets/credence-widget.js?v=2.16.7"></script>
+  <link rel="stylesheet" href="styles.css?v=2.34.3">
+  <script type="module" src="assets/credence-widget.js?v=2.34.3"></script>
 </head>
 <body>
 
   <!-- Unified Ecosystem Navigation Bar -->
   <nav class="credence-nav">
-    <a href="https://credence.run" class="brand"><img src="assets/logo.svg" alt="Credence Shield" class="brand-logo"> Credence <span class="badge" id="brand-badge">v2.34.2</span></a>
+    <a href="https://credence.run" class="brand"><img src="assets/logo.svg" alt="Credence Shield" class="brand-logo"> Credence <span class="badge" id="brand-badge">v2.34.3</span></a>
 
     <ul class="nav-links">
       <li><a href="https://credence.run">Home</a></li>
@@ -59,52 +59,81 @@
     </ul>
   </nav>
 
-  <!-- Main Documentation Layout -->
-  <div class="docs-layout">
-    <!-- Sidebar Navigation -->
-    <aside class="docs-sidebar">
-      <div class="search-container">
-        <div class="sidebar-plane-toggle" id="sidebar-plane-toggle">
-          <button type="button" class="plane-toggle-btn active" data-plane="docs" id="plane-btn-docs" title="Technical Documentation Portal">Docs</button>
-          <button type="button" class="plane-toggle-btn" data-plane="blog" id="plane-btn-blog" title="Sovereign Field Essays &amp; Blog">Blog</button>
-        </div>
-        <div class="search-input-wrapper">
-          <input type="text" id="doc-search" class="search-input" placeholder="Search docs, tags, #invariants..." autocomplete="off">
-          <kbd class="search-kbd">/</kbd>
-        </div>
-        <div class="search-filter-pills" id="search-filter-pills">
-          <button type="button" class="filter-pill active" data-filter="all">All</button>
-          <button type="button" class="filter-pill" data-filter="playgrounds">Playgrounds</button>
-          <button type="button" class="filter-pill" data-filter="invariants">Invariants</button>
-          <button type="button" class="filter-pill" data-filter="agentic">Agentic</button>
-          <button type="button" class="filter-pill" data-filter="fastmcp">FastMCP</button>
-          <button type="button" class="filter-pill" data-filter="tutorials">Tutorials</button>
-        </div>
+  <!-- Compact 5-Section Documentation Switcher & Search Trigger -->
+  <nav class="docs-section-bar" aria-label="Documentation sections">
+    <div class="section-bar-inner">
+      <button type="button" id="mobile-drawer-btn" class="mobile-drawer-btn" aria-label="Toggle section sidebar" aria-expanded="true" aria-controls="docs-sidebar" title="Toggle sidebar navigation">
+        <span aria-hidden="true">☰</span><span class="drawer-btn-label">Sidebar</span>
+      </button>
+      <div class="section-tabs" id="section-tabs">
+        <a href="/" class="section-tab" data-section="home" data-doc-id="docs/home">Home</a>
+        <a href="/intro" class="section-tab" data-section="start" data-doc-id="docs/intro">Start</a>
+        <a href="/walkthroughs/01-auditing-webpages-and-text" class="section-tab" data-section="guides" data-doc-id="docs/walkthroughs/01-auditing-webpages-and-text">Guides</a>
+        <a href="/architecture" class="section-tab" data-section="specs" data-doc-id="docs/architecture">Specs</a>
+        <a href="/operations/deployment-prerequisites" class="section-tab" data-section="ops" data-doc-id="docs/operations/deployment-prerequisites">Ops</a>
+        <a href="https://blog.credence.run/conflict-of-pun-terest" class="section-tab" data-section="blog" data-doc-id="blog/conflict-of-pun-terest">Blog</a>
+      </div>
+      <button type="button" id="open-search-btn" class="section-search-btn" aria-label="Search documentation and essays">
+        <span class="section-search-icon" aria-hidden="true">🔍</span>
+        <span class="section-search-label">Search...</span>
+        <kbd class="search-kbd-inline">⌘K</kbd>
+      </button>
+    </div>
+  </nav>
+
+  <!-- Main Documentation Layout (Clean 2-Column Article Shell / Full-Width Hub on Home) -->
+  <div class="docs-layout" id="docs-layout">
+    <div id="sidebar-backdrop" class="sidebar-backdrop" hidden></div>
+
+    <!-- Scoped Active-Section Sidebar Navigation (Collapsible & Resizable on Desktop; Off-Canvas Drawer on <=960px) -->
+    <aside class="docs-sidebar" id="docs-sidebar" aria-label="Section navigation">
+      <div class="sidebar-drawer-header">
+        <span class="sidebar-drawer-title" id="sidebar-drawer-title">Navigation</span>
+        <button type="button" id="sidebar-close-btn" class="sidebar-close-btn" aria-label="Close navigation menu">✕</button>
       </div>
       <div id="sidebar-nav">
-        <!-- Injected dynamically by app.js -->
+        <!-- Injected dynamically by nav.js -->
       </div>
+      <div id="sidebar-resizer" class="sidebar-resizer" role="separator" aria-orientation="vertical" aria-label="Resize sidebar width" title="Drag to resize sidebar (double-click to reset)"></div>
     </aside>
 
     <!-- Content Reading Area -->
     <main class="docs-main">
       <article id="doc-content" class="markdown-body">
-        <!-- Markdown injected dynamically by app.js -->
+        <!-- Markdown or Homepage Hub injected dynamically -->
       </article>
     </main>
-
-    <!-- Table of Contents Sidebar -->
-    <aside class="toc-sidebar">
-      <div class="toc-heading">On this page</div>
-      <ul id="toc-list" class="toc-list">
-        <!-- Injected dynamically by app.js -->
-      </ul>
-    </aside>
   </div>
+
+  <!-- Native Command Palette Search Modal (Cmd/Ctrl+K or /) -->
+  <dialog id="search-dialog" class="search-dialog" aria-label="Search documentation and essays">
+    <div class="search-dialog-shell">
+      <div class="search-dialog-header">
+        <span class="search-dialog-icon" aria-hidden="true">🔍</span>
+        <input type="search" id="doc-search" class="search-dialog-input" placeholder="Search docs, tutorials, #inv-..., #formula-..., essays..." autocomplete="off" spellcheck="false">
+        <button type="button" id="search-close-btn" class="search-dialog-close" aria-label="Close search">ESC</button>
+      </div>
+      <div class="search-scope-chips" id="search-scope-chips" role="tablist" aria-label="Search scope">
+        <button type="button" class="scope-chip active" data-scope="all">All</button>
+        <button type="button" class="scope-chip" data-scope="docs">Docs</button>
+        <button type="button" class="scope-chip" data-scope="blog">Blog</button>
+        <button type="button" class="scope-chip" data-scope="playgrounds">Playgrounds</button>
+        <button type="button" class="scope-chip" data-scope="invariants">Invariants</button>
+        <button type="button" class="scope-chip" data-scope="tutorials">Tutorials</button>
+      </div>
+      <ul id="search-results" class="search-results" role="listbox" aria-label="Search results"></ul>
+      <div class="search-dialog-footer">
+        <span><kbd>↑</kbd><kbd>↓</kbd> Navigate</span>
+        <span><kbd>↵</kbd> Open</span>
+        <span><kbd>ESC</kbd> Close</span>
+        <span class="search-results-count" id="search-results-count"></span>
+      </div>
+    </div>
+  </dialog>
 
   <!-- Zero-Build ES Module Application Bootstrap -->
   <script type="module">
-    import { initRouter } from './app.js?v=2.16.7';
+    import { initRouter } from './app.js?v=2.34.3';
     initRouter();
   </script>
 </body>

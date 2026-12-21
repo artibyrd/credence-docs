@@ -3,9 +3,9 @@ title: 'Playground 13: Content Evolution & Stealth Edit Forensic Lab'
 description: Interactive in-browser simulator demonstrating how Credence tracks text modifications over time, computing diffs and score trajectories in real time.
 category: Interactive Playgrounds
 since_version: v2.1.0
-verified_version: v2.34.1
-last_verified: 2026-12-20
-last_edited: 2026-12-20
+verified_version: v2.34.3
+last_verified: 2026-12-21
+last_edited: 2026-12-21
 ---
 
 # Playground 13: Content Evolution & Stealth Edit Forensic Lab 📝
@@ -16,8 +16,8 @@ When online publishers alter published articles after initial ingestion, whether
 === 🔍 Core Forensic Guarantees
 | Guarantee | Mathematical Mechanism | Journalistic Standard |
 | :--- | :--- | :--- |
-| **Tamper Resistance** | SimHash-64 Locality-Sensitive Hashing ($d_H$) | Tracks substantive conceptual drift vs minor whitespace edits |
-| **Correction Honor** | SPJ Code of Ethics Rule `SPJ-4.2` | Rewards prominent transparent notices with score improvements ($\Delta S < 0$) |
+| **Tamper Resistance** | [SimHash-64 Hamming Distance](/docs/mathematics/formula-reference#formula-simhash-hamming) | Tracks substantive conceptual drift vs minor whitespace edits |
+| **Correction Honor** | SPJ Code of Ethics Rule `SPJ-4.2` | Rewards prominent transparent notices with score improvements (ΔS < 0) |
 | **Stealth Detection** | Commercial Keyword & Unannounced Drift Analysis | Slashing penalties for unannounced commercial or defamatory insertions |
 :::
 
@@ -25,7 +25,7 @@ When online publishers alter published articles after initial ingestion, whether
 
 ## 1. Live Interactive Forensic Workbench
 
-Interact with the real-time content modification engine below. Select a preset scenario or type directly in the live revision editor to observe real-time token drift, editorial notice classification, score velocity ($\Delta S$), and overall verdict shifts.
+Interact with the real-time content modification engine below. Select a preset scenario or type directly in the live revision editor to observe real-time token drift, editorial notice classification, score velocity (ΔS), and overall verdict shifts.
 
 <div id="content-evolution-lab-container" class="playground-container" data-credence-ignore="true">
   <!-- Interactive simulator mounted by app.js -->
@@ -35,27 +35,27 @@ Interact with the real-time content modification engine below. Select a preset s
 
 ## 2. Mathematical Model of Content Trajectory
 
-Credence tracks article revisions across multi-snapshot ingestion sequences ($t_1, t_2, \dots, t_n$). For any two snapshots with text bodies $T_1$ and $T_2$, the engine calculates three core metrics:
+Credence tracks article revisions across multi-snapshot ingestion sequences (t₁, t₂, …, tₙ). For any two snapshots with text bodies T₁ and T₂, the engine calculates three core metrics:
 
-### A. SimHash-64 Differential Hamming Distance
+### A. [SimHash-64 Differential Hamming Distance](/docs/mathematics/formula-reference#formula-simhash-hamming)
 Using 64-bit locality-sensitive hashing, Credence calculates the bitwise Hamming distance between revision fingerprints:
 $$d_H(h_1, h_2) = \sum_{i=0}^{63} (h_1^{(i)} \oplus h_2^{(i)})$$
 
-- **$d_H \le 3$**: Minor cosmetic edit, typo correction, or formatting change.
-- **$4 \le d_H \le 12$**: Substantive revision requiring differential policy evaluation.
-- **$d_H > 12$**: Complete article rewrite or content replacement.
+- **Hamming distance <= 3**: Minor cosmetic edit, typo correction, or formatting change.
+- **Hamming distance 4–12**: Substantive revision requiring differential policy evaluation.
+- **Hamming distance > 12**: Complete article rewrite or content replacement.
 
-### B. Token Drift Velocity ($\tau$)
+### B. Token Drift Velocity (τ)
 Token drift measures the proportion of altered n-grams normalized against the total token count of the baseline snapshot:
 $$\tau = \frac{|Tokens(T_1) \triangle Tokens(T_2)|}{|Tokens(T_1) \cup Tokens(T_2)|}$$
 
-### C. Score Trajectory Velocity ($\Delta S$)
+### C. Score Trajectory Velocity (ΔS)
 The delta in suspicion score reflects the ethical direction of the edit:
 $$\Delta S = S(T_2) - S(T_1)$$
 
-- **$\Delta S < 0$ (Improving)**: Suspicion score decreased. Transparent correction issued with academic citation or DOI.
-- **$\Delta S = 0$ (Stable)**: Minor non-semantic adjustments.
-- **$\Delta S > 0$ (Degrading)**: Suspicion score increased. Unannounced claims, commercial cloaking, or inflammatory accusations added.
+- **ΔS < 0 (Improving)**: Suspicion score decreased. Transparent correction issued with academic citation or DOI.
+- **ΔS = 0 (Stable)**: Minor non-semantic adjustments.
+- **ΔS > 0 (Degrading)**: Suspicion score increased. Unannounced claims, commercial cloaking, or inflammatory accusations added.
 
 ---
 
@@ -65,9 +65,9 @@ Credence evaluates content revisions from raw ingestion through cryptographic at
 
 | Stage | Input Artifact | Evaluation Engine | Forensic Output |
 | :--- | :--- | :--- | :--- |
-| **1. Locality Fingerprinting** | Ingestion Baselines ($T_1, T_2$) | SimHash-64 Locality Hash | Differential Hamming Distance ($d_H$) |
-| **2. Journalistic Notice Scan** | Revision Diff ($T_2 \setminus T_1$) | SPJ Rule `SPJ-4.2` Classifier | Correction Credit ($\Delta S \le -40$) |
-| **3. Deceptive Injection Scan** | Added n-grams | Astroturf & Fallacy Heuristics | Penalty Slashing ($\Delta S \ge +35$) |
+| **1. Locality Fingerprinting** | Ingestion Baselines (T₁, T₂) | [SimHash-64 Locality Hash](/docs/mathematics/formula-reference#formula-simhash-hamming) | Differential Hamming Distance (d_H) |
+| **2. Journalistic Notice Scan** | Revision Diff (T₂ \ T₁) | SPJ Rule `SPJ-4.2` Classifier | Correction Credit (ΔS <= -40) |
+| **3. Deceptive Injection Scan** | Added n-grams | Astroturf & Fallacy Heuristics | Penalty Slashing (ΔS >= +35) |
 | **4. Cryptographic Envelope** | Score Velocity Report | RFC 8785 Canonical JSON | Signed Ed25519 Receipt |
 
 ---

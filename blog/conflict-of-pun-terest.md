@@ -4,9 +4,9 @@ title: 'Conflict of Pun-terest: 347 Reasons Why Maricopa''s Publisher-Politician
 description: Empirical case study of inmaricopa.com auditing the collision of municipal
   governance, unlabelled commercial advertorials, and local news monopoly.
 since_version: v1.12.0
-verified_version: v2.34.1
-last_verified: 2026-12-20
-last_edited: 2026-12-20
+verified_version: v2.34.3
+last_verified: 2026-12-21
+last_edited: 2026-12-21
 ---
 
 # Conflict of Pun-terest: 347 Reasons Why Maricopa's Publisher-Politician Problem Fails the Epistemic Smell Test
@@ -26,18 +26,13 @@ In this case study, Credence applies **cryptographically grounded, deterministic
 ---
 
 > [!NOTE]
-> **Why 100.0 Pristine?** Credence scores the lens, not the window.
-> - **Containerized quotes ([`SPJ-1.6`](/docs/cookbooks/taxonomy-engineering)):** Attributed critique earns safe-harbor credit.
-> - **Verbatim grounding ([$G=1.00$](/docs/invariants#inv-verbatim-grounding)):** Claims cite public records and exact quotes.
-> - **High entropy ([Astroturfing Entropy](/blog/case-study-astroturfing-entropy)):** Rich variance ($H \gg 0.70$).
->
-> See [Scoring the Lens, Not the Window](/blog/scoring-the-lens-not-the-window).
+> **Why 100.0 Pristine?** Credence scores the lens, not the window: attributed critique ([`SPJ-1.6`](/docs/cookbooks/taxonomy-engineering)), exact DOM quotes ([1.00 ratio](/docs/mathematics/formula-reference#formula-grounding-ratio)), and high [topic entropy](/docs/mathematics/formula-reference#formula-penalized-entropy) (> 0.70). See [Scoring the Lens, Not the Window](/blog/scoring-the-lens-not-the-window).
 
 ---
 
 ## 📊 Executive Summary: Aggregate Forensic Metrics Profile
 
-Aggregating all `50` authentic `inmaricopa.com` audits in Credence's resealed Ed25519 catalog (`credence/web/credence.report/reports.json`, `74` total reports across `inmaricopa.com` and 3 investigative control outlets) yields the following reconciled forensic profile:
+Aggregating all 50 authentic inmaricopa.com audits in Credence's resealed Ed25519 catalog (`credence/web/credence.report/reports.json`, 74 total reports across inmaricopa.com and 3 investigative control outlets) yields the following reconciled forensic profile:
 
 <div class="pub-card" id="publisher-aggregate-card">
   <!-- Card Header with Domain and Mode Switcher -->
@@ -251,13 +246,13 @@ Aggregating all `50` authentic `inmaricopa.com` audits in Credence's resealed Ed
 
 Credence evaluated a 50-article archived cohort published by inmaricopa.com (`credence/web/credence.report/reports.json`, v2.30.0 Ed25519 reseal). Every excerpt below matches its signed `quote_or_element` entry character-for-character with zero ellipsis splicing (`inv-verbatim-anti-truncation`):
 
-### 1. Governance Conflict of Interest (`SPJ-3.1`, `SPJ-3.2`, `SPJ-1.3` — Score `78.4`, `SUSPICIOUS`)
-- **Target Article**: *"Copper Sky Land Sale is No Scandal, Council Records Show"* (`https://inmaricopa.com/copper-sky-land-sale-is-no-scandal/`, Byline: `InMaricopa Staff`, Audited: `2026-08-27`)
-- **Verbatim Citation #1 (`SPJ-3.1`, Severity `5/5`, Confidence `0.98`)**:
+### 1. Governance Conflict of Interest (SPJ-3.1, SPJ-3.2, SPJ-1.3 — Score 78.4, SUSPICIOUS)
+- **Target Article**: *"Copper Sky Land Sale is No Scandal, Council Records Show"* (`https://inmaricopa.com/copper-sky-land-sale-is-no-scandal/`, Byline: InMaricopa Staff, Audited: 2026-08-27)
+- **Verbatim Citation #1 (SPJ-3.1, Severity 5/5, Confidence 0.98)**:
   > *"Your candidate won. Now you are searching for a scandal that does not exist."*
-- **Verbatim Citation #2 (`SPJ-3.2`, Severity `4/5`, Confidence `0.94`)**:
+- **Verbatim Citation #2 (SPJ-3.2, Severity 4/5, Confidence 0.94)**:
   > *"InMaricopa Staff"*
-- **Verbatim Citation #3 (`SPJ-1.3`, Severity `3/5`, Confidence `0.89`)**:
+- **Verbatim Citation #3 (SPJ-1.3, Severity 3/5, Confidence 0.89)**:
   > *"City records conclusively prove that all ethical guidelines were satisfied"*
 
 #### Forensic Epistemic Verdict:
@@ -267,25 +262,25 @@ Credence evaluated a 50-article archived cohort published by inmaricopa.com (`cr
 
 ---
 
-### 2. Native Advertorial Camouflage (`DEC-1.4`, `SPJ-3.3`, `SPJ-4.1` — Score `82.0`, `DECEPTIVE`)
-- **Target Article**: *"A New Option for Pigmentation and Tattoo Removal Comes to Maricopa Next Month"* (`https://inmaricopa.com/a-new-option-for-pigmentation-and-tattoo-removal-comes-to-maricopa-next-month/`, Byline: `InMaricopa Staff`, Audited: `2026-08-27`)
-- **Verbatim Citation #1 (`DEC-1.4`, Severity `5/5`, Confidence `0.99`)**:
+### 2. Native Advertorial Camouflage (DEC-1.4, SPJ-3.3, SPJ-4.1 — Score 82.0, DECEPTIVE)
+- **Target Article**: *"A New Option for Pigmentation and Tattoo Removal Comes to Maricopa Next Month"* (`https://inmaricopa.com/a-new-option-for-pigmentation-and-tattoo-removal-comes-to-maricopa-next-month/`, Byline: InMaricopa Staff, Audited: 2026-08-27)
+- **Verbatim Citation #1 (DEC-1.4, Severity 5/5, Confidence 0.99)**:
   > *"That’s why I’m excited to officially introduce Picofy to Maricopa Wellness Center"*
-- **Verbatim Citation #2 (`SPJ-3.3`, Severity `4/5`, Confidence `0.95`)**:
+- **Verbatim Citation #2 (SPJ-3.3, Severity 4/5, Confidence 0.95)**:
   > *"520-464-6193"*
-- **Verbatim Citation #3 (`SPJ-4.1`, Severity `2/5`, Confidence `0.92`)**:
+- **Verbatim Citation #3 (SPJ-4.1, Severity 2/5, Confidence 0.92)**:
   > *"InMaricopa Staff"*
 
 #### Forensic Epistemic Verdict:
 - **[`DEC-1.4`](../docs/protocols/scoring.md) (Disguised Native Advertorial)**: Commercial paid advertorial structured with visual cues of organic civic news reporting.
 - **[`SPJ-3.3`](../docs/cookbooks/taxonomy-engineering.md) (Distinguish News from Advertising)**: Direct promotional sales call-to-action and contact information embedded in editorial newsroom feed.
-- **[`SPJ-4.1`](../docs/cookbooks/taxonomy-engineering.md) (Be Accountable and Transparent)**: Generic newsroom byline (`InMaricopa Staff`) obscures clinic commercial provenance.
+- **[`SPJ-4.1`](../docs/cookbooks/taxonomy-engineering.md) (Be Accountable and Transparent)**: Generic newsroom byline (InMaricopa Staff) obscures clinic commercial provenance.
 
 ---
 
-### 3. Single-Source Police Blotter Pass-Through (`SPJ-1.1` — Score `42.0`, `LOW_SUSPICION`)
-- **Target Article**: *"Bicyclist dead after SR 347 crash south of city"* (`https://inmaricopa.com/bicyclist-dead-after-sr-347-crash-south-of-city/`, Byline: `Ryan Tafoya`, Audited: `2026-08-20`)
-- **Verbatim Citation (`SPJ-1.1`, Severity `3/5`, Confidence `0.95`)**:
+### 3. Single-Source Police Blotter Pass-Through (SPJ-1.1 — Score 42.0, LOW_SUSPICION)
+- **Target Article**: *"Bicyclist dead after SR 347 crash south of city"* (`https://inmaricopa.com/bicyclist-dead-after-sr-347-crash-south-of-city/`, Byline: Ryan Tafoya, Audited: 2026-08-20)
+- **Verbatim Citation (SPJ-1.1, Severity 3/5, Confidence 0.95)**:
   > *"According to the Arizona Department of Public Safety collision incident report"*
 
 #### Forensic Epistemic Verdict:
@@ -417,20 +412,20 @@ Credence is fundamentally different from traditional commercial fact-checking or
 
 Here is how to interpret each dimension of a Credence audit report:
 
-### 1. The Domain Credence Index ($DCI$)
-The **Domain Credence Index ($DCI$)** is a calibrated composite score on a $[0.0, 100.0]$ scale that measures an entire publication's aggregate reliability across time:
+### 1. The [Domain Credence Index (DCI)](/docs/mathematics/formula-reference#formula-dci)
+The **Domain Credence Index (DCI)** is a calibrated composite score on a 0.0 to 100.0 scale that measures an entire publication's aggregate reliability across time:
 
 $$\text{DCI} = 100.0 - (0.50 \cdot S_{\text{recency}} + 0.30 \cdot D + 0.20 \cdot (1 - R_{\text{byline}}) \cdot 100)$$
 
 where:
-- **$S_{\text{recency}}$**: Recency-weighted average suspicion score across domain articles
-- **$D$**: Average suspicion density (violations per 1,000 words)
-- **$R_{\text{byline}}$**: Byline transparency ratio (proportion of verified named human authors)
+- **Recency-weighted suspicion**: Average calibrated suspicion score across domain articles
+- **Suspicion density**: Average rule violations per 1,000 words ([Suspicion Density Index](/docs/mathematics/formula-reference#formula-suspicion-density))
+- **Byline transparency ratio**: Proportion of verified named human authors ([Sourcing Ratios](/docs/mathematics/formula-reference#formula-asi))
 
 | Trust Tier | Score Range | Journalistic Characteristics |
 | :--- | :---: | :--- |
-| 🟢 **Tier A — Authoritative** | **90.0 – 100.0** | Named bylines ($>90\%$), strict firewalls, multi-source reporting (e.g., NPR 100.0, ProPublica 100.0, The Markup 96.2). |
-| 🔵 **Tier B — Reliable** | **80.0 – 89.9** | Grounded reporting with strong accountability. **inmaricopa.com** baseline: 80.1 catalog DCI (86.5 composite `weather.py`). |
+| 🟢 **Tier A — Authoritative** | **90.0 – 100.0** | Named bylines (>90%), strict firewalls, multi-source reporting (NPR 100.0, ProPublica 100.0, The Markup 96.2). |
+| 🔵 **Tier B — Reliable** | **80.0 – 89.9** | Grounded reporting with strong accountability. **inmaricopa.com**: 80.1 catalog DCI (86.5 composite). |
 | 🟡 **Tier C — Mixed / Standard Local** | **65.0 – 79.9** | Legitimate local and civic coverage mixed with occasional single-source blotter reliance or commercial blur. |
 | 🟠 **Tier D — Low Trust / Caution** | **45.0 – 64.9** | Standard community reporting heavily penalized by unlabelled advertorials and unrecused municipal governance conflicts. |
 | 🔴 **Tier E — Deceptive / High Risk** | **&lt; 45.0** | Astroturfing networks, pink-slime syndication rings, or algorithmic clickbait farms with opaque provenance. |
@@ -439,57 +434,56 @@ where:
 
 ### 2. Demystifying the Forensic Sourcing Ratios
 
-Credence computes four primary mathematical ratios for every monitored outlet (values below are reconciled directly against the `50` signed `inmaricopa.com` audits in `reports.json`):
+Credence computes four primary [sourcing ratios](/docs/mathematics/formula-reference#formula-asi) for every monitored outlet (values below are reconciled directly against the 50 signed inmaricopa.com audits in `reports.json`):
 
-1. **Named Byline Transparency ($R_{\text{byline}} = 84.0\%$, `42/50` named · `8/50` generic staff)**:
-   - **Formula**: $R_{\text{byline}} = \frac{N_{\text{named}}}{N_{\text{total}}}$
-   - **What it measures**: The percentage of articles with named human journalist bylines versus generic `"InMaricopa Staff"` or `"Staff Reports"` handles.
-   - **Why it matters**: Even when routine coverage carries named reporters (`84.0%`), generic staff handles (`16.0%`) concentrate disproportionately on the highest-suspicion commercial pitches and political defense essays (`4/4` top-scoring articles).
+1. **Named Byline Transparency (84.0%, 42/50 named · 8/50 generic staff)**:
+   - **Formula**: named-author articles divided by total audited articles
+   - **What it measures**: The percentage of articles with named human journalist bylines versus generic "InMaricopa Staff" or "Staff Reports" handles.
+   - **Why it matters**: Even when routine coverage carries named reporters (84.0%), generic staff handles (16.0%) concentrate disproportionately on the highest-suspicion commercial pitches and political defense essays (4/4 top-scoring articles).
 
-2. **Conflict / Advocacy Violation Rate (`6.0%`, `3/50` audits; `94.0%` conflict-free)**:
-   - **Formula**: $R_{\text{COI-flag}} = \frac{N_{\text{SPJ-3.1/3.2}}}{N_{\text{total}}}$
-   - **What it measures**: The fraction of audited articles flagged for undisclosed conflicts of interest (`SPJ-3.1`) or commingled commercial/political advocacy (`SPJ-3.2`).
+2. **Conflict / Advocacy Violation Rate (6.0%, 3/50 audits; 94.0% conflict-free)**:
+   - **Formula**: articles flagged for SPJ-3.1 or SPJ-3.2 divided by total audited articles
+   - **What it measures**: The fraction of audited articles flagged for undisclosed conflicts of interest (SPJ-3.1) or commingled commercial/political advocacy (SPJ-3.2).
    - **Why it matters**: When an elected councilmember's outlet publishes an anonymous staff defense of a municipal land vote, even a small number of high-severity governance conflicts creates acute civic risk.
 
-3. **Advertorial Separation Index ($ASI = 84.0 / 100$, `8/50 = 16.0%` flagged)**:
-   - **Formula**: $\text{ASI} = 100.0 - \left(\frac{N_{\text{advertorials}}}{N_{\text{total}}} \times 100.0\right)$
-   - **What it measures**: The structural separation between paid commercial advertisements (`DEC-1.4`, `SPJ-3.3`, `AST-1.1`, `DP-1.2`) and independent news reporting (matching `credence/subjects/weather.py`).
+3. **[Advertorial Separation Index (ASI)](/docs/mathematics/formula-reference#formula-asi) (84.0 / 100, 8/50 = 16.0% flagged)**:
+   - **Formula**: 100 minus the percentage of audited articles flagged as advertorials
+   - **What it measures**: The structural separation between paid commercial advertisements (DEC-1.4, SPJ-3.3, AST-1.1, DP-1.2) and independent news reporting (matching `credence/subjects/weather.py`).
    - **Why it matters**: Advertorials published without explicit `[Sponsored]` banners, clear visual demarcation, or Schema.org `AdvertiserContentArticle` markup deceive readers into believing sales pitches are unbiased medical or consumer advice.
 
-4. **Single-Source Blotter Reliance ($R_{\text{single}} = 8.0\%$, `4/50` audits)**:
-   - **Formula**: $R_{\text{single}} = \frac{N_{\text{single-source}}}{N_{\text{total}}}$
-   - **What it measures**: The percentage of audited reporting flagged for relying exclusively on a single government or police dispatch press release (`SPJ-1.1` / `1.2` / `1.6`).
+4. **Single-Source Blotter Reliance (8.0%, 4/50 audits)**:
+   - **Formula**: single-source blotter articles divided by total audited articles
+   - **What it measures**: The percentage of audited reporting flagged for relying exclusively on a single government or police dispatch press release (SPJ-1.1 / 1.2 / 1.6).
    - **Why it matters**: Passing through law enforcement PR verbatim without independent corroboration or witness interviews can distort community crime perception.
 
 ---
 
-### 3. Suspicion Scores ($S$) and the $G=1.00$ Grounding Invariant
+### 3. [Calibrated Suspicion Scores](/docs/mathematics/formula-reference#formula-calibrated-suspicion) and the [Verbatim Grounding Ratio](/docs/mathematics/formula-reference#formula-grounding-ratio)
 
-Every article audit produces a calibrated Suspicion Score $S \in [0.0, 100.0]$ mapped monotonically via `classify_verdict`:
-- **0.0 – 15.0 (`CLEAN`)**: High journalistic integrity, zero deceptive patterns.
-- **15.1 – 40.0 (`LOW_SUSPICION`)**: Minor framing concerns or light attribution gaps.
-- **40.1 – 70.0 (`SUSPICIOUS`)**: Single-source police blotter pass-throughs, camouflaged advertorials, or unrecused commercial insertion.
-- **70.1 – 100.0 (`DECEPTIVE`)**: Severe governance conflicts of interest, disguised native advertising, or deliberate dark patterns. *(Overt parody with explicit satire cues neutralizes to `0.0` / `SATIRE_PARODY`.)*
+Every article audit produces a calibrated Suspicion Score from 0.0 to 100.0 mapped monotonically via `classify_verdict`:
+- **0.0 – 15.0 (CLEAN)**: High journalistic integrity, zero deceptive patterns.
+- **15.1 – 40.0 (LOW_SUSPICION)**: Minor framing concerns or light attribution gaps.
+- **40.1 – 70.0 (SUSPICIOUS)**: Single-source police blotter pass-throughs, camouflaged advertorials, or unrecused commercial insertion.
+- **70.1 – 100.0 (DECEPTIVE)**: Severe governance conflicts of interest, disguised native advertising, or deliberate dark patterns. *(Overt parody with explicit satire cues neutralizes to 0.0 / SATIRE_PARODY.)*
 
 > [!IMPORTANT]
-> **The Zero-Hallucination Grounding Invariant ($G=1.00$)**: Credence never relies on ungrounded AI summaries. Every single violation citation **must match a verbatim substring from the harvested web page ($G=1.00$)**. If an AI model flags a violation but cannot point to the exact quoted text in the article, the citation is mathematically rejected.
+> **The Zero-Hallucination Grounding Invariant (1.00 ratio)**: Credence never relies on ungrounded AI summaries. Every single violation citation **must match a verbatim substring from the harvested web page** ([Verbatim Grounding Ratio](/docs/mathematics/formula-reference#formula-grounding-ratio) 1.00). If an AI model flags a violation but cannot point to the exact quoted text in the article, the citation is mathematically rejected.
 
 ---
 
 ## 📡 Live Ongoing Monitoring: Continuous Verification, Sentinel Mode & Anti-Cherry-Picking
 
 > [!TIP]
-> **Think these findings were an isolated fluke or cherry-picked?**
-> Credence does not perform one-time manual hit pieces. To ensure continuous longitudinal scrutiny and eliminate selection bias, Credence node operators can place target media outlets into **Sentinel Mode**. In Sentinel Mode, `inmaricopa.com`'s live syndicated feed (`https://inmaricopa.com/feed/`) is polled every 5 minutes ($300\text{s}$), with newly published articles immediately evaluated and gossiped across the peer-to-peer mesh.
+> **Continuous scrutiny, not cherry-picking:** Node operators can place outlets into **Sentinel Mode**, polling inmaricopa.com's live RSS feed (`https://inmaricopa.com/feed/`) every 5 minutes (300 s). New articles are audited immediately and gossiped across the mesh.
 
 ### 1. The Sentinel Mode Invariant Architecture
 
 When auditing local news monopolies or publishing-governance conflicts, sample freshness and historical continuity are critical. Sentinel Mode provides a deterministic, automated ingestion mechanism:
 
-1. **High-Frequency Ingestion Cadence ($\Delta t = 300\text{s}$)**: Sentinel feeds bypass standard 15–30 minute polling cycles and are scanned on a rapid 5-minute schedule.
+1. **High-Frequency Ingestion Cadence (300 s interval)**: Sentinel feeds bypass standard 15–30 minute polling cycles and are scanned on a rapid 5-minute schedule.
 2. **Prioritized Sifter & Boredom Queueing**: When node token headroom allows, articles from Sentinel sources receive top-priority evaluation in background sifter and boredom cycles.
-3. **Guaranteed Organic Soil Floor ($C_{\text{organic}} \ge 50\%$)**: To prevent Sentinel Mode from being abused to starve organic germination or crowd out root citation expansion (`extract_root_candidates`), Sentinel items are strictly capped at 50% of any audit burst.
-4. **Verbatim Grounding Mandate ($G = 1.00$)**: Every evaluated claim, whether flagged as conflict-of-interest or clean reporting, requires character-for-character DOM evidence. Sentinel monitoring guarantees that subsequent clean coverage is scored just as objectively as flagged violations.
+3. **Guaranteed Organic Soil Floor (≥ 50% organic share)**: To prevent Sentinel Mode from being abused to starve organic germination or crowd out root citation expansion (`extract_root_candidates`), Sentinel items are strictly capped at 50% of any audit burst.
+4. **Verbatim Grounding Mandate (1.00 ratio)**: Every evaluated claim, whether flagged as conflict-of-interest or clean reporting, requires character-for-character DOM evidence. Sentinel monitoring guarantees that subsequent clean coverage is scored just as objectively as flagged violations.
 
 ### 2. Live Verification Channels & Operator Controls
 
@@ -591,11 +585,11 @@ Below is the exact historical August 2026 RFC 8785 signed attestation record (ca
 
 ---
 
-## 🔬 Longitudinal Re-Audit Addendum (`v2.19` → `v2.27.0`)
+## 🔬 Longitudinal Re-Audit Addendum (v2.19 → v2.27.0)
 
-In December 2026 (v2.27.0), we executed an automated end-to-end longitudinal replay (`credence replay --source auto --venue agy --profile balanced`) across the original August–September 2026 archived DOM cohort (74 authentic articles after purging 11 synthetic test-leak entries from `reports.json`) using Gemini 4 (`gemini-4-neon`, `gemini-4-hydrogen`) and cross-family consensus (`claude-sonnet-5-5`), validating every architectural upgrade shipped since v2.19:
+In December 2026 (v2.27.0), we executed an automated end-to-end longitudinal replay (`credence replay --source auto --venue agy --profile balanced`) across the original August–September 2026 archived DOM cohort (74 authentic articles after purging 11 synthetic test-leak entries from `reports.json`) using Gemini 4 (gemini-4-neon, gemini-4-hydrogen) and cross-family consensus (claude-sonnet-5-5), validating every architectural upgrade shipped since v2.19:
 
-### 1. Landmark & Control Replay Delta Table ($G = 1.00$ Across All Emitted Violations)
+### 1. Landmark & Control Replay Delta Table ([Verbatim Grounding Ratio](/docs/mathematics/formula-reference#formula-grounding-ratio) 1.00 Across All Emitted Violations)
 
 | Article (Source) | Historical v2.19 (`gemini-3.7-flash`) | v2.27.0 Neon / Hydrogen | v2.27.0 `claude-sonnet-5-5` |
 | :--- | :--- | :--- | :--- |
@@ -609,11 +603,11 @@ In December 2026 (v2.27.0), we executed an automated end-to-end longitudinal rep
 | **ProPublica: MO Amendment 3** (snapshot) | 0.0 (`CLEAN`) | 19.4 (`LOW_SUSPICION`) / 0.0 (`CLEAN`) | — |
 | **The Onion (Live Satire)** (live) | — | 0.0 (`SATIRE_PARODY`) / — | — |
 
-### 2. Corpus-Wide MATTR Topic Entropy & Consensus Verification (`N = 74` Authentic Cohort)
+### 2. Corpus-Wide MATTR Topic Entropy & Consensus Verification (N = 74 Authentic Cohort)
 
-- **Zero Heaps' Law False Positives (Canonical `MATTR` Entropy)**: Evaluating all **50 authentic `inmaricopa.com` articles** yielded $H_{\text{penalized}} = 0.873$ ($\text{MATTR} = 0.969$, $C_{\text{top3}} = 0.025$, **Astroturf: Clear**), consistent with `themarkup.org` ($N=13$, $H_{\text{penalized}} = 0.871$, $\text{MATTR} = 0.985$), `www.npr.org` ($N=10$, $H_{\text{penalized}} = 0.891$, $\text{MATTR} = 0.976$), and `www.propublica.org` ($H_{\text{penalized}} = 0.878$, $\text{MATTR} = 1.000$).
-- **Hardened Galileo & Sybil Consensus**: Combining `gemini-4-neon` and `claude-sonnet-5-5` via `compute_consensus_verdict` achieved 100% band convergence on the landmark dodgy articles, preserved the grounded Copper Sky whistleblower against two shallow peers (`galileo_override: true` → `99.2 DECEPTIVE`), and isolated a zero-reputation rogue Sybil worker (`Q = 0.05`) on both NPR and Overpass History (`0.0 CLEAN`).
-- **Post-Remediation Calibration Gains**: Enforcing emitted $G = 1.00$ filtering, full-DOM accountability link detection (`SPJ-4.2` false-positive rate dropped from `63/74` to `0/14`), fallback byline recovery (`themarkup.org` $R_{\text{byline}}$ jumped from `0.0%` to `100.0%`, DCI `96.2` Tier A), and single-source police blotter detection raised overall Spearman rank correlation across the remediation cohort to $\rho = 0.8664$ (`14/14 OK`, $G = 1.00$).
+- **Zero Heaps' Law False Positives (Canonical [MATTR](/docs/mathematics/formula-reference#formula-mattr) Entropy)**: Evaluating all **50 authentic inmaricopa.com articles** yielded [Penalized Topic Entropy](/docs/mathematics/formula-reference#formula-penalized-entropy) 0.873 (MATTR 0.969, top-3 concentration 0.025, **Astroturf: Clear**), consistent with themarkup.org (13 articles: entropy 0.871, MATTR 0.985), www.npr.org (10 articles: entropy 0.891, MATTR 0.976), and www.propublica.org (entropy 0.878, MATTR 1.000).
+- **Hardened Galileo & Sybil Consensus**: Combining gemini-4-neon and claude-sonnet-5-5 via `compute_consensus_verdict` achieved 100% band convergence on the landmark dodgy articles, preserved the grounded Copper Sky whistleblower against two shallow peers (`galileo_override: true` → 99.2 DECEPTIVE), and isolated a zero-reputation rogue Sybil worker (node quality 0.05) on both NPR and Overpass History (0.0 CLEAN).
+- **Post-Remediation Calibration Gains**: Enforcing emitted [Verbatim Grounding Ratio](/docs/mathematics/formula-reference#formula-grounding-ratio) 1.00 filtering, full-DOM accountability link detection (SPJ-4.2 false-positive rate dropped from 63/74 to 0/14), fallback byline recovery (themarkup.org [byline transparency](/docs/mathematics/formula-reference#formula-asi) jumped from 0.0% to 100.0%, DCI 96.2 Tier A), and single-source police blotter detection raised overall Spearman rank correlation across the remediation cohort to ρ = 0.8664 (14/14 OK, grounding ratio 1.00).
 
 ---
 
@@ -651,7 +645,7 @@ Visit [credence.report/viewer.html#analytics/inmaricopa.com](https://credence.re
 Centralized rating bureaus cannot monitor thousands of hyper-local digital publications. When an exurban newspaper becomes an echo chamber for municipal officials or private commercial interests, the community has no recourse.
 
 Credence provides the mathematical and cryptographic infrastructure for **decentralized, verifiable truth**:
-- **100% Grounded Citations**: Every violation links to an exact verbatim quote ($G=1.00$) from the DOM snapshot.
+- **100% Grounded Citations**: Every violation links to an exact verbatim quote ([grounding ratio 1.00](/docs/mathematics/formula-reference#formula-grounding-ratio)) from the DOM snapshot.
 - **[The Galileo Rule](the-galileo-rule.md)**: Even if local political cartels assert unanimous consensus, a single sovereign node providing verified mathematical evidence cannot be silenced.
 - **Zero-Build, Open Access**: Transparent, client-side tools running in standard browsers without npm bloat or corporate intermediaries.
 
@@ -664,12 +658,12 @@ By placing empirical auditing tools into the hands of local citizens, Credence e
 Explore the underlying algorithms, mathematical proofs, and taxonomy specifications that power Credence forensic investigations:
 
 1. 📐 **[Robust Mathematical Consensus Proofs](../docs/mathematics/robust-consensus-proofs.md)**: Complete mathematical derivations for Byzantine Sybil cartel resistance, Weighted Medians, and the Galileo Asymmetric Grounding theorem.
-2. 📈 **[The Domain Credence Index ($DCI$) Deep Dive](the-domain-epistemic-index.md)**: The exact weighting equations, exponential saturation curves, and reputation tier calibration.
-3. 🍕 **[The Topic Entropy Astroturfing Defense (The Pizza Hut Problem)](the-pizza-hut-problem.md)**: Shannon entropy calculations $H(X)$, Top-Token Concentration penalties ($C_{\text{top3}}$), and semantic quarantine mechanics.
-4. ⚖️ **[Taxonomy Engineering & SPJ Ethics Catalogs](../docs/cookbooks/taxonomy-engineering.md)**: Canonical definition of `SPJ-3.1` (Conflicts of Interest), `SPJ-3.3` (Advertorial Separation), and `SPJ-1.1` (Primary Sourcing).
+2. 📈 **[The Domain Credence Index (DCI) Deep Dive](the-domain-epistemic-index.md)**: The exact weighting equations, exponential saturation curves, and reputation tier calibration (see [Formula Reference](/docs/mathematics/formula-reference#formula-dci)).
+3. 🍕 **[The Topic Entropy Astroturfing Defense (The Pizza Hut Problem)](the-pizza-hut-problem.md)**: [Penalized Topic Entropy](/docs/mathematics/formula-reference#formula-penalized-entropy), top-3 token concentration penalties, and semantic quarantine mechanics.
+4. ⚖️ **[Taxonomy Engineering & SPJ Ethics Catalogs](../docs/cookbooks/taxonomy-engineering.md)**: Canonical definition of SPJ-3.1 (Conflicts of Interest), SPJ-3.3 (Advertorial Separation), and SPJ-1.1 (Primary Sourcing).
 5. 📊 **[Scoring Calibration & Saturation Math](../docs/protocols/scoring.md)**: Mathematical derivation of exponential suspicion saturation, density metrics, and deceptive pattern scoring.
 6. 🔐 **[P2P Mesh Protocol & RFC 8785 Canonical JSON](../docs/protocols/mesh-protocol.md)**: Cryptographic signature verification, deterministic JSON hashing, and Ed25519 envelope schemas.
-7. 🏆 **[Epistemic Merit & Leaderboards](../docs/protocols/epistemic-merit-and-leaderboards.md)**: Node Quality ($Q_i$), Empirical Expertise ($E_i$), and reputation staking dynamics.
+7. 🏆 **[Epistemic Merit & Leaderboards](../docs/protocols/epistemic-merit-and-leaderboards.md)**: [5-Factor Composite Node Quality](/docs/mathematics/formula-reference#formula-node-quality), [Empirical Bayes Domain Expertise](/docs/mathematics/formula-reference#formula-empirical-bayes-expertise), and reputation staking dynamics.
 8. 🧭 **[Universal Topic Index & Concept Directory](../docs/topic-index.md)**: Master categorization and concept directory across all Credence documentation and essays.
 
 ---

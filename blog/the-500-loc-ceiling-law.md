@@ -2,11 +2,11 @@
 title: 'The 500 LOC Ceiling Law: Why Modularity is the Ultimate Antidote to Complexity'
 description: How enforcing a strict 500 LOC ceiling across Python files, Justfiles, and components prevents technical debt.
 since_version: v1.13.0
-verified_version: v2.34.1
-last_verified: 2026-12-20
+verified_version: v2.34.3
+last_verified: 2026-12-21
 sidebar:
   order: 24
-last_edited: 2026-12-20
+last_edited: 2026-12-21
 ---
 
 # The 500 LOC Ceiling Law: Why Modularity is the Ultimate Antidote to Complexity
@@ -40,7 +40,7 @@ The guideline is brutally simple:
 
 1. **Human Working Memory**: A 500-line file can be read and fully comprehended in a single 15-minute review session.
 2. **Context Window Efficiency for AI**: Autonomous pair programmers (Claude, Cursor, Antigravity) reason with significantly higher precision when ingesting compact, self-contained modules under 500 lines rather than giant files.
-3. **Hermetic Testability**: Small files have well-defined interfaces that can be unit-tested hermetically in $<10\text{ms}$.
+3. **Hermetic Testability**: Small files have well-defined interfaces that can be unit-tested hermetically in <10 ms.
 
 ---
 

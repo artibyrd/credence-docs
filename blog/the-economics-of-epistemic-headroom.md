@@ -2,11 +2,11 @@
 title: 'The Economics of Epistemic Headroom: Why 30% Safety Buffers Save Production'
 description: Why setting a 30% offline tripwire on token spending protects interactive developer pairing and production stability.
 since_version: v1.12.0
-verified_version: v2.34.1
-last_verified: 2026-12-20
+verified_version: v2.34.3
+last_verified: 2026-12-21
 sidebar:
   order: 18
-last_edited: 2026-12-20
+last_edited: 2026-12-21
 ---
 
 # The Economics of Epistemic Headroom: Why 30% Safety Buffers Save Production
@@ -24,9 +24,9 @@ To solve this shared resource tragedy, Credence established the **Epistemic Head
 - **Autonomous Background Workloads (0% – 70%):** Feed sifters, boredom crawls, and gossip relays consume tokens normally.
 - **Interactive Headroom Reserve (70% – 100%):** Conceptual 30% safety buffer reserved for interactive developer pairing, FastMCP sessions, and P0 alerts. *(In live `credence/pipeline/governor.py`, `throttle_active` engages below 20% headroom and the circuit breaker trips into `QUOTA_PRESERVED` at 100% usage or manual stop.)*
 
-The Token Safety Governor divides capacity into two distinct operational zones:
-1. **The Autonomous Sifting Zone ($0\% - 70\%$)**: Background feed sifters and exploratory boredom crawlers consume tokens normally, auditing new URLs and calculating Bayesian consensus.
-2. **The Sovereign Headroom Buffer ($70\% - 100\%$)**: The moment total token consumption reaches 70% of the hourly ceiling, the governor trips into `QUOTA_PRESERVED` mode. Background jobs pause immediately. The remaining 30% of capacity is reserved exclusively for interactive human queries, FastMCP pair programming, and high-priority P0 alerts.
+The Token Safety Governor divides capacity into two distinct operational zones ([Token Headroom & Circuit Breaker](/docs/mathematics/formula-reference#formula-token-headroom)):
+1. **The Autonomous Sifting Zone (0% – 70%)**: Background feed sifters and exploratory boredom crawlers consume tokens normally, auditing new URLs and calculating Bayesian consensus.
+2. **The Sovereign Headroom Buffer (70% – 100%)**: The moment total token consumption reaches 70% of the hourly ceiling, the governor trips into `QUOTA_PRESERVED` mode. Background jobs pause immediately. The remaining 30% of capacity is reserved exclusively for interactive human queries, FastMCP pair programming, and high-priority P0 alerts.
 
 ---
 
@@ -51,7 +51,7 @@ By substituting fast, offline regex calculations for expensive LLM inference dur
 | :--- | :---: | :---: | :---: |
 | **Max Daily Spend** | $15.00 – $85.00 / day | **$0.50 / day (Hard Cap)** | 96% - 99% savings |
 | **Unexpected 429 Errors** | Common during feed bursts | **Zero (Headroom Protected)** | 100% reliability |
-| **P2P Work-Sharing Hits** | 0% (Isolated silos) | **Up to 92.3% Theoretical 13-Node Ceiling ($1 - 1/13$)** | 13x theoretical compute multiplier |
+| **P2P Work-Sharing Hits** | 0% (Isolated silos) | **Up to 92.3% ([13-node ceiling](/docs/mathematics/formula-reference#formula-bittorrent-savings))** | 13x theoretical compute multiplier |
 | **Developer Pairing Interruption** | Frequent | **Zero** | Uninterrupted flow |
 
 ---
@@ -81,9 +81,9 @@ When an autonomous system operates in production, preserving token capacity for 
 
 | Headroom Zone | Capacity Allocation | Operational Workloads | Circuit Breaker State |
 | :--- | :---: | :--- | :--- |
-| **Autonomous Zone** | $0\% – 70\%$ | Continuous RSS feed sifting & peer gossip relays | `NORMAL_OPERATION` |
-| **Interactive Reserve** | $70\% – 100\%$ (live throttle $>80\%$) | Human CLI audits & FastMCP pair-programming | `throttle_active` |
-| **Quota Ceiling** | $>100\%$ | Zero-token heuristic fallback & peer cache | `QUOTA_PRESERVED` (Active) |
+| **Autonomous Zone** | 0% – 70% | Continuous RSS feed sifting & peer gossip relays | `NORMAL_OPERATION` |
+| **Interactive Reserve** | 70% – 100% (live throttle >80%) | Human CLI audits & FastMCP pair-programming | `throttle_active` |
+| **Quota Ceiling** | >100% | Zero-token heuristic fallback & peer cache | `QUOTA_PRESERVED` (Active) |
 
 ```bash
 # Query active token headroom status

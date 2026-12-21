@@ -2,13 +2,14 @@
 title: 'The Zero-Mock Production Boundary: How We Purged Synthetic Telemetry and Instituted Shift-Left Reality Gates'
 description: Why synthetic fallback data is an insidious anti-pattern in operator dashboards, how we purged hallucinated scores and dummy crypto spinners, and how automated AST test gates keep production telemetry 100% genuine.
 since_version: v2.18.1
-verified_version: v2.34.1
-last_verified: 2026-12-20
+verified_version: v2.34.3
+last_verified: 2026-12-21
+last_edited: 2026-12-21
 ---
 
 # The Zero-Mock Production Boundary: How We Purged Synthetic Telemetry and Instituted Shift-Left Reality Gates
 
-**Published:** August 29, 2026 | **Author:** Credence Core Team | **Tags:** `telemetry`, `governance`, `webcrypto`, `invariants`, `shift-left`, `testing`
+**Published:** August 29, 2026 | **Author:** Credence Core Team | **Tags:** telemetry, governance, webcrypto, invariants, shift-left, testing
 
 ---
 
@@ -36,7 +37,7 @@ During an in-depth audit of our zero-build web workstations and backend telemetr
 | :--- | :--- | :--- | :--- |
 | **`credence.report` (Viewer)** | `synthesizeDomainAudit()` & dummy hashes | Hallucinated factual verdicts for un-audited URLs | Render authentic **"Un-Audited Source"** card with 1-click live evaluation |
 | **`credence.report` (Crypto)** | `setTimeout(..., 150)` fake verification | Misleading operator into believing cryptographic attestations were checked | Real `SubtleCrypto.digest` and `verifyEd25519Signature` over RFC 8785 JSON bytes |
-| **`credence.nexus` (NOC)** | Hardcoded 142 MB RSS / 3.4 MB DB / 92.3% workshare | Misrepresenting standalone node capabilities as active cluster | Accurate zero-floor metrics ($0.0\%$ efficiency, genuine active peers) |
+| **`credence.nexus` (NOC)** | Hardcoded 142 MB RSS / 3.4 MB DB / 92.3% workshare | Misrepresenting standalone node capabilities as active cluster | Accurate zero-floor metrics (0.0% efficiency, genuine active peers) |
 | **`admin.credence.run` (Cockpit)**| Masked "saved locally" toasts on network errors | Hiding daemon connection failures from operators | Transparent error notifications detailing exact network failure causes |
 
 ---
@@ -76,7 +77,7 @@ To ensure that future development passes cannot accidentally reintroduce mock da
 1. **Gate 1: Zero Synthetic Generators (Static AST)**: Scans all HTML and JavaScript workstation files for forbidden heuristic generators (e.g. `synthesizeDomainAudit`) or non-reproducible `Math.random()` loops.
 2. **Gate 2: Authentic WebCrypto Verification Flow**: Asserts that cryptographic validation functions invoke native `SubtleCrypto` APIs rather than `setTimeout` placeholders.
 3. **Gate 3: Error Masking Prohibition**: Asserts that client-side `catch` blocks propagate authentic network errors rather than disguising failures as successful local mutations.
-4. **Gate 4: Standalone Telemetry Reality**: Asserts that local standalone nodes with zero connected peers report $0.0\%$ worksharing efficiency and exact database peer counts without artificial safety floors.
+4. **Gate 4: Standalone Telemetry Reality**: Asserts that local standalone nodes with zero connected peers report 0.0% worksharing efficiency and exact database peer counts without artificial safety floors.
 
 ---
 

@@ -2,9 +2,9 @@
 title: 'Technical Blueprint: Autonomous Standards Ratification & Evolution Protocol'
 description: Decentralized, empirical, and machine-driven governance architecture for adopting, calibrating, and evolving epistemic standard catalogs without human committee bottlenecks.
 since_version: v2.16.0
-verified_version: v2.34.1
-last_verified: 2026-12-20
-last_edited: 2026-12-20
+verified_version: v2.34.3
+last_verified: 2026-12-21
+last_edited: 2026-12-21
 ---
 
 # Technical Blueprint: Autonomous Standards Ratification & Evolution Protocol
@@ -19,9 +19,9 @@ Traditional standards organizations (W3C, ISO, IEEE) and governance bodies suffe
 
 Credence implements an **Autonomous Standards Ratification Protocol**:
 1. **Empirical Adoption**: Standard adoption is decided mathematically by active nodes running synthetic calibration gauntlets, background mesh shadow trials, and deterministic Ed25519 attestation voting.
-2. **Machine-Enforced Quality**: Candidate catalogs must achieve $\mathcal{F}_1 \ge 0.87$, verbatim citation grounding $G=1.00$, and an exact $\text{FPR}=0.00\%$ false-positive rate on the immutable Golden Control Corpus.
-3. **Decentralized Cryptographic Quorum**: Proposals achieve ratification via Byzantine fault-tolerant consensus ($\ge 66.7\%$) for universal general standards or expertise-weighted medians ($\ge 70\%$) for specialist standards.
-4. **Human Mk1 Authority Reserved for Class $\alpha$ Safety**: Sponsoring organizations retain cryptographic sovereignty over root identity keys, whitelisting, and emergency invariant challenges, while routine standards evolution is fully autonomous.
+2. **Machine-Enforced Quality**: Candidate catalogs must achieve F1 >= 0.87, [Verbatim Grounding Ratio (G = 1.00)](/docs/mathematics/formula-reference#formula-grounding-ratio), and an exact 0.00% false-positive rate on the immutable Golden Control Corpus.
+3. **Decentralized Cryptographic Quorum**: Proposals achieve ratification via [Byzantine Quorum](/docs/mathematics/formula-reference#formula-byzantine-quorum) (>= 66.7%) for universal general standards or [Domain-Authority Weighted Median](/docs/mathematics/formula-reference#formula-weighted-median) (>= 70%) for specialist standards.
+4. **Human Mk1 Authority Reserved for Class α Safety**: Sponsoring organizations retain cryptographic sovereignty over root identity keys, whitelisting, and emergency invariant challenges, while routine standards evolution is fully autonomous.
 
 ---
 
@@ -29,21 +29,21 @@ Credence implements an **Autonomous Standards Ratification Protocol**:
 
 | Tier | Scope & Domains | Consensus Threshold & Authority |
 | :--- | :--- | :--- |
-| **🏛️ Tier 0: Universal General** | SPJ Journalistic Ethics, IEP Logical Fallacy, Deceptive UI Patterns | Global Byzantine Quorum $\ge 66.7\%$ across active anchors ($N \ge 3f + 1$) |
-| **🔬 Tier 1: Domain Specialist** | SEC 10-K Filings, Clinical Medicine, Municipal COI Regulations | Domain Expertise-Weighted Median $\ge 70.0\%$ among verified authority nodes |
+| **🏛️ Tier 0: Universal General** | SPJ Journalistic Ethics, IEP Logical Fallacy, Deceptive UI Patterns | Global [Byzantine Quorum](/docs/mathematics/formula-reference#formula-byzantine-quorum) >= 66.7% across active anchors |
+| **🔬 Tier 1: Domain Specialist** | SEC 10-K Filings, Clinical Medicine, Municipal COI Regulations | [Weighted Median](/docs/mathematics/formula-reference#formula-weighted-median) >= 70.0% among verified authority nodes |
 | **🏢 Tier 2: Sovereign Niche** | Enterprise Custom Bylaws, White-Label Organization Policies | Sponsoring Organization Sovereign Ed25519 Root Key Signature |
 
 ### 2.1 Tier 0: Universal General Standards
-- **Domains**: `JOURNALISTIC_ETHICS` (SPJ), `LOGICAL_FALLACY` (IEP), `DECEPTIVE_PATTERN` (Dark UI).
-- **Consensus Rule**: Byzantine Quorum across verified network anchors ($N \ge 3f + 1$):
+- **Domains**: Journalistic Ethics (SPJ), Logical Fallacy (IEP), and Deceptive Pattern (Dark UI).
+- **Consensus Rule**: [Byzantine Quorum](/docs/mathematics/formula-reference#formula-byzantine-quorum) across verified network anchors:
   $$Q_{\text{byzantine}} = \frac{\sum_{i=1}^N \mathbf{1}_{[\text{vote}_i = \text{APPROVE}]}}{N} \ge 66.7\%$$
 - **Primacy Invariant**: Specialist standards cannot weaken or override Tier 0 protections.
 
 ### 2.2 Tier 1: Domain Specialist Standards
-- **Domains**: `FINANCIAL_DISCLOSURES`, `CLINICAL_MEDICINE`, `LOCAL_GOVERNMENT`.
+- **Domains**: Financial Disclosures, Clinical Medicine, and Local Government.
 - **Consensus Rule**: Expertise-Weighted Median Consensus:
   $$Q_{\text{specialist}} = \frac{\sum_{i=1}^N w_i \cdot \mathbf{1}_{[\text{vote}_i = \text{APPROVE}]}}{\sum_{i=1}^N w_i} \ge 70.0\%$$
-  where $w_i \in [0.0, 1.0]$ represents the node's empirically attested domain authority.
+  where weight w_i in [0.0, 1.0] represents the node's empirically attested [domain expertise](/docs/mathematics/formula-reference#formula-empirical-bayes-expertise).
 
 ### 2.3 Tier 2: Sovereign Niche & White-Label Standards
 - **Domains**: Enterprise-specific or municipal bylaws.
@@ -55,17 +55,17 @@ Credence implements an **Autonomous Standards Ratification Protocol**:
 
 | Stage | Target Lifecycle Event | Gate & Acceptance Criteria |
 | :--- | :--- | :--- |
-| **1. DRAFT** | YAML Catalog Authoring | $\ge 2$ distinct detection signals per rule, severity 1..5 |
-| **2. PROPOSED** | AST Schema Gate (<0.3s) | Strict PyYAML AST syntax & schema validation pass |
-| **3. CANDIDATE** | Synthetic Benchmark Gauntlet | $\mathcal{F}_1 \ge 0.87$, $\text{Precision} \ge 0.90$, $\text{Recall} \ge 0.85$, $\text{FPR} = 0.00\%$ |
+| **1. DRAFT** | YAML Catalog Authoring | >= 2 distinct detection signals per rule, severity 1–5 |
+| **2. PROPOSED** | AST Schema Gate (<0.3 s) | Strict PyYAML AST syntax & schema validation pass |
+| **3. CANDIDATE** | Synthetic Benchmark Gauntlet | F1 >= 0.87, Precision >= 0.90, Recall >= 0.85, FPR = 0.00% |
 | **4. SHADOW / VOTE**| Mesh Shadow Trial & Attestation | 500-audit live mesh canary + Signed Ed25519 envelopes |
-| **5. RATIFIED** | CAS Hot-Reload Pinning | Byzantine / Domain-Weighted Quorum met $\rightarrow$ Hot-Reload into registry |
+| **5. RATIFIED** | CAS Hot-Reload Pinning | Byzantine / Domain-Weighted Quorum met → Hot-Reload into registry |
 
-### Stage 1: Hermetic AST Schema Gate (<0.3s)
+### Stage 1: Hermetic AST Schema Gate (<0.3 s)
 - Parses candidate YAML via PyYAML.
-- Asserts required top-level attributes: `domain`, `name`, `version`, `description`, `clusters`.
-- Enforces detection signal density: every rule must define $\ge 2$ distinct `detection_signals`.
-- Enforces evidence criteria and severity constraints ($1 \le \text{severity} \le 5$).
+- Asserts required top-level attributes: domain, name, version, description, and clusters.
+- Enforces detection signal density: every rule must define >= 2 distinct `detection_signals`.
+- Enforces evidence criteria and severity constraints (1 to 5 inclusive).
 - Assigns content-addressed URI and computes RFC 8785 canonical SHA-256 hash.
 
 ### Stage 2: Adversarial Synthetic Benchmark Gauntlet
@@ -94,10 +94,10 @@ Credence implements an **Autonomous Standards Ratification Protocol**:
 
 ## 4. Operational Safety & Devil's Advocate Protections
 
-1. **Golden Baseline FPR Gate ($FPR = 0.00\%$)**: Neutral factual articles (AP, Reuters, Wikipedia, SEC 10-K) must never trigger false positives, preventing benchmark gaming by rule authors.
+1. **Golden Baseline FPR Gate (FPR = 0.00%)**: Neutral factual articles (AP, Reuters, Wikipedia, SEC 10-K) must never trigger false positives, preventing benchmark gaming by rule authors.
 2. **Universal Tier 0 Primacy**: Specialist catalogs cannot redefine or weaken universal rules (e.g., an advertorial standard cannot legalize undisclosed financial conflicts).
-3. **Temporal Trajectory DAG Immutability**: Historical receipts audited under `v1.0.0` remain bit-for-bit verifiable forever under their original SHA-256 catalog hash.
-4. **High-Empathy Genesis State**: Unpeered fresh nodes ($N=1, f=0$) explicitly display `STANDALONE LOCAL NODE` with zero mock data.
+3. **Temporal Trajectory DAG Immutability**: Historical receipts audited under v1.0.0 remain bit-for-bit verifiable forever under their original SHA-256 catalog hash.
+4. **High-Empathy Genesis State**: Unpeered fresh nodes (standalone N = 1, f = 0) explicitly display STANDALONE LOCAL NODE with zero mock data.
 
 ---
 

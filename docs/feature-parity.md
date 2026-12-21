@@ -3,9 +3,9 @@ title: Universal Feature Parity Matrix
 description: Synchronous capability matrix across CLI, FastMCP 2.0, Textual TUI, and
   Zero-Build Web portals.
 since_version: v1.0.0
-verified_version: v2.34.1
-last_verified: 2026-12-20
-last_edited: 2026-12-20
+verified_version: v2.34.3
+last_verified: 2026-12-21
+last_edited: 2026-12-21
 ---
 
 # Universal Feature Parity Matrix
@@ -15,7 +15,7 @@ In accordance with **[The Invariant Bible](invariants.md#invariant-24) (Universa
 1. **🖥️ CLI**: Rich terminal command-line interface (`credence <cmd>`).
 2. **⚡ FastMCP 2.0 Server**: Model Context Protocol tools, dynamic resources, and prompt templates (`credence serve`).
 3. **📟 Textual TUI Workstation**: Interactive live terminal dashboard with 9 full-screen tabs (`credence tui`).
-4. **🌐 Zero-Build Web UI**: Client-side Web Cryptography portals (`credence.run`, `credence.report`, `credence.foundation`, `credence.nexus`, `admin.credence.run`).
+4. **🌐 Zero-Build Web UI**: Client-side Web Cryptography portals (credence.run, credence.report, credence.foundation, credence.nexus, and admin.credence.run).
 
 ---
 

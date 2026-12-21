@@ -3,9 +3,9 @@ title: Topic Index & Quick Reference
 description: Comprehensive concept index, cheat sheet, and fast-lookup directory for
   the Credence ecosystem.
 since_version: v1.11.0
-verified_version: v2.34.1
-last_verified: 2026-12-20
-last_edited: 2026-12-20
+verified_version: v2.34.3
+last_verified: 2026-12-21
+last_edited: 2026-12-21
 ---
 
 # 🧭 Topic Index & Quick Reference
@@ -92,11 +92,11 @@ last_edited: 2026-12-20
 ## 💰 4. Cost Profiles & Token Economics
 
 * **Profile Overview**: Compare latency, token limits, thinking tokens, and spend limits → [Cost Profiles Guide](protocols/token-governor.md)
-* **`OFFLINE` Profile ($0.00 / Zero Spend)**: Strict zero-cost offline structural heuristics (`offline-heuristic`) → [Token Governor](protocols/token-governor.md)
-* **`FREE` Profile ($0.00 / Gemini Free Tier)**: `gemini-4-hydrogen` with minimal thinking (250k tokens/day cap) → [Token Governor](protocols/token-governor.md)
-* **`ECONOMY` Profile (Default)**: `gemini-4-hydrogen` with low `thinkingLevel` ($0.15/day cap) → [Token Governor](protocols/token-governor.md)
-* **`BALANCED` Profile**: `gemini-4-hydrogen` (medium `thinkingLevel`) with `gemini-4-neon` escalation ($0.50/day cap) → [Token Governor](protocols/token-governor.md)
-* **`ULTRA` Profile (Investigative)**: `gemini-4-neon` (high `thinkingLevel`), `gemini-4-carbon` escalation, and `gemini-4-hydrogen` triage ($5.00/day cap) → [Financial 10-K Cookbook](cookbooks/financial-disclosures.md)
+* **OFFLINE Profile ($0.00 / Zero Spend)**: Strict zero-cost offline structural heuristics (offline-heuristic) → [Token Governor](protocols/token-governor.md)
+* **FREE Profile ($0.00 / Gemini Free Tier)**: `gemini-4-hydrogen` with minimal thinking (250k tokens/day cap) → [Token Governor](protocols/token-governor.md)
+* **ECONOMY Profile (Default)**: `gemini-4-hydrogen` with low thinking level ($0.15/day cap) → [Token Governor](protocols/token-governor.md)
+* **BALANCED Profile**: `gemini-4-hydrogen` (medium thinking level) with `gemini-4-neon` escalation ($0.50/day cap) → [Token Governor](protocols/token-governor.md)
+* **ULTRA Profile (Investigative)**: `gemini-4-neon` (high thinking level), `gemini-4-carbon` escalation, and `gemini-4-hydrogen` triage ($5.00/day cap) → [Financial 10-K Cookbook](cookbooks/financial-disclosures.md)
 * **30% Headroom Circuit Breaker**: Automatic offline fallback to prevent unexpected cloud API bills → [Token Safety Governor](protocols/token-governor.md)
 * **BitTorrent Work-Sharing Economics**: How peer nodes share up to 92.3% theoretical (N=13) compute work at $0.00 peer token cost → [Economics of Truth](mathematics/economics-of-truth.md)
 

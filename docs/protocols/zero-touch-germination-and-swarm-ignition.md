@@ -2,11 +2,11 @@
 title: Zero-Touch Node Germination & Swarm Ignition
 description: 4-stage automated node bootstrap, Ed25519 identity generation, seed sync, and miracle-gro ignition.
 since_version: v1.13.0
-verified_version: v2.34.1
-last_verified: 2026-12-20
+verified_version: v2.34.3
+last_verified: 2026-12-21
 sidebar:
   order: 7
-last_edited: 2026-12-20
+last_edited: 2026-12-21
 ---
 
 # Zero-Touch Node Germination & Swarm Ignition
@@ -33,7 +33,7 @@ When `credence germinate` or `just ignite` is executed, the node proceeds throug
 
 ### 1.2 Stage 2: State Store Initialization
 - Initializes local SQLite database with Write-Ahead Logging (`PRAGMA journal_mode=WAL; PRAGMA synchronous=NORMAL;`).
-- Applies all database migrations idempotently in $<50\text{ms}$.
+- Applies all database migrations idempotently in <50 ms.
 - Scaffolds the content-addressable storage (CAS) blob directories for cached snapshot artifacts.
 
 ### 1.3 Stage 3: Bootstrap Seed Discovery & Peering
@@ -43,8 +43,8 @@ When `credence germinate` or `just ignite` is executed, the node proceeds throug
 
 ### 1.4 Stage 4: Miracle-Gro Burst Audit & Self-Certification
 - Sifts and audits a pre-flight burst of 3 verified reference benchmark articles across distinct domains.
-- Generates its first cryptographic audit attestations ($G=1.00$) and broadcasts them to the mesh.
-- Receives peer attestation confirmations, establishing initial Node Quality ($Q_i \ge 0.60$) and unlocking **Tier I Sprout Node** status.
+- Generates its first cryptographic audit attestations ([G = 1.00](/docs/mathematics/formula-reference#formula-grounding-ratio)) and broadcasts them to the mesh.
+- Receives peer attestation confirmations, establishing initial [5-Factor Node Quality](/docs/mathematics/formula-reference#formula-node-quality) >= 0.60 and unlocking **Tier I Sprout Node** status.
 
 ---
 

@@ -2,8 +2,8 @@
 title: 'The Agent-Readable Web: Why FastMCP & Structured Endpoints Kill Headless Scraping'
 description: Why spinning up headless Chromium instances to scrape HTML is an obsolete relic of the human-only web, and how FastMCP 2.0 dynamic resources enable instant semantic agent ingestion.
 since_version: v2.15.0
-verified_version: v2.34.1
-last_verified: 2026-12-20
+verified_version: v2.34.3
+last_verified: 2026-12-21
 slug: the-agent-readable-web-and-fastmcp
 date: '2026-08-23'
 series: 'Dead Internet & Agentic Citizenship'
@@ -11,7 +11,7 @@ category: 'Dead Internet & Agentic Citizenship'
 author: Credence Core Architecture Team
 read_time: 8 min read
 summary: How FastMCP 2.0 dynamic resources, RFC 8785 canonical JSON receipts, and agent-readable endpoints replace destructive DOM screen-scraping with sub-millisecond cryptographic RPCs.
-last_edited: 2026-12-20
+last_edited: 2026-12-21
 ---
 
 # The Agent-Readable Web: Why FastMCP & Structured Endpoints Kill Headless Scraping ⚡
@@ -73,7 +73,7 @@ print(f"Top Grounded Feed: {data['roots'][0]['feed_url']}")
 ### Standardized Credence Resource Catalog
 
 * `credence://roots/tree`: Dynamic hierarchy of discovered RSS/Atom roots and citation soil.
-* `credence://leaderboard/{category}`: Verified 5-factor node quality ($Q_i$) and empirical expertise ($E_i$) rankings (with badge summaries at `credence://merit/badges` and local node metrics at `credence://node/merit`).
+* `credence://leaderboard/{category}`: Verified [5-Factor Composite Node Quality](/docs/mathematics/formula-reference#formula-node-quality) and [Empirical Bayes Domain Expertise](/docs/mathematics/formula-reference#formula-empirical-bayes-expertise) rankings (with badge summaries at `credence://merit/badges` and local node metrics at `credence://node/merit`).
 * `credence://domain/{domain}/reputation`: Real-time Domain Credence Index (DCI) and historical reputation summaries (with per-report payloads at `credence://reports/{identifier}`).
 * `credence://mesh/stats`: Live P2P Watts-Strogatz node peering, gossip telemetry, and BitTorrent compute savings (plus `credence://mesh/network-health`).
 
@@ -97,7 +97,7 @@ Credence serializes all FastMCP tool responses and resource streams into **RFC 8
 }
 ```
 
-Because the JSON is serialized with deterministic canonical sorting and whitespace elimination, any agent can verify the signature locally in $<1\text{ms}$ using standard `WebCrypto` or `libsodium`—with **zero dependence on third-party trust authorities**.
+Because the JSON is serialized with deterministic canonical sorting and whitespace elimination, any agent can verify the signature locally in <1 ms using standard `WebCrypto` or `libsodium`—with **zero dependence on third-party trust authorities**.
 
 ---
 

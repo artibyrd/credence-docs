@@ -3,16 +3,16 @@ title: Automated Morning Feed Sifter & Epistemic Digest
 description: Setting up zero-trust feed autodiscovery, dynamic quality governance,
   background sifting daemons, and automated executive intelligence briefings.
 since_version: v1.0.0
-verified_version: v2.34.1
-last_verified: 2026-12-20
-last_edited: 2026-12-20
+verified_version: v2.34.3
+last_verified: 2026-12-21
+last_edited: 2026-12-21
 ---
 
 # Automated Morning Feed Sifter & Epistemic Digest
 
 Newsrooms, OSINT analysts, enterprise compliance teams, and executive researchers spend hours filtering through hundreds of RSS, Atom, and JSON feeds every morning.
 
-This cookbook shows how to set up an autonomous, zero-trust **Credence Morning Feed Sifter** that discovers feeds dynamically, executes pre-flight forensic audits against commercial takeover (the "Pizza Hut Problem"), partitions workloads across P2P mesh peers, and compiles daily executive epistemic digests at up to a **theoretical 92.3% 13-node compute-savings ceiling** ($1 - 1/13$).
+This cookbook shows how to set up an autonomous, zero-trust **Credence Morning Feed Sifter** that discovers feeds dynamically, executes pre-flight forensic audits against commercial takeover (the "Pizza Hut Problem"), partitions workloads across P2P mesh peers, and compiles daily executive epistemic digests at up to a **theoretical 92.3% 13-node compute-savings ceiling** ([BitTorrent Work-Sharing Compute Savings](/docs/mathematics/formula-reference#formula-bittorrent-savings)).
 
 ---
 
@@ -39,7 +39,7 @@ For dynamic endpoint discovery (`credence_discover_feeds`) and pre-flight topic-
 
 ---
 
-## 3. Dynamic Feed Health Governance ($F_j$)
+## 3. Dynamic Feed Health Governance (F_j)
 
 Every subscribed feed is continuously evaluated. Outlets that experience corporate acquisitions, undisclosed commercial astroturfing, or drops in verifiable grounding are autonomously demoted:
 
@@ -51,7 +51,7 @@ View subscribed feed status in the CLI (or inspect pre-flight health via MCP `cr
 credence feeds status
 ```
 
-| Feed Title / Channel | Quality ($F_j$) | Avg Suspicion / Grounding | Entropy ($H$) |
+| Feed Title / Channel | Quality (F_j) | Avg Suspicion / Grounding | [Entropy](/docs/mathematics/formula-reference#formula-penalized-entropy) |
 | :--- | :--- | :--- | :--- |
 | **ProPublica: Main Feeds** | 0.89 | 4.2 / 100% | 0.88 |
 | **The Markup: Investigations** | 0.87 | 6.1 / 100% | 0.84 |
@@ -59,7 +59,7 @@ credence feeds status
 | **Krebs on Security** | 0.85 | 5.0 / 100% | 0.82 |
 | **404 Media** | 0.82 | 9.0 / 92% | 0.79 |
 
-All five outlets above hold `ACTIVE` status ($F_j \ge 0.70$).
+All five outlets above hold `ACTIVE` status (feed quality F_j >= 0.70).
 
 ---
 
@@ -87,11 +87,11 @@ credence feeds sentinel disable https://inmaricopa.com/feed/
 
 To ensure Sentinel Mode cannot be exploited by bad actors to bypass organic germination or monopolize node resources, the scheduler enforces five mathematical invariants:
 
-1. **Guaranteed Organic Soil Floor ($C_{\text{organic}} \ge 50\%$)**: In every sifter and boredom cycle, Sentinel items can consume at most 50% of the audit burst. At least 50% of capacity is strictly reserved for organic root citations (`extract_root_candidates`) and peer attestations.
-2. **Sentinel Capacity Ceiling ($N_{\text{max}} = 10$)**: A node can register at most 10 active Sentinel feeds simultaneously.
-3. **Cadence Safety Floor ($\Delta t \ge 60\text{s}$)**: Polling intervals below 60 seconds are rejected to prevent self-inflicted denial-of-service.
+1. **Guaranteed Organic Soil Floor (organic capacity >= 50%)**: In every sifter and boredom cycle, Sentinel items can consume at most 50% of the audit burst. At least 50% of capacity is strictly reserved for organic root citations (`extract_root_candidates`) and peer attestations.
+2. **Sentinel Capacity Ceiling (max 10 feeds)**: A node can register at most 10 active Sentinel feeds simultaneously.
+3. **Cadence Safety Floor (interval >= 60 s)**: Polling intervals below 60 seconds are rejected to prevent self-inflicted denial-of-service.
 4. **Reputation Quarantine Integrity**: Enabling Sentinel Mode on a quarantined domain increases observation frequency, but **does not bypass** quarantine status or the BuzzFeed News Doctrine redemption rules.
-5. **Verbatim Grounding & Entropy Eviction**: Stuffed feeds generating repetitive astroturfing ($H < 0.30$) or ungrounded claims ($G < 1.00$) are autonomously downgraded to `SENTINEL_PAUSED`.
+5. **Verbatim Grounding & Entropy Eviction**: Stuffed feeds generating repetitive astroturfing ([Penalized Topic Entropy](/docs/mathematics/formula-reference#formula-penalized-entropy) < 0.30) or ungrounded claims ([Verbatim Grounding Ratio](/docs/mathematics/formula-reference#formula-grounding-ratio) < 1.00) are autonomously downgraded to `SENTINEL_PAUSED`.
 
 ---
 
@@ -121,9 +121,11 @@ For structured JSON output, call the FastMCP `credence_generate_digest(hours=24)
 
 | Section | Content & Source Filters | Key Metrics Tracked |
 | :--- | :--- | :--- |
-| **🛡️ Verified Journalism** | $S < 20.0$, $G = 1.00$, Diverse sources | Grounding character offset, publisher key |
-| **⚠️ Flagged Deceptions** | $S \ge 50.0$, Dark patterns, smears | Rule URI, violation severity (1–5) |
-| **🎭 Satire & Parody** | $S = 0.00$, Poe's Law cues validated | Satire indicator, neutral score |
+| **🛡️ Verified Journalism** | Suspicion < 20.0, Grounding = 1.00, diverse sources | Grounding character offset, publisher key |
+| **⚠️ Flagged Deceptions** | Suspicion >= 50.0, dark patterns, smears | Rule URI, violation severity (1–5) |
+| **🎭 Satire & Parody** | Suspicion = 0.00, Poe's Law cues validated | Satire indicator, neutral score |
+
+*(Thresholds above reference the [Calibrated Suspicion Score](/docs/mathematics/formula-reference#formula-calibrated-suspicion) and [Verbatim Grounding Ratio](/docs/mathematics/formula-reference#formula-grounding-ratio).)*
 | **⚡ Swarm Compute Savings** | P2P zero-token adoption stats | Tokens saved, $0.00 cost multiplier |
 
 ### Sample Briefing Output

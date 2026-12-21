@@ -2,11 +2,11 @@
 title: 'Technical Blueprint: Invariant Scalability & 4-Tier Knowledge Governance'
 description: The 4-Tier Knowledge Taxonomy (/remember), AGENTS.md context economy (<800 tokens), and dynamic Living Canon governance.
 since_version: v1.13.0
-verified_version: v2.34.1
-last_verified: 2026-12-20
+verified_version: v2.34.3
+last_verified: 2026-12-21
 sidebar:
   order: 16
-last_edited: 2026-12-20
+last_edited: 2026-12-21
 ---
 
 # Technical Blueprint: Invariant Scalability & 4-Tier Knowledge Governance
@@ -35,7 +35,7 @@ Credence solves this with **The 4-Tier Knowledge Placement Taxonomy**.
 
 | Knowledge Placement Tier | Architectural Artifact | Governance Scope | Token Budget Rule |
 | :--- | :--- | :--- | :--- |
-| **Tier 0: Universal Core** | `AGENTS.md` | Non-negotiable safety, custody, and release gates | Strict `< 800` tokens total |
+| **Tier 0: Universal Core** | `AGENTS.md` | Non-negotiable safety, custody, and release gates | Strict < 800 tokens total |
 | **Tier 1: Progressive Skills & Overlays** | `credence-agent/skills/` & `.agents/overrides/<skill>.md` | 7 Credence domain skills + 6 self-contained overlays | On-demand (zero always-on overlay tokens) |
 | **Tier 2: Integrity Gates** | `tests/governance/` | Shift-left automated assertions (parity, `.gemini/` hygiene, 1,000-LOC anti-god-file rail) | Hard failures in CI |
 | **Tier 3: Canonical Blueprints** | `docs/blueprints/` | Mathematical proofs, architecture specs, and historical ADRs | Full human documentation |
@@ -48,21 +48,21 @@ To adopt generalized engineering workflows from [`artibyrd/antigravity-customiza
 
 ### The `.agents/overrides/<skill-name>.md` Overlay Pattern
 * **Zero Shadowing & Zero Always-On Tokens:** Overlays are stored as plain Markdown under `.agents/overrides/<skill-name>.md` (never named `SKILL.md`), so they never shadow upstream plugins or bloat the always-loaded skill catalog.
-* **Three Explicit Delta Sections:** Every overlay uses `## Overrides`, `## Extensions`, and `## Disabled / Not Applicable`.
-* **Belt-and-Suspenders Discovery & Standalone Utility:** Upstream generalized skills automatically check `.agents/overrides/<skill-name>.md` on activation, while `AGENTS.md` carries a 1-line pointer so contributors on **Claude Code, Cursor, Codex, or OpenHands** (or Antigravity *without* `antigravity-customizations`) can read the same self-contained Markdown overlays directly as Credence subsystem rulebooks.
+* **Three Explicit Delta Sections:** Every overlay uses Overrides, Extensions, and Disabled / Not Applicable headings.
+* **Belt-and-Suspenders Discovery & Standalone Utility:** Upstream generalized skills automatically check `.agents/overrides/<skill-name>.md` on activation, while `AGENTS.md` carries a 1-line pointer so contributors on **Claude Code, Cursor, Codex, or OpenHands** (or Antigravity *without* antigravity-customizations) can read the same self-contained Markdown overlays directly as Credence subsystem rulebooks.
 * **Multi-Repo Parity:** Canonical overlays live in `credence-agent/overrides/`, symlinked at umbrella `.agents/overrides -> ../credence-agent/overrides`, and mirrored into standalone `credence/.agents/overrides/` under a deterministic Tier 2 parity gate.
 
 ### Platform-Agnostic `.gemini/` & IDE Dotfolder Hygiene
-* Antigravity `v2.17.0+` stores per-project settings in `<project>/.gemini/config.json`. All three Credence repositories explicitly ignore `.gemini/`, `.vscode/`, `.cursor/`, and `.idea/` in `.gitignore` and enforce Tier 2 governance checks prohibiting tracked vendor IDE dotfolders or machine-local home paths.
-* `antigravity-customizations` and `agy plugin validate --strict` remain strictly optional: `just check` and `just agent-check` pass 100% on environments without Antigravity installed.
+* Antigravity v2.17.0+ stores per-project settings in `<project>/.gemini/config.json`. All three Credence repositories ignore .gemini/, .vscode/, .cursor/, and .idea/ in `.gitignore` and enforce Tier 2 governance checks prohibiting tracked vendor IDE dotfolders or machine-local home paths.
+* antigravity-customizations and `agy plugin validate --strict` remain strictly optional: `just check` and `just agent-check` pass 100% on environments without Antigravity installed.
 
 ---
 
-## 4. Dynamic Living Canon Invariant ([`inv-living-canon`](/docs/invariants#inv-living-canon))
+## 4. Dynamic Living Canon Invariant ([inv-living-canon](/docs/invariants#inv-living-canon))
 
 Credence prohibits hardcoded numerical invariant counters in documentation prose. Instead:
 - System invariants are referenced as **The Invariant Bible** or **The Living Canon of System Invariants**.
-- Specific rules use semantic alphanumeric slugs ([`inv-verbatim-grounding`](/docs/invariants#inv-verbatim-grounding), [`inv-canonical-json-ed25519`](/docs/invariants#inv-canonical-json-ed25519)).
+- Specific rules use semantic alphanumeric slugs ([inv-verbatim-grounding](/docs/invariants#inv-verbatim-grounding), [inv-canonical-json-ed25519](/docs/invariants#inv-canonical-json-ed25519)).
 - Adding or reordering invariants never breaks existing documentation links.
 
 ---

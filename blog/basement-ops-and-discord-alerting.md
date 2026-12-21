@@ -4,8 +4,9 @@ title: 'Basement Ops: Zero-Bloat Cloud Monitoring, Discord Webhooks & TUI Teleme
 description: 'Running sovereign truth nodes on a shoestring: Discord alert webhooks,
   3 essential failure guardrails, and zero-bloat Cloud Run monitoring.'
 since_version: v1.10.0
-verified_version: v2.34.1
-last_verified: 2026-12-20
+verified_version: v2.34.3
+last_verified: 2026-12-21
+last_edited: 2026-12-21
 ---
 
 # Basement Ops: Zero-Bloat Cloud Monitoring, Discord Webhooks & TUI Telemetry for Sovereign Nodes
@@ -31,9 +32,9 @@ By default in Terraform (`monitoring_tier = "simple"`), Credence disables noisy 
 
 | Guardrail | Trigger Condition | Why It Matters |
 | :--- | :--- | :--- |
-| **1. 🛑 Service Outage** | Global `/health` uptime probe fails for $>120\text{s}$ | Your node is down or Cloud Run container failed to boot. |
-| **2. 🔥 5xx Crash Spike** | $>5$ HTTP 5xx server errors in a 5-minute window | Starlette application throwing uncaught exceptions or database locks. |
-| **3. ⚠️ Memory Near-OOM** | Container RAM $>85\%$ for $>3\text{ minutes}$ | Early warning before Playwright headless scraping causes container Exit 137 (OOM). |
+| **1. 🛑 Service Outage** | Global `/health` uptime probe fails for >120 s | Your node is down or Cloud Run container failed to boot. |
+| **2. 🔥 5xx Crash Spike** | >5 HTTP 5xx server errors in a 5-minute window | Starlette application throwing uncaught exceptions or database locks. |
+| **3. ⚠️ Memory Near-OOM** | Container RAM >85% for >3 minutes | Early warning before Playwright headless scraping causes container Exit 137 (OOM). |
 
 In addition, your **Cloud Billing Budget alerts** (at 50%, 80%, and 100% of your \$15/month cap) automatically route to the same notification channels.
 
@@ -44,7 +45,7 @@ In addition, your **Cloud Billing Budget alerts** (at 50%, 80%, and 100% of your
 Instead of configuring complex IAM roles, mobile push apps, or PagerDuty integrations, you can route all alerts directly into a private Discord channel or Powercord bot relay.
 
 ### Step 1: Create a Discord Webhook
-1. In Discord, go to **Server Settings** $\rightarrow$ **Integrations** $\rightarrow$ **Webhooks**.
+1. In Discord, go to **Server Settings** → **Integrations** → **Webhooks**.
 2. Click **New Webhook**, name it `Credence-Ops`, and select your `#alerts` channel.
 3. Click **Copy Webhook URL**.
 
@@ -95,7 +96,7 @@ monitoring_tier = "advanced"
 In Advanced Mode, Terraform automatically provisions:
 - **Log-Based Error Metric (`credence_error_logs`)**: Continuous monitoring of all `severity >= ERROR` log lines.
 - **P95 Latency Degradation Alert**: Notifies if 95th percentile request latency exceeds 5,000ms.
-- **CPU Saturation Alert**: Notifies if CPU utilization sustains $>90\%$.
+- **CPU Saturation Alert**: Notifies if CPU utilization sustains >90%.
 - **Cloud Scheduler Cron Monitor**: Alerts if the 12-hour seed ranking and GCS publisher job fails.
 
 ---

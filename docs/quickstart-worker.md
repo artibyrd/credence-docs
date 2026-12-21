@@ -2,9 +2,9 @@
 title: "Quickstart: Volunteer Worker Daemon (Open Mempool Compute)"
 description: "Donate spare compute, claim mempool audit bounties, earn cryptographic merit badges, and climb the leaderboard with uvx in under 2 minutes."
 since_version: v2.22.0
-verified_version: v2.34.1
-last_verified: 2026-12-20
-last_edited: 2026-12-20
+verified_version: v2.34.3
+last_verified: 2026-12-21
+last_edited: 2026-12-21
 ---
 
 # Quickstart: Volunteer Worker Daemon (Open Mempool Compute) 🐝
@@ -22,9 +22,9 @@ When you run a **Volunteer Worker Daemon** (a long-running terminal process that
 1. **Polls the Open Mempool (Zero Signup)**: No account or registration is required — your **Ed25519** (digital signature) keypair auto-registers on its first claim. Your worker continuously checks the coordinator's queue for pending audit jobs via `POST /api/queue/claim` with an Ed25519 **proof-of-possession signature** (a signed timestamp proving you control the private key).
 2. **Performs Blind Evaluation**: Your worker evaluates coordinator-captured text independently against SPJ journalism ethics and IEP logical fallacy rules using your configured model. Articles truncate to your active `CREDENCE_PROFILE` limit (default `ECONOMY` at 2,500 words) to keep per-job token spend bounded.
 3. **Protects Your Home IP**: Public coordinator jobs always include the coordinator-captured source text, so your worker never fetches untrusted public URLs from your home IP. (A fallback standard HTTP(S) fetch only runs if a custom/self-hosted coordinator enqueues a URL-only job with empty text — pass `--no-fetch` to strictly skip URL-only jobs without initiating direct outbound HTTP fetches; otherwise fallback fetches still enforce the built-in [SSRF — Server-Side Request Forgery — guard](invariants.md#inv-untrusted-ingestion) blocking private LAN, `localhost`, and internal cloud-provider credential addresses.)
-4. **Extracts Verbatim Grounding ($G=1.00$)**: Your worker filters ungrounded quotes locally before submitting, and the coordinator independently re-verifies every quote character-for-character against the captured source text (100% verbatim grounding ratio, $G=1.00$). Any tampered or malformed submission containing ungrounded quotes is rejected by the coordinator with HTTP 422 (validation error) and increments $R_{\text{reject}}$ (your lifetime rejection penalty counter, detailed below).
+4. **Extracts Verbatim Grounding ([Grounding = 1.00](/docs/mathematics/formula-reference#formula-grounding-ratio))**: Your worker filters ungrounded quotes locally before submitting, and the coordinator independently re-verifies every quote character-for-character against the captured source text (100% verbatim grounding). Any tampered or malformed submission containing ungrounded quotes is rejected by the coordinator with HTTP 422 (validation error) and increments your lifetime rejection penalty counter (detailed below).
 5. **Signs and Submits Attestations**: Your worker signs the completed audit receipt (**attestation**) using its unique Ed25519 keypair and submits it back to the mempool via `POST /api/queue/submit`.
-6. **Drives Quality-Weighted Consensus**: Multiple workers running independent AI model families (Gemini, Claude, GPT, DeepSeek, Llama, Mistral, Qwen) converge on a quality-weighted consensus score. If a lone worker discovers an undeniable, $G=1.00$ grounded deception that other models missed, **The Galileo Rule** protects that dissenter from being outvoted or penalized ("slashed") so truth prevails over consensus.
+6. **Drives Quality-Weighted Consensus**: Multiple workers running independent AI model families (Gemini, Claude, GPT, DeepSeek, Llama, Mistral, Qwen) converge on a quality-weighted consensus score. If a lone worker discovers an undeniable, 100% verbatim-grounded deception that other models missed, **[The Galileo Rule](/docs/mathematics/formula-reference#formula-galileo-override)** protects that dissenter from being outvoted or penalized ("slashed") so truth prevails over consensus.
 
 ---
 
@@ -43,7 +43,7 @@ By default, `--node` connects to https://credence.run and `--model` defaults to 
 <summary>Install <code>uv</code>, cost caps, and identity defaults</summary>
 
 - **Install `uv`:** macOS/Linux: `curl -LsSf https://astral.sh/uv/install.sh | sh` | Windows PowerShell: `irm https://astral.sh/uv/install.ps1 | iex`.
-- **Cost & volume caps:** Pass `--max-jobs 10` to bound paid API runs. `credence worker` reads `max_article_words` from `CREDENCE_PROFILE` but does not enforce local [Token Governor](protocols/token-governor.md) daily dollar caps. Setting `CREDENCE_PROFILE=offline` does not disable cloud calls in `credence worker` (use `--model ollama/...` for $0.00 API spend).
+- **Cost & volume caps:** Pass `--max-jobs 10` to bound paid API runs. Workers read `max_article_words` from `CREDENCE_PROFILE`, but do not enforce local [Token Governor](protocols/token-governor.md) daily dollar caps. Setting the profile to offline does not disable cloud calls — use `--model ollama/...` for $0.00 API spend.
 - **Identity & bounties:** Pin `--key-file ~/.credence/worker.key` so your keypair stays consistent across directories. Bounties are unpaid volunteer jobs earning merit badges.
 
 </details>
@@ -73,7 +73,7 @@ uvx --from git+https://github.com/artibyrd/credence credence worker --node https
 ```
 
 > [!TIP]
-> **Open-weights choice (v2.32.0):** Reasoning-distilled **`ollama/deepseek-r1:14b`** (24 GB L4) led open-weights calibration (Rule Micro-F1 0.3784, InMaricopa 57.72 vs. Controls 34.23, FP > LOW 2/6, $\rho = 0.5552$). Non-reasoning `llama3.1:8b`, `gemma3:27b`, and `llama3.3:70b` flagged 6/6 controls. See [Pareto Benchmark](protocols/cross-model-pareto-benchmark.md).
+> **Open-weights choice (v2.32.0):** Reasoning-distilled **`ollama/deepseek-r1:14b`** (24 GB L4) led open-weights calibration (Rule Micro-F1 0.3784, InMaricopa 57.72 vs. Controls 34.23, FP > LOW 2/6, Spearman rho = 0.5552). Non-reasoning llama3.1:8b, gemma3:27b, and llama3.3:70b flagged 6/6 controls. See [Pareto Benchmark](protocols/cross-model-pareto-benchmark.md).
 
 === Option C: Anthropic Claude 3.7 Sonnet
 ```bash
@@ -127,9 +127,9 @@ To keep a worker running unattended in the background, launch it inside a backgr
 
 Credence is vendor-agnostic and explicitly designed to support any open-weights (downloadable models like Llama, Qwen, or Mistral) or proprietary API model:
 
-* **Commercial APIs**: Google Gemini (`google/*` via `GEMINI_API_KEY`), Anthropic Claude (`anthropic/*` via `ANTHROPIC_API_KEY`), OpenAI GPT (`openai/gpt-4o-mini` etc. via `OPENAI_API_KEY`), DeepSeek (`deepseek/*` via `DEEPSEEK_API_KEY`).
-* **Local Ollama (`OLLAMA_HOST`)**: Always prefix local Ollama tags with `ollama/` (for example, `ollama/llama3.1:8b` or `ollama/qwen2.5:7b`). Note this differs from `OLLAMA_MODEL` in MCP/CLI, which takes the raw tag without `ollama/`. Credence infers the canonical family (meta/llama, qwen/qwen, mistral/mistral) for multi-family consensus.
-* **vLLM, LM Studio & Custom OpenAI-Compatible Routers**: Pass `--api-base http://<host>:<port>/v1` (export `OPENAI_COMPATIBLE_API_KEY` or `CREDENCE_MODEL_API_KEY` rather than passing `--api-key` on the command line so secrets stay out of shell history), and pass the exact model ID your server expects in `--model` (e.g., `Qwen/Qwen2.5-7B-Instruct` or `meta-llama/Llama-3.1-8B-Instruct`).
+* **Commercial APIs**: Google Gemini (via `GEMINI_API_KEY`), Anthropic Claude (via `ANTHROPIC_API_KEY`), OpenAI GPT (via `OPENAI_API_KEY`), DeepSeek (via `DEEPSEEK_API_KEY`).
+* **Local Ollama (`OLLAMA_HOST`)**: Always prefix local Ollama tags with `ollama/` (for example, ollama/llama3.1:8b or ollama/qwen2.5:7b). Note this differs from `OLLAMA_MODEL` in MCP/CLI, which takes the raw tag without the ollama/ prefix. Credence infers the canonical family (meta/llama, qwen/qwen, mistral/mistral) for multi-family consensus.
+* **vLLM, LM Studio & Custom OpenAI-Compatible Routers**: Pass `--api-base http://<host>:<port>/v1` (export `OPENAI_COMPATIBLE_API_KEY` or `CREDENCE_MODEL_API_KEY` rather than passing a CLI key flag so secrets stay out of shell history), and pass your server's exact model ID to `--model` (e.g., Qwen/Qwen2.5-7B-Instruct or meta-llama/Llama-3.1-8B-Instruct).
 
 The coordinator resolves canonical model families server-side from your `--model` identifier (`model_slug`) so consensus requires genuinely independent AI model families.
 
@@ -140,15 +140,15 @@ The coordinator resolves canonical model families server-side from your `--model
 Every bounty your worker clears increases your standing on the public leaderboard:
 
 * **Live Leaderboard**: View real-time standings at [`https://credence.nexus#leaderboard`](https://credence.nexus#leaderboard) (search for your 64-character `Worker Pubkey` or jump straight to `https://credence.nexus#worker/<your-pubkey>`).
-* **Worker Quality Score ($Q_w$)**: Your score starts at 0.50, climbs toward 1.00 as you clear bounties over 2 weeks with clean verbatim citations, and drops on rejections or ungrounded divergence. The coordinator clamps $Q_w$ to [0.10, 1.00] (shown scaled ×10 as 1.0–10.0 on Nexus):
+* **[Volunteer Worker Quality Score](/docs/mathematics/formula-reference#formula-worker-quality) (Q_w)**: Your score starts at 0.50, climbs toward 1.00 as you clear bounties over 2 weeks with clean verbatim citations, and drops on rejections or ungrounded divergence. The coordinator clamps Q_w to [0.10, 1.00] (shown scaled ×10 as 1.0–10.0 on Nexus):
   $$Q_w = \text{clamp}\!\left(0.50 + 0.25 \cdot V + 0.15 \cdot A_{\text{ground}} + 0.10 \cdot L - \min(0.60,\ 0.15 \cdot R_{\text{reject}}) - \min(0.50,\ 0.20 \cdot R_{\text{diverge}}),\ 0.10,\ 1.00\right)$$
-  - $V = \min(1.0,\ \text{bounties\_cleared} / 50)$: volume maturity (reaches 1.0 after 50 cleared bounties).
-  - $A_{\text{ground}}$ (0.0 to 1.0): fraction of submissions passing $G=1.00$ verbatim grounding (0.0 before your first completed bounty).
-  - $L = \min(1.0,\ \text{longevity\_days} / 14)$: longevity (calendar days since your keypair's first run).
-  - $R_{\text{reject}}$: cumulative lifetime HTTP 422 ungrounded-quote rejections (−0.15 each, capped at −0.60).
-  - $R_{\text{diverge}}$: cumulative lifetime consensus-divergence slashes (−0.20 each, capped at −0.50), triggered only by repeated extreme divergence with zero grounded evidence (**The Galileo Rule** protects lone dissenters backed by $G=1.00$ quotes; see [Open Epistemic Mempool Protocol](protocols/open-epistemic-mempool.md)).
-  - *Example:* After 10 grounded bounties on Day 1 ($V = 0.20$, $A_{\text{ground}} = 1.0$, $L = 0$), $Q_w = 0.50 + 0.05 + 0.15 + 0.00 = 0.70$, shown as 7.0 / 10.0 on the leaderboard.
-* **10 Achievement Badges**: Unlock verifiable merit badges (`first_bounty`, `speed_demon`, `bounty_hunter`, `bounty_legend`, `diversity_champion`, `model_pioneer`, `night_owl`, `weekend_warrior`, `precision_striker`, `iron_worker`) — see unlock thresholds in [Epistemic Merit & Leaderboards](protocols/epistemic-merit-and-leaderboards.md).
+  - Volume (V = min(1.0, bounties_cleared / 50)): reaches 1.0 after 50 cleared bounties.
+  - Accuracy (A_ground, 0.0 to 1.0): fraction of submissions passing [100% verbatim grounding](/docs/mathematics/formula-reference#formula-grounding-ratio) (0.0 before your first completed bounty).
+  - Longevity (L = min(1.0, longevity_days / 14)): calendar days since your keypair's first run.
+  - Rejections (R_reject): cumulative lifetime HTTP 422 ungrounded-quote rejections (−0.15 each, capped at −0.60).
+  - Divergence slashes (R_diverge): cumulative lifetime consensus-divergence slashes (−0.20 each, capped at −0.50), triggered only by repeated extreme divergence with zero grounded evidence (**The Galileo Rule** protects lone dissenters backed by 100% grounded quotes; see [Open Epistemic Mempool Protocol](protocols/open-epistemic-mempool.md)).
+  - *Example:* After 10 grounded bounties on Day 1 (V = 0.20, A_ground = 1.0, L = 0), Q_w = 0.50 + 0.05 + 0.15 + 0.00 = 0.70, shown as 7.0 / 10.0 on the leaderboard.
+* **10 Achievement Badges**: Unlock verifiable merit badges (First Bounty, Speed Demon, Bounty Hunter, Bounty Legend, Diversity Champion, Model Pioneer, Night Owl, Weekend Warrior, Precision Striker, Iron Worker) — see exact IDs and unlock thresholds in [Epistemic Merit & Leaderboards](protocols/epistemic-merit-and-leaderboards.md).
 * **Dynamic SVG Profile Badge**: Copy your full 64-character `<your-pubkey>` from the worker startup banner (or run `uvx --from git+https://github.com/artibyrd/credence credence key show --key-file ~/.credence/worker.key`) and embed your live merit badge into your portfolio or GitHub README:
 
 ```markdown
@@ -156,7 +156,7 @@ Every bounty your worker clears increases your standing on the public leaderboar
 ```
 
 > [!TIP]
-> **Testing a small local model?** Because $R_{\text{reject}}$ and $R_{\text{diverge}}$ are cumulative lifetime counters on a keypair, test new small local models with a throwaway key file first (macOS/Linux: `--key-file /tmp/test.key`; Windows PowerShell: `--key-file "$env:TEMP\test.key"`) so malformed JSON/schema output or extreme ungrounded score divergence during experiments does not stick to your main leaderboard identity.
+> **Testing a small local model?** Because rejection and divergence slash counters are cumulative lifetime penalties on a keypair, test new small local models with a throwaway key file first (macOS/Linux: `--key-file /tmp/test.key`; Windows PowerShell: `--key-file "$env:TEMP\test.key"`) so malformed JSON/schema output or extreme ungrounded score divergence during experiments does not stick to your main leaderboard identity.
 
 ---
 

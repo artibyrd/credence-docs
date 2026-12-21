@@ -3,9 +3,9 @@ title: Master Deployment Prerequisites & Setup Guide
 description: Complete prerequisite checklists, credential matrices, CLI commands,
   and decision trees across all Credence deployment topologies.
 since_version: v1.18.0
-verified_version: v2.34.1
-last_verified: 2026-12-20
-last_edited: 2026-12-20
+verified_version: v2.34.3
+last_verified: 2026-12-21
+last_edited: 2026-12-21
 ---
 
 # Master Deployment Prerequisites & Setup Guide
@@ -30,13 +30,13 @@ Credence is architected as a **platform-agnostic sovereign stack**. Whether you 
 
 ## 2. Option A: Google Cloud Run (Compute Plane)
 
-Google Cloud Run hosts the core `credence-server` (or `credence-dev`) FastMCP engine.
+Google Cloud Run hosts the core credence-server (or credence-dev) FastMCP engine.
 
 ### 2.1 Project & Account Prerequisites
 - **GCP Account**: An active Google Cloud billing account.
 - **Project IDs**:
-  - **Dual-Project Mode (Recommended)**: Two separate projects, e.g. `credence-dev-495173` (Dev) and `credence-prod-505902` (Prod).
-  - **Single-Project Mode**: One unified project, e.g. `credence-prod-505902` (partitioned via service names).
+  - **Dual-Project Mode (Recommended)**: Two separate projects, e.g., credence-dev-495173 (Dev) and credence-prod-505902 (Prod).
+  - **Single-Project Mode**: One unified project, e.g., credence-prod-505902 (partitioned via service names).
 - **Google Cloud SDK (`gcloud`)**: Installed and authenticated (`gcloud auth login`).
 
 ### 2.2 Required GCP APIs
@@ -128,37 +128,37 @@ To enable automated deployments via GitHub Actions (`.github/workflows/deploy-ba
 
 ## 3. Option B: Cloudflare Edge Router & Pages
 
-The Cloudflare Edge Plane provides multi-domain zero-build edge routing, dynamic asset streaming, FastMCP SSE proxying, and documentation hosting across `credence.run`, `credence.nexus`, `credence.foundation`, and `credence.report`.
+The Cloudflare Edge Plane provides multi-domain zero-build edge routing, dynamic asset streaming, FastMCP SSE proxying, and documentation hosting across credence.run, credence.nexus, credence.foundation, and credence.report.
 
 ### 3.1 Account & Zone Prerequisites
 - **Cloudflare Account**: Active Cloudflare account.
 - **Account ID**: Found on the Cloudflare Dashboard overview sidebar (`CLOUDFLARE_ACCOUNT_ID`).
 - **Domain Zones**: Active DNS zones added to Cloudflare:
-  - `credence.run` (or your primary web domain)
-  - `credence.nexus` (P2P directory)
-  - `credence.foundation` (Governance mirror)
-  - `credence.report` (Audit report viewer)
+  - credence.run (primary web domain)
+  - credence.nexus (P2P directory)
+  - credence.foundation (governance mirror)
+  - credence.report (audit report viewer)
 
 ### 3.2 Cloudflare API Token Scopes
-Create an API Token at **Cloudflare Dashboard $\rightarrow$ My Profile $\rightarrow$ [API Tokens](https://dash.cloudflare.com/profile/api-tokens)** using the pre-built template **"Edit Cloudflare Workers"**:
+Create an API Token at **Cloudflare Dashboard → My Profile → [API Tokens](https://dash.cloudflare.com/profile/api-tokens)** using the pre-built template **"Edit Cloudflare Workers"**:
 
 | Permission Scope | Resource | Access Level | Purpose |
 | :--- | :--- | :--- | :--- |
-| **Account** | `Workers Scripts` | **Edit** | Deploy worker script & assets bundle |
-| **Account** | `Workers KV Storage` | **Edit** | Asset cache and metadata bindings |
-| **Account** | `Account Settings` | **Read** | Verify account ID and limits |
-| **Account** | `Cloudflare Pages` | **Edit** | Deploy zero-build documentation site |
-| **Zone** | `Zone` | **Read** | Query and resolve zone domain IDs |
-| **Zone** | `DNS` | **Read** | Verify active CNAME routing |
+| **Account** | Workers Scripts | **Edit** | Deploy worker script & assets bundle |
+| **Account** | Workers KV Storage | **Edit** | Asset cache and metadata bindings |
+| **Account** | Account Settings | **Read** | Verify account ID and limits |
+| **Account** | Cloudflare Pages | **Edit** | Deploy zero-build documentation site |
+| **Zone** | Zone | **Read** | Query and resolve zone domain IDs |
+| **Zone** | DNS | **Read** | Verify active CNAME routing |
 
 **Resource Scopes**:
-- Account Resources: `Include` $\rightarrow$ `All accounts` (or your account)
-- Zone Resources: `Include` $\rightarrow$ `All zones from an account` $\rightarrow$ select your account
+- Account Resources: Include → All accounts (or your account)
+- Zone Resources: Include → All zones from an account → select your account
 
 ### 3.3 GitHub Actions Secrets for Edge Deployment
-Add the following secrets to your GitHub repository ([`artibyrd/credence` Settings $\rightarrow$ Secrets and variables $\rightarrow$ Actions](https://github.com/artibyrd/credence/settings/secrets/actions)):
+Add the following secrets to your GitHub repository ([artibyrd/credence Settings → Secrets and variables → Actions](https://github.com/artibyrd/credence/settings/secrets/actions)):
 - `CLOUDFLARE_API_TOKEN`: The API token generated above.
-- `CLOUDFLARE_ACCOUNT_ID`: Your Cloudflare Account ID string (e.g. `f1e95c67a1e06db65efa5aaf7a92b38e`).
+- `CLOUDFLARE_ACCOUNT_ID`: Your Cloudflare Account ID string (e.g., f1e95c67a1e06db65efa5aaf7a92b38e).
 
 ---
 
@@ -170,8 +170,8 @@ Docker Compose provides immediate local and VPS deployments without cloud lock-i
 - **Docker Engine**: Version 24.0 or higher.
 - **Docker Compose**: Version 2.20 or higher (`docker compose version`).
 - **Inbound Ports**:
-  - `8000`: REST API, Health probe, FastMCP SSE endpoint.
-  - `8765`: P2P WebSocket gossip relay.
+  - 8000: REST API, Health probe, FastMCP SSE endpoint.
+  - 8765: P2P WebSocket gossip relay.
 
 ### 4.2 Environment File (`.env`)
 Create a `.env` file in the project root:
@@ -222,7 +222,7 @@ For high-availability container orchestrators and enterprise clusters.
 ### 5.1 Cluster Prerequisites
 - **Kubernetes**: Version 1.28+ (`kubectl version`).
 - **Helm**: Version 3.12+ (if deploying via Helm chart).
-- **Persistent Volume Provisioner**: Standard CSI driver supporting `ReadWriteOnce` (for SQLite WAL) or `ReadWriteMany` (for shared storage).
+- **Persistent Volume Provisioner**: Standard CSI driver supporting ReadWriteOnce (for SQLite WAL) or ReadWriteMany (for shared storage).
 - **Ingress Controller**: Ingress-NGINX, Traefik, or Istio.
 
 ### 5.2 Kubernetes Secrets Creation
@@ -309,8 +309,8 @@ Expected output:
 
 Before executing any production release:
 1. [ ] **GCP APIs Enabled**: Cloud Run, Cloud Build, Secret Manager, Cloud Monitoring.
-2. [ ] **Secrets Stored**: Gemini API Key in Secret Manager (`credence-gemini-api-key`).
-3. [ ] **Cloudflare Token Scoped**: "Edit Cloudflare Workers" with `All zones` resource access.
+2. [ ] **Secrets Stored**: Gemini API Key in Secret Manager (credence-gemini-api-key).
+3. [ ] **Cloudflare Token Scoped**: "Edit Cloudflare Workers" with All zones resource access.
 4. [ ] **GitHub Secrets Configured**: `CLOUDFLARE_API_TOKEN` and `CLOUDFLARE_ACCOUNT_ID` in repo secrets.
 5. [ ] **Working Tree Clean**: Confirmed `git status --porcelain` is clean per the **Commit-Before-Deploy** invariant.
 6. [ ] **QA Gauntlet Passed**: 100% pass on `just check` (parallel lint, hermetic unit tests, docs integrity, WebCrypto, Terraform, and agent checks).

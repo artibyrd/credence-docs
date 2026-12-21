@@ -2,9 +2,9 @@
 title: "The Credence Graduation Path & Quickstart Directory"
 description: "Explore the 3 ways to use Credence and follow the progressive graduation path from MCP AI assistant to volunteer worker to sovereign coordinator node."
 since_version: v1.0.0
-verified_version: v2.34.1
-last_verified: 2026-12-20
-last_edited: 2026-12-20
+verified_version: v2.34.3
+last_verified: 2026-12-21
+last_edited: 2026-12-21
 ---
 
 # The Credence Graduation Path & Quickstart Directory 🧭
@@ -102,7 +102,7 @@ uvx --from git+https://github.com/artibyrd/credence credence tui
 
 * **Prerequisites:** Requires `git`, Python 3.12+, and [`uv`](https://docs.astral.sh/uv/) (macOS/Linux: `curl -LsSf https://astral.sh/uv/install.sh | sh`; Windows PowerShell: `irm https://astral.sh/uv/install.ps1 | iex`). Restart your terminal afterward.
 * **Command syntax:** In `uvx --from git+.../credence credence <cmd>`, `--from` names the GitHub repo and the second `credence` is the CLI command name.
-* **Git repo hygiene:** Commands create `./data/credence.db` and `./data/node_identity.key` in your current directory by default. Run outside a Git repo, or export `DATABASE_URL` and `NODE_KEY_PATH` below first (`DB_PATH` also auto-derives `DATABASE_URL`).
+* **Git repo hygiene:** Commands write data under `./data/` (the SQLite database and identity key) by default. Run outside a Git repo, or export `DATABASE_URL` and `NODE_KEY_PATH` below first (or set `DB_PATH`).
 
 ```bash
 # macOS / Linux (3 slashes from sqlite+aiosqlite:/// + leading '/' from $HOME = 4 slashes)

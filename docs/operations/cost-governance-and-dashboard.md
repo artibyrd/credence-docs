@@ -2,11 +2,11 @@
 title: 'Operational Guide: Cost Governance & Real-Time Token Dashboard'
 description: Managing spending limits, inspecting token burn rates, tripping circuit breakers, and configuring live cost dashboards.
 since_version: v1.12.0
-verified_version: v2.34.1
-last_verified: 2026-12-20
+verified_version: v2.34.3
+last_verified: 2026-12-21
 sidebar:
   order: 19
-last_edited: 2026-12-20
+last_edited: 2026-12-21
 ---
 
 # Operational Guide: Cost Governance & Real-Time Token Dashboard
@@ -17,11 +17,11 @@ This operational guide provides operators with complete instructions for monitor
 
 ## 1. The Cost Governance Architecture
 
-The **Token Safety Governor** protects operators from runaway API spend using the active `COST_PROFILES` entry (defaults shown for `balanced`; `economy` defaults to 50k tokens/hour and $0.15/day):
+The **[Token Safety Governor](/docs/mathematics/formula-reference#formula-token-headroom)** protects operators from runaway API spend using the active `COST_PROFILES` entry (defaults shown for balanced; economy defaults to 50k tokens/hour and $0.15/day):
 
-1. Hourly token ceiling: 100k tokens/hour on `balanced` (50k on `free`/`economy`, 2M on `ultra`).
-2. Daily USD hard cap: $0.50/day on `balanced` ($0.00 on `free`, $0.15 on `economy`, $5.00 on `ultra`).
-3. Throttling & breaker: Concurrency throttles above 80% usage; hitting ceilings trips `QUOTA_PRESERVED`.
+1. Hourly token ceiling: 100k tokens/hour on balanced (50k on free/economy, 2M on ultra).
+2. Daily USD hard cap: $0.50/day on balanced ($0.00 on free, $0.15 on economy, $5.00 on ultra).
+3. Throttling & breaker: Concurrency throttles above 80% usage; hitting ceilings trips QUOTA_PRESERVED.
 
 ---
 
@@ -46,7 +46,7 @@ curl -fsSL http://localhost:8000/api/cost/telemetry | jq .
 | **Daily Spend** | $0.0600 / $0.50 |
 | **Circuit Breaker** | `HEALTHY` |
 
-The `balanced` profile runs `gemini-4-hydrogen` ($0.15/$0.60 per 1M tokens, medium thinkingLevel) with `gemini-4-neon` escalation.
+The balanced profile runs `gemini-4-hydrogen` ($0.15/$0.60 per 1M tokens, medium thinking level) with `gemini-4-neon` escalation.
 
 ---
 

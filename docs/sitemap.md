@@ -4,9 +4,9 @@ description: Comprehensive visual and structural sitemap covering all 5 sovereig
   domains, 14 interactive playgrounds, The Invariant Bible, investigative essays,
   and documentation guides across the Credence network.
 since_version: v1.13.0
-verified_version: v2.34.2
-last_verified: 2026-12-20
-last_edited: 2026-12-20
+verified_version: v2.34.3
+last_verified: 2026-12-21
+last_edited: 2026-12-21
 ---
 
 # Ecosystem Master Sitemap 🗺️
@@ -33,7 +33,7 @@ Welcome to the complete structural directory of the **Credence Epistemic Network
 - **[https://credence.run](https://credence.run)**: Core landing page, single-command installation (`curl -fsSL https://credence.run/install.sh | bash`), terminal quickstart, and feature overview.
 - **[https://credence.report](https://credence.report)**: Public report search by content SHA-256 or URL, live DEI rankings, and curated scenario benchmarks.
   - **[Interactive Report Viewer](https://credence.report/viewer.html)**: Multi-display mode audit viewer (Human Executive Briefing, Compact Density, Machine RFC 8785 JSON/ClaimReview).
-- **[https://credence.nexus](https://credence.nexus)**: Decentralized gossip seed directory (`peers.json`), live 5-factor quality ($Q_i$) rankings, and compute philanthropy telemetry.
+- **[https://credence.nexus](https://credence.nexus)**: Decentralized gossip seed directory (`peers.json`), live [5-Factor Node Quality](/docs/mathematics/formula-reference#formula-node-quality) rankings, and compute philanthropy telemetry.
   - **[Bootstrap Seeds Manifest](https://seeds.credence.nexus/peers.json)**: Canonical list of active seed nodes for zero-touch node ignition.
 - **[https://credence.foundation](https://credence.foundation)**: Governance registries, YAML/JSON taxonomy schemas, and root Ed25519 public key.
   - **[Root Public Key (`root.pub`)](https://keys.credence.foundation/root.pub)**: Canonical Ed25519 key for verifying official governance catalogs.
@@ -45,10 +45,10 @@ Welcome to the complete structural directory of the **Credence Epistemic Network
 All playgrounds run **100% client-side** inside your browser using W3C WebCrypto, SVG, and ES Modules with zero backend roundtrips.
 
 * 🕹️ **[Interactive Zero-Build Playgrounds Gateway](/docs/playground)**:
-  1. **13-Node Watts-Strogatz Mesh Gossip Simulator** (Real-time $O(\log N)$ epidemic diffusion and node inspector)
+  1. **13-Node Watts-Strogatz Mesh Gossip Simulator** (Real-time logarithmic-hop [Watts-Strogatz epidemic diffusion](/docs/mathematics/formula-reference#formula-watts-strogatz-clustering) and node inspector)
   2. **SimHash-64 Bitwise Visualizer & 64-Tile Differential Grid** (Hamming distance and mirror detection)
-  3. **Verbatim Grounding Tester ($G=1.00$)** (DOM character-offset validation and quote substring matcher)
-  4. **Calibrated Saturation Curve Plotter** (Interactive SVG exponential curve for $S = 100(1 - e^{-k V})$)
+  3. **Verbatim Grounding Tester ([Grounding 1.00](/docs/mathematics/formula-reference#formula-grounding-ratio))** (DOM character-offset validation and quote substring matcher)
+  4. **Calibrated Saturation Curve Plotter** (Interactive SVG exponential curve for the [Calibrated Suspicion Score](/docs/mathematics/formula-reference#formula-calibrated-suspicion))
   5. **In-Browser WebCrypto Ed25519 Attestation Verifier** (RFC 8785 canonical verification and tamper detection)
   6. **Live Namespaced Taxonomy Rule Explorer** (46 authentic rules across SPJ, IEP, and Deceptive Patterns with pagination & 1-click URI copy)
   7. **Multi-Model Cost, Latency & Sovereignty Comparator** (Gemini 4 Hydrogen, Claude 3.7, GPT-4o, DeepSeek-R1, and Local Ollama)
@@ -69,7 +69,7 @@ Complete canonical specifications and mathematical guarantees enforced across th
 * 📘 **[The Invariant Bible](/docs/invariants)**:
   * **Engineering & Safety**: Decoupled Workspaces (Inv 1), Async SQLite/aiosqlite (Inv 2), Semantic Versioning (Inv 3), Hermetic Tests (Inv 4), Scoped Docs Verification (Inv 5), Human Review / Mk1 Eyeball (Inv 6), Multi-Model Sovereignty & Token Governor (Inv 7), SSRF Loopback Defense (Inv 8), Red Team Protocol Defense (Inv 9), XML Traversal Safety (Inv 10), Ground Truth Reference Engine (Inv 11), FastMCP 2.0 Security (Inv 12), Zero-Build Static Assets (Inv 13), Edge Origin Header Translation (Inv 14), 4k Thinking Sweet Spot (Inv 15), FastMCP Nested Datetime Serialization (Inv 16), Content Decoupling & Hermetic CI (Inv 17), Context Governance & Progressive Disclosure (Inv 18).
   * **Epistemic Scoring**: Topic Entropy Astroturfing Defense (Inv 19), Poe's Law & Satire Safeguards (Inv 20), Namespaced Fixed Taxonomies (Inv 21), Whitespace-Insensitive Grounding (Inv 22), Transparent Heuristic Disclosure (Inv 23).
-  * **Cryptographic Mesh & Authority**: RFC 8785 Canonical JSON (Inv 24), 5-Factor Node Quality $Q_i$ (Inv 25), Empirical Expertise $E_i$ & Anti-Diploma (Inv 26), The Galileo Rule (Inv 27), BitTorrent Work-Sharing (Inv 28), Byzantine Cartel Resistance $3f+1$ (Inv 29).
+  * **Cryptographic Mesh & Authority**: RFC 8785 Canonical JSON (Inv 24), [5-Factor Node Quality](/docs/mathematics/formula-reference#formula-node-quality) (Inv 25), [Empirical Expertise](/docs/mathematics/formula-reference#formula-empirical-bayes-expertise) & Anti-Diploma (Inv 26), The Galileo Rule (Inv 27), BitTorrent Work-Sharing (Inv 28), [Byzantine Cartel Resistance](/docs/mathematics/formula-reference#formula-byzantine-quorum) (Inv 29).
   * **Presentation & Web**: 4-Way Universal Feature Parity (Inv 30), Zero-Build Zero-npm Invariant (Inv 31), Zero-Build Math & Currency (Inv 32), Edge Subdirectory Canonicalization (Inv 33), Universal Mermaid Syntax Safety (Inv 34), Visual Density & Anti-Wall-of-Text (Inv 35), Automated Live Rendering Tests (Inv 36), Inline HTML & Nested Math Integrity (Inv 37), Anti-Scrollbox & Natural Flow (Inv 38), Opportunistic Boredom Ingestion & Epistemic Root Expansion (Inv 39), Soft Blacklisting & The BuzzFeed News Doctrine (Inv 40).
 
 ---
@@ -170,7 +170,7 @@ Forensic investigations, economic proofs, and real-world case studies published 
 * **[09. Zero-Trust Feed Sifter & Digest](/docs/tutorials/09-zero-trust-feed-sifter-digest)**: Setting up automated scheduled feed filtering and morning briefings.
 * **[10. Reusable Live E2E & Mesh Gauntlet](/docs/tutorials/10-reusable-live-e2e-and-mesh-gauntlet)**: Running live rotating test suites across news corpora.
 * **[11. Autonomous Node Germination](/docs/tutorials/11-autonomous-node-germination-and-swarm-ignition)**: 5-second node germination, genesis keys, and burst auditing.
-* **[12. Climbing Epistemic Tiers](/docs/tutorials/12-climbing-the-epistemic-tiers)**: Building empirical expertise ($E_i$), domain authority, and node ranking.
+* **[12. Climbing Epistemic Tiers](/docs/tutorials/12-climbing-the-epistemic-tiers)**: Building [empirical expertise](/docs/mathematics/formula-reference#formula-empirical-bayes-expertise), domain authority, and node ranking.
 * **[13. Discord Alerts & Basement Monitoring](/docs/tutorials/13-discord-alerting-and-basement-monitoring)**: Webhook notifications for breaking high-suspicion stories.
 * **[14. Operator Security & Admin Workstation](/docs/tutorials/14-operator-security-and-admin-workstation)**: Securing admin routes and operator credentials.
 * **[15. Volunteer Compute & Worker Guide](/docs/tutorials/15-volunteer-compute-and-worker-guide)**: 30-second volunteer worker quickstart, model configuration, and merit bounties.
@@ -184,7 +184,7 @@ Forensic investigations, economic proofs, and real-world case studies published 
 * **[Medical & Health Claims Blueprint](/docs/blueprints/health-medical-claims)**: Evaluating clinical trials, in vitro extrapolation, and unproven treatments.
 * **[Election & Civic Integrity Blueprint](/docs/blueprints/election-civic-integrity)**: Auditing voting procedure misinformation and polling methodology.
 * **[Synthetic Media & AI Provenance Blueprint](/docs/blueprints/synthetic-media-provenance)**: C2PA metadata, pink slime news rings, and AI provenance detection.
-* **[Domain Credence Index & Sourcing Forensics Blueprint](/docs/blueprints/domain-epistemic-index-and-sourcing-forensics)**: Sourcing ratios ($R_{\text{byline}}$, $R_{\text{single}}$, $R_{\text{COI}}$, $ASI$) and DCI trust bands.
+* **[Domain Credence Index & Sourcing Forensics Blueprint](/docs/blueprints/domain-epistemic-index-and-sourcing-forensics)**: [Sourcing ratios & Advertorial Separation Index (ASI)](/docs/mathematics/formula-reference#formula-asi) and [DCI](/docs/mathematics/formula-reference#formula-dci) trust bands.
 * **[Unified Merit & Attestation Badge System Blueprint](/docs/blueprints/unified-merit-and-attestation-badge-system)**: Complete 3-modality architecture, vector geometry formulas, and embed recipes across CLI, Web, and FastMCP.
 
 ### P2P Mesh, Protocols & Mathematics

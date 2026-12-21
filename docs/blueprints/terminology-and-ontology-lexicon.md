@@ -2,9 +2,9 @@
 title: "Credence Ecosystem Terminology & Ontology Lexicon"
 description: "Canonical living dictionary of terminology, mathematical definitions, architectural metaphors, and ontology governance across Credence v2.0.0, organized across 5 cohesive thematic families and proportional complexity tiers."
 since_version: v2.0.0
-verified_version: v2.34.1
-last_verified: 2026-12-20
-last_edited: 2026-12-20
+verified_version: v2.34.3
+last_verified: 2026-12-21
+last_edited: 2026-12-21
 ---
 
 # Credence Ecosystem Terminology & Ontology Lexicon
@@ -22,7 +22,7 @@ In **Credence v2.0.0**, all system concepts adhere to two strict semantic laws:
 1. **The Proportional Naming Law**:
    - **🟢 Basic Concepts (Level 1)**: Simple, everyday plain language (*Risk Score*, *Trust Bands*, *Exact Quote Check*, *1,000-Line Module Rail*, *Humor Shield*).
    - **🟡 Advanced Concepts (Level 2)**: Crisp, functional engineering names (*Verbatim Grounding*, *Feed Sifter*, *Token Governor*, *Curiosity Loop*, *Domain Credence Index*).
-   - **🔴 Expert Concepts (Level 3)**: Formal mathematical formulations (*The Galileo Theorem*, *Expertise-Weighted Medians*, *Advertorial Separation Index*, *Byzantine $3f+1$ Quorum*).
+   - **🔴 Expert Concepts (Level 3)**: Formal mathematical formulations (*The Galileo Theorem*, *Expertise-Weighted Medians*, *Advertorial Separation Index*, *[Byzantine 3f + 1 Quorum](/docs/mathematics/formula-reference#formula-byzantine-quorum)*).
 2. **The 5 Cohesive Thematic Families**:
    All 36 Credence-invented concepts are organized into **5 unified metaphors** to provide an intuitive, memorable mental model across the ecosystem.
 
@@ -50,7 +50,7 @@ Across the **52 terms** governing Credence (16 Industry Standards + 36 Credence 
 | :--- | :--- | :--- | :--- |
 | **Genesis Seeds**: Trust Seeds | Bootstrap Seeds | Pinned Ed25519 Anchor State | `credence.mesh.discovery` |
 | **Node Setup**: Quickstart Setup | Node Germination (`credence germinate`) | Identity & Genesis Handshake | `credence.germinate` |
-| **Sprout Node**: New Node | Sprout Tier Node | Initial Leaf Node ($Q_i < 0.50$) | `credence.models.EpistemicTier` |
+| **Sprout Node**: New Node | Sprout Tier Node | Initial Leaf Node ([Q_i < 0.50](/docs/mathematics/formula-reference#formula-node-quality)) | `credence.models.EpistemicTier` |
 | **Expanding Roots**: Trusted Relays | Expanding Roots Protocol | Dynamic Anchor Promotion Protocol | `credence.feeds.roots` |
 | **Database Care**: Stale Data Cleanup | Database WAL Pruning | 30-Day Retention Vacuuming | `credence.db` |
 
@@ -61,18 +61,18 @@ Across the **52 terms** governing Credence (16 Industry Standards + 36 Credence 
 
 | 🟢 Plain / Level 1 | 🟡 Engineering / Level 2 | 🔴 Formal / Level 3 | Subsystem |
 | :--- | :--- | :--- | :--- |
-| **Citation Matching**: Exact Quote Check | Verbatim Grounding | Canonical Grounding Ratio ($G = 1.00$) | `credence.pipeline.scoring` |
+| **Citation Matching**: Exact Quote Check | Verbatim Grounding | [Verbatim Grounding Ratio (G = 1.00)](/docs/mathematics/formula-reference#formula-grounding-ratio) | `credence.pipeline.scoring` |
 | **Hallucination Penalty**: 50% Truth Slash | Anti-Hallucination Slashing | 50% Validator Slashing Protocol | `credence.mesh.merit` |
 | **Asymmetric Truth**: Specialist Overrides Crowd | The Galileo Rule | Asymmetric Consensus Theorem | `credence.mesh.consensus` |
-| **Publisher Trust**: Publisher Trust Score | Domain Credence Index (DCI) | Longitudinal Trust ($DCI \in [0, 100]$) | `credence.subjects.analytics` |
-| **Article Risk**: Risk Score | Suspicion Score ($S$) | Calibrated Risk ($S \in [0, 100]$) | `credence.pipeline.scoring` |
-| **Quality Ratings**: Quality Badges | Classification Bands & DCI Tiers | 4 article bands + `SATIRE_PARODY`; 5 DCI tiers | `credence.subjects.models` |
-| **Sponsor Infiltration**: Sponsored Index | Advertorial Separation Index (ASI) | Commercial Sponsoring Ratio ($ASI$) | `credence.subjects.models` |
-| **Forensic Sourcing**: Sourcing Breakdown | Forensic Sourcing Suite | Quad-Factor ($B_r, S_r, ASI, C_r$) | `credence.subjects.models` |
-| **Consensus Voting**: Quality-Weighted Vote | Weighted Consensus Medians | $W_i = 0.2 Q_i + 0.8 E_i$ | `credence.mesh.consensus` |
+| **Publisher Trust**: Publisher Trust Score | Domain Credence Index (DCI) | Longitudinal Trust ([DCI in 0–100](/docs/mathematics/formula-reference#formula-dci)) | `credence.subjects.analytics` |
+| **Article Risk**: Risk Score | Suspicion Score (S) | [Calibrated Risk (0–100)](/docs/mathematics/formula-reference#formula-calibrated-suspicion) | `credence.pipeline.scoring` |
+| **Quality Ratings**: Quality Badges | Classification Bands & DCI Tiers | 4 article bands + SATIRE_PARODY; 5 DCI tiers | `credence.subjects.models` |
+| **Sponsor Infiltration**: Sponsored Index | Advertorial Separation Index (ASI) | [Commercial Sponsoring Ratio (ASI)](/docs/mathematics/formula-reference#formula-asi) | `credence.subjects.models` |
+| **Forensic Sourcing**: Sourcing Breakdown | Forensic Sourcing Suite | Quad-Factor (B_r, S_r, ASI, C_r) | `credence.subjects.models` |
+| **Consensus Voting**: Quality-Weighted Vote | [Weighted Consensus Medians](/docs/mathematics/formula-reference#formula-weighted-median) | 0.20 Q_i + 0.80 E_i | `credence.mesh.consensus` |
 | **Merit Over Titles**: Merit Over Titles | The Anti-Diploma Invariant | Multi-Domain Entropy Requirement | `credence.mesh.merit` |
 
-*Article bands:* `CLEAN`, `LOW_SUSPICION`, `SUSPICIOUS`, `DECEPTIVE`, plus `SATIRE_PARODY` (score `0.0`). *Publisher DCI tiers:* `Tier A`–`Tier E`.
+*Article bands:* CLEAN, LOW_SUSPICION, SUSPICIOUS, DECEPTIVE, plus SATIRE_PARODY (score 0.0). *Publisher DCI tiers:* Tier A–Tier E.
 
 ---
 
@@ -83,12 +83,12 @@ Across the **52 terms** governing Credence (16 Industry Standards + 36 Credence 
 | :--- | :--- | :--- | :--- |
 | **Macro Telemetry**: Truth Forecast | Epistemic Weather | Category Atmospheric Health Index | `credence.subjects.weather` |
 | **Trust Decay**: Trust Degradation | Epistemic Drift | Longitudinal Sourcing Concept Drift | `credence.subjects.analytics` |
-| **Spam Defense**: Spam & PR Filter | Astroturf Entropy Defense | Penalized MATTR ($H_{\text{penalized}} < 0.30$) | `credence.pipeline.entropy` |
+| **Spam Defense**: Spam & PR Filter | Astroturf Entropy Defense | [Penalized MATTR](/docs/mathematics/formula-reference#formula-penalized-entropy) (< 0.30) | `credence.pipeline.entropy` |
 | **Promo Hijacking**: Commercial Hijacking | "The Pizza Hut Problem" | Syndicated Promo Concentration Anomaly | `credence.feeds.boredom` |
 | **Newsroom Partition**: News vs Viral Split | Newsroom Partition Principle | "BuzzFeed News Doctrine" Recovery | `credence.feeds.reputation` |
-| **Humor Protection**: Satire Shield | Humor Shield & Malice Override | Satire Exception Engine (`SPJ-1.6`) | `credence.pipeline.scoring` |
+| **Humor Protection**: Satire Shield | Humor Shield & Malice Override | Satire Exception Engine (SPJ-1.6) | `credence.pipeline.scoring` |
 
-*Penalized MATTR note:* $H_{\text{penalized}} = H_{\text{norm}}(1 - C_{\text{top3}})\min(1.0, \text{MATTR}_{W=50} \times 1.1)$, with `< 0.30` quarantine and `0.5` fallback below 20 tokens.
+*Penalized MATTR note:* See [Penalized Topic Entropy](/docs/mathematics/formula-reference#formula-penalized-entropy) and [Scaled MATTR](/docs/mathematics/formula-reference#formula-mattr) (window 50, quarantine below 0.30, neutral 0.5 fallback below 20 tokens).
 
 ---
 
@@ -116,11 +116,11 @@ Across the **52 terms** governing Credence (16 Industry Standards + 36 Credence 
 | :--- | :--- | :--- | :--- |
 | **Automated Ingestion**: Feed Filter | Zero-Trust Feed Sifter | Autonomous RSS/Atom Daemon | `credence.feeds.sifter` |
 | **Idle Exploration**: Curiosity Loop | Autonomous Curiosity Loop | Adversarial Boredom Engine | `credence.feeds.boredom` |
-| **Idle Capacity**: Spare Audit Capacity | Curiosity Headroom | Capacity Utilization ($Q_{\text{boredom}}$) | `credence.feeds.boredom` |
-| **Spend Protection**: Spend Protection | Token Safety Governor | 30% Headroom Circuit Breaker | `credence.pipeline.governor` |
+| **Idle Capacity**: Spare Audit Capacity | Curiosity Headroom | Capacity Utilization (Q_boredom) | `credence.feeds.boredom` |
+| **Spend Protection**: Spend Protection | Token Safety Governor | 30% [Token Headroom](/docs/mathematics/formula-reference#formula-token-headroom) Circuit Breaker | `credence.pipeline.governor` |
 | **Reasoning Optimum**: Thinking Sweet Spot | Thinking-Level Calibration | Gemini 3.8/4 `thinkingLevel` Pareto | `credence.pipeline` |
-| **P2P Work Sharing**: Shared Fact-Checks | BitTorrent Attestation Relay | 13-node ceiling (92.3%, $1 - 1/13$) | `credence.mesh.relay` |
-| **Swarm Activation**: Live Swarm | Swarm Quorum Transition | Byzantine Quorum ($N \ge 4$) | `credence.mesh.topology` |
+| **P2P Work Sharing**: Shared Fact-Checks | BitTorrent Attestation Relay | [13-node ceiling](/docs/mathematics/formula-reference#formula-bittorrent-savings) (92.3%, 1 - 1/13) | `credence.mesh.relay` |
+| **Swarm Activation**: Live Swarm | Swarm Quorum Transition | [Byzantine Quorum](/docs/mathematics/formula-reference#formula-byzantine-quorum) (N >= 4) | `credence.mesh.topology` |
 | **3-Plane Cloud**: 3-Plane System | 3-Plane Sovereign Architecture | Edge / Compute / Infra Planes | `credence.server` |
 | **Fast Cold Start**: Fast Serverless Boot | Scale-to-Zero Optimization | 5-Pillar Cold Start Engine | `credence.server` |
 
@@ -130,9 +130,9 @@ Across the **52 terms** governing Credence (16 Industry Standards + 36 Credence 
 
 | Official Standard | Primary Authority | Formal Specification | Role in Credence |
 | :--- | :--- | :--- | :--- |
-| **Shannon Topic Entropy ($H$)** | Academic Information Theory | Claude Shannon (1948) | Foundations of lexical diversity and astroturfing detection. |
+| **Shannon Topic Entropy (H)** | Academic Information Theory | Claude Shannon (1948) | Foundations of lexical diversity and astroturfing detection. |
 | **Watts-Strogatz Small-World Lattice**| Academic Graph Theory | Watts & Strogatz (1998) | Governs P2P gossip clustering and short network diameter. |
-| **Byzantine Fault Tolerance ($3f+1$)** | Academic Distributed Systems | Lamport, Shostak, Pease (1982) | Mathematical basis of decentralized quorum safety. |
+| **Byzantine Fault Tolerance (3f+1)** | Academic Distributed Systems | Lamport, Shostak, Pease (1982) | Mathematical basis of decentralized quorum safety. |
 | **Rendezvous Hashing (HRW)** | ACM / IEEE Standard | Thaler & Ravishankar (1998) | Consistent feed partitioning without central master nodes. |
 | **SimHash-64 & Hamming Distance** | ACM STOC Standard | Moses Charikar (2002) | Locality-sensitive fingerprinting for near-duplicate mirror detection. |
 | **JSON Canonicalization Scheme (JCS)** | IETF Standards Track | RFC 8785 | Deterministic byte serialization for cross-platform signatures. |
@@ -154,12 +154,12 @@ Across the **52 terms** governing Credence (16 Industry Standards + 36 Credence 
 1. **Replaced Ambiguous "DEI" with "Domain Credence Index (DCI)"**:
    - Eliminates confusion with corporate Diversity, Equity & Inclusion acronyms while strengthening the core Credence brand.
 2. **Replaced SEO-Confusing "Domain Authority" with "Expertise-Weighted Consensus"**:
-   - Eliminates ambiguity with commercial Moz/Ahrefs SEO metrics in favor of pure node-level subject authority ($E_i$).
+   - Eliminates ambiguity with commercial Moz/Ahrefs SEO metrics in favor of pure node-level [subject expertise](/docs/mathematics/formula-reference#formula-empirical-bayes-expertise).
 3. **Harmonized Coined Jargon with Clear Plain-Language Aliases**:
-   - *Adversarial Boredom* $\rightarrow$ Accessible alias: **Autonomous Curiosity Loop**.
-   - *Poe's Law Satire Cloak* $\rightarrow$ Accessible alias: **Humor Shield & Malice Override**.
-   - *The BuzzFeed News Doctrine* $\rightarrow$ Subtitle: **The Newsroom Partition Principle**.
-   - *Epistemic Verbatim Grounding* $\rightarrow$ Accessible alias: **Exact Quote Grounding**.
+   - *Adversarial Boredom* → Accessible alias: **Autonomous Curiosity Loop**.
+   - *Poe's Law Satire Cloak* → Accessible alias: **Humor Shield & Malice Override**.
+   - *The BuzzFeed News Doctrine* → Subtitle: **The Newsroom Partition Principle**.
+   - *Epistemic Verbatim Grounding* → Accessible alias: **Exact Quote Grounding**.
 
 ---
 
@@ -170,7 +170,7 @@ Across the **52 terms** governing Credence (16 Industry Standards + 36 Credence 
 | **The Information Pyramid**: 3-Tier Pyramid | Progressive Epistemic Hierarchy | Cognitive Load Inverse Density | 🏛️ `credence.web`, `credence.cli` |
 | **Epistemic Lensing**: Zoom & Enhance | Epistemic Lensing Engine | Tri-Focal Resolution Function | 🔭 `credence.web.lensing`, `credence.tui` |
 | **DOM Extraction Scrubber**: Badge Filter | `[data-credence-ignore]` Scrubber | Invariant Ingestion Sanitizer | ⚡ `credence.ingestion.extractor` |
-| **Score Trajectory**: Score Timeline | Temporal Score Trajectory ($\Delta S_t$) | Epistemic Velocity Vector ($\vec{\Delta S}$) | 🔭 `credence.storage.revisions` |
+| **Score Trajectory**: Score Timeline | Temporal Score Trajectory (ΔS_t) | Epistemic Velocity Vector | 🔭 `credence.storage.revisions` |
 | **Content Evolution Forensics**: Edit Detector | Content Evolution Engine | Differential SimHash Classifier | 🌤️ `credence.pipeline.evaluator` |
 | **Dogfood Attestation**: Docs Self-Audit | Self-Audited Provenance (`audit-docs`) | Reflexive Attestation Invariant | 🏛️ `credence.cli.commands.docs_audit` |
 | **Differential Dogfooding**: Smart Re-check | Differential CI Dogfood Engine | Git Delta Attestation Loop | ⚡ `.github/workflows` |
@@ -199,7 +199,7 @@ Across the **52 terms** governing Credence (16 Industry Standards + 36 Credence 
 | **Mempool Job**: Unpaid Audit Job | `AuditJob` verification lease | Merit-only lease ($0.00 payout) | ⚡ `credence.server.api.queue` |
 | **Volunteer Worker**: Helper Daemon | Stateless `credence worker` | Pull-based compute contributor | 🌿 `credence.worker.daemon` |
 | **Worker Verdict vs Receipt**: Vote vs Proof | Staged pass vs signed receipt | Pre-quorum vote vs Ed25519 JCS | 🔭 `server.api.queue_persistence` |
-| **Worker Quality ($Q_w$)**: Accuracy (0–10) | Worker Quality ($Q_w \in [0, 1]$) | Consensus-aligned worker weight | 🔭 `credence.worker`, `api.workers` |
+| **Worker Quality**: Accuracy (0–10) | [Worker Quality Score](/docs/mathematics/formula-reference#formula-worker-quality) (0–1) | Consensus-aligned worker weight | 🔭 `credence.worker`, `api.workers` |
 | **Model Diversity**: Independent Families | Cross-Family Model Diversity | `resolve_model_family` quorum | 🔭 `credence.mesh.consensus` |
 | **Epistemic Brake**: Pause & Check Rule | Pre-citation rule (`AGENTS.md`) | Gate at S > 40 (vs manual MCP) | 🏛️ `agentic-epistemic-brake.md` |
 | **MCP Modes**: Cloud vs Local Mode | Remote `/mcp` vs `serve --mcp` | Shared cache vs local stdio | ⚡ `credence.server.mcp` |

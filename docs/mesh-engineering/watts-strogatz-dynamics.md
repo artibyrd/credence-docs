@@ -3,9 +3,9 @@ title: Watts-Strogatz Small-World Dynamics
 description: Mathematical formulation of small-world network topology (N=13, k=4,
   p=0.20), clustering coefficients, and epidemic gossip diffusion.
 since_version: v1.0.0
-verified_version: v2.34.1
-last_verified: 2026-12-20
-last_edited: 2026-12-20
+verified_version: v2.34.3
+last_verified: 2026-12-21
+last_edited: 2026-12-21
 ---
 
 # Watts-Strogatz Small-World Dynamics
@@ -20,9 +20,9 @@ Credence models its 13-node cluster and global overlay network on the **Watts-St
 
 ## 1. Mathematical Topology Parameters
 
-- **Node Count ($N$)**: $13$ nodes in local cluster benchmark / minimum swarm size.
-- **Initial Regular Ring Degree ($k$)**: $4$ (each node initially connects to its $2$ nearest neighbors on each side).
-- **Rewiring Probability ($p$)**: $0.20$ ($20\%$ of edges are randomly rewired to create global shortcuts).
+- **Node Count ($N$)**: 13 nodes in the local cluster benchmark and reference Byzantine swarm.
+- **Initial Regular Ring Degree ($k$)**: 4 (each node initially connects to its 2 nearest neighbors on each side).
+- **Rewiring Probability ($p$)**: 0.20 (20% of edges are randomly rewired to create global shortcuts).
 
 ![Figure 1.1: Watts-Strogatz small-world mesh clustering, rendezvous feed routing, and Sybil resistance](assets/illustrations/watts-strogatz-dynamics.svg)
 
@@ -52,17 +52,17 @@ $$L(N, k) = O\left(\frac{\ln N}{\ln k}\right), \quad L_{N=13, k=4, p=0.20} \le 2
 
 When a node signs an `AuditReport` and broadcasts `ANNOUNCE_ATTESTATION` (`MeshGossipRelay` in `credence/mesh/relay.py`):
 1. **Hop 1**: Reaches $k = 4$ direct WebSocket neighbors ($T \approx \text{link RTT}$).
-2. **Hop 2**: Reaches $\approx 85\%$ of the 13-node cluster ($T \approx 120\text{ms}$), with duplicate envelopes dropped in $O(1)$ by the 10,000-entry `LRUDeduplicator`.
-3. **Hop 3**: Saturates 100% of the 13-node cluster ($T \le 250\text{ms}$), well inside the default `gossip_ttl` ceiling.
+2. **Hop 2**: Reaches ~85% of the 13-node cluster (~120 ms), with duplicate envelopes dropped in $O(1)$ by the 10,000-entry `LRUDeduplicator`.
+3. **Hop 3**: Saturates 100% of the 13-node cluster (<= 250 ms), well inside the default `gossip_ttl` ceiling.
 
 ### Profile-Adaptive Degree & Byzantine Quorum Scaling (`hardware_guard.py`)
 In live deployments, `compute_max_mesh_peers` scales peer degree and connection ceilings dynamically across operational profiles while enforcing the small-world connectivity lower bound $k \ge \max(2, \lceil 2 \ln N \rceil)$ and Byzantine fault tolerance $N \ge 3f + 1$ ($f = \lfloor(N - 1)/3\rfloor$):
 
 | Operational Profile | Peer Hunger Mode | Base Degree ($k$) | Connection Cap |
 | :--- | :--- | :---: | :---: |
-| **`OFFLINE` / `FREE` / `ECONOMY`** | `lean` | $2$ | $8 - 16$ peers |
-| **`BALANCED`** | `active` | $4$ | $48$ peers |
-| **`ULTRA`** | `voracious` | $8$ | $128$ peers |
+| **`OFFLINE` / `FREE` / `ECONOMY`** | `lean` | 2 | 8–16 peers |
+| **`BALANCED`** | `active` | 4 | 48 peers |
+| **`ULTRA`** | `voracious` | 8 | 128 peers |
 
 ```bash
 # Inspect live local node and P2P Watts-Strogatz quorum telemetry

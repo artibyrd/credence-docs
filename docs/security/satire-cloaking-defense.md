@@ -2,11 +2,11 @@
 title: Poe's Law & Satire Cloaking Defense
 description: Two-tier satire pipeline, linguistic irony detection, SPJ-1.6 overrides, and protecting genuine parody.
 since_version: v1.0.0
-verified_version: v2.34.1
-last_verified: 2026-12-20
+verified_version: v2.34.3
+last_verified: 2026-12-21
 sidebar:
   order: 1
-last_edited: 2026-12-20
+last_edited: 2026-12-21
 ---
 
 # Poe's Law & Satire Cloaking Defense
@@ -29,9 +29,9 @@ Poe's Law observes that without an overt indicator of authorial intent, extreme 
 
 ## 2. Satire Neutralization vs. `SPJ-1.6` & `DECEPTIVE_PATTERN` Overrides
 
-1. **Authentic Parody Neutralization (`SATIRE_PARODY`)**: When `build_satire_provenance_prompt` or masthead extraction identifies overt comedy commentary (e.g., *The Onion*, *The Babylon Bee*) with zero cloaked defamation or commercial dark patterns, `compute_calibrated_score` neutralizes hyperbolic headline and rhetoric penalties to $S = 0.0$ and classifies the report as `SATIRE_PARODY`.
-2. **The `SPJ-1.6` Bad-Faith Cloaking Override (`CLOAKED_DISINFORMATION`)**: If a publication asserts specific criminal or defamatory factual allegations (such as felony, blackmail, wiretapping, or arrest fabrications) without clear satirical framing—or attempts to retroactively claim parody—grounded `SPJ-1.6` findings force `is_satire = False` and classify the verdict as `CLOAKED_DISINFORMATION`.
-3. **Commercial Deceptive Pattern Immunity Strip**: Under `validate_score_and_classification_consistency`, sarcastic confirmshaming buttons or disguised billing flows (`domain == "DECEPTIVE_PATTERN"`) are strictly barred from claiming satire neutralization.
+1. **Authentic Parody Neutralization**: When `build_satire_provenance_prompt` or masthead extraction identifies overt comedy commentary (e.g., *The Onion*, *The Babylon Bee*) with zero cloaked defamation or commercial dark patterns, `compute_calibrated_score` neutralizes hyperbolic headline and rhetoric penalties to a [Calibrated Suspicion Score](/docs/mathematics/formula-reference#formula-calibrated-suspicion) of 0.0 (`SATIRE_PARODY`).
+2. **Bad-Faith Cloaking Override**: If a publication asserts specific criminal or defamatory factual allegations (such as felony, blackmail, wiretapping, or arrest fabrications) without clear satirical framing—or attempts to retroactively claim parody—grounded `SPJ-1.6` findings force `is_satire = False` and classify the verdict as `CLOAKED_DISINFORMATION`.
+3. **Commercial Deceptive Pattern Immunity Strip**: Under `validate_score_and_classification_consistency`, sarcastic confirmshaming buttons or disguised billing flows (`DECEPTIVE_PATTERN`) are strictly barred from claiming satire neutralization.
 
 ---
 

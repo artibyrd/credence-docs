@@ -3,8 +3,9 @@ title: Interactive Zero-Build Playgrounds
 description: In-browser WebCrypto verification, 13-node mesh gossip simulator, epistemic
   text scanner, and consensus engine.
 since_version: v1.11.0
-verified_version: v2.34.1
-last_verified: 2026-12-20
+verified_version: v2.34.3
+last_verified: 2026-12-21
+last_edited: 2026-12-21
 ---
 
 # Interactive Zero-Build Playgrounds 🎮
@@ -28,17 +29,17 @@ Experience Credence's core mathematical models, cryptographic verification, epis
 | :--- | :--- | :--- |
 | **1. 13-Node Mesh Gossip** | Watts-Strogatz epidemic diffusion & splits | SVG Canvas & DOM Event Animation |
 | **2. SimHash-64 & Bit-Diff** | 64-bit locality-sensitive hashing | Bitwise XOR & 64-Tile Graphical Matrix |
-| **3. Grounding Validator** | $G=1.00$ character-offset substring locator | Live DOM Highlight & Whitespace Collapser |
+| **3. Grounding Validator** | [Grounding 1.00](/docs/mathematics/formula-reference#formula-grounding-ratio) character-offset substring locator | Live DOM Highlight & Whitespace Collapser |
 | **4. Saturation Calculator** | Exponential asymptotic score curve | Interactive SVG Calibration Curve Plot |
 | **5. WebCrypto Verifier** | RFC 8785 Ed25519 signature checks | W3C `window.crypto.subtle` & Anti-Tamper |
 | **6. Taxonomy Explorer** | Real-time fuzzy rule & domain filter | JSON Catalog Client Filter Chips |
 | **7. Multi-Model Comparator** | Pareto frontier cost & thinking budget | Multi-Slider Token Pricing Model |
-| **8. Feed Sifter Simulator** | 4-factor dynamic feed score ($F_j$) | Real-time Slider Formula Engine |
+| **8. Feed Sifter Simulator** | 4-factor dynamic feed score (F_j) | Real-time Slider Formula Engine |
 | **9. The Galileo Rule Consensus** | Domain Authority Weighted Median vs Sybils | Weighted Median & Histogram Engine |
 | **10. Epistemic Text Scanner** | Live clickbait, fallacy & urgency auditor | Client-Side Regex Pattern Tokenizer |
 | **11. ClaimReview & RFC 8785** | Google Fact-Check JSON-LD & envelope builder | Schema.org JSON & Canonical RFC 8785 |
 | **12. Token Governor & Circuit Breaker** | 30% Headroom quota preservation meter | Real-time Headroom Gauge & Circuit Breaker |
-| **13. [Content Evolution Lab](#docs/lab-content-evolution)** | Live token drift, SimHash-64 Hamming distance ($d_H$) & SPJ revision shifts | Real-time Text Diff & Score Trajectory |
+| **13. [Content Evolution Lab](#docs/lab-content-evolution)** | Live token drift, [SimHash-64 Hamming distance](/docs/mathematics/formula-reference#formula-simhash-hamming) & SPJ revision shifts | Real-time Text Diff & Score Trajectory |
 | **14. [Adversarial Badge Lab](#docs/lab-badge-security)** | Break the Badge: live DOM tampering, Ed25519 forgery & scrubber cloaking | W3C WebCrypto DOM Digest & Anti-Tamper |
 
 > ⚡ **Looking for the Live Swarm Observatory?** Visit the zero-build **[Credence Nexus NOC Workstation](https://credence.nexus)** to inspect first-person node health, BitTorrent work-sharing compute savings, and category score breakdowns across the peer-to-peer network.
@@ -47,7 +48,7 @@ Experience Credence's core mathematical models, cryptographic verification, epis
 
 ## 1. 13-Node Watts-Strogatz Mesh Gossip Simulator
 
-Interact with a canonical Watts-Strogatz small-world benchmark network ($N=13, d=4, \beta=0.20$). Test real-time Byzantine fault tolerance ($N \ge 3f + 1, f=4$), simulate transatlantic Barbell network splits, quarantine Sybil cartels, and trigger high-throughput epidemic gossip bursts:
+Interact with a canonical [Watts-Strogatz small-world benchmark network](/docs/mathematics/formula-reference#formula-watts-strogatz-clustering) (13 nodes, degree 4, rewiring p=0.20). Test real-time [Byzantine fault tolerance](/docs/mathematics/formula-reference#formula-byzantine-quorum) (up to f=4 faulty nodes), simulate transatlantic Barbell network splits, quarantine Sybil cartels, and trigger high-throughput epidemic gossip bursts:
 
 <div class="interactive-widget" id="mesh-simulator-widget">
   <div class="filter-chip-group" style="margin-bottom: 1rem; flex-wrap: wrap;">
@@ -71,7 +72,7 @@ Interact with a canonical Watts-Strogatz small-world benchmark network ($N=13, d
 
   <div id="mesh-node-inspector" class="node-inspector-card" style="display: none; margin-top: 0.75rem; background: #0f172a; border: 1px solid #334155; border-radius: 6px; padding: 0.75rem;">
     <div><strong>Selected: <span id="inspector-node-id" style="color: #38bdf8;">Node 1</span></strong> | Status: <span id="inspector-node-status" style="color: #4ade80;">Healthy Peer</span> | Role: <span id="inspector-node-role" style="color: #c084fc;">ROOT_ANCHOR</span></div>
-    <div style="margin-top: 0.25rem; font-size: 0.85rem;">Quality ($Q_i$): <strong id="inspector-node-qi" style="color: #38bdf8;">0.995</strong> | Region: <strong id="inspector-node-region">us-central1</strong> | Connected Peers: <strong id="inspector-node-links">3 edges</strong></div>
+    <div style="margin-top: 0.25rem; font-size: 0.85rem;">Quality (Qᵢ): <strong id="inspector-node-qi" style="color: #38bdf8;">0.995</strong> | Region: <strong id="inspector-node-region">us-central1</strong> | Connected Peers: <strong id="inspector-node-links">3 edges</strong></div>
   </div>
 
   <div id="mesh-event-log" class="widget-status idle" style="margin-top: 0.75rem;">
@@ -83,13 +84,13 @@ Interact with a canonical Watts-Strogatz small-world benchmark network ($N=13, d
 
 ## 2. SimHash-64 & Hamming Distance Bit-Diff Visualizer
 
-Compare two text snippets to compute their 64-bit SimHash fingerprints, Hamming Distance ($D_H$), and inspect the exact bit flips across all 64 bits:
+Compare two text snippets to compute their 64-bit SimHash fingerprints, [Hamming Distance](/docs/mathematics/formula-reference#formula-simhash-hamming), and inspect the exact bit flips across all 64 bits:
 
 <div class="interactive-widget" id="simhash-calculator-widget">
   <div class="filter-chip-group">
-    <button type="button" id="btn-preset-mirror" class="filter-chip active">Scenario: Syndicated Mirror ($D_H \le 3$)</button>
-    <button type="button" id="btn-preset-plagiarism" class="filter-chip">Scenario: Paraphrased Content ($D_H = 6$)</button>
-    <button type="button" id="btn-preset-distinct" class="filter-chip">Scenario: Distinct Article ($D_H > 15$)</button>
+    <button type="button" id="btn-preset-mirror" class="filter-chip active">Scenario: Syndicated Mirror (distance &lt;= 3)</button>
+    <button type="button" id="btn-preset-plagiarism" class="filter-chip">Scenario: Paraphrased Content (distance = 6)</button>
+    <button type="button" id="btn-preset-distinct" class="filter-chip">Scenario: Distinct Article (distance &gt; 15)</button>
   </div>
 
   <div class="widget-row">
@@ -110,7 +111,7 @@ Compare two text snippets to compute their 64-bit SimHash fingerprints, Hamming 
   <div id="simhash-result-box" class="widget-result-box" style="margin-top: 1rem; text-align: left;">
     <div style="display: flex; justify-content: space-between; align-items: center;">
       <div>
-        <div class="widget-metric-title">Hamming Distance ($D_H$)</div>
+        <div class="widget-metric-title">Hamming Distance (D_H)</div>
         <div id="simhash-dh-val" class="widget-score-big" style="font-size: 2.25rem;">--</div>
       </div>
       <div id="simhash-verdict-badge" class="verdict-tag reliable">AWAITING INPUT</div>
@@ -132,14 +133,14 @@ Compare two text snippets to compute their 64-bit SimHash fingerprints, Hamming 
 
 ---
 
-## 3. Verbatim Quote Grounding Validator ($G=1.00$)
+## 3. Verbatim Quote Grounding Validator (G = 1.00)
 
-Test character-offset substring matching and Unicode normalization. If an AI model hallucinates or paraphrases even a single word, the citation is rejected ($G=0.00$):
+Test character-offset substring matching and Unicode normalization. If an AI model hallucinates or paraphrases even a single word, the citation is rejected ([Verbatim Grounding Ratio](/docs/mathematics/formula-reference#formula-grounding-ratio) = 0.00):
 
 <div class="interactive-widget" id="grounding-tester-widget">
   <div class="filter-chip-group">
-    <button type="button" id="btn-preset-verbatim" class="filter-chip active">Preset: Exact Verbatim Match ($G=1.00$)</button>
-    <button type="button" id="btn-preset-paraphrase" class="filter-chip">Preset: Hallucinated Paraphrase ($G=0.00$)</button>
+    <button type="button" id="btn-preset-verbatim" class="filter-chip active">Preset: Exact Verbatim Match (G = 1.00)</button>
+    <button type="button" id="btn-preset-paraphrase" class="filter-chip">Preset: Hallucinated Paraphrase (G = 0.00)</button>
   </div>
 
   <label class="widget-label">Source DOM Prose Text:</label>
@@ -166,7 +167,7 @@ Test character-offset substring matching and Unicode normalization. If an AI mod
 
 ## 4. Calibrated Saturation Curve Calculator
 
-Credence uses an exponential saturation curve to prevent score clipping and ensure severe violations compound non-linearly:
+Credence uses an exponential saturation curve ([Calibrated Suspicion Score](/docs/mathematics/formula-reference#formula-calibrated-suspicion)) to prevent score clipping and ensure severe violations compound non-linearly:
 
 $$S_{\text{calibrated}} = 100 \times \left(1 - e^{-S_{\text{raw}} / 12}\right)$$
 
@@ -188,14 +189,14 @@ $$S_{\text{calibrated}} = 100 \times \left(1 - e^{-S_{\text{raw}} / 12}\right)$$
       <div id="calc-result-score" class="widget-score-big">48.6</div>
       <div id="calc-result-badge" class="verdict-tag mixed">MIXED / QUESTIONABLE</div>
       <div class="widget-submetrics">
-        <div>Raw Score ($S_{\text{raw}}$): <strong id="calc-raw-score">8.10</strong></div>
+        <div>Raw Score (S_raw): <strong id="calc-raw-score">8.10</strong></div>
         <div>Saturation: <strong id="calc-saturation-pct">48.6%</strong></div>
       </div>
     </div>
   </div>
 
   <div style="margin-top: 1.5rem; background: rgba(5, 10, 20, 0.8); border: 1px solid rgba(56, 189, 248, 0.2); border-radius: 8px; padding: 0.75rem;">
-    <div style="font-size: 0.75rem; text-transform: uppercase; color: var(--text-muted); letter-spacing: 0.05em; margin-bottom: 0.25rem;">Live Asymptotic Saturation Plot ($y = 100(1 - e^{-x/12})$)</div>
+    <div style="font-size: 0.75rem; text-transform: uppercase; color: var(--text-muted); letter-spacing: 0.05em; margin-bottom: 0.25rem;">Live Asymptotic Saturation Plot (exponential curve, k=12)</div>
     <svg id="calc-curve-svg" viewBox="0 0 500 160" style="width: 100%; height: 160px;">
       <!-- Dynamic SVG Plot injected here -->
     </svg>
@@ -296,35 +297,35 @@ Compare estimated monthly operational costs, latency (TTFT), and cloud sovereign
 
 ---
 
-## 8. Zero-Trust Dynamic Feed Discovery & Quality ($F_j$) Simulator
+## 8. Zero-Trust Dynamic Feed Discovery & Quality (F_j) Simulator
 
-Test how Credence dynamically evaluates candidate feeds, calculates Topic Entropy ($H_{\text{topic}}$), detects commercial astroturfing (The "Pizza Hut Test"), and determines whether a feed is approved for active mesh rotation:
+Test how Credence dynamically evaluates candidate feeds, calculates [Penalized Topic Entropy](/docs/mathematics/formula-reference#formula-penalized-entropy), detects commercial astroturfing (The "Pizza Hut Test"), and determines whether a feed is approved for active mesh rotation:
 
 $$F_j = 0.35 (1.0 - \bar{S}_j/100) + 0.25 G_j + 0.20 H_{\text{topic}} + 0.20 T_{\text{freshness}}$$
 
 <div class="interactive-widget" id="feed-simulator-widget">
   <div class="filter-chip-group">
     <button type="button" id="btn-preset-investigative" class="filter-chip active">Preset: High-Entropy Investigative Feed</button>
-    <button type="button" id="btn-preset-astroturf" class="filter-chip">Preset: Single-Topic Astroturfing Pivot ($H < 0.30$)</button>
+    <button type="button" id="btn-preset-astroturf" class="filter-chip">Preset: Single-Topic Astroturfing Pivot (H &lt; 0.30)</button>
   </div>
 
   <div class="widget-row">
     <div class="widget-col">
-      <label for="feed-suspicion-slider" class="widget-label">Average Suspicion ($\bar{S}_j$): <span id="feed-suspicion-val" class="widget-val">12.0</span> / 100</label>
+      <label for="feed-suspicion-slider" class="widget-label">Average Suspicion (mean S_j): <span id="feed-suspicion-val" class="widget-val">12.0</span> / 100</label>
       <input type="range" id="feed-suspicion-slider" min="0" max="100" step="1" value="12" class="widget-slider">
 
-      <label for="feed-grounding-slider" class="widget-label">Verbatim Grounding Precision ($G_j$): <span id="feed-grounding-val" class="widget-val">95%</span></label>
+      <label for="feed-grounding-slider" class="widget-label">Verbatim Grounding Precision (G_j): <span id="feed-grounding-val" class="widget-val">95%</span></label>
       <input type="range" id="feed-grounding-slider" min="0" max="100" step="5" value="95" class="widget-slider">
 
-      <label for="feed-entropy-slider" class="widget-label">Topic Entropy / Diversity ($H_{\text{topic}}$): <span id="feed-entropy-val" class="widget-val">0.85</span></label>
+      <label for="feed-entropy-slider" class="widget-label">Topic Entropy / Diversity (H_topic): <span id="feed-entropy-val" class="widget-val">0.85</span></label>
       <input type="range" id="feed-entropy-slider" min="0.0" max="1.0" step="0.05" value="0.85" class="widget-slider">
 
-      <label for="feed-freshness-slider" class="widget-label">Cadence Freshness Index ($T_{\text{freshness}}$): <span id="feed-freshness-val" class="widget-val">0.90</span></label>
+      <label for="feed-freshness-slider" class="widget-label">Cadence Freshness Index (T_freshness): <span id="feed-freshness-val" class="widget-val">0.90</span></label>
       <input type="range" id="feed-freshness-slider" min="0.1" max="1.0" step="0.05" value="0.90" class="widget-slider">
     </div>
 
     <div class="widget-col widget-result-box">
-      <div class="widget-metric-title">Composite Feed Quality Score ($F_j$)</div>
+      <div class="widget-metric-title">Composite Feed Quality Score (F_j)</div>
       <div id="feed-result-score" class="widget-score-big" style="color: #4ade80;">0.89</div>
       <div id="feed-result-badge" class="verdict-tag reliable">ACTIVE ROTATION (APPROVED)</div>
       <div class="widget-submetrics" style="margin-top: 1rem;">
@@ -339,7 +340,7 @@ $$F_j = 0.35 (1.0 - \bar{S}_j/100) + 0.25 G_j + 0.20 H_{\text{topic}} + 0.20 T_{
 
 ## 9. "The Galileo Rule" Consensus Engine Simulator (Asymmetric Grounding)
 
-Simulate how Credence defeats Byzantine Sybil cartel attacks. In standard democratic voting, 20 ungrounded bot nodes reporting $S=0.0$ would overpower 2 domain experts reporting fraud ($S=75.0$). Under **The Galileo Rule**, verified domain experts with 100% grounded citations ($G=1.00$) cannot be outlier-dismissed:
+Simulate how Credence defeats Byzantine Sybil cartel attacks. In standard democratic voting, 20 ungrounded bot nodes reporting score 0.0 would overpower 2 domain experts reporting fraud (score 75.0). Under **[The Galileo Rule](/docs/mathematics/formula-reference#formula-galileo-override)**, verified domain experts with 100% grounded citations ([Verbatim Grounding Ratio 1.00](/docs/mathematics/formula-reference#formula-grounding-ratio)) cannot be outlier-dismissed:
 
 <div class="interactive-widget" id="galileo-consensus-widget">
   <div class="widget-toolbar">
@@ -351,7 +352,7 @@ Simulate how Credence defeats Byzantine Sybil cartel attacks. In standard democr
       <label for="galileo-sybil-slider" class="widget-label">Sybil / Bot Nodes Reporting Score 0 (Ungrounded): <span id="galileo-sybil-val" class="widget-val">12 nodes</span></label>
       <input type="range" id="galileo-sybil-slider" min="1" max="25" value="12" class="widget-slider">
 
-      <label for="galileo-expert-slider" class="widget-label">Verified Domain Authorities Reporting Score 75 ($G=1.00$): <span id="galileo-expert-val" class="widget-val">2 nodes</span></label>
+      <label for="galileo-expert-slider" class="widget-label">Verified Domain Authorities Reporting Score 75 (100% Grounded): <span id="galileo-expert-val" class="widget-val">2 nodes</span></label>
       <input type="range" id="galileo-expert-slider" min="1" max="10" value="2" class="widget-slider">
     </div>
 

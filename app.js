@@ -4,7 +4,7 @@
  */
 
 // Canonical ecosystem version
-export const CURRENT_ECOSYSTEM_VERSION = 'v2.34.2';
+export const CURRENT_ECOSYSTEM_VERSION = 'v2.34.3';
 
 // Navigation structure and complete catalog
 export const DOCS_REGISTRY = [
@@ -48,8 +48,8 @@ export const DOCS_REGISTRY = [
       { id: "docs/walkthroughs/02-zero-trust-feed-sifting", title: "Zero-Trust Feed Sifting", path: "docs/walkthroughs/02-zero-trust-feed-sifting.md", desc: "Filter RSS/Atom feeds against promotional astroturfing and topic entropy collapse.", keywords: ["sifter", "rss", "atom", "feed", "entropy", "pizza hut", "astroturf", "filter"] },
       { id: "docs/walkthroughs/03-p2p-mesh-consensus", title: "P2P Mesh Consensus", path: "docs/walkthroughs/03-p2p-mesh-consensus.md", desc: "How decentralized nodes gossip signed attestations and reach consensus.", keywords: ["mesh", "p2p", "consensus", "gossip", "attestation", "decentralized", "nodes"] },
       { id: "docs/walkthroughs/04-morning-digest-briefings", title: "Morning Epistemic Digest", path: "docs/walkthroughs/04-morning-digest-briefings.md", desc: "Generate daily 24-hour executive news briefings and terminal digests.", keywords: ["digest", "morning", "briefing", "daily", "summary", "executive", "news"] },
-            { id: "docs/walkthroughs/06-embeddable-badges-and-docs-self-auditing", title: "06. Embeddable Badges & Self-Auditing", path: "docs/walkthroughs/06-embeddable-badges-and-docs-self-auditing.md", desc: "Embed <credence-badge>, configure anti-tamper WebCrypto gates, and run differential CI/CD audits.", keywords: ["badge", "embed", "widget", "dogfood", "audit-docs", "webcrypto", "tamper", "receipt"] },
-      { id: "docs/walkthroughs/05-migrating-from-v1-to-v2", title: "Migrating from v1.x to v2.0.0", path: "docs/walkthroughs/05-migrating-from-v1-to-v2.md", desc: "Step-by-step migration guide for upgrading custom scripts and configs to Credence v2.0.0.", keywords: ["migration", "v2", "upgrade", "breaking changes", "ontology", "compute"] }
+      { id: "docs/walkthroughs/05-migrating-from-v1-to-v2", title: "Migrating from v1.x to v2.0.0", path: "docs/walkthroughs/05-migrating-from-v1-to-v2.md", desc: "Step-by-step migration guide for upgrading custom scripts and configs to Credence v2.0.0.", keywords: ["migration", "v2", "upgrade", "breaking changes", "ontology", "compute"] },
+      { id: "docs/walkthroughs/06-embeddable-badges-and-docs-self-auditing", title: "Embeddable Badges & Self-Auditing", path: "docs/walkthroughs/06-embeddable-badges-and-docs-self-auditing.md", desc: "Embed <credence-badge>, configure anti-tamper WebCrypto gates, and run differential CI/CD audits.", keywords: ["badge", "embed", "widget", "dogfood", "audit-docs", "webcrypto", "tamper", "receipt"] }
     ]
   },
   {
@@ -212,6 +212,7 @@ export const DOCS_REGISTRY = [
   {
     category: "Mathematical Foundations",
     items: [
+      { id: "docs/mathematics/formula-reference", title: "Canonical Formula Reference", path: "docs/mathematics/formula-reference.md", desc: "Authoritative catalog of every live Credence scoring, entropy, consensus, quality, hashing, and governance formula with source pointers.", keywords: ["math", "formula", "reference", "equations", "scoring", "entropy", "dci", "asi", "qi", "galileo", "simhash", "hrw", "quorum"] },
       { id: "docs/mathematics/robust-consensus-proofs", title: "Mathematics of Robust Consensus", path: "docs/mathematics/robust-consensus-proofs.md", desc: "Domain Authority Weighted Medians and formal Galileo Rule proof.", keywords: ["math", "consensus", "proofs", "galileo", "weighted median", "statistics"] },
       { id: "docs/mathematics/simhash-mirror-detection", title: "SimHash-64 & Mirror Detection", path: "docs/mathematics/simhash-mirror-detection.md", desc: "64-bit Hamming distance and SimHash deduplication algorithm.", keywords: ["simhash", "hamming", "hash", "mirror", "deduplication", "algorithms"] },
       { id: "docs/mathematics/economics-of-truth", title: "Economics of Decentralized Truth", path: "docs/mathematics/economics-of-truth.md", desc: "BitTorrent work-sharing mathematical model and 92.3% compute savings.", keywords: ["economics", "bittorrent", "work sharing", "cost model", "savings", "math"] }
@@ -347,8 +348,12 @@ export * from './modules/taxonomy-rules.js';
 // Re-export formatting, math & hashing
 export * from './modules/formatters.js';
 
-// Re-export markdown parser
+// Re-export markdown parser & read-time engine
 export * from './modules/markdown-parser.js';
+export * from './modules/read-time.js';
+
+// Re-export homepage hub
+export * from './modules/homepage.js';
 
 // Re-export router & domain context
 export * from './modules/router.js';

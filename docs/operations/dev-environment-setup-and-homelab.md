@@ -2,11 +2,11 @@
 title: 'Operational Guide: Dev Environment Setup and Homelab'
 description: Fast local workstation bootstrapping, hermetic testing, Justfile recipes, and running local dev server nodes.
 since_version: v1.14.0
-verified_version: v2.34.1
-last_verified: 2026-12-20
+verified_version: v2.34.3
+last_verified: 2026-12-21
 sidebar:
   order: 2
-last_edited: 2026-12-20
+last_edited: 2026-12-21
 ---
 
 # Operational Guide: Dev Environment Setup and Homelab
@@ -28,11 +28,11 @@ cd credence
 just ignite
 ```
 
-The `just ignite` recipe executes:
-1. Installs dependencies and Chromium via `just setup`.
-2. Checks local toolchain dependencies via `just preflight all`.
-3. Bootstraps local operator authentication via `just auth-bootstrap local`.
-4. Germinates a local node (`just germinate`), runs `just test-mock`, and executes `just doctor`.
+The ignition recipe executes:
+1. Installs dependencies and Chromium (`just setup`).
+2. Checks local toolchain dependencies (`just preflight all`).
+3. Bootstraps local operator authentication (`just auth-bootstrap local`).
+4. Germinates a local node, runs mock smoke tests, and checks node health with `just doctor`.
 
 ---
 
@@ -47,10 +47,10 @@ $ just tui
 ```
 
 ### Dev Ports & Local Gateways
-- **Backend REST API & Health:** `http://localhost:8000` (`/health`, `/api/reports`, `/api/node/stats`)
-- **FastMCP 2.0 SSE Transport:** `http://localhost:8000/sse`
-- **Static Web Workstations:** `http://localhost:8080` (`/credence.run/`, `/credence.report/`, `/credence.nexus/`)
-- **P2P Gossip WebSocket:** `ws://localhost:8765` (when running a mesh listener)
+- **Backend REST API & Health:** http://localhost:8000 (health, reports, and node stats endpoints)
+- **FastMCP 2.0 SSE Transport:** http://localhost:8000/sse
+- **Static Web Workstations:** http://localhost:8080 (credence.run, credence.report, and credence.nexus)
+- **P2P Gossip WebSocket:** ws://localhost:8765 (when running a mesh listener)
 
 ---
 

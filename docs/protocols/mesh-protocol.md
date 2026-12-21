@@ -2,11 +2,11 @@
 title: Mesh Protocol & P2P Consensus
 description: Watts-Strogatz small-world lattice, Ed25519 gossip envelopes, TTL bounds, and Bayesian consensus.
 since_version: v1.0.0
-verified_version: v2.34.1
-last_verified: 2026-12-20
+verified_version: v2.34.3
+last_verified: 2026-12-21
 sidebar:
   order: 2
-last_edited: 2026-12-20
+last_edited: 2026-12-21
 ---
 
 # Mesh Protocol & P2P Consensus
@@ -19,8 +19,8 @@ The **Credence Mesh** is an asynchronous, decentralized peer-to-peer trust netwo
 
 Centralized truth or fact-checking APIs have fundamental flaws:
 1. **Single Points of Failure & Censorship**: Centralized nodes can be blocked, DDoS'd, or politically coerced.
-2. **Duplicative Compute / Token Waste**: If Node A already spent tokens auditing a breaking news article, Node B can verify Node A's cryptographic attestation and reuse the result in $0$ LLM tokens.
-3. **Byzantine Fault Tolerance**: By gathering signed evaluations from multiple independent nodes and computing **Domain Authority Weighted Medians**, the network isolates rogue or compromised nodes ($N \ge 3f + 1$).
+2. **Duplicative Compute / Token Waste**: If Node A already spent tokens auditing a breaking news article, Node B can verify Node A's cryptographic attestation and reuse the result at zero LLM token cost ([BitTorrent Work-Sharing Savings](/docs/mathematics/formula-reference#formula-bittorrent-savings)).
+3. **Byzantine Fault Tolerance**: By gathering signed evaluations from multiple independent nodes and computing **[Domain-Authority Weighted Medians](/docs/mathematics/formula-reference#formula-weighted-median)**, the network isolates rogue or compromised nodes under the [Byzantine Fault Tolerance Quorum](/docs/mathematics/formula-reference#formula-byzantine-quorum) (3f + 1).
 
 ![Figure 1.1: 13-node Watts-Strogatz peer mesh topology and Byzantine Sybil cartel defense](assets/illustrations/mesh-network.svg)
 
@@ -28,7 +28,7 @@ Centralized truth or fact-checking APIs have fundamental flaws:
 
 ## 2. P2P Gossip Protocol Specification
 
-The Credence Gossip Protocol operates over bidirectional WebSocket transports (`ws://<peer-ip>:8765` or `wss://` over TLS, implemented in `credence/mesh/relay.py` and `credence/mesh/protocol.py`). Nodes organize in a **Watts-Strogatz small-world topology** ($k = 4, \beta = 0.20$), providing high local clustering alongside logarithmic characteristic path lengths ($L = O(\ln N / \ln k)$).
+The Credence Gossip Protocol operates over bidirectional WebSocket transports (`ws://<peer-ip>:8765` or `wss://` over TLS, implemented in `credence/mesh/relay.py` and `credence/mesh/protocol.py`). Nodes organize in a **[Watts-Strogatz small-world topology](/docs/mathematics/formula-reference#formula-watts-strogatz-clustering)** (ring degree 4, rewiring probability 0.20), providing high local clustering alongside logarithmic characteristic path lengths.
 
 ### 2.1 Connection Lifecycle & Signed Envelope Handshake
 
@@ -70,35 +70,35 @@ Every P2P frame is wrapped in a `MeshMessageEnvelope` signed with Ed25519 over R
 ### 2.3 Epidemic Dissemination, Deduplication & Traffic Shaping
 
 To eliminate broadcast storms and Sybil socket floods (`MeshGossipRelay`):
-- **Dual Signature Verification**: Relays verify both the outer `MeshMessageEnvelope` signature (`sender_pubkey`) and the inner `AuditReport` signature (`verify_audit_report`), rejecting peer reports with $>50\%$ ungrounded citations.
+- **Dual Signature Verification**: Relays verify both the outer `MeshMessageEnvelope` signature (`sender_pubkey`) and the inner audit report signature (`verify_audit_report`), rejecting peer reports with >50% ungrounded citations.
 - **LRU Storm Suppression**: Every relay maintains a 10,000-entry `LRUDeduplicator` ring buffer keyed by `message_id`; previously seen envelopes are dropped with zero retransmission.
-- **TTL Hop Bounding**: `gossip_ttl` decrements by 1 at each relay hop (default 3 on `AnnounceAttestationPayload`, up to 6 on origin `broadcast_attestation`); relaying halts at `gossip_ttl == 0`.
-- **Closed-Loop Traffic Shaping (`PeerTrafficClass`)**: Per-peer rolling 1-second windows enforce `FAST_LANE` ($500\text{ msgs/s}$ for $Q_i \ge 0.85$), `STANDARD` ($50\text{ msgs/s}$), `CHOKED` ($1\text{ msg/s}$), and `QUARANTINED` ($0\text{ msgs/s}$), alongside `/24` IPv4 subnet extraction (`extract_ip_subnet`).
+- **TTL Hop Bounding**: `gossip_ttl` decrements by 1 at each relay hop (default 3 on `AnnounceAttestationPayload`, up to 6 on origin `broadcast_attestation`); relaying halts when the hop counter reaches 0.
+- **Closed-Loop Traffic Shaping (`PeerTrafficClass`)**: Per-peer rolling 1-second windows enforce Fast Lane (500 msgs/s for [Node Quality](/docs/mathematics/formula-reference#formula-node-quality) >= 0.85), Standard (50 msgs/s), Choked (1 msg/s), and Quarantined (0 msgs/s) tiers, alongside `/24` IPv4 subnet extraction (`extract_ip_subnet`).
 
 ---
 
-## 3. Node Quality ($Q_i$) & Empirical Expertise ($E_{i, \text{domain}}$)
+## 3. Node Quality & Empirical Subject Expertise
 
-Every peer node is scored continuously by the 5-factor quality rubric (`credence/mesh/quality.py`):
+Every peer node is scored continuously by the [5-Factor Composite Node Quality](/docs/mathematics/formula-reference#formula-node-quality) rubric (`credence/mesh/quality.py`):
 
 $$Q_i = 0.25 U_i + 0.30 C_i + 0.25 G_i + 0.10 T_i + 0.10 K_i$$
 
 Where:
-- $U_i \in [0, 1]$: **Uptime & Latency** — heartbeat delivery ratio scaled by $0.7 + 0.3 \cdot \max(0, 1 - \min(\bar{L}_{\text{ms}}, 1000)/1000)$.
-- $C_i \in [0, 1]$: **Consensus Concordance** — $1 - \bar{\Delta}_{\text{median}} / 50$ against network consensus medians.
-- $G_i \in [0, 1]$: **Quote Grounding Precision** — ratio of verbatim DOM-grounded citations across evaluated findings.
-- $T_i \in \{0, 1\}$: **Taxonomy Catalog Currency** — $1.0$ when `supported_catalog_hashes` match active governance schemas, else $0.0$.
-- $K_i \in [0, 1]$: **Key Longevity & Sybil Damping** — logarithmic maturity $\min(1, \ln(1 + d_{\text{days}}) / \ln(91))$ over a 90-day horizon.
+- **Uptime & Latency (25%)**: Heartbeat delivery ratio scaled by a 1,000 ms latency factor (0.7 base + 0.3 latency bonus).
+- **Consensus Concordance (30%)**: Mean score proximity to network consensus medians (1 minus average deviation divided by 50, prior 0.85).
+- **Quote Grounding Precision (25%)**: [Verbatim Grounding Ratio](/docs/mathematics/formula-reference#formula-grounding-ratio) across evaluated findings (prior 0.90).
+- **Taxonomy Catalog Currency (10%)**: Scores 1.0 when `supported_catalog_hashes` match active governance schemas, else 0.0.
+- **Key Longevity & Sybil Damping (10%)**: Logarithmic key maturity over a 90-day horizon (`ln(1 + days) / ln(91)`, capped at 1.0).
 
-Nodes achieving $Q_i \ge 0.85$ with $U_i \ge 0.80$, $G_i \ge 0.80$, and valid catalog hashes qualify as seed relay candidates (`is_seed_candidate = True`).
+Nodes achieving composite quality >= 0.85 with uptime >= 0.80, grounding >= 0.80, and valid catalog hashes qualify as seed relay candidates (`is_seed_candidate = True`).
 
-### Empirical Subject Authority ($E_{i, \text{domain}}$)
+### Empirical Subject Authority
 
-To prevent credentialist astroturfing, nodes earn subject-specific authority (`credence/subjects/expertise.py`) strictly from observed performance across $\ge 5$ distinct FQDNs:
+To prevent credentialist astroturfing, nodes earn [Empirical Bayes Domain Expertise](/docs/mathematics/formula-reference#formula-empirical-bayes-expertise) (`credence/subjects/expertise.py`) strictly from observed performance across at least 5 distinct FQDNs:
 
 $$E_{i, \text{domain}} = \left(0.40 C_{\text{domain}} + 0.35 G_{\text{domain}} + 0.15 V_{\text{domain}} + 0.10 L_{\text{domain}}\right) \cdot \min\left(1, \sqrt{\frac{n_i}{20}}\right) \cdot 0.5^{\min(5, s_i)}$$
 
-Single-domain farming caps the entropy factor in $V_{\text{domain}}$, while hallucinated citations or sustained divergence pivots increment $s_i$, slashing subject expertise by 50% per incident.
+Single-domain farming caps the volume-diversity factor, while hallucinated citations or sustained divergence pivots trigger [Hallucination & Collusion Slashing Decay](/docs/mathematics/formula-reference#formula-hallucination-slash), halving subject expertise per incident (up to 5 slashes).
 
 ---
 
@@ -106,18 +106,18 @@ Single-domain farming caps the entropy factor in $V_{\text{domain}}$, while hall
 
 All signatures (`credence/identity.py`) are computed over deterministic **RFC 8785 Canonical JSON bytes**:
 1. **Deterministic Serialization**: Dictionary keys sorted lexicographically with zero extraneous whitespace and UTF-8 encoding (`canonical_json_bytes`).
-2. **End-to-End Ed25519 Custody**: Intermediate relays re-sign their outer `MeshMessageEnvelope` hop while preserving the origin evaluator's inner `AuditReport` (`node_pubkey`, `node_signature`) byte-for-byte.
+2. **End-to-End Ed25519 Custody**: Intermediate relays re-sign their outer `MeshMessageEnvelope` hop while preserving the origin evaluator's inner audit report (`node_pubkey`, `node_signature`) byte-for-byte.
 
 ---
 
 ## 5. Domain Authority Weighted Median & The Galileo Rule
 
-When $N$ peers audit the same `content_sha256`, `BayesianConsensusAggregator` (`credence/mesh/consensus.py`) computes each peer's authority weight $B_i = 0.20 Q_i + 0.80 E_{i, \text{domain}}$ and effective attestation weight $W_i = \max(0.01, B_i \cdot c_i \cdot (0.5 + 0.5 g_i))$.
+When multiple peers audit the same `content_sha256`, `BayesianConsensusAggregator` (`credence/mesh/consensus.py`) blends 20% general node quality with 80% empirical subject expertise and scales each peer's vote by confidence and verbatim grounding to compute the [Domain-Authority Weighted Median](/docs/mathematics/formula-reference#formula-weighted-median).
 
-Sorting scores $S_{(1)} \le \dots \le S_{(N)}$, the engine trims non-Galileo outliers with $|S_i - S_{\text{median}}| > 25.0$ ($N \ge 3$) and resolves the **Domain Authority Weighted Median** $S_{(k)}$ satisfying $\sum_{j=1}^{k} W_{(j)} \ge \frac{1}{2} \sum_{i=1}^{N} W_i$, requiring $\ge 66\%$ active band agreement for Byzantine quorum resilience ($N \ge 3f + 1$).
+Sorting peer scores in ascending order, the engine trims non-Galileo outliers diverging by more than 25.0 points from the initial median (when at least 3 peers report) and resolves the weighted median score, requiring >= 66% active band agreement for [Byzantine Fault Tolerance Quorum](/docs/mathematics/formula-reference#formula-byzantine-quorum) resilience.
 
 ### The Galileo Rule Anchor
-If verified authorities ($n_e \ge 25$ across $\ge 5$ FQDNs over $\ge 14$ days, $E_{e, \text{domain}} \ge 0.70$, $G_e \ge 0.80$, and divergence acceleration dampening $D_e > 0.50$) report grounded violations while an ungrounded swarm pulls the weighted median into `CLEAN` ($\le 15.0$), `compute_consensus` elevates the consensus score to the weighted median of the verified evidentiary peers (`galileo_override = True`).
+If verified authorities (at least 25 evaluations across >= 5 FQDNs over >= 14 days, subject expertise >= 0.70, grounding ratio >= 0.80, and divergence acceleration dampening > 0.50) report grounded violations while an ungrounded swarm pulls the weighted median into the Clean band (<= 15.0), [Galileo Rule Override](/docs/mathematics/formula-reference#formula-galileo-override) (`compute_consensus`) elevates the consensus score to the weighted median of the verified evidentiary peers (`galileo_override = True`). Full proofs appear in [The Mathematics of Robust Consensus](../mathematics/robust-consensus-proofs.md).
 
 ---
 
@@ -129,7 +129,7 @@ Volunteer workers (`credence worker`) claim queued jobs over signed lease endpoi
 | :--- | :--- | :--- |
 | **Job Queueing** | `job_id`, `url`, `content_sha256`, `target_quorum` | Registers pending audit target for diverse workers |
 | **Lease Acquisition** | `job_id`, `worker_pubkey`, `model_family`, `lease_expires_at` | Prevents duplicate passes from the same model lineage |
-| **Signed Submission** | `job_id`, `worker_pubkey`, `AuditReport`, `node_signature` | Commits verified pass toward $M \ge 3$ family quorum |
+| **Signed Submission** | `job_id`, `worker_pubkey`, `AuditReport`, `node_signature` | Commits verified pass toward >= 3 model-family quorum |
 
 ---
 
