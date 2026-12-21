@@ -18,7 +18,7 @@ export const NAV_SECTIONS = [
     id: 'start',
     label: 'Start',
     icon: '🚀',
-    desc: 'Orientation, 60-second quickstarts, 14 interactive browser playgrounds, and multi-model portability.',
+    desc: 'Orientation, 60-second quickstarts, interactive browser playgrounds, and multi-model portability.',
     defaultDocId: 'docs/intro',
     categories: [
       'Getting Started',
@@ -36,7 +36,7 @@ export const NAV_SECTIONS = [
     id: 'guides',
     label: 'Guides',
     icon: '🛠️',
-    desc: 'Feature walkthroughs, 15 hands-on tutorials, deployment cookbooks, agentic workflows, and integrations.',
+    desc: 'Feature walkthroughs, hands-on tutorials, deployment cookbooks, agentic workflows, and integrations.',
     defaultDocId: 'docs/walkthroughs/01-auditing-webpages-and-text',
     categories: [
       'Feature Walkthroughs',
@@ -345,6 +345,38 @@ export function setupMobileDrawer() {
       }
     }
   });
+
+  setupBackToTop();
+}
+
+export function setupBackToTop() {
+  if (typeof document === 'undefined' || document.getElementById('back-to-top-btn')) return;
+
+  const btn = document.createElement('button');
+  btn.type = 'button';
+  btn.id = 'back-to-top-btn';
+  btn.className = 'back-to-top-btn';
+  btn.setAttribute('aria-label', 'Back to top');
+  btn.title = 'Back to top';
+  btn.innerHTML = '<span class="back-to-top-icon" aria-hidden="true">↑</span><span class="back-to-top-label">Top</span>';
+  document.body.appendChild(btn);
+
+  const syncVisibility = () => {
+    const show = window.scrollY > 360;
+    btn.classList.toggle('visible', show);
+    btn.setAttribute('aria-hidden', show ? 'false' : 'true');
+    btn.tabIndex = show ? 0 : -1;
+  };
+
+  btn.addEventListener('click', () => {
+    const prefersReduced =
+      typeof window.matchMedia === 'function' &&
+      window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    window.scrollTo({ top: 0, behavior: prefersReduced ? 'auto' : 'smooth' });
+  });
+
+  window.addEventListener('scroll', syncVisibility, { passive: true });
+  syncVisibility();
 }
 
 function getScopedGroups(section) {
@@ -447,6 +479,12 @@ export function renderSidebar(activeId) {
   }
 }
 
+function stripLeadingSectionNumber(text) {
+  const raw = (text || '').trim();
+  const cleaned = raw.replace(/^([^\w\s]+\s+)?\d+(?:\.\d+)*[.):]\s+/, '$1').trim();
+  return cleaned || raw;
+}
+
 export function renderPageOutline() {
   const docContent = document.getElementById('doc-content');
   if (!docContent) return;
@@ -474,7 +512,7 @@ export function renderPageOutline() {
       ${h2Headings
         .map(
           (h) =>
-            `<li><a href="#${escapeHtml(h.id)}" class="page-outline-link">${escapeHtml(h.textContent.trim())}</a></li>`
+            `<li><a href="#${escapeHtml(h.id)}" class="page-outline-link">${escapeHtml(stripLeadingSectionNumber(h.textContent))}</a></li>`
         )
         .join('')}
     </ol>

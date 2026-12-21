@@ -80,11 +80,13 @@ const ROLE_PATHS = [
     level: 'Junior–Mid Engineer',
     desc: 'Audit articles from your terminal, volunteer spare compute, wire CI pull-request gates, and author custom YAML rulebooks.',
     snippetLabel: 'Terminal Audit (CLI)',
-    snippet: `$ credence audit https://example.com/article --full
+    snippet: `$ credence audit https://example.com/news
 
-Verdict: LOW_SUSPICION (24.8) · Grounded Quotes: 2/2 (100%)
-  • SPJ-1.1  Unnamed source claim -> "officials familiar with..."
-  • DEC-1.2  Undisclosed promo    -> "sponsored partner update"`,
+Verdict: LOW_SUSPICION (24.8) · 2/2 quoted
+  • SPJ-1.1  Unnamed source
+    "officials familiar with the deal"
+  • DEC-1.2  Undisclosed promo
+    "sponsored partner update"`,
     links: [
       { id: 'docs/walkthroughs/01-auditing-webpages-and-text', label: 'Auditing Webpages & Text' },
       { id: 'docs/quickstart-worker', label: 'Volunteer Worker Quickstart' },
@@ -103,7 +105,8 @@ Verdict: LOW_SUSPICION (24.8) · Grounded Quotes: 2/2 (100%)
     snippet: `$ git clone https://github.com/artibyrd/credence
 $ docker compose up -d
 $ credence germinate --burst 3
-✓ Ed25519 keypair minted · Peer mesh active`,
+
+✓ Ed25519 key minted · Mesh peering active`,
     links: [
       { id: 'docs/quickstart-node', label: 'Sovereign Node Quickstart' },
       { id: 'docs/operations/deployment-prerequisites', label: 'Deployment Prerequisites' },
@@ -120,9 +123,9 @@ $ credence germinate --burst 3
     desc: 'Inspect live scoring equations, multi-node consensus proofs, adversarial threat matrices, and The Invariant Bible.',
     snippetLabel: 'Live Scoring & Consensus Formulas',
     snippet: `S_cal  = 100 · (1 - e^(-S_raw / 12.0))
-G      = C_grounded / C_total            (target 1.00)
-H_pen  = H_norm · (1 - C_top3) · MATTR   (< 0.30 flags astroturf)
-Quorum : N >= 3f + 1                     (Byzantine tolerance)`,
+G      = C_grounded / C_total   # target 1.00
+H_pen  = H_norm · (1 - C_top3) · MATTR
+Quorum : N >= 3f + 1            # BFT bound`,
     links: [
       { id: 'docs/mathematics/formula-reference', label: 'Canonical Formula Reference' },
       { id: 'docs/protocols/scoring', label: 'Scoring & Saturation Math' },
