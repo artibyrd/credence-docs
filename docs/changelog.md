@@ -2,12 +2,24 @@
 title: Release Changelog
 description: Version history, release notes, and milestone accomplishments across the Credence network.
 since_version: v1.0.0
-verified_version: v2.34.4
+verified_version: v2.34.5
 last_verified: 2026-12-21
 last_edited: 2026-12-21
 ---
 
 # Release Changelog
+
+## [2.34.5] - 2026-12-21
+
+### Fixed
+- **Initial-Paint Scroll Reset in Docs Loader (`credence-docs/modules/doc-loader.js`)**:
+  - Moved `window.scrollTo(0, 0)` to run immediately upon rendering Markdown DOM (before async `assets/attestations.json` binding) so early-scrolling readers are never snapped back to the top when badge receipts resolve.
+
+### Added
+- **Shift-Left Docs Portal UI Regression Gate (`credence/tests/governance/test_web.py`)**:
+  - Added hermetic loopback Playwright gate asserting zero horizontal overflow at `390×844` across the Homepage Hub, Playgrounds Hub, and articles; `scrollWidth <= clientWidth` across all four desktop Launchpad code panels; zero duplicate leading numbers in `.page-outline-link`; and working `#back-to-top-btn` scroll-reveal and click-to-top behavior.
+- **Docs Verification Skill Guardrails (`credence-agent/skills/docs-verification/SKILL.md`)**:
+  - Documented the `formatters.js` currency-pair `$X ... $Y` math-swallow hazard and the zero-hardcoded-doc-count rule for landing copy.
 
 ## [2.34.4] - 2026-12-21
 
