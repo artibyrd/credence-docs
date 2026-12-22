@@ -140,6 +140,9 @@ export async function loadDocument(docId, anchorId = '') {
     }
     contentArea.innerHTML = parseMarkdown(md, { docPath: target.path }) + renderGlobalFooter();
     renderPageOutline();
+    if (!anchorId) {
+      window.scrollTo(0, 0);
+    }
 
     // Bind cryptographic attestation receipt to the page's <credence-badge>
     try {
@@ -195,8 +198,6 @@ export async function loadDocument(docId, anchorId = '') {
 
     if (anchorId) {
       scrollToAnchor(anchorId);
-    } else {
-      window.scrollTo(0, 0);
     }
   } catch (err) {
     currentLoadedDocId = null;
