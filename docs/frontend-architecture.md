@@ -3,9 +3,9 @@ title: Zero-Build Web Architecture
 description: Architectural decisions, W3C WebCrypto in-browser verification, and zero
   supply-chain attack surface.
 since_version: v1.0.0
-verified_version: v2.34.3
-last_verified: 2026-12-21
-last_edited: 2026-12-21
+verified_version: v2.35.0
+last_verified: 2026-12-31
+last_edited: 2026-12-31
 ---
 
 # Zero-Build Web Architecture
@@ -25,9 +25,10 @@ This document records the architectural decisions and invariants governing the p
 ## 2. In-Browser Trustless Verification via WebCrypto
 
 When an auditor or reader inspects a report at `https://credence.report/viewer.html`:
-1. The browser retrieves the raw signed `AuditReport` JSON.
+1. The browser loads `./reports.json` first for immediate routing and verification without blocking on live backend latency, while refreshing `/api/reports?limit=50` asynchronously under a 2.5 s `AbortController` timeout.
 2. The browser executes native in-browser cryptographic verification via `window.crypto.subtle.verify(...)` using the author's public Ed25519 key.
 3. The reader achieves **true trustless client-side verification** without trusting the web hosting server or loading third-party crypto scripts.
+4. Operator controls at `admin.credence.run` run out of the extracted zero-`innerHTML` ES module `web/assets/pages/admin-init.js` using safe DOM builders from `dom-safety.js`, dynamic backend daemon hydration, and `POST /api/db/export-pack`.
 
 ---
 

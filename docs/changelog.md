@@ -2,12 +2,39 @@
 title: Release Changelog
 description: Version history, release notes, and milestone accomplishments across the Credence network.
 since_version: v1.0.0
-verified_version: v2.34.5
-last_verified: 2026-12-21
-last_edited: 2026-12-21
+verified_version: v2.35.0
+last_verified: 2026-12-31
+last_edited: 2026-12-31
 ---
 
 # Release Changelog
+
+## [2.35.0] - 2026-12-31
+
+### Security
+- **Operator-Gated Mesh Ingestion & Quorum Protection (`P0-NEW-1`, `credence`)**:
+  - Required operator authentication (`_check_admin_auth`) on `POST /api/mesh/submit`, `/api/mesh/submit-attestation`, and `/api/mesh/submit-batch`, directing anonymous volunteer nodes to the quorum-enforced mempool (`/api/queue/claim` -> `/api/queue/submit`). Enforced `validate_violation_safety`, score/band consistency, `audited_at` skew bounds (`+5 min` / `-365 d`), canonical `evaluation_method` allowlisting, and `MAX_MESH_BATCH_SIZE = 50`.
+  - Added `MESH_UNVERIFIED_CONTRIBUTOR_METHOD` to `NON_AUTHORITATIVE_AUDIT_METHODS`, updated CLI and MCP mesh clients to forward `CREDENCE_ADMIN_API_KEY`, and removed the hardcoded `"inmaricopa"` feed fallback from `cli/commands/mesh.py`.
+- **Fail-Closed Cloud Scheduler OIDC Auth on `/cron/boredom` (`P0-NEW-2`, `credence`)**:
+  - Implemented RS256 Google OIDC JWT verification (`verify_google_oidc_jwt` with JWKS TTL/cooldown caching and multi-audience `CREDENCE_CRON_AUDIENCE` allowlist) alongside `_check_cron_or_admin_auth`, and restricted `/cron/boredom` to `POST`/`OPTIONS` only.
+- **Fail-Closed Publisher SVG Badges (`P0-NEW-3`, `credence`)**:
+  - Replaced the legacy `85% CLEAN` default on `GET /api/badge/publisher/{domain}` with exact normalized SQLite publisher lookups that fail closed to a grey `UNAUDITED` SVG badge when zero public audits exist.
+- **REST Route, Database & Admin Cockpit Hardening (`P1-1`, `P1-3`, `P1-6`, `credence`, `credence-docs`)**:
+  - Restricted `/api/db/export-pack` and six state-mutating endpoints (`/api/cost/budget`, `/api/audit`, `/api/germinate`, `/api/roots/expand`, `/api/boredom/cycle`, `/api/feeds/sentinel`) to `POST`/`OPTIONS`, gated `/api/db/export-pack` and `/api/domain/appeal/{domain}` behind operator auth, bounded `/api/db/restore` to `CREDENCE_BACKUP_DIR`, made `GET /api/domain/reputation/{domain}` strictly read-only, and added `400` validation guards for malformed query parameters.
+  - Extracted inline script from `admin.credence.run/index.html` into zero-`innerHTML` `web/assets/pages/admin-init.js` (484 LOC), removed hardcoded tenant strings and stale `Gemini 3.7` labels, wired dynamic daemon/node/cache hydration, enforced `if (!res.ok)` error handling, and switched export-pack to `POST`.
+  - Wrapped restored inline HTML tags with `sanitizeHtml(...)` in `credence-docs/modules/formatters.js` and applied `CSS.escape(...)` to anchor queries in `credence-docs/modules/doc-loader.js`.
+
+### Performance
+- **Bounded Production SQL Queries & Non-Blocking Viewer Hydration (`P0-NEW-4`, `credence`)**:
+  - Added `index=True` and idempotent `CREATE INDEX IF NOT EXISTS` hooks in `init_db()` for `feeditem(discovered_at)`, `feeditem(processing_status)`, and `audit(evaluation_method)`.
+  - Replaced full-table ORM hydration with SQL `ROW_NUMBER()` deduplicated `LIMIT`, `COUNT(*)`, `CASE`, and `GROUP BY` aggregations across `audits.py`, `merit.py`, `topology.py`, and `stats.py`.
+  - Updated `viewer.html` (`viewer-catalog.js`, `viewer-init.js`) to render and verify `./reports.json` immediately while merging `/api/reports?limit=50` asynchronously under a 2.5 s `AbortController` timeout.
+
+### Fixed
+- **Honest Telemetry, Real Feed Eviction & N3 Infra Wiring (`P1-2`, `P1-4`, `P1-5`, `credence`)**:
+  - Removed fabricated `"Science & Health"` weather rows, hardcoded `145.0 ms` / `413.8 evals/min` stats, hardcoded peer count floors, and synthetic `00..00` leaderboard rows.
+  - Hydrated real `AuditReport` inputs in `feeds/sifter.py:run_sifting_cycle` so low-quality feeds (`F_j < 0.40`) genuinely evict to quarantine.
+  - Declared `credence-edge-origin-secret` in Terraform (`secret_manager.tf`, `cloud_run.tf`) and wired conditional Cloud Run mounting alongside `CREDENCE_CRON_SERVICE_ACCOUNT_EMAIL` and `CREDENCE_CRON_AUDIENCE` in `deploy-dev.yml` and `deploy-backend.yml`.
 
 ## [2.34.5] - 2026-12-21
 
