@@ -28,11 +28,16 @@ export function scrollToAnchor(anchorId) {
   const cleanId = anchorId.replace(/^#/, '').trim();
   if (!cleanId) return;
 
+  const escapedId =
+    typeof CSS !== 'undefined' && typeof CSS.escape === 'function'
+      ? CSS.escape(cleanId)
+      : cleanId.replace(/([^\w-])/g, '\\$1');
+
   function findAndScroll(attemptsLeft) {
     const el =
       document.getElementById(cleanId) ||
-      document.querySelector(`[name="${cleanId}"]`) ||
-      document.querySelector(`a[id="${cleanId}"]`) ||
+      document.querySelector(`[name="${escapedId}"]`) ||
+      document.querySelector(`a[id="${escapedId}"]`) ||
       document.getElementById('inv-' + cleanId.replace(/^inv-/, '')) ||
       document.getElementById('invariant-' + cleanId.replace(/^inv-/, '')) ||
       document.getElementById(cleanId.replace(/^inv-/, ''));
@@ -40,9 +45,13 @@ export function scrollToAnchor(anchorId) {
     if (el) {
       const card = el.closest ? el.closest('.invariant-card') : el.classList.contains('invariant-card') ? el : null;
       if (card && card.style.display === 'none') {
-        const scope = card.getAttribute('data-scope');
+        const scope = card.getAttribute('data-scope') || '';
+        const escapedScope =
+          typeof CSS !== 'undefined' && typeof CSS.escape === 'function'
+            ? CSS.escape(scope)
+            : scope.replace(/([^\w-])/g, '\\$1');
         const scopeBtn =
-          document.querySelector(`.invariant-scope-filter-bar .scope-btn[data-scope-filter="${scope}"]`) ||
+          document.querySelector(`.invariant-scope-filter-bar .scope-btn[data-scope-filter="${escapedScope}"]`) ||
           document.querySelector('.invariant-scope-filter-bar .scope-btn[data-scope-filter="all"]');
         if (scopeBtn) scopeBtn.click();
         else card.style.display = '';
