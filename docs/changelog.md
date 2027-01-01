@@ -2,12 +2,25 @@
 title: Release Changelog
 description: Version history, release notes, and milestone accomplishments across the Credence network.
 since_version: v1.0.0
-verified_version: v2.35.1
+verified_version: v2.35.2
 last_verified: 2027-01-01
 last_edited: 2027-01-01
 ---
 
 # Release Changelog
+
+## [2.35.2] - 2027-01-01
+
+### Security
+- **Trust-Anchored Mempool Quorum & Anti-Pre-Stuffing Defense (`P0-S2-1`, `credence`)**:
+  - Added `CREDENCE_TRUSTED_WORKER_PUBKEYS` and `credence/server/api/queue_trust.py` to require at least one sovereign trust anchor (authenticated operator submission, allowlisted/node/Genesis Ed25519 key, or graduated veteran volunteer with at least 5 concordant finalized rounds, quality score at least 0.75, and zero slashes or grounding rejections) before a mempool job can finalize consensus.
+  - Kept unanchored Sybil quorums provisional (`is_consensus_ready=False`, `awaiting_trust_anchor=True`, zero materialized `Audit` rows, zero telemetry/graduation accrual) and required `trust_anchored: true` on cached `AuditJob` verdicts served by `credence_check_url`.
+  - Computed authoritative consensus strictly across trust-anchored participants, added `MEMPOOL_UNANCHORED_PROVISIONAL_METHOD` (`worker_unanchored_provisional`) to `NON_AUTHORITATIVE_AUDIT_METHODS` so unanchored newcomer smears never reach `/api/reports` or badges, immediately slashed severe unanchored outliers (deviation >= 40.0), added anti-lockout claim/submit rescue for trusted workers, bounded unanchored staging per job, and enforced a 60/min per-IP claim rate limit for unanchored callers.
+- **Bounded `credence_verify_and_anchor` Storage & Rate Limit (`P1`, `credence`)**:
+  - Enforced `MAX_ANCHOR_VIOLATIONS = 100` (`status="rejected"`) and a 20/min per-IP sliding-window rate limit (`status="rate_limited"`) for unauthenticated remote HTTP callers on `credence_verify_and_anchor`.
+
+### Documentation
+- Updated `docs/protocols/open-epistemic-mempool.md` and `docs/protocols/fastmcp.md` to document trust-anchored quorum finalization, anti-lockout rescue, unanchored provisional isolation, and `credence_verify_and_anchor` violation and rate limits.
 
 ## [2.35.1] - 2027-01-01
 

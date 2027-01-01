@@ -2,9 +2,9 @@
 title: "Protocol: The Open Epistemic Mempool Queue & Multi-Model Consensus"
 description: "Architectural specification of the decentralized audit job queue, atomic lease state machine, multi-model Bayesian consensus quorum, and the Galileo Rule."
 since_version: "v2.22.0"
-verified_version: v2.34.3
-last_verified: 2026-12-21
-last_edited: 2026-12-21
+verified_version: v2.35.2
+last_verified: 2027-01-01
+last_edited: 2027-01-01
 ---
 
 # Protocol: The Open Epistemic Mempool Queue & Multi-Model Consensus
@@ -35,7 +35,8 @@ Every evaluation request moves through a formal 4-state lifecycle:
    - **Priority 1 (FastMCP / In-Chat)**: 15-second lease window.
    - **Priority 2+ (Feeds / Daemons)**: 180-second lease window.
 3. **completed**:
-   Sufficient distinct model families have submitted valid reports (completed families >= target quorum). The Bayesian consensus engine synthesizes the final attestation and notifies listeners.
+   Sufficient distinct model families have submitted valid reports (completed families >= target quorum) **and** at least one participating submission is a **trust anchor**. The Bayesian consensus engine synthesizes the authoritative verdict strictly from trust-anchored participants, stamps `trust_anchored: true`, materializes public audits, and notifies listeners.
+   - If anonymous newcomers satisfy the diversity count without any trust anchor, the job stays `pending` (`is_consensus_ready=False`, `awaiting_trust_anchor=True`) with zero materialized public `Audit` rows and zero worker graduation credit until a trust anchor joins.
 4. **abandoned / expired**:
    If a worker fails to submit within its lease window, the lease expires. When all active leases for a job expire without fulfilling the quorum, the job reverts to pending.
 
@@ -44,7 +45,9 @@ Every evaluation request moves through a formal 4-state lifecycle:
 ## 3. Quorum Diversity & Multi-Model Allocation
 
 To guarantee epistemic diversity and prevent sybil attacks:
-- **No Duplicate Family Work**: A single model family (e.g., `google/gemini`) can only claim and submit once per job. Secondary workers using the same family are assigned different jobs.
+- **No Duplicate Family Work**: A single model family (e.g., `google/gemini`) can only claim and submit once per job among peer workers. Secondary workers using the same family are assigned different jobs.
+- **Trust-Anchored Finalization & Anti-Lockout Rescue**: A job qualifies as a trust-anchored consensus only when at least one participant is an authenticated operator submission, a sovereign key (`CREDENCE_TRUSTED_WORKER_PUBKEYS`, the node's own Ed25519 identity, or the Genesis key), or a graduated veteran volunteer (at least 5 concordant finalized evaluations, quality score >= 0.75, mean deviation <= 15.0, and zero slashes or grounding rejections). To stop pre-stuffing lockouts, unanchored staged/leased passes per job are capped at the effective quorum, and a trust-anchored worker can always claim and submit to an awaiting-anchor job even if unanchored newcomers already filled quorum or claimed its model family.
+- **Provisional Isolation of Unanchored Newcomers**: Authoritative consensus runs strictly over trust-anchored participants so pre-stuffed Sybil smears cannot outvote a trusted anchor. Unanchored newcomer rows materialize under `worker_unanchored_provisional` (excluded by `NON_AUTHORITATIVE_AUDIT_METHODS` from public reports and badges) while still scoring their deviation against the authoritative median—allowing honest volunteers to graduate and immediately slashing severe unanchored outliers (deviation >= 40.0).
 - **Concurrent Cross-Model Evaluation**: Workers from different families (e.g., `google/gemini`, `anthropic/claude`, `deepseek/deepseek`, `meta/llama`) evaluate the exact same job in parallel.
 - **Client Affinity Targeting**: Clients running FastMCP IDE sessions can specify an affinity tag (`client_affinity="fastmcp-ide-session"`), routing priority jobs directly to their local or preferred workers while maintaining open fallback.
 
@@ -75,7 +78,8 @@ To prevent weaponization by fresh Sybils or compromised veteran nodes executing 
 
 | Attack Vector | Defense Mechanism | Rule |
 | :--- | :--- | :--- |
-| **Sybil Lease Exhaustion** | Ed25519 PoP (`claim_timestamp` + `claim_signature`, 300s window); max 3 leases/pubkey (`HTTP 429`). | Vector 7 |
+| **Sybil Lease Exhaustion** | Ed25519 PoP (`claim_timestamp` + `claim_signature`, 300s window); max 3 leases/pubkey and 60 claims/min/IP for unanchored callers (`HTTP 429`). | Vector 7 |
+| **Anonymous Sybil Quorum & Pre-Stuffing Smear** | Trust-anchored finalization gate, authoritative weighting over trusted anchors only, `worker_unanchored_provisional` isolation, anti-lockout claim rescue, and immediate slashing of severe unanchored outliers. | P0-S2-1 |
 | **Model Slug Injection** | Strict slug regex and server-side canonical family derivation (`resolve_model_family`). | Vector 9 & 10 |
 | **Untrusted Enqueue Poisoning** | Public `http(s)://` enqueues ignore caller prose; SSRF-safe 10 MB-capped fastpath fetch. | Vector 1 & 3 |
 | **Hallucinated Quotes** | Fail-closed G = 1.00 check; failures return HTTP 422 and slash worker quality. | Vector 4 & 8 |
