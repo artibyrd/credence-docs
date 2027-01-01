@@ -18,7 +18,7 @@ export function sanitizeHtml(htmlStr) {
   if (typeof htmlStr !== 'string') return '';
   // 1. Strip dangerous tags entirely (script, iframe, object, embed, applet, base, form)
   let clean = htmlStr.replace(/<\s*(script|iframe|object|embed|applet|base|form)\b[^>]*>[\s\S]*?<\/\s*\1\s*>/gi, '');
-  clean = clean.replace(/<\s*(script|iframe|object|embed|applet|base|form)\b[^>]*\/?>/gi, '');
+  clean = clean.replace(/<\s*\/?\s*(script|iframe|object|embed|applet|base|form)\b[^>]*\/?>/gi, '');
   // 2. Strip inline JavaScript event handlers (onerror, onload, onclick, etc.)
   clean = clean.replace(/\s+on[a-zA-Z]+\s*=\s*(?:"[^"]*"|'[^']*'|[^\s>]+)/gi, '');
   // 3. Neutralize javascript: and data:text/html URIs
@@ -268,6 +268,9 @@ export function formatInline(text) {
     return `__CODE_SPAN_${codeSpans.length - 1}__`;
   });
 
+  // Strip paired dangerous HTML blocks before masking inline tags (code spans remain safely masked)
+  masked = masked.replace(/<\s*(script|iframe|object|embed|applet|base|form)\b[^>]*>[\s\S]*?<\/\s*\1\s*>/gi, '');
+
   // Mask safe inline HTML tags so author-supplied HTML tags (a, span, code, mark, etc.) are preserved
   const htmlTags = [];
   masked = masked.replace(/<(\/?[a-zA-Z][a-zA-Z0-9]*(\s+[^>]*)?\/?)>/g, (tag) => {
@@ -277,9 +280,9 @@ export function formatInline(text) {
 
   let res = escapeHtml(masked);
 
-  // Restore safe HTML tags
+  // Restore safe HTML tags wrapped with sanitizeHtml() to strip unsafe tags, event handlers, and javascript: URIs
   res = res.replace(/__SAFE_HTML_TAG_(\d+)__/g, (m, idx) => {
-    return htmlTags[parseInt(idx, 10)];
+    return sanitizeHtml(htmlTags[parseInt(idx, 10)]);
   });
 
   // Parenthetical math \(...\)

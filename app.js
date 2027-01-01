@@ -4,7 +4,7 @@
  */
 
 // Canonical ecosystem version
-export const CURRENT_ECOSYSTEM_VERSION = 'v2.34.5';
+export const CURRENT_ECOSYSTEM_VERSION = 'v2.35.0';
 
 // Navigation structure and complete catalog
 export const DOCS_REGISTRY = [

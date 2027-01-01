@@ -3,9 +3,9 @@ title: Cloud Run Deployment & Dual-Tier Monitoring Guide
 description: Deploying to Google Cloud Run with Terraform, $15/mo budget cap, scale-to-zero
   compute, Workload Identity Federation, and automated CI/CD.
 since_version: v1.8.0
-verified_version: v2.34.3
-last_verified: 2026-12-21
-last_edited: 2026-12-21
+verified_version: v2.35.0
+last_verified: 2026-12-31
+last_edited: 2026-12-31
 ---
 
 # Cloud Run Deployment & Dual-Tier Monitoring Guide
@@ -235,9 +235,10 @@ In serverless scale-to-zero compute topologies (`min_instance_count = 0`), conta
 
 1. **Pre-Boot Restore Hook**: Before `init_db()` runs on container startup, the server checks if the local SQLite database exists. If empty or fresh, it downloads `gs://<PROJECT_ID>-seeds-nexus/backups/credence_latest.db.gz` (with fallback to the newest timestamped archive), validates SQLite PRAGMA integrity, and hydrates the database in <200 ms.
 2. **Dual-Pointer Cloud Uploads**: Backups simultaneously push the immutable timestamped snapshot (credence_YYYYMMDD_HHMMSS.db.gz) and the latest pointer (credence_latest.db.gz) along with their Ed25519-signed RFC 8785 manifests.
-3. **Heartbeat & Event-Driven Sync**: Autonomous Epistemic Boredom cycles (`/cron/boredom`), feed sifter passes, and manual audits automatically create and upload asynchronous snapshots.
-4. **Graceful Scale-to-Zero Shutdown**: During container scale-down (SIGTERM), the server flushes the SQLite WAL and awaits cloud snapshot completion before process termination.
-5. **Least-Privilege Storage IAM**: The runtime service account (credence-cloud-run-sa) requires `roles/storage.objectAdmin` on the seeds/backups bucket, while maintaining read-only isolation across other cloud infrastructure.
+3. **Heartbeat & Event-Driven Sync**: Autonomous Epistemic Boredom cycles (`POST /cron/boredom`, fail-closed behind Google Cloud Scheduler RS256 OIDC JWT verification via `CREDENCE_CRON_SERVICE_ACCOUNT_EMAIL` + `CREDENCE_CRON_AUDIENCE` or operator auth), feed sifter passes, and manual audits automatically create and upload asynchronous snapshots.
+4. **Edge-to-Origin Rate-Limit Authentication**: Cloud Run workflows (`deploy-dev.yml`, `deploy-backend.yml`) conditionally mount `CREDENCE_EDGE_ORIGIN_SECRET` from GCP Secret Manager (`credence-edge-origin-secret`) whenever provisioned, authenticating `X-Credence-Edge-Auth` headers from the Cloudflare edge worker.
+5. **Graceful Scale-to-Zero Shutdown**: During container scale-down (SIGTERM), the server flushes the SQLite WAL and awaits cloud snapshot completion before process termination.
+6. **Least-Privilege Storage IAM**: The runtime service account (credence-cloud-run-sa) requires `roles/storage.objectAdmin` on the seeds/backups bucket, while maintaining read-only isolation across other cloud infrastructure.
 
 ---
 

@@ -2,11 +2,11 @@
 title: 'Technical Blueprint: Decentralized Local Evaluator & Egalitarian Mesh Ingestion'
 description: Zero-privilege public mesh submission, RFC 8785 Ed25519 attestation proofs, and 5-factor adversarial defense gate.
 since_version: v2.18.0
-verified_version: v2.34.3
-last_verified: 2026-12-21
+verified_version: v2.35.0
+last_verified: 2026-12-31
 sidebar:
   order: 22
-last_edited: 2026-12-21
+last_edited: 2026-12-31
 ---
 
 # Technical Blueprint: Decentralized Local Evaluator & Egalitarian Mesh Ingestion
@@ -23,18 +23,18 @@ Prior to `v2.18.0`, mesh nodes required pre-shared API keys to accept attestatio
 
 | Contributor Category | Ingestion Endpoint | Authentication | Verification Mechanism |
 | :--- | :--- | :--- | :--- |
-| **Hosted Node Operator** | `POST /api/mesh/submit-attestation` | Zero Auth | RFC 8785 Ed25519 Proof + [G = 1.00](/docs/mathematics/formula-reference#formula-grounding-ratio) DOM Grounding |
-| **Ephemeral Contributor** | `POST /api/mesh/submit-attestation` | Zero Auth | RFC 8785 Ed25519 Proof + [G = 1.00](/docs/mathematics/formula-reference#formula-grounding-ratio) DOM Grounding |
-| **Batch Research Ingest** | `POST /api/mesh/submit-batch` | Zero Auth | Batch Signature Validation + Entropy Floor |
+| **Hosted Node Operator (Direct Write)** | `POST /api/mesh/submit-attestation` | `CREDENCE_ADMIN_API_KEY` | Operator Auth + RFC 8785 Ed25519 Proof + Score/Timestamp/XSS Guards |
+| **Batch Research Ingest (Operator)** | `POST /api/mesh/submit-batch` | `CREDENCE_ADMIN_API_KEY` | Operator Auth + Batch Cap (50) + Signature Validation + Entropy Floor |
+| **Ephemeral Volunteer Contributor** | `POST /api/queue/claim` -> `/api/queue/submit` | Zero Auth (PoP Lease) | Multi-Family Quorum (>= 3) + Server Snapshot + [G = 1.00](/docs/mathematics/formula-reference#formula-grounding-ratio) DOM Grounding |
 | **Node Admin Operations** | `POST /api/admin/node-role` | `CREDENCE_ADMIN_API_KEY` | Bearer Token Auth (Gated for Infra / Budget) |
 
-As shown in the matrix above, node operators and ephemeral community contributors share the **exact same public ingestion gate**. Admin API keys are reserved strictly for node infrastructure management (adjusting token spend, secret rotation, and role configuration).
+As shown in the matrix above, since `v2.35.0`, direct SQLite attestation writes (`/api/mesh/submit*`) are gated behind operator authentication (`CREDENCE_ADMIN_API_KEY`), while anonymous community volunteers contribute through the quorum-enforced [Open Epistemic Mempool](../protocols/open-epistemic-mempool.md) (`/api/queue/claim` -> `/api/queue/submit`).
 
 ---
 
 ## 2. The 5-Factor Defensive Ingestion Gate
 
-Because public ingestion endpoints (`POST /api/mesh/submit-attestation` and `POST /api/mesh/submit-batch`) are open and unauthenticated, nodes defend their storage and compute against Sybil attacks and data poisoning using a five-stage defense pipeline:
+Even for authenticated operator submissions on `POST /api/mesh/submit-attestation` and `POST /api/mesh/submit-batch` (capped at 50 reports per batch), nodes defend storage and public corpus integrity using a five-stage verification pipeline (and untrusted remote anchors remain excluded from public reads via `NON_AUTHORITATIVE_AUDIT_METHODS`):
 
 ### Factor 1: RFC 8785 Canonical JSON & Ed25519 Integrity ([`inv-canonical-json-ed25519`](/docs/invariants#inv-canonical-json-ed25519))
 Every submitted attestation must contain a valid Ed25519 signature computed over the RFC 8785 canonical bytes of the report payload:

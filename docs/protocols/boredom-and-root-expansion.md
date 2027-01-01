@@ -2,11 +2,11 @@
 title: 'Epistemic Protocol Specification: Boredom Engine & Root Expansion (EPEP-16)'
 description: Opportunistic token consumption, idle headroom exploration, citation crawl graph expansion, and candidate seed discovery.
 since_version: v1.13.0
-verified_version: v2.34.3
-last_verified: 2026-12-21
+verified_version: v2.35.0
+last_verified: 2026-12-31
 sidebar:
   order: 9
-last_edited: 2026-12-21
+last_edited: 2026-12-31
 ---
 
 # Epistemic Protocol Specification: Boredom Engine & Root Expansion (EPEP-16)
@@ -73,7 +73,7 @@ A candidate domain is promoted to ROOT_SEED_CANDIDATE when:
 ```
 GET  /api/boredom/status          # Returns active headroom, state, and crawl queue
 POST /api/boredom/cycle           # Triggers single exploratory crawl cycle (admin-gated)
-POST /cron/boredom                # Scheduled Cloud Scheduler boredom heartbeat
+POST /cron/boredom                # Scheduled Cloud Scheduler boredom heartbeat (POST-only; Google OIDC JWT or admin-gated)
 GET  /api/roots/candidates        # Lists active root seed candidate domains
 GET  /api/roots/tree              # Returns trust anchor root hierarchy
 POST /api/roots/expand            # Triggers root expansion from high-grounding audits
