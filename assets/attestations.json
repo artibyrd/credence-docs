@@ -375,14 +375,14 @@
   },
   "docs/changelog.md": {
     "origin_url": "https://docs.credence.run#changelog",
-    "content_sha256": "sha256:8f7689630677679a3e5c599c2f33d8985e7e99de8649e0bec266b31f41cf06ff",
+    "content_sha256": "sha256:defe516ede44da2b47a97824c9345138c3cc80f2ccabfbdd28555b4662c9e5dd",
     "simhash_64": "0x1fc50dd8696766f8",
-    "audited_at": "2026-12-31T19:48:23.887107+00:00",
+    "audited_at": "2027-01-01T12:14:13.157469+00:00",
     "suspicion_score": 0.0,
     "classification": "PRISTINE",
     "node_pubkey": "9580dc91601992b33e3fd76718fcf94a69c76bf233b634221a9ae2ee59974cd0",
-    "node_signature": "48ac6096b567e1d09d883caaec5b85479b3671a88e624018ac3105a113d86af7889c6428fa39eb30d510b424ebc053fd5cb4c47064b4c74e4f33028406410202",
-    "verified_version": "v2.35.0"
+    "node_signature": "74c75d8cd70d367129d5506393e9d1ef4d7528b533de8492126072df94f6d33543894bc89427f4ced8436ec7d629ca1b666fc1a24dc7b8815b54269557dd3f08",
+    "verified_version": "v2.35.1"
   },
   "docs/cookbooks/agentic-epistemic-brake.md": {
     "origin_url": "https://docs.credence.run#agentic-epistemic-brake",
