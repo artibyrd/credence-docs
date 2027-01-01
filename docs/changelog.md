@@ -2,12 +2,24 @@
 title: Release Changelog
 description: Version history, release notes, and milestone accomplishments across the Credence network.
 since_version: v1.0.0
-verified_version: v2.35.2
+verified_version: v2.35.3
 last_verified: 2027-01-01
 last_edited: 2027-01-01
 ---
 
 # Release Changelog
+
+## [2.35.3] - 2027-01-01
+
+### Changed
+- **Release Tooling & PR Automation Hardening (`credence`, `credence-agent`)**:
+  - Normalized optional leading `v` prefixes with strict semver validation across `just sync-version`, `just git-tag`, `just tag-push`, and `just release`, demoting the manual bare-semver warning out of `credence-agent/overrides/release-lifecycle.md` into Tier 2 tests.
+  - Added `just tag-push <version>` for sandbox-split topological tag pushes (`credence-docs` -> `credence-agent` -> `credence`).
+  - Added optional `--body-file` support and out-of-repo `tempfile` handling to `credence-agent/scripts/manage_pr.py` and `just pr-create` / `just pr-update`, and updated the stale `FastAPI` plane label to `Starlette`.
+
+### Fixed
+- **Cross-Tier Offline Test Isolation & Zero-Key UX Test Parity (`credence`)**:
+  - Scrubbed `_AMBIENT_SECURITY_VARS` and `CREDENCE_TRUSTED_WORKER_PUBKEYS` across all non-`e2e` pytest tiers (`unit` and offline `integration`) in `tests/conftest.py` and updated `tests/integration/test_zero_key_ux.py` to assert the versioned `HEURISTIC_ENGINE_VERSION` method string.
 
 ## [2.35.2] - 2027-01-01
 
