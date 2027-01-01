@@ -375,14 +375,14 @@
   },
   "docs/changelog.md": {
     "origin_url": "https://docs.credence.run#changelog",
-    "content_sha256": "sha256:defe516ede44da2b47a97824c9345138c3cc80f2ccabfbdd28555b4662c9e5dd",
+    "content_sha256": "sha256:6255c1d7a8d543bdc9b51bf5968ce94a9ce65267c97d29a49a440d22b7a5790b",
     "simhash_64": "0x1fc50dd8696766f8",
-    "audited_at": "2027-01-01T12:14:13.157469+00:00",
+    "audited_at": "2027-01-01T13:42:16.402035+00:00",
     "suspicion_score": 0.0,
     "classification": "PRISTINE",
     "node_pubkey": "9580dc91601992b33e3fd76718fcf94a69c76bf233b634221a9ae2ee59974cd0",
-    "node_signature": "74c75d8cd70d367129d5506393e9d1ef4d7528b533de8492126072df94f6d33543894bc89427f4ced8436ec7d629ca1b666fc1a24dc7b8815b54269557dd3f08",
-    "verified_version": "v2.35.1"
+    "node_signature": "2260bbb8ec4897da1a81424a1bc558f12a0a9821545810736a9308843c498ef0c11f1d339af360090ce7bbf33240e27ef9f42431425d1a49a3414e0f16d4530d",
+    "verified_version": "v2.35.2"
   },
   "docs/cookbooks/agentic-epistemic-brake.md": {
     "origin_url": "https://docs.credence.run#agentic-epistemic-brake",
@@ -1101,14 +1101,14 @@
   },
   "docs/protocols/fastmcp.md": {
     "origin_url": "https://docs.credence.run#fastmcp",
-    "content_sha256": "sha256:4489046f0fe609e37a7154eb348524e3545b7b7f1b4131a7556352052a88f5b9",
-    "simhash_64": "0x81e39d88e4066738",
-    "audited_at": "2026-12-21T19:07:27.226748+00:00",
+    "content_sha256": "sha256:729c74ba92c15fde55f20b0da0c4686a431a1917efd00c6e87553e06fefe599e",
+    "simhash_64": "0x89e20d88e4066738",
+    "audited_at": "2027-01-01T13:42:16.414250+00:00",
     "suspicion_score": 0.0,
     "classification": "PRISTINE",
     "node_pubkey": "9580dc91601992b33e3fd76718fcf94a69c76bf233b634221a9ae2ee59974cd0",
-    "node_signature": "f3d7a0f3b3101551e9a08ae599ae7bce87c3a0f30083a38a9cd45647b8bb485409c39d871690858e40fd423a62538270ccf3727afe7e7d1bbdb1de7862d0a500",
-    "verified_version": "v2.34.3"
+    "node_signature": "e658baa59ffd7fb29dd206a9d6d3d0067a381425aa342053c8d2c80dd79adb2d8dd173ab5eae8329797464fc12a45ffea643c508807edd9162ae2346dbb59709",
+    "verified_version": "v2.35.2"
   },
   "docs/protocols/mesh-protocol.md": {
     "origin_url": "https://docs.credence.run#mesh-protocol",
@@ -1134,14 +1134,14 @@
   },
   "docs/protocols/open-epistemic-mempool.md": {
     "origin_url": "https://docs.credence.run#open-epistemic-mempool",
-    "content_sha256": "sha256:6bbf8fae4a616a1633c5255d5f9b0f1ca19681370ff01e6132be917e17096462",
-    "simhash_64": "0x7902884d7f234e78",
-    "audited_at": "2026-12-21T19:07:27.237530+00:00",
+    "content_sha256": "sha256:d06efc8209200f0a3fa3e94ee88d59fa5cd18b5fe85e4f764602665ee01fb48a",
+    "simhash_64": "0x7107884d77234e79",
+    "audited_at": "2027-01-01T13:42:16.426186+00:00",
     "suspicion_score": 0.0,
     "classification": "PRISTINE",
     "node_pubkey": "9580dc91601992b33e3fd76718fcf94a69c76bf233b634221a9ae2ee59974cd0",
-    "node_signature": "94acac84b83a3584aa9bce2fbe4708827b9b7e93326030693a6e39836447785a2232ebc049a423d80ea49230bf1aaa296e1cf6f47d94ae174b03bc46a9a4ee01",
-    "verified_version": "v2.34.3"
+    "node_signature": "0994443b6ad6cce206390b90806867a62d709d1930087846668c22976243f4d28060225c6a64684951b90bf30521c458a380231d7e7803449ef16061531c290c",
+    "verified_version": "v2.35.2"
   },
   "docs/protocols/reputation-quarantine-and-redemption.md": {
     "origin_url": "https://docs.credence.run#reputation-quarantine-and-redemption",

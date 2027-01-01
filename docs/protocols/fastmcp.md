@@ -2,11 +2,11 @@
 title: FastMCP 2.0 Integration Specification
 description: Model Context Protocol (MCP) tool definitions, dual stdio/SSE transports, and autonomous agent contracts.
 since_version: v1.0.0
-verified_version: v2.34.3
-last_verified: 2026-12-21
+verified_version: v2.35.2
+last_verified: 2027-01-01
 sidebar:
   order: 3
-last_edited: 2026-12-21
+last_edited: 2027-01-01
 ---
 
 # FastMCP 2.0 Integration Specification
@@ -34,7 +34,7 @@ See [FastMCP Dual Transports & 4-Way Parity](../agentic/05-fastmcp-dual-transpor
 ## 2. FastMCP Tool Catalog
 
 ### 2.1 `credence_check_url`
-Audits a live webpage URL for deceptive patterns, unverified assertions, clickbait framing, and prompt injection attacks. Features an adaptive 25-second Epistemic Brake window allowing distributed mempool workers to fulfill novel audits before falling back to structural triage:
+Audits a live webpage URL for deceptive patterns, unverified assertions, clickbait framing, and prompt injection attacks. Cached mempool consensus lookups require both `is_consensus_ready` and `trust_anchored: true` before returning a completed verdict; unauthenticated HTTP/SSE callers never trigger paid coordinator LLM runs and wait adaptively up to 25 seconds for hosted workers before returning `queued`:
 
 ```json
 {
@@ -62,7 +62,7 @@ Cryptographically verifies an Ed25519 audit receipt against the publisher's publ
 Returns real-time token governor budget status, active hourly spend, and circuit breaker tripwire headroom.
 
 ### 2.5 `credence_verify_and_anchor`
-Allows in-chat agents (Claude Desktop, Cursor, Antigravity) to submit self-evaluated audit findings directly to the node. The node deterministically verifies [Verbatim Grounding Ratio (G = 1.00)](/docs/mathematics/formula-reference#formula-grounding-ratio) against the raw page text, validates taxonomy rule IDs, countersigns with its Ed25519 key, and anchors the attestation to the public ledger:
+Allows in-chat agents (Claude Desktop, Cursor, Antigravity) to submit self-evaluated audit findings directly to the node. The node deterministically verifies [Verbatim Grounding Ratio (G = 1.00)](/docs/mathematics/formula-reference#formula-grounding-ratio) against the raw page text, validates taxonomy rule IDs and score consistency, caps submissions at 100 violations (`MAX_ANCHOR_VIOLATIONS`), and enforces transport-aware signing boundaries: local stdio and authenticated operators sign with the node Ed25519 key, while unauthenticated remote HTTP/SSE callers must supply their own Ed25519 worker signature against a server-captured snapshot (stored under `fastmcp_remote_worker_anchor`, excluded from public reads) and are rate-limited to 20 calls/min per IP (`status="rate_limited"`):
 
 ```json
 {
