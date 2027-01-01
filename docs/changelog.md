@@ -2,12 +2,23 @@
 title: Release Changelog
 description: Version history, release notes, and milestone accomplishments across the Credence network.
 since_version: v1.0.0
-verified_version: v2.35.0
-last_verified: 2026-12-31
-last_edited: 2026-12-31
+verified_version: v2.35.1
+last_verified: 2027-01-01
+last_edited: 2027-01-01
 ---
 
 # Release Changelog
+
+## [2.35.1] - 2027-01-01
+
+### Fixed
+- **Hermetic Static Web Catalog Test Isolation & Cron OIDC Env Scrubbing (`credence`)**:
+  - Extracted `DEFAULT_WEB_REPORT_DIR` in `credence/germinate.py` and added an `autouse` pytest fixture in `tests/conftest.py` redirecting default `export_catalog_to_disk(output_dir=None)` writes into `tmp_path` so parallel test suites never mutate tracked `web/credence.report/reports.json` or `web/credence.nexus/genesis_attestations.json`.
+  - Added `CREDENCE_CRON_AUDIENCE` and `CREDENCE_CRON_SERVICE_ACCOUNT_EMAIL` to `_AMBIENT_SECURITY_VARS` in `tests/conftest.py` with unit coverage in `tests/unit/test_conftest_isolation.py`.
+
+### Changed
+- **Cloud Run Ops Skill Alignment (`credence-agent`)**:
+  - Updated `credence-agent/skills/cloudrun-ops/SKILL.md` to replace stale `145ms -> 413.8 audits/min` synthetic velocity guidance with `v2.35.0` honest telemetry rules, align hermetic ASGI testing with zero internal mocking, fix section numbering, and document Cloudflare `wrangler versions secret put --env=""`, Cloud Run Gen2 pipe-delimited `CREDENCE_CRON_AUDIENCE`, and live probe pacing.
 
 ## [2.35.0] - 2026-12-31
 
