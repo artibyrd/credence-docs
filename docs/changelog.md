@@ -2,12 +2,26 @@
 title: Release Changelog
 description: Version history, release notes, and milestone accomplishments across the Credence network.
 since_version: v1.0.0
-verified_version: v2.35.3
+verified_version: v2.35.4
 last_verified: 2027-01-01
 last_edited: 2027-01-01
 ---
 
 # Release Changelog
+
+## [2.35.4] - 2027-01-01
+
+### Fixed
+- **Unconditional Cloud Run `CREDENCE_EDGE_ORIGIN_SECRET` Mount (`credence`)**:
+  - Removed the silent `gcloud secrets describe ... >/dev/null 2>&1` pre-check in `.github/workflows/deploy-backend.yml` and `.github/workflows/deploy-dev.yml` that failed with `PERMISSION_DENIED` under least-privilege `roles/secretmanager.secretAccessor` and silently omitted `CREDENCE_EDGE_ORIGIN_SECRET` from deployed Cloud Run revisions. Both workflows now mount `CREDENCE_EDGE_ORIGIN_SECRET=credence-edge-origin-secret:latest` unconditionally, locked by a regression assertion in `tests/unit/server/test_rest_hardening.py`.
+- **Honest Cloudflare Edge Cache Purge Diagnostics (`credence`)**:
+  - Updated `.github/workflows/deploy-edge.yml` to add `--retry 3 --retry-delay 2` and inspect `.success // false` on Cloudflare's `purge_cache` JSON response, emitting a `::warning::` annotation instead of a false `✅` banner when token permissions reject the purge.
+
+### Changed
+- **Optional Dedicated Trusted Worker Pubkey Wiring (`credence`)**:
+  - Added optional `CREDENCE_TRUSTED_WORKER_PUBKEYS` passthrough in `deploy-backend.yml` (`vars.CREDENCE_TRUSTED_WORKER_PUBKEYS`), `deploy-dev.yml` (`vars.CREDENCE_DEV_TRUSTED_WORKER_PUBKEYS || vars.CREDENCE_TRUSTED_WORKER_PUBKEYS`), and `terraform/{variables,cloud_run}.tf` (`var.trusted_worker_pubkeys`), using `--set-env-vars="^;^..."` escaping so comma-separated 64-hex Ed25519 pubkeys pass cleanly to Cloud Run.
+- **Operational & Mempool Trust-Anchor Runbooks (`credence-agent`, `credence-docs`)**:
+  - Documented the least-privilege `secretAccessor` unconditional mount rule and semicolon `--set-env-vars` delimiter in `skills/cloudrun-ops/SKILL.md`, documented the `v2.35.2`–`v2.35.3` trust-anchored mempool quorum and anti-lockout invariants in `skills/mesh-cluster/SKILL.md`, and updated `docs/deployment-cloudrun.md` to reflect unconditional `CREDENCE_EDGE_ORIGIN_SECRET` mounting and optional `CREDENCE_TRUSTED_WORKER_PUBKEYS` wiring.
 
 ## [2.35.3] - 2027-01-01
 

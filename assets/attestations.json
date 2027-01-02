@@ -375,14 +375,14 @@
   },
   "docs/changelog.md": {
     "origin_url": "https://docs.credence.run#changelog",
-    "content_sha256": "sha256:9dfb82c2923c699fc44da5637e0614c92001cc035b5d0cf5185cae76059d98b2",
+    "content_sha256": "sha256:26d65cc947f242bc0bbf93751437f0fc54af90d0784c69276b619836a9e6e9b5",
     "simhash_64": "0x1fc50dd8696766f8",
-    "audited_at": "2027-01-01T23:11:31.915115+00:00",
+    "audited_at": "2027-01-02T02:43:45.494956+00:00",
     "suspicion_score": 0.0,
     "classification": "PRISTINE",
     "node_pubkey": "9580dc91601992b33e3fd76718fcf94a69c76bf233b634221a9ae2ee59974cd0",
-    "node_signature": "8323c676dc0d12f0bfe8e1c6eace4606391e5afd92594ae24ddfc9c578dd68ecd3b60691a4d68555131692c4c4b40eb3583f86f948e6b214ae4474969c26190d",
-    "verified_version": "v2.35.3"
+    "node_signature": "a3e73c9fd6afae55d0043c1c4efa6ed7367d49b6f2f9d4779a4154a5519b7fedfb534e8ae9310e6c0de0b2cf7037044ed8641c8c25c062066918119b9819c007",
+    "verified_version": "v2.35.4"
   },
   "docs/cookbooks/agentic-epistemic-brake.md": {
     "origin_url": "https://docs.credence.run#agentic-epistemic-brake",
@@ -518,14 +518,14 @@
   },
   "docs/deployment-cloudrun.md": {
     "origin_url": "https://docs.credence.run#deployment-cloudrun",
-    "content_sha256": "sha256:17a203b8cd9381659288cb219b6f088ab6be2f2155408801f7c82fcb1b28d894",
+    "content_sha256": "sha256:5c77ec53b6d7743fd271bac1c5616da5e5aebea015cc0edbcfde5773b36bfcd4",
     "simhash_64": "0x63e4bc81797064f0",
-    "audited_at": "2026-12-31T19:48:23.897739+00:00",
+    "audited_at": "2027-01-02T02:43:45.511414+00:00",
     "suspicion_score": 0.0,
     "classification": "PRISTINE",
     "node_pubkey": "9580dc91601992b33e3fd76718fcf94a69c76bf233b634221a9ae2ee59974cd0",
-    "node_signature": "4a12c948236278bb503f981a73a8b4320703a480df02a86f3cb1fce7b8cdabd3f2fd6f98db9b017426464a88cbdb5bb322af632a34fe5e78d9e18fd431837f03",
-    "verified_version": "v2.35.0"
+    "node_signature": "d48189922e76e891c9db1e2b50117ba263b55e59b0bccff24a246fee1c22244202fae198121de2b7f55b7264159366e60e807f1a8a12901b4a29de08281caa02",
+    "verified_version": "v2.35.4"
   },
   "docs/feature-parity.md": {
     "origin_url": "https://docs.credence.run#feature-parity",
